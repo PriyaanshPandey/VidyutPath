@@ -1,0 +1,7 @@
+{
+  "national_evs": 6400030.0,
+  "national_public_demand_mwh_day": 10102.228456642513,
+  "dc30_unit_q_kwh_day": 48.77,
+  "kendall_tau_ev_vs_demand": 0.781,
+  "bus_to_2w_energy_ratio": 150.9
+}

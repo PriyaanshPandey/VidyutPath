@@ -1,0 +1,290 @@
+{
+  "snapshot_id": "real_india_30e71c4ebf8369df",
+  "tier": "REAL",
+  "snapshot_date": "2026-12-12",
+  "tables": {
+    "admin_boundaries": {
+      "table": "admin_boundaries",
+      "rows": 771,
+      "columns": [
+        "level",
+        "code",
+        "name",
+        "parent_code",
+        "area_km2",
+        "region_type",
+        "provenance",
+        "source",
+        "snapshot_date",
+        "geometry"
+      ],
+      "missing_pct": {
+        "level": 0.0,
+        "code": 0.0,
+        "name": 0.0,
+        "parent_code": 4.669,
+        "area_km2": 0.0,
+        "region_type": 0.0,
+        "provenance": 0.0,
+        "source": 0.0,
+        "snapshot_date": 0.0,
+        "geometry": 0.0
+      },
+      "provenance_counts": {
+        "OBS": 771
+      },
+      "warnings": [
+        "Nullable missing values present: {'parent_code': 4.669}"
+      ],
+      "status": "PASS"
+    },
+    "ev_registrations": {
+      "table": "ev_registrations",
+      "rows": 5488,
+      "columns": [
+        "state_code",
+        "state_name",
+        "region_code",
+        "district_code",
+        "district_name",
+        "mapping_confidence",
+        "category",
+        "fuel_class",
+        "year",
+        "registrations",
+        "provenance",
+        "source",
+        "snapshot_date"
+      ],
+      "missing_pct": {
+        "state_code": 0.0,
+        "state_name": 0.0,
+        "region_code": 0.0,
+        "district_code": 0.0,
+        "district_name": 0.0,
+        "mapping_confidence": 0.0,
+        "category": 0.0,
+        "fuel_class": 0.0,
+        "year": 0.0,
+        "registrations": 0.0,
+        "provenance": 0.0,
+        "source": 0.0,
+        "snapshot_date": 0.0
+      },
+      "provenance_counts": {
+        "OBS": 5488
+      },
+      "warnings": [],
+      "status": "PASS"
+    },
+    "charging_stations": {
+      "table": "charging_stations",
+      "rows": 26703,
+      "columns": [
+        "CPO Name",
+        "Govt/Private",
+        "State",
+        "District",
+        "City/Village",
+        "Location",
+        "Latitude",
+        "Longitude",
+        "Types of Chargers Installed/ Connector",
+        "Charger Rating",
+        "Connector Rating",
+        "No. of Connector",
+        "lat",
+        "lon",
+        "power_kw",
+        "conn_count",
+        "station_id",
+        "station_name",
+        "operator",
+        "govt_private",
+        "district_raw",
+        "city_village",
+        "unit_summary",
+        "access",
+        "status",
+        "uptime",
+        "total_connectors",
+        "total_power_kw",
+        "provenance",
+        "source",
+        "snapshot_date",
+        "state_code",
+        "source_ids",
+        "charger_summary"
+      ],
+      "missing_pct": {
+        "CPO Name": 0.0,
+        "Govt/Private": 0.0,
+        "State": 0.0,
+        "District": 0.0,
+        "City/Village": 0.011,
+        "Location": 0.0,
+        "Latitude": 0.0,
+        "Longitude": 0.0,
+        "Types of Chargers Installed/ Connector": 0.0,
+        "Charger Rating": 0.0,
+        "Connector Rating": 0.0,
+        "No. of Connector": 0.0,
+        "lat": 0.0,
+        "lon": 0.0,
+        "power_kw": 0.0,
+        "conn_count": 0.0,
+        "station_id": 0.0,
+        "station_name": 0.0,
+        "operator": 0.0,
+        "govt_private": 0.0,
+        "district_raw": 0.0,
+        "city_village": 0.0,
+        "unit_summary": 0.0,
+        "access": 0.0,
+        "status": 0.0,
+        "uptime": 0.0,
+        "total_connectors": 0.0,
+        "total_power_kw": 0.0,
+        "provenance": 0.0,
+        "source": 0.0,
+        "snapshot_date": 0.0,
+        "state_code": 0.0,
+        "source_ids": 0.0,
+        "charger_summary": 0.0
+      },
+      "provenance_counts": {
+        "OBS": 26703
+      },
+      "warnings": [
+        "Nullable missing values present: {'City/Village': 0.011}"
+      ],
+      "status": "PASS"
+    },
+    "charger_units": {
+      "table": "charger_units",
+      "rows": 39524,
+      "columns": [
+        "unit_id",
+        "station_id",
+        "connector",
+        "power_kw",
+        "count",
+        "provenance",
+        "source",
+        "snapshot_date",
+        "charger_type"
+      ],
+      "missing_pct": {
+        "unit_id": 0.0,
+        "station_id": 0.0,
+        "connector": 0.0,
+        "power_kw": 0.0,
+        "count": 0.0,
+        "provenance": 0.0,
+        "source": 0.0,
+        "snapshot_date": 0.0,
+        "charger_type": 0.0
+      },
+      "provenance_counts": {
+        "OBS": 39524
+      },
+      "warnings": [],
+      "status": "PASS"
+    },
+    "traffic_aadt": {
+      "table": "traffic_aadt",
+      "rows": 866,
+      "columns": [
+        "segment_id",
+        "plaza_name",
+        "lat",
+        "lon",
+        "aadt",
+        "car_jeep_cnt",
+        "bus_truck_cnt",
+        "provenance",
+        "source",
+        "snapshot_date"
+      ],
+      "missing_pct": {
+        "segment_id": 0.0,
+        "plaza_name": 0.0,
+        "lat": 0.0,
+        "lon": 0.0,
+        "aadt": 0.0,
+        "car_jeep_cnt": 0.0,
+        "bus_truck_cnt": 0.0,
+        "provenance": 0.0,
+        "source": 0.0,
+        "snapshot_date": 0.0
+      },
+      "provenance_counts": {
+        "OBS": 866
+      },
+      "warnings": [],
+      "status": "PASS"
+    }
+  },
+  "vahan_summary": {
+    "total_bov": 6429726,
+    "states_count": 36,
+    "rto_count": 1372,
+    "missing_rto_codes_filled": 3,
+    "d4_state_matched": 36,
+    "state_reconciliation_max_diff": 0.0,
+    "low_confidence_rtos": 8
+  },
+  "charger_summary": {
+    "raw_rows": 39641,
+    "quarantined_coords": 117,
+    "valid_rows": 39524,
+    "deduped_rows": 26703,
+    "dedup_reduction_pct": 32.44,
+    "outside_state_polygon_count": 34
+  },
+  "external_rasters_and_gis": {
+    "population_tif": {
+      "exists": true,
+      "size_mb": 17.24
+    },
+    "nightlights_tif": {
+      "exists": true,
+      "size_mb": 5.2
+    },
+    "nh_gpkg": {
+      "exists": true,
+      "size_mb": 85.73
+    },
+    "highways_gpkg": {
+      "exists": true,
+      "size_mb": 298.23
+    },
+    "corridors_gpkg": {
+      "exists": true,
+      "size_mb": 244.73
+    },
+    "pois_gpkg": {
+      "exists": true,
+      "size_mb": 124.07
+    },
+    "roads_pbf": {
+      "exists": true,
+      "size_mb": 814.62
+    },
+    "electricity_points_csv": {
+      "exists": true,
+      "size_mb": 224.11
+    },
+    "electricity_lines_geojson": {
+      "exists": true,
+      "size_mb": 128.97
+    }
+  },
+  "missing_real_datasets": [
+    "D2 ev_forecast (derived from 2014-2026 VAHAN history in P03)",
+    "D10 land_parcels (fallback to OSM POIs + demand-seeded road nodes)",
+    "D12 cost_catalog & D13 vehicle_params (ASSUM placeholders in config/)",
+    "D15 urbanisation_housing (ASSUM Beta priors)",
+    "A-13 real charger session/utilisation logs (unavailable)"
+  ]
+}

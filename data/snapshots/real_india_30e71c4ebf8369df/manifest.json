@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "real_india_30e71c4ebf8369df",
+  "tier": "REAL",
+  "snapshot_date": "2026-12-12",
+  "run_id": "30e71c4ebf8369df",
+  "sha256": {
+    "ev_registrations.parquet": "5fdbe23b70fe0e3cf5011180f68c72be0bfe329abefb53b7d9d091385c50700e",
+    "ev_registrations_yearly.parquet": "f9b2641ac7c6a5d7cd237af753f1996d4839d94693f23a846569000bb2e7a3fe",
+    "charging_stations.parquet": "85608be2d19e0b38ea15c7c3a6cc4fbaec3bf99c6de159797433cafcdf9a4bc1",
+    "charger_units.parquet": "5fd0c8ecb1600be35841f64c3ea8492dd5d77819aef8f29ee8ba4b9d8013870e",
+    "traffic_aadt.parquet": "c962a24c12963412d10c9d49b66ac1bd94f1c57ab4db0a9d2eb84bb34df5acb0",
+    "dedup_conflicts.parquet": "7c9c5f0822dcba1ce48b3abd413e142528330a56d39ba40e51808a5207ae9aad",
+    "admin_boundaries.parquet": "d2002ffa3309dd7bf8b2a26c35272d69cdf5a04ae745ae7edaa9bee633262b19"
+  }
+}

@@ -1,0 +1,23 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.benchmarks/
+*.tmp
+
+# Frontend build & dependencies
+web/node_modules/
+web/dist/
+
+# Generated notebook layer exports
+notebooks/data/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

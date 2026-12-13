@@ -1,0 +1,10 @@
+# Policy & fairness knobs (METHODOLOGY §6.3, §7, §8, DECISION_LOG D-020, D-021)
+alpha: 1.0 # ASSUM placeholder (D-021: alpha-fairness parameter)
+eps_cov: 0.85 # ASSUM placeholder: target minimum population coverage
+eps_eq: 0.50 # ASSUM placeholder: minimum subgroup coverage floor
+cov_slack_penalty: 100000.0 # ASSUM placeholder: penalty on slack when floor infeasible
+state_min_budget_inr: 0.0 # ASSUM placeholder
+state_max_share: 0.35 # ASSUM placeholder: max fraction of national budget to any one state
+city_min_budget_inr: 0.0 # ASSUM placeholder
+objective_policy: "lexicographic" # DECISION D-020: lexicographic | weighted_sum | augmecon
+atkinson_epsilon: 0.5 # ASSUM placeholder: Atkinson inequality aversion parameter

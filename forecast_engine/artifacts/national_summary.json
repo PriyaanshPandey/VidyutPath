@@ -1,0 +1,15 @@
+{
+  "primary_level": "State",
+  "forecast_end": "2035-12",
+  "last_actual_month": "2026-05-01",
+  "last_actual_stock": 8810476,
+  "projected_2030_stock": 28139168,
+  "projected_2035_stock": 61529923,
+  "winning_benchmark_model": "Ensemble (Top-3 Mean)",
+  "benchmark_pooled_wmape": 15.66,
+  "benchmark_allindia_wmape": 10.12,
+  "pca_verdict": "HURT overall (Mean Full wMAPE=23.95% vs PCA=49.53%)",
+  "saturation_cap_note": "Monthly EV flow capped smoothly using 85% EV penetration ceiling over each state's 4%/yr projected total vehicle market.",
+  "reconciliation_max_diff": 1.1641532182693481e-10,
+  "total_states_forecasted": 36
+}

@@ -1,0 +1,31 @@
+{
+  "selected_families": [
+    "ETS",
+    "Prophet",
+    "LightGBM"
+  ],
+  "best_params": {
+    "ETS": {
+      "seasonal": "add",
+      "damped_trend": false,
+      "smoothing_level": 0.27581128259345966,
+      "smoothing_trend": 0.09547957820050008,
+      "smoothing_seasonal": 0.09385092106825116
+    },
+    "Prophet": {
+      "changepoint_prior_scale": 0.4894196121385778,
+      "seasonality_prior_scale": 0.16361393865063154,
+      "seasonality_mode": "additive"
+    },
+    "LightGBM": {
+      "n_estimators": 259,
+      "max_depth": 4,
+      "num_leaves": 17,
+      "learning_rate": 0.06268730976481438,
+      "subsample": 0.9167882355709479,
+      "colsample_bytree": 0.9581439217686456,
+      "reg_alpha": 0.15060127567320028,
+      "reg_lambda": 0.15031029299860568
+    }
+  }
+}

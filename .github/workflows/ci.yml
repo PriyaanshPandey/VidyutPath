@@ -1,0 +1,29 @@
+name: evplan-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check evplan tests
+      - name: Typecheck
+        run: mypy evplan
+      - name: Tests
+        run: pytest -q --cov=evplan
+      - name: Notebook smoke
+        run: |
+          if ls notebooks/*.ipynb 1>/dev/null 2>&1; then
+            pytest --nbmake notebooks/*.ipynb
+          else
+            echo "No notebooks yet; skipping nbmake smoke."
+          fi

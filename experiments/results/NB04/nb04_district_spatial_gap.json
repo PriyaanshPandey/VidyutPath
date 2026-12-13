@@ -1,0 +1,14 @@
+{
+  "ev_population": 0.0,
+  "demand_kwh_day": 30988.20165217392,
+  "required_capacity_kwh_day": 30988.20165217392,
+  "existing_effective_capacity_kwh_day": 20970.56280761292,
+  "unmet_demand_kwh_day": 14510.54368077101,
+  "g_cap": 0.32327267509756347,
+  "g_cov": 0.16803979432757843,
+  "g_acc": 0.4589829472298809,
+  "g_eff": 0.4682602702681538,
+  "capacity_sufficient_spatially_deficient": false,
+  "provenance": "MODEL",
+  "district_name": "Mumbai Suburban"
+}

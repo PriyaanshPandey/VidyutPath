@@ -1,0 +1,38 @@
+state,tier,model,confidence,backtest_wMAPE_%,backtest_MASE,backtest_RMSE,backtest_MAE,history_start,history_end,n_points,total_hist_evs
+All India,National,ETS_Damped + Prophet,High,10.44,3.127,24270.1,20734.9,2014-01-01,2026-05-01,149,8810476
+Uttar Pradesh,Tier A,Global_ML + Theta,High,16.02,5.007,6752.7,5398.0,2014-01-01,2026-05-01,149,1646199
+Maharashtra,Tier A,ETS_Damped + Global_ML,High,16.71,3.299,4555.8,3939.7,2014-01-01,2026-05-01,149,1030257
+Karnataka,Tier A,ETS_Free + ETS_Damped,High,12.96,2.519,3315.8,2338.5,2014-01-01,2026-05-01,149,791084
+Tamil Nadu,Tier A,ETS_Free + ETS_Damped,High,12.83,3.307,2671.3,2017.5,2014-01-01,2026-05-01,148,603305
+Rajasthan,Tier A,ETS_Damped + ETS_Free,High,18.53,2.995,2194.4,1895.5,2014-01-01,2026-05-01,147,508260
+Bihar,Tier A,Theta + ETS_Damped,High,14.83,4.021,2006.6,1555.0,2014-02-01,2026-05-01,139,498035
+Delhi,Tier A,Prophet + ETS_Free,High,19.54,2.722,2018.5,1731.2,2014-01-01,2026-05-01,149,493633
+Madhya Pradesh,Tier A,Prophet + ETS_Damped,High,13.55,4.088,2376.3,1640.7,2014-01-01,2026-05-01,147,435419
+Gujarat,Tier A,Global_ML + Theta,High,15.81,2.264,1362.1,1104.6,2014-01-01,2026-05-01,146,367602
+Kerala,Tier A,Prophet + ETS_Free,High,9.12,2.515,978.2,809.9,2014-01-01,2026-05-01,144,360077
+Assam,Tier A,Prophet + ETS_Free,High,12.37,3.141,1111.4,917.9,2014-05-01,2026-05-01,130,344654
+Odisha,Tier A,ETS_Free + ETS_Damped,High,19.82,5.695,2292.4,1536.4,2014-01-01,2026-05-01,144,275219
+West Bengal,Tier A,ETS_Free + ETS_Damped,Low,50.86,16.699,7543.3,4369.4,2014-01-01,2026-05-01,135,270449
+Andhra Pradesh,Tier A,Prophet + ETS_Free,Medium,23.26,4.51,1574.4,1346.0,2014-01-01,2026-05-01,125,231493
+Chhattisgarh,Tier A,ETS_Damped + Global_ML,High,17.27,2.926,913.4,692.3,2014-01-01,2026-05-01,149,188755
+Haryana,Tier A,Global_ML + Prophet,Medium,26.59,4.939,1068.4,818.9,2014-01-01,2026-05-01,141,176751
+Punjab,Tier A,Global_ML + Theta,High,14.26,3.889,790.4,562.5,2014-01-01,2026-05-01,140,158905
+Jharkhand,Tier A,ETS_Free + ETS_Damped,High,9.16,2.55,327.8,267.6,2014-01-01,2026-05-01,139,122362
+Uttarakhand,Tier A,Prophet + Theta,High,16.33,2.743,324.1,283.5,2014-01-01,2026-05-01,135,105945
+Jammu and Kashmir,Tier A,Theta + Global_ML,Medium,32.87,8.619,383.7,345.1,2014-01-01,2026-05-01,100,46972
+Goa,Tier A,Theta + ETS_Damped,High,19.72,2.742,196.0,162.8,2014-01-01,2026-05-01,126,42132
+Tripura,Tier A,Global_ML + Theta,High,19.18,1.622,198.9,157.2,2017-09-01,2026-05-01,94,41358
+Chandigarh,Tier A,ETS_Damped + ETS_Free,Medium,20.06,2.236,102.7,87.1,2015-11-01,2026-05-01,111,24366
+Puducherry,Tier A,Theta + Prophet,High,19.68,4.248,146.5,88.6,2014-01-01,2026-05-01,113,17116
+Himachal Pradesh,Tier A,Theta + Prophet,High,12.4,1.975,25.8,20.6,2014-01-01,2026-05-01,92,7344
+Manipur,Tier A,ETS_Free + ETS_Damped,Low,64.18,7.676,101.8,78.8,2016-07-01,2026-05-01,98,3809
+Meghalaya,Tier A,Prophet + Global_ML,Medium,37.51,3.419,37.8,29.0,2014-10-01,2026-05-01,70,2353
+DNH and DD,Tier A,Theta + ETS_Damped,Medium,23.61,2.245,7.5,6.0,2015-02-01,2026-05-01,88,1174
+Mizoram,Tier B,ETS_Damped,Medium,19.43,4.692,22.0,16.0,2016-01-01,2026-05-01,53,2106
+Andaman & Nicobar Island,Tier B,ETS_Damped,Medium,35.89,1.561,7.5,5.5,2018-12-01,2026-05-01,59,486
+Arunachal Pradesh,Tier B,Global_ML,Medium,38.4,4.92,6.2,3.9,2016-03-01,2026-05-01,47,252
+Nagaland,Tier B,LogLinear_Damped,Low,56.74,1.766,1.8,1.4,2015-08-01,2026-05-01,40,103
+Ladakh,Tier C,LogLinear_Damped,Low,100.71,0.152,0.9,0.5,2021-10-01,2026-05-01,19,98
+Lakshadweep,Tier C,Theta,Low,67.37,14.753,7.6,6.3,2020-10-01,2026-05-01,21,83
+Sikkim,Tier C,ETS_Damped,Low,96.01,8.996,2.4,1.8,2014-05-01,2026-05-01,17,31
+Telangana,Tier D,Growth-Analog (National Scaled),Low,,,,,2026-05-01,2026-05-01,1,12289

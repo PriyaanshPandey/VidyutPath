@@ -1,0 +1,91 @@
+# Heterogeneous cost catalogue (ASSUM placeholders A-08, METHODOLOGY §11)
+equipment_costs:
+  LEV_AC_3_3:
+    unit_cost_inr: 25000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.15 # ASSUM placeholder
+    install_inr: 15000.0 # ASSUM placeholder (A-08)
+  AC_7_4:
+    unit_cost_inr: 65000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.15 # ASSUM placeholder
+    install_inr: 35000.0 # ASSUM placeholder (A-08)
+  DC_30:
+    unit_cost_inr: 850000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.20 # ASSUM placeholder
+    install_inr: 250000.0 # ASSUM placeholder (A-08)
+  DC_60:
+    unit_cost_inr: 1450000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.20 # ASSUM placeholder
+    install_inr: 400000.0 # ASSUM placeholder (A-08)
+  DC_120:
+    unit_cost_inr: 2600000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.22 # ASSUM placeholder
+    install_inr: 650000.0 # ASSUM placeholder (A-08)
+  HD_DC_240:
+    unit_cost_inr: 4800000.0 # ASSUM placeholder (A-08)
+    unit_cost_sigma: 0.25 # ASSUM placeholder
+    install_inr: 1100000.0 # ASSUM placeholder (A-08)
+
+grid_tiers:
+  - tier: 0
+    kva_cap: 50.0 # ASSUM placeholder: existing spare connection
+    kw_cap: 45.0 # ASSUM placeholder
+    fixed_inr: 50000.0 # ASSUM placeholder
+    per_km_inr: 0.0 # ASSUM placeholder
+    transformer_inr: 0.0 # ASSUM placeholder
+    sigma: 0.15 # ASSUM placeholder
+  - tier: 1
+    kva_cap: 160.0 # ASSUM placeholder
+    kw_cap: 144.0 # ASSUM placeholder
+    fixed_inr: 250000.0 # ASSUM placeholder
+    per_km_inr: 900000.0 # ASSUM placeholder
+    transformer_inr: 350000.0 # ASSUM placeholder
+    sigma: 0.25 # ASSUM placeholder
+  - tier: 2
+    kva_cap: 500.0 # ASSUM placeholder
+    kw_cap: 450.0 # ASSUM placeholder
+    fixed_inr: 600000.0 # ASSUM placeholder
+    per_km_inr: 1400000.0 # ASSUM placeholder
+    transformer_inr: 950000.0 # ASSUM placeholder
+    sigma: 0.30 # ASSUM placeholder
+  - tier: 3
+    kva_cap: 1250.0 # ASSUM placeholder
+    kw_cap: 1125.0 # ASSUM placeholder
+    fixed_inr: 1200000.0 # ASSUM placeholder
+    per_km_inr: 2200000.0 # ASSUM placeholder
+    transformer_inr: 2200000.0 # ASSUM placeholder
+    sigma: 0.35 # ASSUM placeholder
+
+site_costs:
+  fuel_pump:
+    civil_inr: 180000.0 # ASSUM placeholder
+    land_inr: 100000.0 # ASSUM placeholder
+    comm_inr: 75000.0 # ASSUM placeholder
+    sigma: 0.15 # ASSUM placeholder
+  parking:
+    civil_inr: 250000.0 # ASSUM placeholder
+    land_inr: 150000.0 # ASSUM placeholder
+    comm_inr: 80000.0 # ASSUM placeholder
+    sigma: 0.20 # ASSUM placeholder
+  mall:
+    civil_inr: 200000.0 # ASSUM placeholder
+    land_inr: 120000.0 # ASSUM placeholder
+    comm_inr: 80000.0 # ASSUM placeholder
+    sigma: 0.20 # ASSUM placeholder
+  substation:
+    civil_inr: 300000.0 # ASSUM placeholder
+    land_inr: 200000.0 # ASSUM placeholder
+    comm_inr: 90000.0 # ASSUM placeholder
+    sigma: 0.25 # ASSUM placeholder
+  demand_seed:
+    civil_inr: 450000.0 # ASSUM placeholder
+    land_inr: 500000.0 # ASSUM placeholder
+    comm_inr: 120000.0 # ASSUM placeholder
+    sigma: 0.35 # ASSUM placeholder
+  default:
+    civil_inr: 350000.0 # ASSUM placeholder
+    land_inr: 300000.0 # ASSUM placeholder
+    comm_inr: 100000.0 # ASSUM placeholder
+    sigma: 0.25 # ASSUM placeholder
+
+unknown_grid_sigma_multiplier: 2.0 # ASSUM placeholder (A-10)
+min_grid_feasibility_prob: 0.20 # ASSUM placeholder

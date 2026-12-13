@@ -1,0 +1,48 @@
+# H4 four-stage criterion ranking & thresholds (ASSUM placeholder A-18, METHODOLOGY §10.1)
+criteria_order:
+  - coverage_gain
+  - demand
+  - traffic
+  - public_places
+  - readiness
+  - grid_proximity
+  - economic_activity
+
+ranks_by_setting:
+  urban:
+    coverage_gain: 1 # ASSUM placeholder (A-18)
+    demand: 2 # ASSUM placeholder (A-18)
+    traffic: 3 # ASSUM placeholder (A-18)
+    public_places: 4 # ASSUM placeholder (A-18)
+    readiness: 5 # ASSUM placeholder (A-18)
+    grid_proximity: 6 # ASSUM placeholder (A-18)
+    economic_activity: 7 # ASSUM placeholder (A-18)
+  highway:
+    coverage_gain: 1 # ASSUM placeholder
+    traffic: 2 # ASSUM placeholder
+    readiness: 3 # ASSUM placeholder
+    demand: 4 # ASSUM placeholder
+    grid_proximity: 5 # ASSUM placeholder
+    public_places: 6 # ASSUM placeholder
+    economic_activity: 7 # ASSUM placeholder
+  village:
+    coverage_gain: 1 # ASSUM placeholder
+    demand: 2 # ASSUM placeholder
+    grid_proximity: 3 # ASSUM placeholder
+    readiness: 4 # ASSUM placeholder
+    traffic: 5 # ASSUM placeholder
+    public_places: 6 # ASSUM placeholder
+    economic_activity: 7 # ASSUM placeholder
+
+delta_half_width: 0.25 # ASSUM placeholder (A-18)
+lambda_blend: 0.50 # ASSUM placeholder until frozen by NB06 A6
+lambda_candidates: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+acceptance_thresholds:
+  easy_spearman_min: 0.80 # EXPERIMENTS §8 A1
+  a2_max_gap_pct: 10.0 # EXPERIMENTS §8 A2
+  stability_tau_min: 0.85 # EXPERIMENTS §4
+  top5_retention_min: 0.80 # EXPERIMENTS §4
+  b3_max_pp_shift: 5.0 # EXPERIMENTS §8 B3
+  b4_site_retention_min: 0.85 # EXPERIMENTS §8 B4
+  scrambled_max_min_ratio: 2.0 # EXPERIMENTS §4

@@ -1,0 +1,1373 @@
+state,rto_code,rto_name,district,mapping_confidence,notes
+Uttar Pradesh,UP80,Agra RTO,Agra,high,2011 Census & LGD match
+Uttar Pradesh,UP45,Akbarpur (Ambedkar Nagar),Ambedkar Nagar,high,Akbarpur is district HQ of Ambedkar Nagar
+Uttar Pradesh,UP81,Aligarh RTO,Aligarh,high,2011 Census & LGD match
+Uttar Pradesh,UP36,Amethi ARTO,Amethi,medium,Post-2011 district (carved from Sultanpur & Raebareli in 2010/2013)
+Uttar Pradesh,UP22,ARTO Office Rampur,Rampur,high,2011 Census & LGD match
+Uttar Pradesh,UP79,Auraiya,Auraiya,high,2011 Census & LGD match
+Uttar Pradesh,UP42,Ayodhya RTO,Ayodhya,high,2011 Census name: Faizabad
+Uttar Pradesh,UP50,Azamgarh RTO,Azamgarh,high,2011 Census & LGD match
+Uttar Pradesh,UP24,Badaun,Budaun,high,2011 Census spelling: Budaun (VAHAN: Badaun)
+Uttar Pradesh,UP17,Baghpat,Baghpat,high,2011 Census & LGD match
+Uttar Pradesh,UP40,Bahraich,Bahraich,high,2011 Census & LGD match
+Uttar Pradesh,UP60,Ballia,Ballia,high,2011 Census & LGD match
+Uttar Pradesh,UP47,Balrampur,Balrampur,high,2011 Census & LGD match
+Uttar Pradesh,UP90,Bandarto,Banda,high,VAHAN typo 'Bandarto' = Banda RTO
+Uttar Pradesh,UP41,Barabanki ARTO,Barabanki,high,2011 Census spelling: Bara Banki
+Uttar Pradesh,UP25,Bareilly,Bareilly,high,2011 Census & LGD match
+Uttar Pradesh,UP51,Basti RTO,Basti,high,2011 Census & LGD match
+Uttar Pradesh,UP66,Bhadohi (Sant Ravidas Nagar),Bhadohi,high,2011 Census: Sant Ravidas Nagar (Bhadohi)
+Uttar Pradesh,UP20,Bijnor,Bijnor,high,2011 Census & LGD match
+Uttar Pradesh,UP13,Bulandshahar,Bulandshahr,high,2011 Census spelling: Bulandshahr
+Uttar Pradesh,UP67,Chandauli,Chandauli,high,2011 Census & LGD match
+Uttar Pradesh,UP96,Chitrakoot,Chitrakoot,high,2011 Census & LGD match
+Uttar Pradesh,UP52,Deoria,Deoria,high,2011 Census & LGD match
+Uttar Pradesh,UP82,Etah,Etah,high,2011 Census & LGD match
+Uttar Pradesh,UP75,Etawah,Etawah,high,2011 Census & LGD match
+Uttar Pradesh,UP76,Farrukhabad,Farrukhabad,high,2011 Census & LGD match
+Uttar Pradesh,UP71,Fathehpur,Fatehpur,high,2011 Census & LGD match
+Uttar Pradesh,UP83,Ferozabad,Firozabad,high,2011 Census & LGD match
+Uttar Pradesh,UP14,Ghaziabad,Ghaziabad,high,2011 Census & LGD match
+Uttar Pradesh,UP61,Ghazipur,Ghazipur,high,2011 Census & LGD match
+Uttar Pradesh,UP43,Gonda,Gonda,high,2011 Census & LGD match
+Uttar Pradesh,UP53,Gorakhpur RTO,Gorakhpur,high,2011 Census & LGD match
+Uttar Pradesh,UP91,Hamirpur (Up),Hamirpur,high,2011 Census & LGD match
+Uttar Pradesh,UP37,Hapur,Hapur,medium,Post-2011 district (carved from Ghaziabad in 2011)
+Uttar Pradesh,UP30,Hardoi,Hardoi,high,2011 Census & LGD match
+Uttar Pradesh,UP86,Hathras,Hathras,high,2011 Census: Mahamaya Nagar / Hathras
+Uttar Pradesh,UP62,Jaunpur,Jaunpur,high,2011 Census & LGD match
+Uttar Pradesh,UP93,Jhansirto,Jhansi,high,VAHAN typo 'Jhansirto' = Jhansi RTO
+Uttar Pradesh,UP23,Jpnagar,Amroha,high,2011 Census: Jyotiba Phule Nagar (JP Nagar)
+Uttar Pradesh,UP74,Kannauj,Kannauj,high,2011 Census & LGD match
+Uttar Pradesh,UP77,Kanpur Dehat,Kanpur Dehat,high,2011 Census & LGD match
+Uttar Pradesh,UP78,Kanpur Nagar,Kanpur Nagar,high,2011 Census & LGD match
+Uttar Pradesh,UP87,Kasganj (Kashi Ram Nagar),Kasganj,high,2011 Census: Kanshiram Nagar / Kasganj
+Uttar Pradesh,UP73,Kaushambi,Kaushambi,high,2011 Census & LGD match
+Uttar Pradesh,UP31,Lakhimpur Kheri,Kheri,high,2011 Census: Kheri (Lakhimpur Kheri)
+Uttar Pradesh,UP94,Lalitpur,Lalitpur,high,2011 Census & LGD match
+Uttar Pradesh,UP56,Maharajganj,Maharajganj,high,2011 Census spelling: Mahrajganj
+Uttar Pradesh,UP95,Mahoba,Mahoba,high,2011 Census & LGD match
+Uttar Pradesh,UP84,Mainpuri,Mainpuri,high,2011 Census & LGD match
+Uttar Pradesh,UP85,Mathura,Mathura,high,2011 Census & LGD match
+Uttar Pradesh,UP54,Mau,Mau,high,2011 Census & LGD match
+Uttar Pradesh,UP15,Meerut RTO,Meerut,high,2011 Census & LGD match
+Uttar Pradesh,UP63,Mirzapur RTO,Mirzapur,high,2011 Census & LGD match
+Uttar Pradesh,UP21,Moradabad,Moradabad,high,2011 Census & LGD match
+Uttar Pradesh,UP12,Muzaffarnagar,Muzaffarnagar,high,2011 Census & LGD match
+Uttar Pradesh,UP16,Noida,Gautam Buddha Nagar,high,Noida is in Gautam Buddha Nagar district
+Uttar Pradesh,UP92,Orai,Jalaun,high,Orai is district HQ of Jalaun
+Uttar Pradesh,UP57,Padrauna (Kushi Nagar),Kushinagar,high,Padrauna is district HQ of Kushinagar
+Uttar Pradesh,UP26,Pilibhit,Pilibhit,high,2011 Census & LGD match
+Uttar Pradesh,UP72,Pratapgarh,Pratapgarh,high,2011 Census & LGD match
+Uttar Pradesh,UP70,Prayagraj RTO,Prayagraj,high,2011 Census name: Allahabad
+Uttar Pradesh,UP33,Raibareilly,Rae Bareli,high,2011 Census spelling: Rae Bareli
+Uttar Pradesh,UP11,Saharanpur RTO,Saharanpur,high,2011 Census & LGD match
+Uttar Pradesh,UP27,Sahjahanpur,Shahjahanpur,high,2011 Census & LGD match
+Uttar Pradesh,UP38,Sambhal ARTO,Sambhal,medium,Post-2011 district (carved from Moradabad & Budaun in 2011)
+Uttar Pradesh,UP58,Sant Kabir Nagar,Sant Kabir Nagar,high,2011 Census & LGD match
+Uttar Pradesh,UP19,Shamli ARTO,Shamli,medium,Post-2011 district (carved from Muzaffarnagar in 2011)
+Uttar Pradesh,UP46,Shravasti,Shrawasti,high,2011 Census spelling: Shrawasti
+Uttar Pradesh,UP55,Siddharth Nagar (Naugarh),Siddharthnagar,high,Naugarh is HQ of Siddharthnagar
+Uttar Pradesh,UP34,Sitapur,Sitapur,high,2011 Census & LGD match
+Uttar Pradesh,UP64,Sonbhadra,Sonbhadra,high,2011 Census & LGD match
+Uttar Pradesh,UP44,Sultanpur,Sultanpur,high,2011 Census & LGD match
+Uttar Pradesh,UP321,Trans Gomti ARTO Lucknow (UP321),Lucknow,high,Trans Gomti ARTO is one of two RTOs in Lucknow district
+Uttar Pradesh,UP32,Transport Nagar RTO Lucknow (UP32),Lucknow,high,Transport Nagar RTO is primary RTO of Lucknow district
+Uttar Pradesh,UP35,Unnao,Unnao,high,2011 Census & LGD match
+Uttar Pradesh,UP65,Varanasi RTO,Varanasi,high,2011 Census & LGD match
+Maharashtra,MH45,Akluj,Solapur,high,Akluj sub-RTO is in Solapur district
+Maharashtra,MH44,Ambejogai,Beed,high,Ambajogai sub-RTO is in Beed district
+Maharashtra,MH27,Amrawati,Amravati,high,2011 Census & LGD match
+Maharashtra,MH42,Baramati,Pune,high,Baramati sub-RTO is in Pune district
+Maharashtra,MH23,Beed,Beed,high,2011 Census & LGD match
+Maharashtra,MH54,Bhadgaon,Jalgaon,high,Bhadgaon sub-RTO is in Jalgaon district
+Maharashtra,MH36,Bhandara,Bhandara,high,2011 Census & LGD match
+Maharashtra,MH28,Buldhana,Buldhana,high,2011 Census & LGD match
+Maharashtra,MH52,Chalisgaon,Jalgaon,high,Chalisgaon sub-RTO is in Jalgaon district
+Maharashtra,MH20,Chhatrapati Sambhajinagar,Chhatrapati Sambhajinagar,high,2011 Census name: Aurangabad
+Maharashtra,MH25,Dharashiv,Dharashiv,high,2011 Census name: Osmanabad
+Maharashtra,MH18,Dhule,Dhule,high,2011 Census & LGD match
+Maharashtra,MH38,"Dy Regional Transport Office, Hingoli",Hingoli,high,2011 Census & LGD match
+Maharashtra,MH58,"Dy.Regional Transport Office,Mira Bhayandar",Thane,high,Mira Bhayandar is in Thane district
+Maharashtra,MH8,Dy RTO Ratnagiri,Ratnagiri,high,2011 Census & LGD match
+Maharashtra,MH33,Gadchiroli,Gadchiroli,high,2011 Census & LGD match
+Maharashtra,MH35,Gondhia,Gondia,high,2011 Census spelling: Gondiya
+Maharashtra,MH51,Ichalkaranji,Kolhapur,high,Ichalkaranji sub-RTO is in Kolhapur district
+Maharashtra,MH21,Jalana,Jalna,high,2011 Census & LGD match
+Maharashtra,MH5,Kalyan,Thane,high,Kalyan sub-RTO is in Thane district
+Maharashtra,MH50,Karad,Satara,high,Karad sub-RTO is in Satara district
+Maharashtra,MH56,Khamgaon,Buldhana,high,Khamgaon sub-RTO is in Buldhana district
+Maharashtra,MH9,Kolhapur,Kolhapur,high,2011 Census & LGD match
+Maharashtra,MH41,Malegaon,Nashik,high,Malegaon sub-RTO is in Nashik district
+Maharashtra,MH1,Mumbai (Central),Mumbai,high,Mumbai Central covers Mumbai City district
+Maharashtra,MH3,Mumbai (East),Mumbai Suburban,high,Mumbai East covers eastern Mumbai Suburban district
+Maharashtra,MH2,Mumbai (West),Mumbai Suburban,high,Mumbai West covers western Mumbai Suburban district
+Maharashtra,MH49,Nagpur (East),Nagpur,high,One of three RTOs in Nagpur district
+Maharashtra,MH40,Nagpur (Rural),Nagpur,high,Nagpur Rural covers Nagpur district
+Maharashtra,MH31,Nagpur (U),Nagpur,high,Nagpur Urban covers Nagpur district
+Maharashtra,MH26,Nanded,Nanded,high,2011 Census & LGD match
+Maharashtra,MH39,Nandurbar,Nandurbar,high,2011 Census & LGD match
+Maharashtra,MH15,Nashik,Nashik,high,2011 Census & LGD match
+Maharashtra,MH46,Panvel,Raigad,high,Panvel sub-RTO is in Raigad district
+Maharashtra,MH22,Parbhani,Parbhani,high,2011 Census & LGD match
+Maharashtra,MH6,Pen (Raigad),Raigad,high,Pen is RTO HQ for Raigad district
+Maharashtra,MH53,Phaltan,Satara,high,Phaltan sub-RTO is in Satara district
+Maharashtra,MH12,Pune,Pune,high,Primary Pune city RTO
+Maharashtra,MH16,RTO Ahilyanagar,Ahilyanagar,high,2011 Census name: Ahmadnagar
+Maharashtra,MH30,RTO Akola,Akola,high,2011 Census & LGD match
+Maharashtra,MH47,R.T.O.Borivali,Mumbai Suburban,high,Borivali RTO covers northern Mumbai Suburban district
+Maharashtra,MH34,RTO Chandrapur,Chandrapur,high,2011 Census & LGD match
+Maharashtra,MH19,RTO Jalgaon,Jalgaon,high,2011 Census & LGD match
+Maharashtra,MH24,RTO Latur,Latur,high,2011 Census & LGD match
+Maharashtra,MH14,RTO Pimpri Chinchwad,Pune,high,Pimpri Chinchwad is in Pune district
+Maharashtra,MH11,RTO Satara,Satara,high,2011 Census & LGD match
+Maharashtra,MH13,RTO Solapur,Solapur,high,2011 Census & LGD match
+Maharashtra,MH10,Sangli,Sangli,high,2011 Census & LGD match
+Maharashtra,MH7,Sindhudurg (Kudal),Sindhudurg,high,Kudal is RTO HQ for Sindhudurg district
+Maharashtra,MH17,Srirampur,Ahilyanagar,high,Shrirampur sub-RTO is in Ahilyanagar (2011: Ahmadnagar) district
+Maharashtra,MH4,Thane,Thane,high,2011 Census & LGD match
+Maharashtra,MH55,Udgir,Latur,high,Udgir sub-RTO is in Latur district
+Maharashtra,MH57,Vaijapur,Chhatrapati Sambhajinagar,high,Vaijapur sub-RTO is in Chhatrapati Sambhajinagar (2011: Aurangabad)
+Maharashtra,MH48,Vasai,Palghar,medium,Post-2011 district (carved from Thane in 2014); Vasai is in Palghar
+Maharashtra,MH43,Vashi (New Mumbai),Thane,medium,Vashi (Navi Mumbai) lies primarily in Thane district (parts near Panvel)
+Maharashtra,MH32,Wardha,Wardha,high,2011 Census & LGD match
+Maharashtra,MH37,Washim,Washim,high,2011 Census & LGD match
+Maharashtra,MH29,Yawatmal,Yavatmal,high,2011 Census spelling: Yavatmal
+Karnataka,KA71,Athani ARTO,Belagavi,high,Athani ARTO is in Belagavi (2011: Belgaum) district
+Karnataka,KA29,Bagalkot RTO,Bagalkot,high,2011 Census & LGD match
+Karnataka,KA24,Bailhongal RTO,Belagavi,high,Bailhongal RTO is in Belagavi district
+Karnataka,KA70,Bantwala ARTO,Dakshina Kannada,high,Bantwal ARTO is in Dakshina Kannada district
+Karnataka,KA56,Basavakalyan ARTO,Bidar,high,Basavakalyan ARTO is in Bidar district
+Karnataka,KA34,Bellary RTO,Ballari,high,2011 Census: Bellary
+Karnataka,KA1,Bengaluru Central RTO,Bengaluru Urban,high,Bengaluru Central RTO in Bengaluru Urban
+Karnataka,KA3,Bengaluru East RTO,Bengaluru Urban,high,Bengaluru East RTO in Bengaluru Urban
+Karnataka,KA4,Bengaluru North RTO,Bengaluru Urban,high,Bengaluru North RTO in Bengaluru Urban
+Karnataka,KA5,Bengaluru South RTO,Bengaluru Urban,high,Bengaluru South RTO in Bengaluru Urban
+Karnataka,KA2,Bengaluru West RTO,Bengaluru Urban,high,Bengaluru West RTO in Bengaluru Urban
+Karnataka,KA39,Bhalki ARTO,Bidar,high,Bhalki ARTO is in Bidar district
+Karnataka,KA38,Bidar RTO,Bidar,high,2011 Census & LGD match
+Karnataka,KA28,Bijapur RTO,Vijayapura,high,2011 Census name: Bijapur
+Karnataka,KA10,Chamarajanagar RTO,Chamarajanagar,high,2011 Census & LGD match
+Karnataka,KA59,"Chandapura, Bengaluru RTO",Bengaluru Urban,high,"Chandapura RTO is in Anekal taluk, Bengaluru Urban"
+Karnataka,KA40,Chickaballapur RTO,Chikkaballapur,high,2011 Census & LGD match
+Karnataka,KA18,Chikkamagaluru RTO,Chikkamagaluru,high,2011 Census: Chikmagalur
+Karnataka,KA23,Chikkodi RTO,Belagavi,high,Chikkodi RTO is in Belagavi district
+Karnataka,KA67,Chintamani ARTO,Chikkaballapur,high,Chintamani ARTO is in Chikkaballapur district
+Karnataka,KA16,Chitradurga RTO,Chitradurga,high,2011 Census & LGD match
+Karnataka,KA65,Dandeli ARTO,Uttara Kannada,high,Dandeli ARTO is in Uttara Kannada district
+Karnataka,KA17,Davanagere RTO,Davanagere,high,2011 Census: Davanagere
+Karnataka,KA43,Devanahalli ARTO,Bengaluru Rural,high,Devanahalli ARTO is in Bengaluru Rural district
+Karnataka,KA63,Dharwad East RTO,Dharwad,high,Dharwad East (Hubballi) in Dharwad district
+Karnataka,KA25,Dharwad West RTO,Dharwad,high,Dharwad West in Dharwad district
+Karnataka,KA51,Electronic City RTO,Bengaluru Urban,high,Electronic City RTO in Bengaluru Urban
+Karnataka,KA26,Gadag RTO,Gadag,high,2011 Census & LGD match
+Karnataka,KA49,Gokak ARTO,Belagavi,high,Gokak ARTO is in Belagavi district
+Karnataka,KA13,Hassan RTO,Hassan,high,2011 Census & LGD match
+Karnataka,KA27,Haveri RTO,Haveri,high,2011 Census & LGD match
+Karnataka,KA47,Honnavar ARTO,Uttara Kannada,high,Honnavar ARTO is in Uttara Kannada district
+Karnataka,KA35,Hospet RTO,Vijayanagara,medium,Hospet (Hosapete) is HQ of Vijayanagara district (carved from Ballari in 2021)
+Karnataka,KA45,Hunsur ARTO,Mysuru,high,Hunsur ARTO is in Mysuru district
+Karnataka,KA48,Jamkhandi ARTO,Bagalkot,high,Jamkhandi ARTO is in Bagalkot district
+Karnataka,KA41,Jnanabharathi RTO,Bengaluru Urban,high,Jnanabharathi RTO in Bengaluru Urban
+Karnataka,KA32,Kalaburagi RTO,Kalaburagi,high,2011 Census name: Gulbarga
+Karnataka,KA30,Karwar RTO,Uttara Kannada,high,Karwar is HQ of Uttara Kannada district
+Karnataka,KA8,K G F ARTO,Kolar,high,Kolar Gold Fields (KGF) ARTO is in Kolar district
+Karnataka,KA7,Kolar RTO,Kolar,high,2011 Census & LGD match
+Karnataka,KA37,Koppal RTO,Koppal,high,2011 Census & LGD match
+Karnataka,KA53,Krishnarajapuram RTO,Bengaluru Urban,high,KR Puram RTO in Bengaluru Urban
+Karnataka,KA64,"Madhugiri, Tumakuru ARTO",Tumakuru,high,Madhugiri ARTO is in Tumakuru district
+Karnataka,KA12,Madikeri RTO,Kodagu,high,Madikeri is HQ of Kodagu district
+Karnataka,KA11,Mandya RTO,Mandya,high,2011 Census & LGD match
+Karnataka,KA19,Mangalore RTO,Dakshina Kannada,high,Mangaluru is HQ of Dakshina Kannada district
+Karnataka,KA55,Mysuru East RTO,Mysuru,high,Mysuru East RTO in Mysuru district
+Karnataka,KA9,Mysuru West RTO,Mysuru,high,Mysuru West RTO in Mysuru district
+Karnataka,KA54,Nagamangala RTO,Mandya,high,Nagamangala RTO is in Mandya district
+Karnataka,KA52,Nelamangala RTO,Bengaluru Rural,high,Nelamangala RTO is in Bengaluru Rural district
+Karnataka,KA21,Puttur RTO,Dakshina Kannada,high,Puttur RTO is in Dakshina Kannada district
+Karnataka,KA36,Raichur RTO,Raichur,high,2011 Census & LGD match
+Karnataka,KA42,Ramanagar RTO,Ramanagara,high,2011 Census & LGD match
+Karnataka,KA69,Ramdurga ARTO,Belagavi,high,Ramdurg ARTO is in Belagavi district
+Karnataka,KA68,Ranibennur ARTO,Haveri,high,Ranibennur ARTO is in Haveri district
+Karnataka,KA22,Regional Transport Office Belagavi,Belagavi,high,2011 Census name: Belgaum
+Karnataka,KA15,Sagar ARTO,Shivamogga,high,Sagar ARTO is in Shivamogga (2011: Shimoga) district
+Karnataka,KA46,Sakaleshpura ARTO,Hassan,high,Sakleshpur ARTO is in Hassan district
+Karnataka,KA14,Shimoga RTO,Shivamogga,high,2011 Census name: Shimoga
+Karnataka,KA31,Sirsi RTO,Uttara Kannada,high,Sirsi RTO is in Uttara Kannada district
+Karnataka,KA66,"Tarikere, Chikkamagaluru ARTO",Chikkamagaluru,high,Tarikere ARTO is in Chikkamagaluru district
+Karnataka,KA44,Tiptur ARTO,Tumakuru,high,Tiptur ARTO is in Tumakuru district
+Karnataka,KA6,Tumkur RTO,Tumakuru,high,2011 Census name: Tumkur
+Karnataka,KA20,Udupi RTO,Udupi,high,2011 Census & LGD match
+Karnataka,KA33,Yadgiri RTO,Yadgir,high,2011 Census & LGD match
+Karnataka,KA50,Yalahanka RTO,Bengaluru Urban,high,Yelahanka RTO in Bengaluru Urban
+Bihar,BR38,Araria,Araria,high,2011 Census & LGD match
+Bihar,BR56,Arawal,Arwal,high,2011 Census spelling: Arwal
+Bihar,BR26,Aurangabad,Aurangabad,high,2011 Census & LGD match
+Bihar,BR51,Banka,Banka,high,2011 Census & LGD match
+Bihar,BR9,Begusarai,Begusarai,high,2011 Census & LGD match
+Bihar,BR22,Bettiah,Pashchim Champaran,high,Bettiah is HQ of Pashchim Champaran
+Bihar,BR45,Bhabhua,Kaimur,high,Bhabua is HQ of Kaimur (Bhabua)
+Bihar,BR10,Bhagalpur,Bhagalpur,high,2011 Census & LGD match
+Bihar,BR3,Bhojpur,Bhojpur,high,2011 Census & LGD match
+Bihar,BR44,Buxur,Buxar,high,2011 Census spelling: Buxar
+Bihar,BR4,Chapara,Saran,high,Chhapra is HQ of Saran district
+Bihar,BR7,Darbhanga,Darbhanga,high,2011 Census & LGD match
+Bihar,BR2,Gaya,Gaya,high,2011 Census & LGD match
+Bihar,BR28,Gopalganj,Gopalganj,high,2011 Census & LGD match
+Bihar,BR46,Jamui,Jamui,high,2011 Census & LGD match
+Bihar,BR25,Jehanabad,Jehanabad,high,2011 Census & LGD match
+Bihar,BR39,Katihar,Katihar,high,2011 Census & LGD match
+Bihar,BR34,Khagaria,Khagaria,high,2011 Census & LGD match
+Bihar,BR37,Kishanganj,Kishanganj,high,2011 Census & LGD match
+Bihar,BR53,Lakhisarai,Lakhisarai,high,2011 Census & LGD match
+Bihar,BR43,Madhepura,Madhepura,high,2011 Census & LGD match
+Bihar,BR32,Madhubani,Madhubani,high,2011 Census & LGD match
+Bihar,BR5,Motihari,Purbi Champaran,high,Motihari is HQ of Purbi Champaran
+Bihar,BR8,Munger,Munger,high,2011 Census & LGD match
+Bihar,BR6,Muzaffarpur,Muzaffarpur,high,2011 Census & LGD match
+Bihar,BR21,Nalanda,Nalanda,high,2011 Census & LGD match
+Bihar,BR27,Nawada,Nawada,high,2011 Census & LGD match
+Bihar,BR1,Patna,Patna,high,2011 Census & LGD match
+Bihar,BR11,Purnea,Purnia,high,2011 Census spelling: Purnia
+Bihar,BR24,Rohtas,Rohtas,high,2011 Census & LGD match
+Bihar,BR19,Saharsa,Saharsa,high,2011 Census & LGD match
+Bihar,BR33,Samastipur,Samastipur,high,2011 Census & LGD match
+Bihar,BR52,Sheikhpura,Sheikhpura,high,2011 Census & LGD match
+Bihar,BR55,Sheohar,Sheohar,high,2011 Census & LGD match
+Bihar,BR30,Sitamarhi,Sitamarhi,high,2011 Census & LGD match
+Bihar,BR29,Siwan,Siwan,high,2011 Census & LGD match
+Bihar,BR50,Supaul,Supaul,high,2011 Census & LGD match
+Bihar,BR31,Vaishali,Vaishali,high,2011 Census & LGD match
+Delhi,DL53,Auto Unit HQ,,low,Statewide Auto-Rickshaw Unit HQ serving all NCT of Delhi; cannot assign single district
+Delhi,DL8,Central North (Wazirpur),North West,medium,Wazirpur RTO serves Central-North / North West Delhi
+Delhi,DL10,Central (Raja Garden),West,medium,Raja Garden serves West/Central Delhi zones
+Delhi,DL7,East (Mayur Vihar),East,medium,Mayur Vihar serves East Delhi (parts overlap Shahdara)
+Delhi,DL2,New Delhi (Jam Nagar House),New Delhi,high,Jam Nagar House serves New Delhi district
+Delhi,DL12,North (Burari),North,medium,Burari zonal office serves North/Central Delhi
+Delhi,DL5,North East (Loni),North East,medium,Loni Road RTO serves North East & Shahdara districts (Shahdara split in 2012)
+Delhi,DL13,North West (Rohini-II),,low,VAHAN labels DL13 'NORTH WEST (ROHINI-II)' whereas DL13 historically corresponded to Shahdara/Surajmal Vihar; flagged for manual review
+Delhi,DL1,Old Delhi (Mall Road),North,medium,Mall Road RTO serves North/Central Delhi zones; zonal boundaries overlap revenue districts
+Delhi,DL11,Outer North (Rohini-I),North West,high,Rohini-I (Outer North) serves North West Delhi
+Delhi,DL51,Rajpur Road/VIU Burari,,low,Statewide commercial/fitness VIU Burari unit serving all NCT of Delhi; cannot assign single district
+Delhi,DL6,South East (Sarai Kale Khan),South East,medium,Sarai Kale Khan serves South East & East/Central parts (South East formed 2012)
+Delhi,DL3,South (Lado Sarai),South,high,Sheikh Sarai/Lado Sarai serves South Delhi
+Delhi,DL9,South West (Dwarka),South West,high,Dwarka/Palam serves South West Delhi
+Delhi,DL52,Taxi Unit HQ,,low,Statewide Taxi Unit HQ serving all NCT of Delhi; cannot assign single district
+Delhi,DL4,West (Hari Nagar),West,high,Janakpuri/Hari Nagar serves West Delhi
+Tamil Nadu,TN641,Alangudi UO,Pudukkottai,high,Alangudi UO is in Pudukkottai district
+Tamil Nadu,TN644,Alangulam UO,Tenkasi,medium,Alangulam UO is in Tenkasi district (2011 Census: Tirunelveli)
+Tamil Nadu,TN611,Ambasamuthiram UO,Tirunelveli,high,Ambasamudram UO is in Tirunelveli district
+Tamil Nadu,TN612,Ambattur RTO,Tiruvallur,medium,Ambattur RTO straddles Chennai Corp expansion (2018) / Tiruvallur (2011 Census)
+Tamil Nadu,TN628,Ambur UO,Tirupattur,medium,Ambur UO is in Tirupattur district (2011 Census: Vellore)
+Tamil Nadu,TN609,Arakkonam UO,Ranipet,medium,Arakkonam UO is in Ranipet district (2011 Census: Vellore)
+Tamil Nadu,TN516,Arani RTO,Tiruvannamalai,high,Arani RTO is in Tiruvannamalai district
+Tamil Nadu,TN592,Aranthangi UO,Pudukkottai,high,Aranthangi UO is in Pudukkottai district
+Tamil Nadu,TN632,Aravakurichi UO,Karur,high,Aravakurichi UO is in Karur district
+Tamil Nadu,TN61,Ariyalur RTO,Ariyalur,high,2011 Census & LGD match
+Tamil Nadu,TN622,Aruppukottai UO,Virudhunagar,high,Aruppukottai UO is in Virudhunagar district
+Tamil Nadu,TN591,Attur RTO,Salem,high,Attur RTO is in Salem district
+Tamil Nadu,TN580,Avinashi UO,Tiruppur,high,Avinashi UO is in Tiruppur district
+Tamil Nadu,TN596,Batlagundu UO,Dindigul,high,Batlagundu UO is in Dindigul district
+Tamil Nadu,TN578,Bhavani UO,Erode,high,Bhavani UO is in Erode district
+Tamil Nadu,TN19,Chengalpattu RTO,Chengalpattu,medium,Post-2019 district (2011 Census: Kancheepuram)
+Tamil Nadu,TN1,Chennai (Central) RTO,Chennai,high,Chennai Central RTO
+Tamil Nadu,TN4,Chennai (East) RTO,Chennai,high,Chennai East RTO
+Tamil Nadu,TN3,Chennai (North-East) RTO,Chennai,high,Chennai North-East RTO
+Tamil Nadu,TN5,Chennai (North) RTO,Chennai,high,Chennai North RTO
+Tamil Nadu,TN6,Chennai (South-East) RTO,Chennai,high,Chennai South-East RTO
+Tamil Nadu,TN7,Chennai (South) RTO,Chennai,high,Chennai South RTO
+Tamil Nadu,TN10,Chennai (South-West) RTO,Chennai,high,Chennai South-West RTO
+Tamil Nadu,TN9,Chennai (West) RTO,Chennai,high,Chennai West RTO
+Tamil Nadu,TN635,Cheyyar UO,Tiruvannamalai,high,Cheyyar UO is in Tiruvannamalai district
+Tamil Nadu,TN544,Chidambaram RTO,Cuddalore,high,Chidambaram RTO is in Cuddalore district
+Tamil Nadu,TN66,Coimbatore (Central) RTO,Coimbatore,high,Coimbatore Central RTO
+Tamil Nadu,TN38,Coimbatore (North) RTO,Coimbatore,high,Coimbatore North RTO
+Tamil Nadu,TN37,Coimbatore (South) RTO,Coimbatore,high,Coimbatore South RTO
+Tamil Nadu,TN99,Coimbatore (West) RTO,Coimbatore,high,Coimbatore West RTO
+Tamil Nadu,TN31,Cuddalore RTO,Cuddalore,high,2011 Census & LGD match
+Tamil Nadu,TN594,Dharapuram RTO,Tiruppur,high,Dharapuram RTO is in Tiruppur district
+Tamil Nadu,TN29,Dharmapuri RTO,Dharmapuri,high,2011 Census & LGD match
+Tamil Nadu,TN57,Dindigul RTO,Dindigul,high,2011 Census & LGD match
+Tamil Nadu,TN33,Erode RTO,Erode,high,2011 Census & LGD match
+Tamil Nadu,TN86,Erode (West) RTO,Erode,high,Erode West RTO
+Tamil Nadu,TN627,Gingee UO,Viluppuram,high,Gingee UO is in Viluppuram district
+Tamil Nadu,TN36,Gopichettipalayam RTO,Erode,high,Gobichettipalayam RTO is in Erode district
+Tamil Nadu,TN582,Gudalore UO,The Nilgiris,high,Gudalur UO is in The Nilgiris district
+Tamil Nadu,TN514,Gudiyatham UO,Vellore,high,Gudiyatham UO is in Vellore district
+Tamil Nadu,TN625,Gummidipoondi UO,Tiruvallur,high,Gummidipoondi UO is in Tiruvallur district
+Tamil Nadu,TN527,Harur UO,Dharmapuri,high,Harur UO is in Dharmapuri district
+Tamil Nadu,TN70,Hosur RTO,Krishnagiri,high,Hosur RTO is in Krishnagiri district
+Tamil Nadu,TN629,Illuppur UO,Pudukkottai,high,Illuppur UO is in Pudukkottai district
+Tamil Nadu,TN615,Kallakurichi RTO,Kallakurichi,medium,Post-2019 district (2011 Census: Viluppuram)
+Tamil Nadu,TN21,Kancheepuram RTO,Kancheepuram,high,2011 Census & LGD match
+Tamil Nadu,TN593,Kangeyam UO,Tiruppur,high,Kangeyam UO is in Tiruppur district
+Tamil Nadu,TN602,Karaikudi UO,Sivaganga,high,Karaikudi UO is in Sivaganga district
+Tamil Nadu,TN47,Karur RTO,Karur,high,2011 Census & LGD match
+Tamil Nadu,TN607,Kovilpatti RTO,Thoothukudi,high,Kovilpatti RTO is in Thoothukudi district
+Tamil Nadu,TN24,Krishnagiri RTO,Krishnagiri,high,2011 Census & LGD match
+Tamil Nadu,TN585,Kulithali UO,Karur,high,Kulithalai UO is in Karur district
+Tamil Nadu,TN638,Kumarapalayam RTO,Namakkal,high,Kumarapalayam RTO is in Namakkal district
+Tamil Nadu,TN68,Kumbakonam RTO,Thanjavur,high,Kumbakonam RTO is in Thanjavur district
+Tamil Nadu,TN85,Kundrathur RTO,Kancheepuram,medium,Kundrathur RTO serves Kancheepuram/Chennai suburban border
+Tamil Nadu,TN631,Lalgudi UO,Tiruchirappalli,high,Lalgudi UO is in Tiruchirappalli district
+Tamil Nadu,TN64,Madurai (Central) RTO,Madurai,high,Madurai Central RTO
+Tamil Nadu,TN59,Madurai (North) RTO,Madurai,high,Madurai North RTO
+Tamil Nadu,TN58,Madurai (South) RTO,Madurai,high,Madurai South RTO
+Tamil Nadu,TN508,Madurantagam UO,Chengalpattu,medium,Madurantakam UO is in Chengalpattu (2011 Census: Kancheepuram)
+Tamil Nadu,TN584,Manaparai UO,Tiruchirappalli,high,Manapparai UO is in Tiruchirappalli district
+Tamil Nadu,TN637,Manmangalam UO,Karur,high,Manmangalam UO is in Karur district
+Tamil Nadu,TN588,Mannargudi UO,Thiruvarur,high,Mannargudi UO is in Thiruvarur district
+Tamil Nadu,TN75,Marthandam RTO,Kanniyakumari,high,Marthandam RTO is in Kanniyakumari district
+Tamil Nadu,TN589,Mayiladuthurai RTO,Mayiladuthurai,medium,Post-2020 district (2011 Census: Nagapattinam)
+Tamil Nadu,TN22,Meenambakkam RTO,Chennai,medium,Meenambakkam RTO serves southern Chennai / Chengalpattu border
+Tamil Nadu,TN600,Melur UO,Madurai,high,Melur UO is in Madurai district
+Tamil Nadu,TN40,Mettupalayam RTO,Coimbatore,high,Mettupalayam RTO is in Coimbatore district
+Tamil Nadu,TN590,Mettur RTO,Salem,high,Mettur RTO is in Salem district
+Tamil Nadu,TN621,Musuri UO,Tiruchirappalli,high,Musiri UO is in Tiruchirappalli district
+Tamil Nadu,TN51,Nagapattinam RTO,Nagapattinam,high,2011 Census & LGD match
+Tamil Nadu,TN74,Nagercoil RTO,Kanniyakumari,high,Nagercoil is HQ of Kanniyakumari district
+Tamil Nadu,TN28,Namakkal (North) RTO,Namakkal,high,Namakkal North RTO
+Tamil Nadu,TN88,Namakkal (South) RTO,Namakkal,high,Namakkal South RTO
+Tamil Nadu,TN640,Natham UO,Dindigul,high,Natham UO is in Dindigul district
+Tamil Nadu,TN562,Neyveli UO,Cuddalore,high,Neyveli UO is in Cuddalore district
+Tamil Nadu,TN595,Oddanchatram UO,Dindigul,high,Oddanchatram UO is in Dindigul district
+Tamil Nadu,TN535,Omalure UO,Salem,high,Omalur UO is in Salem district
+Tamil Nadu,TN43,Ooty RTO,The Nilgiris,high,Ooty (Udhagamandalam) is HQ of The Nilgiris district
+Tamil Nadu,TN616,Palacode UO,Dharmapuri,high,Palacode UO is in Dharmapuri district
+Tamil Nadu,TN597,Palani RTO,Dindigul,high,Palani RTO is in Dindigul district
+Tamil Nadu,TN626,Panruti UO,Cuddalore,high,Panruti UO is in Cuddalore district
+Tamil Nadu,TN603,Paramakudi UO,Ramanathapuram,high,Paramakudi UO is in Ramanathapuram district
+Tamil Nadu,TN517,Paramathi Vellure UO,Namakkal,high,Paramathi Velur UO is in Namakkal district
+Tamil Nadu,TN587,Pattukottai Unit Office,Thanjavur,high,Pattukkottai UO is in Thanjavur district
+Tamil Nadu,TN46,Perambalur RTO,Perambalur,high,2011 Census & LGD match
+Tamil Nadu,TN56,Perundurai RTO,Erode,high,Perundurai RTO is in Erode district
+Tamil Nadu,TN41,Pollachi RTO,Coimbatore,high,Pollachi RTO is in Coimbatore district
+Tamil Nadu,TN511,Poonamallee RTO,Tiruvallur,medium,Poonamallee RTO serves Tiruvallur / western Chennai suburbs
+Tamil Nadu,TN55,Pudukottai RTO,Pudukkottai,high,2011 Census & LGD match
+Tamil Nadu,TN643,Rajapalayam UO,Virudhunagar,high,Rajapalayam UO is in Virudhunagar district
+Tamil Nadu,TN65,Ramanathapuram RTO,Ramanathapuram,high,2011 Census & LGD match
+Tamil Nadu,TN73,Ranipet RTO,Ranipet,medium,Post-2019 district (2011 Census: Vellore)
+Tamil Nadu,TN526,Rasipuram UO,Namakkal,high,Rasipuram UO is in Namakkal district
+Tamil Nadu,TN18,Redhills RTO,Tiruvallur,medium,Redhills RTO serves Tiruvallur / northern Chennai suburbs
+Tamil Nadu,TN2,RTO Chennai (North West),Chennai,high,Chennai North-West RTO
+Tamil Nadu,TN54,Salem (East) RTO,Salem,high,Salem East RTO
+Tamil Nadu,TN90,Salem (South) RTO,Salem,high,Salem South RTO
+Tamil Nadu,TN30,Salem (West) RTO,Salem,high,Salem West RTO
+Tamil Nadu,TN52,Sankagiri RTO,Salem,high,Sankagiri RTO is in Salem district
+Tamil Nadu,TN610,Sankarankovil RTO,Tenkasi,medium,Sankarankovil RTO is in Tenkasi (2011 Census: Tirunelveli)
+Tamil Nadu,TN579,Sathyamangalam UO,Erode,high,Sathyamangalam UO is in Erode district
+Tamil Nadu,TN512,Sholinganallur RTO,Chennai,medium,Sholinganallur RTO serves southern Chennai / Chengalpattu IT corridor
+Tamil Nadu,TN623,Sirkali UO,Mayiladuthurai,medium,Sirkali UO is in Mayiladuthurai (2011 Census: Nagapattinam)
+Tamil Nadu,TN63,Sivagangai RTO,Sivaganga,high,2011 Census & LGD match
+Tamil Nadu,TN604,Sivakasi RTO,Virudhunagar,high,Sivakasi RTO is in Virudhunagar district
+Tamil Nadu,TN614,Sriperumbudur RTO,Kancheepuram,high,Sriperumbudur RTO is in Kancheepuram district
+Tamil Nadu,TN48,Srirangam RTO,Tiruchirappalli,high,Srirangam RTO is in Tiruchirappalli district
+Tamil Nadu,TN605,Srivilliputhur RTO,Virudhunagar,high,Srivilliputhur RTO is in Virudhunagar district
+Tamil Nadu,TN620,Sulur UO,Coimbatore,high,Sulur UO is in Coimbatore district
+Tamil Nadu,TN513,Tambaram RTO,Chengalpattu,medium,Tambaram RTO is in Chengalpattu (2011 Census: Kancheepuram)
+Tamil Nadu,TN76,Tenkasi RTO,Tenkasi,medium,Post-2019 district (2011 Census: Tirunelveli)
+Tamil Nadu,TN49,Thanjavur RTO,Thanjavur,high,2011 Census & LGD match
+Tamil Nadu,TN60,Theni RTO,Theni,high,2011 Census & LGD match
+Tamil Nadu,TN606,Thiruchendur RTO,Thoothukudi,high,Tiruchendur RTO is in Thoothukudi district
+Tamil Nadu,TN639,Thirukalukuntram UO,Chengalpattu,medium,Thirukalukundram UO is in Chengalpattu (2011 Census: Kancheepuram)
+Tamil Nadu,TN598,Thirumangalam UO,Madurai,high,Tirumangalam UO is in Madurai district
+Tamil Nadu,TN624,Thirupattur RTO,Tirupattur,medium,Post-2019 district (2011 Census: Vellore)
+Tamil Nadu,TN630,Thiruthuraipoondi UO,Thiruvarur,high,Thiruthuraipoondi UO is in Thiruvarur district
+Tamil Nadu,TN634,Thiruttani UO,Tiruvallur,high,Tiruttani UO is in Tiruvallur district
+Tamil Nadu,TN69,Thoothukudi RTO,Thoothukudi,high,2011 Census & LGD match
+Tamil Nadu,TN586,Thuraiyur UO,Tiruchirappalli,high,Thuraiyur UO is in Tiruchirappalli district
+Tamil Nadu,TN571,Tindivanam RTO,Viluppuram,high,Tindivanam RTO is in Viluppuram district
+Tamil Nadu,TN34,Tiruchengode RTO,Namakkal,high,Tiruchengode RTO is in Namakkal district
+Tamil Nadu,TN81,Tiruchi (East) RTO,Tiruchirappalli,high,Tiruchirappalli East RTO
+Tamil Nadu,TN45,Tiruchi RTO,Tiruchirappalli,high,Tiruchirappalli West / main RTO
+Tamil Nadu,TN72,Tirunelveli RTO,Tirunelveli,high,2011 Census & LGD match
+Tamil Nadu,TN39,Tiruppur (North) RTO,Tiruppur,high,Tiruppur North RTO
+Tamil Nadu,TN42,Tiruppur (South) RTO,Tiruppur,high,Tiruppur South RTO
+Tamil Nadu,TN20,Tiruvallur RTO,Tiruvallur,high,2011 Census & LGD match
+Tamil Nadu,TN25,Tiruvannamalai RTO,Tiruvannamalai,high,2011 Census & LGD match
+Tamil Nadu,TN50,Tiruvarur RTO,Thiruvarur,high,2011 Census & LGD match
+Tamil Nadu,TN583,Tiruveranbur UO,Tiruchirappalli,high,Thiruverumbur UO is in Tiruchirappalli district
+Tamil Nadu,TN581,Udumalpet RTO,Tiruppur,high,Udumalpet RTO is in Tiruppur district
+Tamil Nadu,TN577,Ulundurpet RTO,Kallakurichi,medium,Ulundurpet RTO is in Kallakurichi (2011 Census: Viluppuram)
+Tamil Nadu,TN636,Usilampatti UO,Madurai,high,Usilampatti UO is in Madurai district
+Tamil Nadu,TN601,Uthamapalayam UO,Theni,high,Uthamapalayam UO is in Theni district
+Tamil Nadu,TN599,Vadipatti UO,Madurai,high,Vadipatti UO is in Madurai district
+Tamil Nadu,TN613,Valappadi UO,Salem,high,Valapady UO is in Salem district
+Tamil Nadu,TN608,Valliyur UO,Tirunelveli,high,Valliyur UO is in Tirunelveli district
+Tamil Nadu,TN633,Valparai UO,Coimbatore,high,Valparai UO is in Coimbatore district
+Tamil Nadu,TN515,Vaniyambadi RTO,Tirupattur,medium,Vaniyambadi RTO is in Tirupattur (2011 Census: Vellore)
+Tamil Nadu,TN617,Vedachandur UO,Dindigul,high,Vedasandur UO is in Dindigul district
+Tamil Nadu,TN23,Vellore RTO,Vellore,high,2011 Census & LGD match
+Tamil Nadu,TN32,Viluppuram RTO,Viluppuram,high,2011 Census & LGD match
+Tamil Nadu,TN553,Virudhachalam UO,Cuddalore,high,Vriddhachalam UO is in Cuddalore district
+Tamil Nadu,TN67,Virudhunagar RTO,Virudhunagar,high,2011 Census & LGD match
+Rajasthan,RJ38,Abu Road DTO,Sirohi,high,Abu Road DTO is in Sirohi district
+Rajasthan,RJ1,Ajmer RTO,Ajmer,high,2011 Census & LGD match
+Rajasthan,RJ2,Alwar RTO,Alwar,high,2011 Census & LGD match
+Rajasthan,RJ39,Balotra DTO,Balotra,medium,Post-2023 district (2011 Census: Barmer)
+Rajasthan,RJ3,Banswara DTO,Banswara,high,2011 Census & LGD match
+Rajasthan,RJ28,Baran DTO,Baran,high,2011 Census & LGD match
+Rajasthan,RJ4,Barmer DTO,Barmer,high,2011 Census & LGD match
+Rajasthan,RJ36,Beawar DTO,Beawar,medium,Post-2023 district (2011 Census: Ajmer)
+Rajasthan,RJ5,Bharatpur RTO,Bharatpur,high,2011 Census & LGD match
+Rajasthan,RJ6,Bhilwara DTO,Bhilwara,high,2011 Census & LGD match
+Rajasthan,RJ46,Bhinmal DTO,Jalore,high,Bhinmal DTO is in Jalore district
+Rajasthan,RJ40,Bhiwari DTO,Khairthal-Tijara,medium,Bhiwari DTO (2011 Census: Alwar; post-2023: Khairthal-Tijara)
+Rajasthan,RJ7,Bikaner RTO,Bikaner,high,2011 Census & LGD match
+Rajasthan,RJ8,Bundi DTO,Bundi,high,2011 Census & LGD match
+Rajasthan,RJ9,Chittorgarh RTO,Chittorgarh,high,2011 Census: Chittaurgarh
+Rajasthan,RJ41,Chomu DTO,Jaipur,medium,Chomu DTO (2011 Census: Jaipur; briefly Jaipur Rural 2023-24)
+Rajasthan,RJ10,Churu DTO,Churu,high,2011 Census & LGD match
+Rajasthan,RJ29,Dausa RTO,Dausa,high,2011 Census & LGD match
+Rajasthan,RJ11,Dholpur DTO,Dholpur,high,2011 Census: Dhaulpur
+Rajasthan,RJ37,Didwana DTO,Didwana-Kuchaman,medium,Post-2023 district (2011 Census: Nagaur)
+Rajasthan,RJ47,Dudu DTO,Jaipur,medium,"Dudu DTO (2011 Census: Jaipur; briefly Dudu district 2023-24, reverted Dec 2024)"
+Rajasthan,RJ12,Dungarpur DTO,Dungarpur,high,2011 Census & LGD match
+Rajasthan,RJ31,Hanumangarh DTO,Hanumangarh,high,2011 Census & LGD match
+Rajasthan,RJ141,"Jagatpura, Jaipur ARTO",Jaipur,high,Jagatpura ARTO is in Jaipur district
+Rajasthan,RJ14,Jaipur (First) RTO,Jaipur,high,Jaipur First RTO
+Rajasthan,RJ59,Jaipur (Second) RTO,Jaipur,high,Jaipur Second RTO
+Rajasthan,RJ15,Jaisalmer DTO,Jaisalmer,high,2011 Census & LGD match
+Rajasthan,RJ16,Jalore DTO,Jalore,high,2011 Census: Jalor
+Rajasthan,RJ17,Jhalawar DTO,Jhalawar,high,2011 Census & LGD match
+Rajasthan,RJ18,Jhunjhunu DTO,Jhunjhunu,high,2011 Census: Jhunjhunun
+Rajasthan,RJ19,Jodhpur RTO,Jodhpur,high,2011 Census & LGD match
+Rajasthan,RJ34,Karoli DTO,Karauli,high,2011 Census & LGD match
+Rajasthan,RJ48,Kekri DTO,Ajmer,medium,"Kekri DTO (2011 Census: Ajmer; briefly Kekri district 2023-24, reverted Dec 2024)"
+Rajasthan,RJ64,Khairthal-Tijara DTO,Khairthal-Tijara,medium,Post-2023 district (2011 Census: Alwar)
+Rajasthan,RJ53,Khetri DTO,Jhunjhunu,medium,Khetri DTO (2011 Census: Jhunjhunu; briefly Neem Ka Thana 2023-24)
+Rajasthan,RJ42,Kishangarh DTO,Ajmer,high,Kishangarh DTO is in Ajmer district
+Rajasthan,RJ20,Kota RTO,Kota,high,2011 Census & LGD match
+Rajasthan,RJ32,Kotputali DTO,Kotputli-Behror,medium,Post-2023 district (2011 Census: Jaipur)
+Rajasthan,RJ21,Nagaur DTO,Nagaur,high,2011 Census & LGD match
+Rajasthan,RJ49,Nohar DTO,Hanumangarh,high,Nohar DTO is in Hanumangarh district
+Rajasthan,RJ50,Nokha DTO,Bikaner,high,Nokha DTO is in Bikaner district
+Rajasthan,RJ22,Pali RTO,Pali,high,2011 Census & LGD match
+Rajasthan,RJ43,Phalodi DTO,Phalodi,medium,Post-2023 district (2011 Census: Jodhpur)
+Rajasthan,RJ54,Pipar City DTO,Jodhpur,high,Pipar City DTO is in Jodhpur district
+Rajasthan,RJ55,Pokhran DTO,Jaisalmer,high,Pokhran DTO is in Jaisalmer district
+Rajasthan,RJ35,Pratapgarh DTO,Pratapgarh,high,2011 Census & LGD match
+Rajasthan,RJ30,Rajsamand DTO,Rajsamand,high,2011 Census & LGD match
+Rajasthan,RJ33,Ramganjmandi DTO,Kota,high,Ramganjmandi DTO is in Kota district
+Rajasthan,RJ56,Sadulshahar DTO,Sri Ganganagar,high,Sadulshahar DTO is in Sri Ganganagar district
+Rajasthan,RJ51,Sahapura (Bhilwara) DTO,Bhilwara,medium,Shahpura (Bhilwara) DTO (2011 Census: Bhilwara; briefly Shahpura district 2023-24)
+Rajasthan,RJ52,Sahapura (Jaipur) DTO,Jaipur,medium,Shahpura (Jaipur) DTO (2011 Census: Jaipur; Kotputli-Behror boundary)
+Rajasthan,RJ58,Salumbar DTO,Salumbar,medium,Post-2023 district (2011 Census: Udaipur)
+Rajasthan,RJ25,Sawai Madhopur DTO,Sawai Madhopur,high,2011 Census & LGD match
+Rajasthan,RJ23,Sikar RTO,Sikar,high,2011 Census & LGD match
+Rajasthan,RJ24,Sirohi DTO,Sirohi,high,2011 Census & LGD match
+Rajasthan,RJ13,Sri Ganganagar DTO,Sri Ganganagar,high,2011 Census: Ganganagar
+Rajasthan,RJ44,Sujangarh DTO,Churu,high,Sujangarh DTO is in Churu district
+Rajasthan,RJ57,Sumerpur DTO,Pali,high,Sumerpur DTO is in Pali district
+Rajasthan,RJ26,Tonk DTO,Tonk,high,2011 Census & LGD match
+Rajasthan,RJ27,Udaipur RTO,Udaipur,high,2011 Census & LGD match
+Telangana,TG37,Mulugu,Mulugu,medium,Post-2019 district (2011 Census: Warangal)
+Telangana,TG38,Narayanpet,Narayanpet,medium,Post-2019 district (2011 Census: Mahbubnagar)
+Telangana,TG1,RTA Adilabad,Adilabad,high,2011 Census & LGD match
+Telangana,TG28,RTA Bhadradri,Bhadradri Kothagudem,medium,Post-2016 district (2011 Census: Khammam)
+Telangana,TG3,RTA Hanumakonda,Hanumakonda,medium,2011 Census: Warangal (split into Hanumakonda & Warangal)
+Telangana,TG9,RTA-Hyderabad-Cz,Hyderabad,high,Hyderabad Central Zone
+Telangana,TG11,RTA-Hyderabad-Ez,Hyderabad,high,Hyderabad East Zone
+Telangana,TG10,RTA-Hyderabad-Nz,Hyderabad,high,Hyderabad North Zone
+Telangana,TG12,RTA-Hyderabad-Sz,Hyderabad,high,Hyderabad South Zone
+Telangana,TG13,RTA-Hyderabad-Wz,Hyderabad,high,Hyderabad West Zone
+Telangana,TG107,RTA Ibrahimpatnam,Rangareddy,high,Ibrahimpatnam RTA is in Rangareddy district
+Telangana,TG21,RTA Jagityal,Jagtial,medium,Post-2016 district (2011 Census: Karimnagar)
+Telangana,TG27,RTA Jangoan,Jangaon,medium,Post-2016 district (2011 Census: Warangal)
+Telangana,TG25,RTA Jayashankar,Jayashankar Bhupalpally,medium,Post-2016 district (2011 Census: Warangal)
+Telangana,TG33,RTA Jogulamba,Jogulamba Gadwal,medium,Post-2016 district (2011 Census: Mahbubnagar)
+Telangana,TG17,RTA Kamareddy,Kamareddy,medium,Post-2016 district (2011 Census: Nizamabad)
+Telangana,TG2,RTA Karimnagar,Karimnagar,high,2011 Census & LGD match
+Telangana,TG4,RTA Khammam,Khammam,high,2011 Census & LGD match
+Telangana,TG20,RTA Komrambheem,Kumuram Bheem Asifabad,medium,Post-2016 district (2011 Census: Adilabad)
+Telangana,TG6,RTA Mahaboobnagar,Mahabubnagar,high,2011 Census: Mahbubnagar
+Telangana,TG26,RTA Mahabubabad,Mahabubabad,medium,Post-2016 district (2011 Census: Warangal)
+Telangana,TG19,RTA Mancherial,Mancherial,medium,Post-2016 district (2011 Census: Adilabad)
+Telangana,TG35,RTA Medak,Medak,high,2011 Census & LGD match
+Telangana,TG8,RTA Medchal,Medchal-Malkajgiri,medium,Post-2016 district (2011 Census: Rangareddy)
+Telangana,TG31,RTA Nagarkurnool,Nagarkurnool,medium,Post-2016 district (2011 Census: Mahbubnagar)
+Telangana,TG5,RTA Nalgonda,Nalgonda,high,2011 Census & LGD match
+Telangana,TG18,RTA Nirmal,Nirmal,medium,Post-2016 district (2011 Census: Adilabad)
+Telangana,TG16,RTA Nizamabad,Nizamabad,high,2011 Census & LGD match
+Telangana,TG22,RTA Peddapalli,Peddapalli,medium,Post-2016 district (2011 Census: Karimnagar)
+Telangana,TG23,RTA Rajanna,Rajanna Sircilla,medium,Post-2016 district (2011 Census: Karimnagar)
+Telangana,TG7,RTA Rangareddy,Rangareddy,high,2011 Census & LGD match
+Telangana,TG15,RTA Sangareddy,Sangareddy,medium,Post-2016 district (2011 Census: Medak)
+Telangana,TG36,RTA Siddipet,Siddipet,medium,Post-2016 district (2011 Census: Medak)
+Telangana,TG29,RTA Suryapet,Suryapet,medium,Post-2016 district (2011 Census: Nalgonda)
+Telangana,TG108,RTA Uppal,Medchal-Malkajgiri,medium,Uppal RTA is in Medchal-Malkajgiri (2011 Census: Rangareddy)
+Telangana,TG34,RTA Vikarabad,Vikarabad,medium,Post-2016 district (2011 Census: Rangareddy)
+Telangana,TG32,RTA Wanaparthy,Wanaparthy,medium,Post-2016 district (2011 Census: Mahbubnagar)
+Telangana,TG24,RTA Warangal,Warangal,medium,Warangal Rural/Fort (2011 Census: Warangal)
+Telangana,TG30,RTA Yadadri,Yadadri Bhuvanagiri,medium,Post-2016 district (2011 Census: Nalgonda)
+Telangana,TG116,Unit Office Armoor,Nizamabad,high,Armoor Unit Office is in Nizamabad district
+Telangana,TG128,Unit Office Bhadrachalam,Bhadradri Kothagudem,medium,Bhadrachalam UO is in Bhadradri Kothagudem (2011 Census: Khammam)
+Telangana,TG216,Unit Office Bhodan,Nizamabad,high,Bodhan UO is in Nizamabad district
+Telangana,TG102,Unit Office Huzurabad,Karimnagar,high,Huzurabad UO is in Karimnagar district
+Telangana,TG131,Unit Office Kalwakurthy,Nagarkurnool,medium,Kalwakurthy UO is in Nagarkurnool (2011 Census: Mahbubnagar)
+Telangana,TG129,Unit Office Kodad,Suryapet,medium,Kodad UO is in Suryapet (2011 Census: Nalgonda)
+Telangana,TG121,Unit Office Korutla,Jagtial,medium,Korutla UO is in Jagtial (2011 Census: Karimnagar)
+Telangana,TG208,Unit Office Kukatpally,Medchal-Malkajgiri,medium,Kukatpally UO is in Medchal-Malkajgiri (2011 Census: Rangareddy)
+Telangana,TG305,Unit Office Miryalaguda,Nalgonda,high,Miryalaguda UO is in Nalgonda district
+Telangana,TG134,Unit Office Pargi,Vikarabad,medium,Pargi UO is in Vikarabad (2011 Census: Rangareddy)
+Telangana,TG415,Unit Office Patancheruvu,Sangareddy,medium,Patancheru UO is in Sangareddy (2011 Census: Medak)
+Telangana,TG132,Unit Office Pebbair,Wanaparthy,medium,Pebbair UO is in Wanaparthy (2011 Census: Mahbubnagar)
+Telangana,TG122,Unit Office Ramagundam,Peddapalli,medium,Ramagundam UO is in Peddapalli (2011 Census: Karimnagar)
+Telangana,TG304,Unit Office Sattupalli,Khammam,high,Sathupalli UO is in Khammam district
+Telangana,TG207,Unit Office Shadnagar,Rangareddy,high,Shadnagar UO is in Rangareddy district
+Telangana,TG404,Unit Office Wyra,Khammam,high,Wyra UO is in Khammam district
+Telangana,TG215,Unit Office Zahirabad,Sangareddy,medium,Zahirabad UO is in Sangareddy (2011 Census: Medak)
+Assam,AS36,Bajali,Bajali,medium,Post-2020/2023 district (2011 Census: Barpeta)
+Assam,AS15,Barpeta,Barpeta,high,2011 Census & LGD match
+Assam,AS28,Baska,Baksa,high,2011 Census spelling: Baksa (VAHAN: Baska)
+Assam,AS32,Biswanath Chariali,Biswanath,medium,Post-2015 district (2011 Census: Sonitpur)
+Assam,AS19,Bongaigaon,Bongaigaon,high,2011 Census & LGD match
+Assam,AS11,Cachar,Cachar,high,2011 Census & LGD match
+Assam,AS33,Charaideo,Charaideo,medium,Post-2015 district (2011 Census: Sivasagar)
+Assam,AS26,Chirang,Chirang,high,2011 Census & LGD match
+Assam,AS13,Darrang,Darrang,high,2011 Census & LGD match
+Assam,AS22,Dhemaji,Dhemaji,high,2011 Census & LGD match
+Assam,AS17,Dhubri,Dhubri,high,2011 Census & LGD match
+Assam,AS6,Dibrugarh,Dibrugarh,high,2011 Census & LGD match
+Assam,AS8,Dima Hasao,Dima Hasao,high,2011 Census & LGD match
+Assam,AS18,Goalpara,Goalpara,high,2011 Census & LGD match
+Assam,AS5,Golaghat,Golaghat,high,2011 Census & LGD match
+Assam,AS24,Hailakandi,Hailakandi,high,2011 Census & LGD match
+Assam,AS31,Hojai,Hojai,medium,Post-2015 district (2011 Census: Nagaon)
+Assam,AS3,Jorhat,Jorhat,high,2011 Census & LGD match
+Assam,AS1,Kamrup,Kamrup Metropolitan,high,AS1 Guwahati RTO serves Kamrup Metropolitan district
+Assam,AS25,Kamrup (Rural),Kamrup,high,AS25 serves Kamrup (Rural) district
+Assam,AS9,Karbi Anglong,Karbi Anglong,high,2011 Census & LGD match (also covers West Karbi Anglong)
+Assam,AS10,Karimganj,Sribhumi,high,2011 Census name: Karimganj (renamed Sribhumi in 2024)
+Assam,AS16,Kokrajhar,Kokrajhar,high,2011 Census & LGD match
+Assam,AS7,Lakhimpur,Lakhimpur,high,2011 Census & LGD match
+Assam,AS29,Majuli,Majuli,medium,Post-2016 district (2011 Census: Jorhat)
+Assam,AS21,Morigaon,Morigaon,high,2011 Census & LGD match
+Assam,AS2,Nagaon,Nagaon,high,2011 Census & LGD match
+Assam,AS14,Nalbari,Nalbari,high,2011 Census & LGD match
+Assam,AS4,Sivasagar,Sivasagar,high,2011 Census & LGD match
+Assam,AS12,Sonitpur,Sonitpur,high,2011 Census & LGD match
+Assam,AS34,South Salmara,South Salmara-Mankachar,medium,Post-2016 district (2011 Census: Dhubri)
+Assam,AS35,Tamulpur,Tamulpur,medium,Post-2022 district (2011 Census: Baksa)
+Assam,AS23,Tinsukia,Tinsukia,high,2011 Census & LGD match
+Assam,AS27,Udalguri,Udalguri,high,2011 Census & LGD match
+Madhya Pradesh,MP70,Agar Malwa RTO,Agar Malwa,medium,Post-2013 district (2011 Census: Shajapur)
+Madhya Pradesh,MP69,Alirajpur DTO,Alirajpur,high,2011 Census & LGD match
+Madhya Pradesh,MP65,Anuppur DTO,Anuppur,high,2011 Census & LGD match
+Madhya Pradesh,MP67,Ashoknagar DTO,Ashoknagar,high,2011 Census & LGD match
+Madhya Pradesh,MP46,Badwani DTO,Barwani,high,2011 Census spelling: Barwani
+Madhya Pradesh,MP50,Balaghat DTO,Balaghat,high,2011 Census & LGD match
+Madhya Pradesh,MP48,Betul DTO,Betul,high,2011 Census & LGD match
+Madhya Pradesh,MP30,Bhind DTO,Bhind,high,2011 Census & LGD match
+Madhya Pradesh,MP4,Bhopal RTO,Bhopal,high,2011 Census & LGD match
+Madhya Pradesh,MP68,Burhanpur DTO,Burhanpur,high,2011 Census & LGD match
+Madhya Pradesh,MP16,Chhatarpur ARTO,Chhatarpur,high,2011 Census & LGD match
+Madhya Pradesh,MP28,Chhindwara ARTO,Chhindwara,high,2011 Census & LGD match (also covers Pandhurna 2023)
+Madhya Pradesh,MP34,Damoh DTO,Damoh,high,2011 Census & LGD match
+Madhya Pradesh,MP32,Datia DTO,Datia,high,2011 Census & LGD match
+Madhya Pradesh,MP41,Dewas DTO,Dewas,high,2011 Census & LGD match
+Madhya Pradesh,MP11,Dhar ARTO,Dhar,high,2011 Census & LGD match
+Madhya Pradesh,MP52,Dindori DTO,Dindori,high,2011 Census & LGD match
+Madhya Pradesh,MP8,Guna DTO,Guna,high,2011 Census & LGD match
+Madhya Pradesh,MP7,Gwalior RTO,Gwalior,high,2011 Census & LGD match
+Madhya Pradesh,MP47,Harda DTO,Harda,high,2011 Census & LGD match
+Madhya Pradesh,MP5,Hosangabad DTO,Narmadapuram,high,2011 Census name: Hoshangabad
+Madhya Pradesh,MP9,Indore RTO,Indore,high,2011 Census & LGD match
+Madhya Pradesh,MP20,Jabalpur RTO,Jabalpur,high,2011 Census & LGD match
+Madhya Pradesh,MP45,Jhabua DTO,Jhabua,high,2011 Census & LGD match
+Madhya Pradesh,MP21,Katni ARTO,Katni,high,2011 Census & LGD match
+Madhya Pradesh,MP12,Khandwa ARTO,Khandwa,high,2011 Census: East Nimar (Khandwa)
+Madhya Pradesh,MP10,Khargone ARTO,Khargone,high,2011 Census: West Nimar (Khargone)
+Madhya Pradesh,MP51,Mandla DTO,Mandla,high,2011 Census & LGD match
+Madhya Pradesh,MP14,Mandsaur ARTO,Mandsaur,high,2011 Census & LGD match
+Madhya Pradesh,MP6,Morena DTO,Morena,high,2011 Census & LGD match
+Madhya Pradesh,MP49,Narsinghpur DTO,Narsinghpur,high,2011 Census: Narsimhapur
+Madhya Pradesh,MP44,Neemuch DTO,Neemuch,high,2011 Census & LGD match
+Madhya Pradesh,MP71,Niwari DTO,Niwari,medium,Post-2018 district (2011 Census: Tikamgarh)
+Madhya Pradesh,MP35,Panna DTO,Panna,high,2011 Census & LGD match
+Madhya Pradesh,MP38,Raisen DTO,Raisen,high,2011 Census & LGD match
+Madhya Pradesh,MP39,Rajgarh DTO,Rajgarh,high,2011 Census & LGD match
+Madhya Pradesh,MP43,Ratlam DTO,Ratlam,high,2011 Census & LGD match
+Madhya Pradesh,MP17,Rewa RTO,Rewa,high,2011 Census & LGD match (also covers Mauganj 2023)
+Madhya Pradesh,MP15,Sagar RTO,Sagar,high,2011 Census & LGD match
+Madhya Pradesh,MP19,Satna ARTO,Satna,high,2011 Census & LGD match (also covers Maihar 2023)
+Madhya Pradesh,MP37,Sehore DTO,Sehore,high,2011 Census & LGD match
+Madhya Pradesh,MP22,Seoni ARTO,Seoni,high,2011 Census & LGD match
+Madhya Pradesh,MP18,Shahdol RTO,Shahdol,high,2011 Census & LGD match
+Madhya Pradesh,MP42,Shajapur DTO,Shajapur,high,2011 Census & LGD match
+Madhya Pradesh,MP31,Sheopur DTO,Sheopur,high,2011 Census & LGD match
+Madhya Pradesh,MP33,Shivpuri DTO,Shivpuri,high,2011 Census & LGD match
+Madhya Pradesh,MP53,Sidhi DTO,Sidhi,high,2011 Census & LGD match
+Madhya Pradesh,MP66,Singroli DTO,Singrauli,high,2011 Census spelling: Singrauli
+Madhya Pradesh,MP36,Tikamgarh DTO,Tikamgarh,high,2011 Census & LGD match
+Madhya Pradesh,MP13,Ujjain RTO,Ujjain,high,2011 Census & LGD match
+Madhya Pradesh,MP54,Umaria DTO,Umaria,high,2011 Census & LGD match
+Madhya Pradesh,MP40,Vidisha DTO,Vidisha,high,2011 Census & LGD match
+Gujarat,GJ30,Aahwa,Dang,high,Ahwa is district HQ of The Dangs (2011 Census: The Dangs)
+Gujarat,GJ1,Ahmedabad,Ahmedabad,high,Ahmedabad City RTO
+Gujarat,GJ27,Ahmedabad East,Ahmedabad,high,Ahmedabad East (Vastral) RTO
+Gujarat,GJ38,"Ahmedabad (Rural) , Bawla ARTO",Ahmedabad,high,Ahmedabad Rural (Bavla) ARTO
+Gujarat,GJ14,Amreli,Amreli,high,2011 Census & LGD match
+Gujarat,GJ23,Anand,Anand,high,2011 Census & LGD match
+Gujarat,GJ8,Banaskantha,Banaskantha,high,2011 Census: Banas Kantha
+Gujarat,GJ19,Bardoli,Surat,high,Bardoli ARTO is in Surat district
+Gujarat,GJ16,Bharuch,Bharuch,high,2011 Census & LGD match
+Gujarat,GJ4,Bhavnagar,Bhavnagar,high,2011 Census & LGD match
+Gujarat,GJ33,Botad,Botad,medium,Post-2013 district (2011 Census: Bhavnagar & Ahmadabad)
+Gujarat,GJ34,Chhotaudaipur,Chhotaudepur,medium,Post-2013 district (2011 Census: Vadodara)
+Gujarat,GJ20,Dahod,Dahod,high,2011 Census: Dohad
+Gujarat,GJ18,Gandhinagar,Gandhinagar,high,2011 Census & LGD match
+Gujarat,GJ10,Jamnagar,Jamnagar,high,2011 Census & LGD match
+Gujarat,GJ11,Junagadh,Junagadh,high,2011 Census & LGD match
+Gujarat,GJ12,Kachchh,Kachchh,high,Bhuj (Kachchh West) RTO
+Gujarat,GJ39,Kachchh East,Kachchh,high,Gandhidham (Kachchh East) RTO
+Gujarat,GJ37,Khambhaliya,Devbhumi Dwarka,medium,Khambhaliya RTO (post-2013 district; 2011 Census: Jamnagar)
+Gujarat,GJ7,Kheda,Kheda,high,Nadiad RTO in Kheda district
+Gujarat,GJ35,Lunavada,Mahisagar,medium,Lunavada RTO (post-2013 district; 2011 Census: Panch Mahals & Kheda)
+Gujarat,GJ2,Mehsana,Mehsana,high,2011 Census: Mahesana
+Gujarat,GJ31,Modasa,Arvalli,medium,Modasa RTO (post-2013 district; 2011 Census: Sabar Kantha)
+Gujarat,GJ36,Morbi,Morbi,medium,Post-2013 district (2011 Census: Rajkot)
+Gujarat,GJ22,Narmada,Narmada,high,Rajpipla RTO in Narmada district
+Gujarat,GJ21,Navsari,Navsari,high,2011 Census & LGD match
+Gujarat,GJ17,Panchmahal,Panchmahal,high,Godhra RTO in Panch Mahals district
+Gujarat,GJ24,Patan,Patan,high,2011 Census & LGD match
+Gujarat,GJ25,Porbandar,Porbandar,high,2011 Census & LGD match
+Gujarat,GJ3,Rajkot,Rajkot,high,2011 Census & LGD match
+Gujarat,GJ9,Sabarkantha,Sabarkantha,high,Himatnagar RTO in Sabar Kantha district
+Gujarat,GJ5,Surat,Surat,high,2011 Census & LGD match
+Gujarat,GJ13,Surendranagar,Surendranagar,high,2011 Census & LGD match
+Gujarat,GJ26,Tapi,Tapi,high,Vyara RTO in Tapi district
+Gujarat,GJ40,Tharad,Vav-Tharad,medium,Tharad RTO (2011 Census: Banas Kantha; Vav-Tharad announced 2025)
+Gujarat,GJ6,Vadodara,Vadodara,high,2011 Census & LGD match
+Gujarat,GJ15,Valsad,Valsad,high,2011 Census & LGD match
+Gujarat,GJ32,Veraval,Gir Somnath,medium,Veraval RTO (post-2013 district; 2011 Census: Junagadh)
+West Bengal,WB19,Alipore RTO,South 24 Parganas,high,Alipore is HQ of South 24 Parganas
+West Bengal,WB69,Alipurduar RTO,Alipurduar,medium,Post-2014 district (2011 Census: Jalpaiguri)
+West Bengal,WB18,Arambag ARTO,Hooghly,high,Arambagh ARTO is in Hooghly (Hugli) district
+West Bengal,WB27,Bangaon ARTO,North 24 Parganas,high,Bangaon ARTO is in North 24 Parganas
+West Bengal,WB67,Bankura RTO,Bankura,high,2011 Census & LGD match
+West Bengal,WB25,Barasat RTO,North 24 Parganas,high,Barasat is HQ of North 24 Parganas
+West Bengal,WB23,Barrackpore ARTO,North 24 Parganas,high,Barrackpore ARTO is in North 24 Parganas
+West Bengal,WB95,Baruipur ARTO,South 24 Parganas,high,Baruipur ARTO is in South 24 Parganas
+West Bengal,WB21,Basirhat ARTO,North 24 Parganas,high,Basirhat ARTO is in North 24 Parganas
+West Bengal,WB9,Behala ARTO,Kolkata,medium,Behala ARTO serves SW Kolkata Municipal Corp (2011 Census: Kolkata / South 24 Parganas overlap)
+West Bengal,WB53,Birbhum RTO,Birbhum,high,Suri (Birbhum) RTO
+West Bengal,WB87,Bishnupur ARTO,Bankura,high,Bishnupur ARTO is in Bankura district
+West Bengal,WB47,Bolpur ARTO,Birbhum,high,Bolpur ARTO is in Birbhum district
+West Bengal,,Buniadpur ARTO,Dakshin Dinajpur,medium,VAHAN dropdown shows 'null62' instead of WB code; Buniadpur is in Dakshin Dinajpur district
+West Bengal,,Canning ARTO,South 24 Parganas,medium,VAHAN dropdown shows 'null98' instead of WB code; Canning is in South 24 Parganas district
+West Bengal,WB83,Chanchol ARTO,Malda,high,Chanchal ARTO is in Maldah district
+West Bengal,WB31,Contai ARTO,Purba Medinipur,high,Contai (Kanthi) ARTO is in Purba Medinipur
+West Bengal,WB63,Coochbehar RTO,Cooch Behar,high,2011 Census: Koch Bihar
+West Bengal,WB61,Dakshin Dinajpur RTO,Dakshin Dinajpur,high,Balurghat RTO in Dakshin Dinajpur
+West Bengal,WB76,Darjeeling RTO,Darjeeling,high,2011 Census: Darjiling
+West Bengal,WB97,Diamond Harbour ARTO,South 24 Parganas,high,Diamond Harbour ARTO is in South 24 Parganas
+West Bengal,WB39,Durgapore ARTO,Paschim Bardhaman,medium,Durgapur ARTO (2011 Census: Barddhaman; split 2017)
+West Bengal,WB50,Ghatal ARTO,Paschim Medinipur,high,Ghatal ARTO is in Paschim Medinipur
+West Bengal,WB32,Haldia ARTO,Purba Medinipur,high,Haldia ARTO is in Purba Medinipur
+West Bengal,WB15,Hooghly RTO,Hooghly,high,Chinsurah (Hooghly) RTO
+West Bengal,WB11,Howrah RTO,Howrah,high,2011 Census: Haora
+West Bengal,WB91,Islampur ARTO,Uttar Dinajpur,high,Islampur ARTO is in Uttar Dinajpur
+West Bengal,WB71,Jalpaiguri RTO,Jalpaiguri,high,2011 Census & LGD match
+West Bengal,WB93,Jangipur ARTO,Murshidabad,high,Jangipur ARTO is in Murshidabad
+West Bengal,WB49,Jhargram RTO,Jhargram,medium,Post-2017 district (2011 Census: Paschim Medinipur)
+West Bengal,WB78,Kalimpong RTO,Kalimpong,medium,Post-2017 district (2011 Census: Darjiling)
+West Bengal,WB43,Kalna ARTO,Purba Bardhaman,medium,Kalna ARTO (2011 Census: Barddhaman; split 2017)
+West Bengal,WB89,Kalyani ARTO,Nadia,high,Kalyani ARTO is in Nadia district
+West Bengal,WB99,Kandi,Murshidabad,high,Kandi ARTO is in Murshidabad district
+West Bengal,WB5,Kasba ARTO,Kolkata,medium,Kasba ARTO serves SE Kolkata (2011 Census: Kolkata / South 24 Parganas edge)
+West Bengal,WB75,Katwa ARTO,Purba Bardhaman,medium,Katwa ARTO (2011 Census: Barddhaman; split 2017)
+West Bengal,WB35,Kharagpur ARTO,Paschim Medinipur,high,Kharagpur ARTO is in Paschim Medinipur
+West Bengal,WB65,Malda RTO,Malda,high,2011 Census: Maldah
+West Bengal,WB80,Manbazar,Purulia,high,Manbazar ARTO is in Purulia (Puruliya) district
+West Bengal,WB85,Mathabhanga ARTO,Cooch Behar,high,Mathabhanga ARTO is in Cooch Behar district
+West Bengal,WB57,Murshidabad RTO,Murshidabad,high,Baharampur (Murshidabad) RTO
+West Bengal,WB51,Nadia RTO,Nadia,high,Krishnanagar (Nadia) RTO
+West Bengal,WB37,Paschim Burdwan RTO,Paschim Bardhaman,medium,Asansol / Paschim Bardhaman RTO (2011 Census: Barddhaman; split 2017)
+West Bengal,WB33,Paschim Midnapore RTO,Paschim Medinipur,high,Medinipur RTO in Paschim Medinipur
+West Bengal,WB41,Purba Burdwan RTO,Purba Bardhaman,medium,Bardhaman RTO (2011 Census: Barddhaman; split 2017)
+West Bengal,WB55,Purulia RTO,Purulia,high,2011 Census: Puruliya
+West Bengal,WB1,PVD Kolkata,Kolkata,high,PVD Kolkata (Beltala) serves Kolkata district
+West Bengal,WB81,Raghunathpur ARTO,Purulia,high,Raghunathpur ARTO is in Purulia district
+West Bengal,WB45,Rampurhat ARTO,Birbhum,high,Rampurhat ARTO is in Birbhum district
+West Bengal,WB7,Saltlake ARTO,North 24 Parganas,medium,Salt Lake (Bidhannagar) ARTO in North 24 Parganas (Kolkata metro)
+West Bengal,WB73,Siliguri ARTO,Darjeeling,medium,Siliguri ARTO serves Siliguri subdivision (Darjeeling + parts of Jalpaiguri)
+West Bengal,WB17,Srirampur ARTO,Hooghly,high,Serampore ARTO is in Hooghly district
+West Bengal,WB29,Tamluk RTO,Purba Medinipur,high,Tamluk is HQ of Purba Medinipur
+West Bengal,WB52,Tehatta ARTO,Nadia,high,Tehatta ARTO is in Nadia district
+West Bengal,WB13,Uluberia ARTO,Howrah,high,Uluberia ARTO is in Howrah district
+West Bengal,WB59,Uttar Dinajpur RTO,Uttar Dinajpur,high,Raiganj (Uttar Dinajpur) RTO
+Kerala,KL26,Adoor SRTO,Pathanamthitta,high,Adoor SRTO is in Pathanamthitta district
+Kerala,KL4,Alappuzha RTO,Alappuzha,high,2011 Census & LGD match
+Kerala,KL49,Alathur SRTO,Palakkad,high,Alathur SRTO is in Palakkad district
+Kerala,KL41,Aluva SRTO,Ernakulam,high,Aluva SRTO is in Ernakulam district
+Kerala,KL63,Angamali SRTO,Ernakulam,high,Angamaly SRTO is in Ernakulam district
+Kerala,KL16,Attingal RTO,Thiruvananthapuram,high,Attingal RTO is in Thiruvananthapuram district
+Kerala,KL82,Chadayamangala SRTO,Kollam,high,Chadayamangalam SRTO is in Kollam district
+Kerala,KL64,Chalakkudy SRTO,Thrissur,high,Chalakudy SRTO is in Thrissur district
+Kerala,KL33,Changanacherry SRTO,Kottayam,high,Changanassery SRTO is in Kottayam district
+Kerala,KL30,Chengannur SRTO,Alappuzha,high,Chengannur SRTO is in Alappuzha district
+Kerala,KL32,Cherthala SRTO,Alappuzha,high,Cherthala SRTO is in Alappuzha district
+Kerala,KL70,Chittur SRTO,Palakkad,high,Chittur SRTO is in Palakkad district
+Kerala,KL68,Devikulam SRTO,Idukki,high,Devikulam SRTO is in Idukki district
+Kerala,KL7,Ernakulam RTO,Ernakulam,high,2011 Census & LGD match
+Kerala,KL46,Guruvayur SRTO,Thrissur,high,Guruvayur SRTO is in Thrissur district
+Kerala,KL6,Idukki RTO,Idukki,high,2011 Census & LGD match
+Kerala,KL45,Irinjalakuda SRTO,Thrissur,high,Irinjalakuda SRTO is in Thrissur district
+Kerala,KL78,Iritty SRTO,Kannur,high,Iritty SRTO is in Kannur district
+Kerala,KL60,Kanhangad SRTO,Kasaragod,high,Kanhangad SRTO is in Kasaragod district
+Kerala,KL34,Kanjirappally SRTO,Kottayam,high,Kanjirappally SRTO is in Kottayam district
+Kerala,KL13,Kannur RTO,Kannur,high,2011 Census & LGD match
+Kerala,KL23,Karunagappally SRTO,Kollam,high,Karunagappally SRTO is in Kollam district
+Kerala,KL14,Kasargode RTO,Kasaragod,high,2011 Census & LGD match
+Kerala,KL74,Kattakada SRTO,Thiruvananthapuram,high,Kattakada SRTO is in Thiruvananthapuram district
+Kerala,KL29,Kayamkulam SRTO,Alappuzha,high,Kayamkulam SRTO is in Alappuzha district
+Kerala,KL22,Kazhakuttom SRTO,Thiruvananthapuram,high,Kazhakuttom SRTO is in Thiruvananthapuram district
+Kerala,KL47,Kodungallur SRTO,Thrissur,high,Kodungallur SRTO is in Thrissur district
+Kerala,KL57,Koduvally SRTO,Kozhikode,high,Koduvally SRTO is in Kozhikode district
+Kerala,KL56,Koilandy SRTO,Kozhikode,high,Koyilandy SRTO is in Kozhikode district
+Kerala,KL2,Kollam RTO,Kollam,high,2011 Census & LGD match
+Kerala,KL84,Kondotty SRTO,Malappuram,high,Kondotty SRTO is in Malappuram district
+Kerala,KL83,Konni SRTO,Pathanamthitta,high,Konni SRTO is in Pathanamthitta district
+Kerala,KL44,Kothamangalam SRTO,Ernakulam,high,Kothamangalam SRTO is in Ernakulam district
+Kerala,KL24,Kottarakkara SRTO,Kollam,high,Kottarakkara SRTO is in Kollam district
+Kerala,KL5,Kottayam RTO,Kottayam,high,2011 Census & LGD match
+Kerala,KL11,Kozhikode RTO,Kozhikode,high,2011 Census & LGD match
+Kerala,KL61,Kunnathur SRTO,Kollam,high,Kunnathur (Sasthamkotta) SRTO is in Kollam district
+Kerala,KL66,Kuttanadu SRTO,Alappuzha,high,Kuttanadu SRTO is in Alappuzha district
+Kerala,KL10,Malappuram RTO,Malappuram,high,2011 Census & LGD match
+Kerala,KL28,Mallappally SRTO,Pathanamthitta,high,Mallappally SRTO is in Pathanamthitta district
+Kerala,KL72,Mananthavady SRTO,Wayanad,high,Mananthavady SRTO is in Wayanad district
+Kerala,KL50,Mannarghat SRTO,Palakkad,high,Mannarkkad SRTO is in Palakkad district
+Kerala,KL43,Mattancherry SRTO,Ernakulam,high,Mattancherry SRTO is in Ernakulam district
+Kerala,KL31,Mavelikkara SRTO,Alappuzha,high,Mavelikkara SRTO is in Alappuzha district
+Kerala,KL17,Muvattupuzha RTO,Ernakulam,high,Muvattupuzha RTO is in Ernakulam district
+Kerala,KL76,Nanmanda SRTO,Kozhikode,high,Nanmanda SRTO is in Kozhikode district
+Kerala,KL15,Nationalised Sector (Tvpm) RTO,,low,KSRTC Nationalised Sector (statewide public transport fleet registered at Tvpm); cannot assign single district
+Kerala,KL21,Nedumangadu SRTO,Thiruvananthapuram,high,Nedumangadu SRTO is in Thiruvananthapuram district
+Kerala,KL20,Neyyattinkara SRTO,Thiruvananthapuram,high,Neyyattinkara SRTO is in Thiruvananthapuram district
+Kerala,KL71,Nilambur SRTO,Malappuram,high,Nilambur SRTO is in Malappuram district
+Kerala,KL42,North Parur SRTO,Ernakulam,high,North Paravur SRTO is in Ernakulam district
+Kerala,KL51,Ottappalam SRTO,Palakkad,high,Ottapalam SRTO is in Palakkad district
+Kerala,KL35,Palai SRTO,Kottayam,high,Pala (Palai) SRTO is in Kottayam district
+Kerala,KL9,Palakkad RTO,Palakkad,high,2011 Census & LGD match
+Kerala,KL19,Parassala SRTO,Thiruvananthapuram,high,Parassala SRTO is in Thiruvananthapuram district
+Kerala,KL3,Pathanamthitta RTO,Pathanamthitta,high,2011 Census & LGD match
+Kerala,KL80,Pathanapuram SRTO,Kollam,high,Pathanapuram SRTO is in Kollam district
+Kerala,KL52,Pattambi SRTO,Palakkad,high,Pattambi SRTO is in Palakkad district
+Kerala,KL86,Payyannur SRTO,Kannur,high,Payyanur SRTO is in Kannur district
+Kerala,KL77,Perambra SRTO,Kozhikode,high,Perambra SRTO is in Kozhikode district
+Kerala,KL53,Perinthalmanna SRTO,Malappuram,high,Perinthalmanna SRTO is in Malappuram district
+Kerala,KL40,Perumbavur SRTO,Ernakulam,high,Perumbavoor SRTO is in Ernakulam district
+Kerala,KL54,Ponnani SRTO,Malappuram,high,Ponnani SRTO is in Malappuram district
+Kerala,KL25,Punalur SRTO,Kollam,high,Punalur SRTO is in Kollam district
+Kerala,KL85,Ramanattukara (Feroke) SRTO,Kozhikode,high,Ramanattukara (Feroke) SRTO is in Kozhikode district
+Kerala,KL62,Ranni SRTO,Pathanamthitta,high,Ranni SRTO is in Pathanamthitta district
+Kerala,KL73,Sulthanbathery SRTO,Wayanad,high,Sulthan Bathery SRTO is in Wayanad district
+Kerala,KL58,Thalassery SRTO,Kannur,high,Thalassery SRTO is in Kannur district
+Kerala,KL59,Thaliparamba SRTO,Kannur,high,Taliparamba SRTO is in Kannur district
+Kerala,KL65,Thirurangadi SRTO,Malappuram,high,Tirurangadi SRTO is in Malappuram district
+Kerala,KL55,Thirur SRTO,Malappuram,high,Tirur SRTO is in Malappuram district
+Kerala,KL27,Thiruvalla SRTO,Pathanamthitta,high,Thiruvalla SRTO is in Pathanamthitta district
+Kerala,KL38,Thodupuzha SRTO,Idukki,high,Thodupuzha SRTO is in Idukki district
+Kerala,KL75,Thriprayar SRTO,Thrissur,high,Thriprayar SRTO is in Thrissur district
+Kerala,KL8,Thrissur RTO,Thrissur,high,2011 Census & LGD match
+Kerala,KL39,Tripunithura SRTO,Ernakulam,high,Thripunithura SRTO is in Ernakulam district
+Kerala,KL1,Trivandrum RTO,Thiruvananthapuram,high,2011 Census & LGD match
+Kerala,KL69,Udumbanchola SRTO,Idukki,high,Udumbanchola SRTO is in Idukki district
+Kerala,KL67,Uzhavoor SRTO,Kottayam,high,Uzhavoor SRTO is in Kottayam district
+Kerala,KL18,Vadakara RTO,Kozhikode,high,Vadakara RTO is in Kozhikode district
+Kerala,KL36,Vaikom SRTO,Kottayam,high,Vaikom SRTO is in Kottayam district
+Kerala,KL37,Vandiperiyar SRTO,Idukki,high,Vandiperiyar SRTO is in Idukki district
+Kerala,KL81,Varkala SRTO,Thiruvananthapuram,high,Varkala SRTO is in Thiruvananthapuram district
+Kerala,KL79,Vellarikundu SRTO,Kasaragod,high,Vellarikundu SRTO is in Kasaragod district
+Kerala,KL48,Wadakkancherry SRTO,Thrissur,high,Wadakkanchery SRTO is in Thrissur district
+Kerala,KL12,Wayanad RTO,Wayanad,high,2011 Census & LGD match
+Odisha,OD901,ARTO Badabil,Kendujhar,high,Barbil (Badabil) ARTO is in Kendujhar district
+Odisha,OD201,ARTO Khordha,Khordha,high,Khordha ARTO (2011 Census: Khordha)
+Odisha,OD111,ARTO Rairangpur,Mayurbhanj,high,Rairangpur ARTO is in Mayurbhanj district
+Odisha,OD19,RTO Anugola,Anugul,high,2011 Census spelling: Anugul
+Odisha,OD3,RTO Balangir,Balangir,high,2011 Census & LGD match
+Odisha,OD1,RTO Baleshwar,Baleshwar,high,2011 Census spelling: Baleshwar
+Odisha,OD17,RTO Baragada,Bargarh,high,2011 Census spelling: Bargarh
+Odisha,OD22,RTO Bhadrak,Bhadrak,high,2011 Census & LGD match
+Odisha,OD32,RTO Bhanjanagar,Ganjam,high,Bhanjanagar RTO is in Ganjam district
+Odisha,OD2,RTO Bhubaneswar,Khordha,high,Bhubaneswar-I RTO is in Khordha district
+Odisha,OD33,RTO Bhubaneswar-II,Khordha,high,Bhubaneswar-II RTO is in Khordha district
+Odisha,OD27,RTO Boudh,Boudh,high,2011 Census: Baudh
+Odisha,OD4,RTO Chandikhole,Jajpur,high,Chandikhole RTO is in Jajpur (Jajapur) district
+Odisha,OD28,RTO Debagada,Deogarh,high,2011 Census: Debagarh
+Odisha,OD6,RTO Dhenkanal,Dhenkanal,high,2011 Census & LGD match
+Odisha,OD20,RTO Gajapati,Gajapati,high,2011 Census & LGD match
+Odisha,OD7,RTO Ganjam,Ganjam,high,Chhatrapur (Ganjam) RTO
+Odisha,OD21,RTO Jagatsinghpur,Jagatsinghapur,high,2011 Census spelling: Jagatsinghapur
+Odisha,OD34,RTO Jajpur,Jajpur,high,2011 Census: Jajapur
+Odisha,OD23,RTO Jharsuguda,Jharsuguda,high,2011 Census & LGD match
+Odisha,OD8,RTO Kalahandi,Kalahandi,high,2011 Census & LGD match
+Odisha,OD12,RTO Kandhamala,Kandhamal,high,2011 Census & LGD match
+Odisha,OD5,RTO Kataka,Cuttack,high,2011 Census: Cuttack (VAHAN: Kataka)
+Odisha,OD29,RTO Kendrapada,Kendrapara,high,2011 Census & LGD match
+Odisha,OD9,RTO Kendujhar,Kendujhar,high,2011 Census & LGD match
+Odisha,OD10,RTO Koraput,Koraput,high,2011 Census & LGD match
+Odisha,OD30,RTO Malkangiri,Malkangiri,high,2011 Census & LGD match
+Odisha,OD11,RTO Mayurbhanj,Mayurbhanj,high,2011 Census & LGD match
+Odisha,OD24,RTO Nabarangpur,Nabarangpur,high,2011 Census: Nabarangapur
+Odisha,OD25,RTO Nayagada,Nayagarh,high,2011 Census & LGD match
+Odisha,OD26,RTO Nuapada,Nuapada,high,2011 Census & LGD match
+Odisha,OD13,RTO Puri,Puri,high,2011 Census & LGD match
+Odisha,OD14,RTO Raurkela,Sundargarh,high,Rourkela RTO is in Sundargarh district
+Odisha,OD18,RTO Rayagada,Rayagada,high,2011 Census & LGD match
+Odisha,OD15,RTO Sambalpur,Sambalpur,high,2011 Census & LGD match
+Odisha,OD31,RTO Subarnapur,Subarnapur,high,2011 Census & LGD match
+Odisha,OD16,RTO Sundaragada,Sundargarh,high,2011 Census & LGD match
+Odisha,OD35,RTO Talacher,Anugul,high,Talcher RTO is in Anugul district
+Andhra Pradesh,AP221,Adoni RTO,Kurnool,high,Adoni RTO is in Kurnool district
+Andhra Pradesh,AP205,Amalapuram RTA,Dr. B.R. Ambedkar Konaseema,medium,Amalapuram RTA (post-2022 district; 2011 Census: East Godavari)
+Andhra Pradesh,AP131,Anakapalli RTA,Anakapalli,medium,Post-2022 district (2011 Census: Visakhapatnam)
+Andhra Pradesh,AP2,Anantapur RTA,Ananthapuramu,high,2011 Census: Anantapur
+Andhra Pradesh,AP321,Atmakur-Kurnool MVI Office,Nandyal,medium,Atmakur (Kurnool) MVI is in Nandyal (2011 Census: Kurnool)
+Andhra Pradesh,AP126,Atmakur MVI Office,SPSR Nellore,high,Atmakur MVI is in Sri Potti Sriramulu Nellore district
+Andhra Pradesh,AP104,Badvel MVI Office,Y.S.R.,high,Badvel MVI is in Y.S.R. (Kadapa) district
+Andhra Pradesh,AP207,Bapatla RTO Office,Bapatla,medium,Post-2022 district (2011 Census: Guntur)
+Andhra Pradesh,AP137,Bhimavaram RTA,West Godavari,high,Bhimavaram is HQ of West Godavari (2022 reorganization)
+Andhra Pradesh,AP307,Chilakaluripeta MVI Office,Palnadu,medium,Chilakaluripet MVI is in Palnadu (2011 Census: Guntur)
+Andhra Pradesh,AP905,Chintoor,Alluri Sitharama Raju,medium,Chintoor merged into AP from Khammam in 2014; now Alluri Sitharama Raju (2011 Census: Khammam/East Godavari)
+Andhra Pradesh,AP127,Chirala UO,Bapatla,medium,Chirala UO is in Bapatla (2011 Census: Prakasam)
+Andhra Pradesh,AP3,Chittoor RTA,Chittoor,high,2011 Census & LGD match
+Andhra Pradesh,AP4,Cuddapah RTA,Y.S.R.,high,Kadapa (Cuddapah) is HQ of Y.S.R. district
+Andhra Pradesh,AP427,Darsi UO,Prakasam,high,Darsi UO is in Prakasam district
+Andhra Pradesh,AP837,Devarapalli Unit Office,East Godavari,medium,Devarapalli UO is in East Godavari post-2022 (2011 Census: West Godavari)
+Andhra Pradesh,AP602,Dharamavaram Unit Office,Sri Sathya Sai,medium,Dharmavaram UO is in Sri Sathya Sai (2011 Census: Anantapur)
+Andhra Pradesh,AP421,Dhone MVI Office,Nandyal,medium,Dhone MVI is in Nandyal (2011 Census: Kurnool)
+Andhra Pradesh,AP231,Gajuwaka RTA,Visakhapatnam,high,Gajuwaka RTA is in Visakhapatnam district
+Andhra Pradesh,AP116,Gudiwada RTA,Krishna,high,Gudivada RTA is in Krishna district
+Andhra Pradesh,AP226,Gudur RTA,Tirupati,medium,Gudur RTA is in Tirupati district (2011 Census: SPSR Nellore)
+Andhra Pradesh,AP202,Guntakal UO,Ananthapuramu,high,Guntakal UO is in Ananthapuramu district
+Andhra Pradesh,AP7,Guntur RTA,Guntur,high,2011 Census & LGD match
+Andhra Pradesh,AP102,Hindupur RTA,Sri Sathya Sai,medium,Hindupur RTA is in Sri Sathya Sai (2011 Census: Anantapur)
+Andhra Pradesh,AP130,Itchapuram MVI Office,Srikakulam,high,Ichchapuram MVI is in Srikakulam district
+Andhra Pradesh,AP616,Jaggayyapet UO,NTR,medium,Jaggayyapeta UO is in NTR (2011 Census: Krishna)
+Andhra Pradesh,AP237,Jangareddygudem RTA,Eluru,medium,Jangareddygudem RTA is in Eluru (2011 Census: West Godavari)
+Andhra Pradesh,AP702,Kalyandurg RTO Office,Ananthapuramu,high,Kalyandurg RTO is in Ananthapuramu district
+Andhra Pradesh,AP227,Kandukur MVI Office,SPSR Nellore,medium,Kandukur MVI is in SPSR Nellore post-2022 (2011 Census: Prakasam)
+Andhra Pradesh,AP326,Kavali UO,SPSR Nellore,high,Kavali UO is in SPSR Nellore district
+Andhra Pradesh,AP337,Kovvuru UO,East Godavari,medium,Kovvur UO is in East Godavari post-2022 (2011 Census: West Godavari)
+Andhra Pradesh,AP21,Kurnool RTA,Kurnool,high,2011 Census & LGD match
+Andhra Pradesh,AP407,Macherla MVI Office,Palnadu,medium,Macherla MVI is in Palnadu (2011 Census: Guntur)
+Andhra Pradesh,AP405,Mandapeta UO,Dr. B.R. Ambedkar Konaseema,medium,Mandapeta UO is in Konaseema (2011 Census: East Godavari)
+Andhra Pradesh,AP507,Mangalagiri MVI Office,Guntur,high,Mangalagiri MVI is in Guntur district
+Andhra Pradesh,AP327,Markapur UO,Prakasam,high,Markapur UO is in Prakasam district
+Andhra Pradesh,AP114,Nagari MVI Office,Chittoor,high,Nagari MVI is in Chittoor district
+Andhra Pradesh,AP316,Nandigama RTA,NTR,medium,Nandigama RTA is in NTR (2011 Census: Krishna)
+Andhra Pradesh,AP121,Nandyal RTA,Nandyal,medium,Post-2022 district (2011 Census: Kurnool)
+Andhra Pradesh,AP107,Narasaraopet RTA,Palnadu,medium,Narasaraopet is HQ of Palnadu (2011 Census: Guntur)
+Andhra Pradesh,AP331,Narsipatnam MVI Office,Anakapalli,medium,Narsipatnam MVI is in Anakapalli (2011 Census: Visakhapatnam)
+Andhra Pradesh,AP26,Nellore RTA,SPSR Nellore,high,2011 Census: Sri Potti Sriramulu Nellore
+Andhra Pradesh,AP416,Nuzvid UO,Eluru,medium,Nuzvid UO is in Eluru (2011 Census: Krishna)
+Andhra Pradesh,AP41,Paderu RTA,Alluri Sitharama Raju,medium,Paderu is HQ of Alluri Sitharama Raju (2011 Census: Visakhapatnam)
+Andhra Pradesh,AP637,Palakole UO,West Godavari,high,Palakollu UO is in West Godavari district
+Andhra Pradesh,AP230,Palakonda RTA,Parvathipuram Manyam,medium,Palakonda RTA is in Parvathipuram Manyam (2011 Census: Srikakulam)
+Andhra Pradesh,AP303,Palamaner MVI Office,Chittoor,high,Palamaner MVI is in Chittoor district
+Andhra Pradesh,AP330,Palasa MVI Office,Srikakulam,high,Palasa MVI is in Srikakulam district
+Andhra Pradesh,AP135,Parvathipuram RTO Office,Parvathipuram Manyam,medium,Post-2022 district (2011 Census: Vizianagaram)
+Andhra Pradesh,AP505,Peddapuram MVI Office,Kakinada,medium,Peddapuram MVI is in Kakinada (2011 Census: East Godavari)
+Andhra Pradesh,AP607,Piduguralla UO,Palnadu,medium,Piduguralla UO is in Palnadu (2011 Census: Guntur)
+Andhra Pradesh,AP403,Piler MVI Office,Annamayya,medium,Pileru MVI is in Annamayya (2011 Census: Chittoor)
+Andhra Pradesh,AP27,Prakasam RTA,Prakasam,high,Ongole (Prakasam) RTA
+Andhra Pradesh,AP204,Proddutur RTA,Y.S.R.,high,Proddatur RTA is in Y.S.R. (Kadapa) district
+Andhra Pradesh,AP304,Pulivendula MVI Office,Y.S.R.,high,Pulivendula MVI is in Y.S.R. (Kadapa) district
+Andhra Pradesh,AP113,Punganur UO,Chittoor,high,Punganur UO is in Chittoor district
+Andhra Pradesh,AP503,Puttur MVI Office,Tirupati,medium,Puttur MVI is in Tirupati (2011 Census: Chittoor)
+Andhra Pradesh,AP105,Rajahmundry RTA,East Godavari,high,Rajamahendravaram (Rajahmundry) is HQ of East Godavari
+Andhra Pradesh,AP404,Rajampet MVI Office,Annamayya,medium,Rajampet MVI is in Annamayya (2011 Census: Y.S.R.)
+Andhra Pradesh,AP605,Ramachandrapuram UO,Dr. B.R. Ambedkar Konaseema,medium,Ramachandrapuram UO is in Konaseema (2011 Census: East Godavari)
+Andhra Pradesh,AP705,Ravulapalem UO,Dr. B.R. Ambedkar Konaseema,medium,Ravulapalem UO is in Konaseema (2011 Census: East Godavari)
+Andhra Pradesh,AP504,Rayachoti MVI Office,Annamayya,medium,Rayachoti is HQ of Annamayya (2011 Census: Y.S.R.)
+Andhra Pradesh,AP141,Regional Transport Office Rampachodavaram,Alluri Sitharama Raju,medium,Rampachodavaram is in Alluri Sitharama Raju (2011 Census: East Godavari)
+Andhra Pradesh,AP37,RTA Eluru,Eluru,medium,Eluru is HQ of Eluru district (2011 Census: West Godavari)
+Andhra Pradesh,AP5,RTA Kakinada,Kakinada,medium,Kakinada district carved in 2022 (2011 Census: East Godavari)
+Andhra Pradesh,AP216,RTA Machilipatnam,Krishna,high,Machilipatnam is HQ of Krishna district
+Andhra Pradesh,AP302,RTO Kadiri,Sri Sathya Sai,medium,Kadiri RTO is in Sri Sathya Sai (2011 Census: Anantapur)
+Andhra Pradesh,AP203,RTO Madanapalle,Annamayya,medium,Madanapalle RTO is in Annamayya (2011 Census: Chittoor)
+Andhra Pradesh,AP235,Salur MVI Office,Parvathipuram Manyam,medium,Salur MVI is in Parvathipuram Manyam (2011 Census: Vizianagaram)
+Andhra Pradesh,AP30,Srikakulam RTA,Srikakulam,high,2011 Census & LGD match
+Andhra Pradesh,AP603,Srikalahasthi MVI Office,Tirupati,medium,Srikalahasti MVI is in Tirupati (2011 Census: Chittoor)
+Andhra Pradesh,AP426,Sullurpet UO,Tirupati,medium,Sullurpeta UO is in Tirupati (2011 Census: SPSR Nellore)
+Andhra Pradesh,AP437,Tadepalli Gudem UO,West Godavari,high,Tadepalligudem UO is in West Godavari district
+Andhra Pradesh,AP402,Tadipatri UO,Ananthapuramu,high,Tadipatri UO is in Ananthapuramu district
+Andhra Pradesh,AP537,Tanuku UO,West Godavari,high,Tanuku UO is in West Godavari district
+Andhra Pradesh,AP430,Tekkali MVI Office,Srikakulam,high,Tekkali MVI is in Srikakulam district
+Andhra Pradesh,AP707,Tenali RTA,Guntur,high,Tenali RTA is in Guntur district
+Andhra Pradesh,AP103,Tirupati RTA,Tirupati,medium,Post-2022 district (2011 Census: Chittoor)
+Andhra Pradesh,AP305,Unit Office Kathipudi,Kakinada,medium,Kathipudi UO is in Kakinada (2011 Census: East Godavari)
+Andhra Pradesh,AP502,Unit Office Rayadurg,Ananthapuramu,high,Rayadurg UO is in Ananthapuramu district
+Andhra Pradesh,AP16,Vijayawada RTA,NTR,medium,Vijayawada is HQ of NTR district (2011 Census: Krishna)
+Andhra Pradesh,AP31,Vishakapatnam RTA,Visakhapatnam,high,2011 Census & LGD match
+Andhra Pradesh,AP35,Vizianagaram RTA,Vizianagaram,high,2011 Census & LGD match
+Andhra Pradesh,AP516,Vuyyuru UO,Krishna,high,Vuyyuru UO is in Krishna district
+Haryana,HR1,Ambala City,Ambala,high,2011 Census & LGD match
+Haryana,HR40,Assandh,Karnal,high,Assandh SDM is in Karnal district
+Haryana,HR13,Bahadurgarh,Jhajjar,high,Bahadurgarh is in Jhajjar district
+Haryana,HR29,Ballabgarh,Faridabad,high,Ballabgarh is in Faridabad district
+Haryana,HR54,Barara,Ambala,high,Barara is in Ambala district
+Haryana,HR81,Bawal,Rewari,high,Bawal is in Rewari district
+Haryana,HR16,Bhiwani,Bhiwani,high,2011 Census & LGD match
+Haryana,HR19,Charkhi Dadri,Charkhi Dadri,medium,Post-2016 district (2011 Census: Bhiwani)
+Haryana,,Chhachhrauli,Yamunanagar,medium,VAHAN dropdown shows 'null105' instead of HR code; Chhachhrauli is in Yamunanagar district
+Haryana,HR25,Dabwali,Sirsa,high,Dabwali is in Sirsa district
+Haryana,HR44,Ellnabad,Sirsa,high,Ellenabad is in Sirsa district
+Haryana,HR51,Faridabad,Faridabad,high,2011 Census & LGD match
+Haryana,HR22,Fatehabad,Fatehabad,high,2011 Census & LGD match
+Haryana,HR28,Ferozepur Zirkha,Nuh,high,Ferozepur Jhirka is in Nuh (2011 Census: Mewat) district
+Haryana,HR42,Ganaur,Sonipat,high,Ganaur is in Sonipat district
+Haryana,HR11,Gohana,Sonipat,high,Gohana is in Sonipat district
+Haryana,HR9,Gulha,Kaithal,high,Guhla is in Kaithal district
+Haryana,HR72,Gurugram South,Gurugram,high,Gurugram South (2011 Census: Gurgaon)
+Haryana,HR21,Hansi,Hisar,high,Hansi is in Hisar district
+Haryana,HR70,Haryana Head Office Chd,,low,"Haryana Head Office Chandigarh; statewide registration unit, cannot assign single district"
+Haryana,HR52,Hathin,Palwal,high,Hathin is in Palwal district
+Haryana,HR20,Hisar,Hisar,high,2011 Census & LGD match
+Haryana,HR50,Hodel,Palwal,high,Hodal is in Palwal district
+Haryana,HR2,Jagadhari,Yamunanagar,high,Jagadhri is in Yamunanagar district
+Haryana,HR14,Jhajhar,Jhajjar,high,2011 Census & LGD match
+Haryana,HR31,Jind,Jind,high,2011 Census & LGD match
+Haryana,HR8,Kaithal,Kaithal,high,2011 Census & LGD match
+Haryana,HR83,Kalayat,Kaithal,high,Kalayat is in Kaithal district
+Haryana,HR82,Kanina,Mahendragarh,high,Kanina is in Mahendragarh district
+Haryana,HR5,Karnal,Karnal,high,2011 Census & LGD match
+Haryana,HR43,Kosli,Rewari,high,Kosli is in Rewari district
+Haryana,HR97,Ladwa,Kurukshetra,high,Ladwa is in Kurukshetra district
+Haryana,HR18,Loharu,Bhiwani,high,Loharu is in Bhiwani district
+Haryana,HR34,Mahendergarh,Mahendragarh,high,2011 Census & LGD match
+Haryana,HR15,Meham,Rohtak,high,Meham is in Rohtak district
+Haryana,HR4,Naraingarh,Ambala,high,Naraingarh is in Ambala district
+Haryana,HR35,Narnaul,Mahendragarh,high,Narnaul is HQ of Mahendragarh district
+Haryana,HR32,Narwana,Jind,high,Narwana is in Jind district
+Haryana,HR27,Nuh,Nuh,high,2011 Census: Mewat
+Haryana,HR30,Palwal,Palwal,high,2011 Census & LGD match
+Haryana,HR3,Panchkula,Panchkula,high,2011 Census & LGD match
+Haryana,HR6,Panipat,Panipat,high,2011 Census & LGD match
+Haryana,HR76,Pataudi,Gurugram,high,Pataudi is in Gurugram district
+Haryana,HR41,Pehowa,Kurukshetra,high,Pehowa is in Kurukshetra district
+Haryana,HR59,Ratia,Fatehabad,high,Ratia is in Fatehabad district
+Haryana,HR36,Rewari,Rewari,high,2011 Census & LGD match
+Haryana,HR96,RLA Tauru,Nuh,high,Taoru is in Nuh (2011 Census: Mewat) district
+Haryana,HR12,Rohtak,Rohtak,high,2011 Census & LGD match
+Haryana,HR37,RTA Ambala,Ambala,high,RTA Ambala
+Haryana,HR61,"RTA, Bhiwani",Bhiwani,high,RTA Bhiwani
+Haryana,HR84,RTA Charki Dadri,Charkhi Dadri,medium,Post-2016 district (2011 Census: Bhiwani)
+Haryana,HR38,"RTA, Faridabad",Faridabad,high,RTA Faridabad
+Haryana,HR62,"RTA, Fatehabad",Fatehabad,high,RTA Fatehabad
+Haryana,HR55,"RTA, Gurgaon",Gurugram,high,RTA Gurugram (2011 Census: Gurgaon)
+Haryana,HR39,"RTA, Hisar",Hisar,high,RTA Hisar
+Haryana,HR63,"RTA, Jhajjar At Bahadurgarh",Jhajjar,high,RTA Jhajjar at Bahadurgarh
+Haryana,HR56,"RTA, Jind",Jind,high,RTA Jind
+Haryana,HR64,"RTA, Kaithal",Kaithal,high,RTA Kaithal
+Haryana,HR45,"RTA, Karnal",Karnal,high,RTA Karnal
+Haryana,HR65,"RTA, Kurukshetra",Kurukshetra,high,RTA Kurukshetra
+Haryana,HR66,"RTA, Mohindergarh",Mahendragarh,high,RTA Mahendragarh
+Haryana,HR74,"RTA, Nuh",Nuh,high,RTA Nuh (2011 Census: Mewat)
+Haryana,HR73,"RTA, Palwal",Palwal,high,RTA Palwal
+Haryana,HR68,"RTA, Panchkula",Panchkula,high,RTA Panchkula
+Haryana,HR67,"RTA, Panipat",Panipat,high,RTA Panipat
+Haryana,HR47,"RTA, Rewari",Rewari,high,RTA Rewari
+Haryana,HR46,"RTA, Rohtak",Rohtak,high,RTA Rohtak
+Haryana,HR57,"RTA, Sirsa",Sirsa,high,RTA Sirsa
+Haryana,HR69,"RTA, Sonepat",Sonipat,high,RTA Sonipat
+Haryana,HR58,"RTA, Ynr",Yamunanagar,high,RTA Yamunanagar (YNR)
+Haryana,HR33,Safidon,Jind,high,Safidon is in Jind district
+Haryana,HR60,Samalkha,Panipat,high,Samalkha is in Panipat district
+Haryana,HR85,SDM Ambala Cantonment,Ambala,high,Ambala Cantt is in Ambala district
+Haryana,HR88,SDM Badhra,Charkhi Dadri,medium,Badhra SDM is in Charkhi Dadri (2011 Census: Bhiwani)
+Haryana,HR87,SDM Badkhal,Faridabad,high,Badkhal is in Faridabad district
+Haryana,HR89,SDM Badli,Jhajjar,high,Badli is in Jhajjar district
+Haryana,HR98,SDM Badshahpur,Gurugram,high,Badshahpur is in Gurugram district
+Haryana,HR80,SDM Barwala,Hisar,high,Barwala (Hisar) SDM is in Hisar district
+Haryana,HR77,SDM Beri,Jhajjar,high,Beri is in Jhajjar district
+Haryana,HR71,SDM Bilaspur,Yamunanagar,high,Bilaspur (Yamunanagar) SDM is in Yamunanagar district
+Haryana,HR91,SDM Gharaunda,Karnal,high,Gharaunda is in Karnal district
+Haryana,HR26,SDM Gurugram,Gurugram,high,SDM Gurugram (2011 Census: Gurgaon)
+Haryana,HR75,SDM Indiri,Karnal,high,Indri is in Karnal district
+Haryana,HR94,SDM Kalanwali,Sirsa,high,Kalanwali is in Sirsa district
+Haryana,HR79,SDM Kharkhonda,Sonipat,high,Kharkhoda is in Sonipat district
+Haryana,HR86,SDM Narnaund,Hisar,high,Narnaund is in Hisar district
+Haryana,HR49,SDM Office Kalka,Panchkula,high,Kalka is in Panchkula district
+Haryana,HR93,SDM Punhana,Nuh,high,Punhana is in Nuh (2011 Census: Mewat) district
+Haryana,HR92,SDM Radaur,Yamunanagar,high,Radaur is in Yamunanagar district
+Haryana,HR95,SDM Sampla,Rohtak,high,Sampla is in Rohtak district
+Haryana,HR78,SDM Shahabad,Kurukshetra,high,Shahabad is in Kurukshetra district
+Haryana,HR90,SDM Uchana,Jind,high,Uchana is in Jind district
+Haryana,HR24,Sirsa,Sirsa,high,2011 Census & LGD match
+Haryana,HR17,Siwani,Bhiwani,high,Siwani is in Bhiwani district
+Haryana,HR10,Sonepat,Sonipat,high,2011 Census & LGD match
+Haryana,HR7,Thanesar,Kurukshetra,high,Thanesar is HQ of Kurukshetra district
+Haryana,HR23,Tohana,Fatehabad,high,Tohana is in Fatehabad district
+Haryana,HR48,Tosham,Bhiwani,high,Tosham is in Bhiwani district
+Chhattisgarh,CG15,Ambikapur RTO,Surguja,high,Ambikapur is HQ of Surguja district
+Chhattisgarh,CG16,Baikunthpur DTO,Korea,high,Baikunthpur is HQ of Korea (Koriya) district
+Chhattisgarh,CG22,Baloda Bazar DTO,Balodabazar-Bhatapara,medium,Post-2012 district (2011 Census: Raipur)
+Chhattisgarh,CG24,Balod DTO,Balod,medium,Post-2012 district (2011 Census: Durg)
+Chhattisgarh,CG30,Balrampur DTO,Balrampur-Ramanujganj,medium,Post-2012 district (2011 Census: Surguja)
+Chhattisgarh,CG25,Bemetara DTO,Bemetara,medium,Post-2012 district (2011 Census: Durg)
+Chhattisgarh,CG20,Bijapur DTO,Bijapur,high,2011 Census & LGD match
+Chhattisgarh,CG10,Bilaspur RTO,Bilaspur,high,2011 Census & LGD match
+Chhattisgarh,CG18,Dantewada DTO,Dakshin Bastar Dantewada,high,2011 Census: Dakshin Bastar Dantewada
+Chhattisgarh,CG5,Dhamtari DTO,Dhamtari,high,2011 Census & LGD match
+Chhattisgarh,CG7,Durg RTO,Durg,high,2011 Census & LGD match
+Chhattisgarh,CG23,Gariyaband DTO,Gariyaband,medium,Post-2012 district (2011 Census: Raipur)
+Chhattisgarh,CG31,Gaurela-Pendra-Marwahi DTO,Gaurela-Pendra-Marwahi,medium,Post-2020 district (2011 Census: Bilaspur)
+Chhattisgarh,CG17,Jagdalpur RTO,Bastar,high,Jagdalpur is HQ of Bastar district
+Chhattisgarh,CG11,Janjgir Champa DTO,Janjgir-Champa,high,2011 Census & LGD match (also covers Sakti 2022)
+Chhattisgarh,CG14,Jashpur DTO,Jashpur,high,2011 Census & LGD match
+Chhattisgarh,CG19,Kanker DTO,Uttar Bastar Kanker,high,2011 Census: Uttar Bastar Kanker
+Chhattisgarh,CG9,Kawardha DTO,Kabirdham,high,Kawardha is HQ of Kabirdham district
+Chhattisgarh,CG27,Kondagaon DTO,Kondagaon,medium,Post-2012 district (2011 Census: Bastar)
+Chhattisgarh,CG12,Korba DTO,Korba,high,2011 Census & LGD match
+Chhattisgarh,CG6,Mahasamund DTO,Mahasamund,high,2011 Census & LGD match
+Chhattisgarh,CG28,Mungeli DTO,Mungeli,medium,Post-2012 district (2011 Census: Bilaspur)
+Chhattisgarh,CG21,Narayanpur DTO,Narayanpur,high,2011 Census & LGD match
+Chhattisgarh,CG13,Raigarh DTO,Raigarh,high,2011 Census & LGD match
+Chhattisgarh,CG4,Raipur RTO,Raipur,high,2011 Census & LGD match
+Chhattisgarh,CG8,Rajnandgaon ARTO,Rajnandgaon,high,2011 Census & LGD match
+Chhattisgarh,CG26,Sukma DTO,Sukma,medium,Post-2012 district (2011 Census: Dakshin Bastar Dantewada)
+Chhattisgarh,CG29,Surajpur DTO,Surajpur,medium,Post-2012 district (2011 Census: Surguja)
+Punjab,PB1,Punjab STA (Rac) / (Aitp),,low,Statewide Punjab STA (RAC/AITP) registration unit; cannot assign single district
+Punjab,PB2,RTO Amritsar,Amritsar,high,2011 Census & LGD match
+Punjab,PB19,RTO Barnala,Barnala,high,2011 Census & LGD match
+Punjab,PB3,RTO Bathinda,Bathinda,high,2011 Census & LGD match
+Punjab,PB4,RTO Faridkot,Faridkot,high,2011 Census & LGD match
+Punjab,PB23,RTO Fatehgarh Sahib,Fatehgarh Sahib,high,2011 Census & LGD match
+Punjab,PB22,RTO Fazilka,Fazilka,medium,Post-2011 district (carved from Firozpur in 2011)
+Punjab,PB5,RTO Ferozpur,Ferozepur,high,2011 Census: Firozpur
+Punjab,PB6,RTO Gurdaspur,Gurdaspur,high,2011 Census & LGD match
+Punjab,PB7,RTO Hoshiarpur,Hoshiarpur,high,2011 Census & LGD match
+Punjab,PB8,RTO Jalandhar,Jalandhar,high,2011 Census & LGD match
+Punjab,PB9,RTO Kapurthala,Kapurthala,high,2011 Census & LGD match
+Punjab,PB10,RTO Ludhiana,Ludhiana,high,2011 Census & LGD match
+Punjab,PB28,RTO Malerkotla,Malerkotla,medium,Post-2021 district (2011 Census: Sangrur)
+Punjab,PB31,RTO Mansa,Mansa,high,2011 Census & LGD match
+Punjab,PB29,RTO Moga,Moga,high,2011 Census & LGD match
+Punjab,PB30,RTO Muktsar Sahib,Sri Muktsar Sahib,high,2011 Census & LGD match
+Punjab,PB35,RTO Pathankot,Pathankot,medium,Post-2011 district (carved from Gurdaspur in 2011)
+Punjab,PB11,RTO Patiala,Patiala,high,2011 Census & LGD match
+Punjab,PB12,RTO Ropar,Rupnagar,high,Ropar = Rupnagar
+Punjab,PB65,RTO Sahibzada Ajit Singh Nagar,S.A.S. Nagar,high,2011 Census: Sahibzada Ajit Singh Nagar
+Punjab,PB13,RTO Sangrur,Sangrur,high,2011 Census & LGD match
+Punjab,PB32,RTO Sbs Nagar,Shahid Bhagat Singh Nagar,high,2011 Census & LGD match
+Punjab,PB46,RTO Tarn Taran,Tarn Taran,high,2011 Census & LGD match
+Punjab,PB15,SDM Abohar,Fazilka,medium,Abohar SDM is in Fazilka (2011 Census: Firozpur)
+Punjab,PB82,SDM Ahmedgarh,Malerkotla,medium,Ahmedgarh SDM is in Malerkotla (2011 Census: Sangrur)
+Punjab,PB14,SDM Ajnala,Amritsar,high,Ajnala is in Amritsar district
+Punjab,PB92,SDM Amargarh,Malerkotla,medium,Amargarh SDM is in Malerkotla (2011 Census: Sangrur)
+Punjab,PB48,SDM Amloh,Fatehgarh Sahib,high,Amloh is in Fatehgarh Sahib district
+Punjab,PB89,SDM Amritsar-2,Amritsar,high,Amritsar-2 SDM is in Amritsar district
+Punjab,PB16,SDM Anandpur Sahib,Rupnagar,high,Anandpur Sahib is in Rupnagar district
+Punjab,PB17,SDM Baba Bakala,Amritsar,high,Baba Bakala is in Amritsar district
+Punjab,PB69,SDM Bagha Purana,Moga,high,Bagha Purana is in Moga district
+Punjab,PB20,SDM Balachaur,Shahid Bhagat Singh Nagar,high,Balachaur is in SBS Nagar district
+Punjab,PB78,SDM Banga,Shahid Bhagat Singh Nagar,high,Banga is in SBS Nagar district
+Punjab,PB52,SDM Bassi Pathana,Fatehgarh Sahib,high,Bassi Pathana is in Fatehgarh Sahib district
+Punjab,PB18,SDM Batala,Gurdaspur,high,Batala is in Gurdaspur district
+Punjab,PB84,SDM Bhawnigarh,Sangrur,high,Bhawanigarh is in Sangrur district
+Punjab,PB88,SDM Bhikhiwind,Tarn Taran,high,Bhikhiwind is in Tarn Taran district
+Punjab,PB57,SDM Bholath,Kapurthala,high,Bholath is in Kapurthala district
+Punjab,PB50,SDM Budhlada,Mansa,high,Budhlada is in Mansa district
+Punjab,PB71,SDM Chamkaur Sahib,Rupnagar,high,Chamkaur Sahib is in Rupnagar district
+Punjab,PB21,SDM Dasuya,Hoshiarpur,high,Dasuya is in Hoshiarpur district
+Punjab,PB58,SDM Dera Baba Nanak,Gurdaspur,high,Dera Baba Nanak is in Gurdaspur district
+Punjab,PB70,SDM Dera Bassi,S.A.S. Nagar,high,Dera Bassi is in SAS Nagar district
+Punjab,PB76,SDM Dharamkot,Moga,high,Dharamkot is in Moga district
+Punjab,PB68,SDM Dhar Kalan,Pathankot,medium,Dhar Kalan is in Pathankot (2011 Census: Gurdaspur)
+Punjab,PB59,SDM Dhuri,Sangrur,high,Dhuri is in Sangrur district
+Punjab,PB99,SDM Dinanagar,Gurdaspur,high,Dinanagar is in Gurdaspur district
+Punjab,PB86,SDM Dirba,Sangrur,high,Dirba is in Sangrur district
+Punjab,PB83,SDM Dudhan Sadhan,Patiala,high,Dudhan Sadhan is in Patiala district
+Punjab,PB24,SDM Garshankar,Hoshiarpur,high,Garhshankar is in Hoshiarpur district
+Punjab,PB60,SDM Giddarbaha,Sri Muktsar Sahib,high,Gidderbaha is in Sri Muktsar Sahib district
+Punjab,PB77,SDM Guru Har Sahai,Ferozepur,high,Guru Har Sahai is in Ferozepur district
+Punjab,PB25,SDM Jagraon,Ludhiana,high,Jagraon is in Ludhiana district
+Punjab,PB62,SDM Jaito,Faridkot,high,Jaito is in Faridkot district
+Punjab,PB61,SDM Jalalabad,Fazilka,medium,Jalalabad is in Fazilka (2011 Census: Firozpur)
+Punjab,PB90,SDM Jalandhar-11,Jalandhar,high,Jalandhar-II SDM is in Jalandhar district
+Punjab,PB85,SDM Kalanaur,Gurdaspur,high,Kalanaur is in Gurdaspur district
+Punjab,PB63,SDM Khadur Sahib,Tarn Taran,high,Khadur Sahib is in Tarn Taran district
+Punjab,PB49,SDM Khamano,Fatehgarh Sahib,high,Khamanon is in Fatehgarh Sahib district
+Punjab,PB26,SDM Khanna,Ludhiana,high,Khanna is in Ludhiana district
+Punjab,PB27,SDM Kharar,S.A.S. Nagar,high,Kharar is in SAS Nagar district
+Punjab,PB79,SDM Kotkapura,Faridkot,high,Kotkapura is in Faridkot district
+Punjab,PB75,SDM Lehragaga,Sangrur,high,Lehragaga is in Sangrur district
+Punjab,PB93,SDM Lopoke,Amritsar,high,Lopoke is in Amritsar district
+Punjab,PB91,SDM Ludhiana East,Ludhiana,high,Ludhiana East SDM is in Ludhiana district
+Punjab,PB81,SDM Majitha,Amritsar,high,Majitha is in Amritsar district
+Punjab,PB53,SDM Malout,Sri Muktsar Sahib,high,Malout is in Sri Muktsar Sahib district
+Punjab,PB80,SDM Maur Mandi,Bathinda,high,Maur Mandi is in Bathinda district
+Punjab,PB64,SDM Moonak,Sangrur,high,Moonak is in Sangrur district
+Punjab,PB87,SDM Morinda,Rupnagar,high,Morinda is in Rupnagar district
+Punjab,PB54,SDM Mukerian,Hoshiarpur,high,Mukerian is in Hoshiarpur district
+Punjab,PB34,SDM Nabha,Patiala,high,Nabha is in Patiala district
+Punjab,PB33,SDM Nakodar,Jalandhar,high,Nakodar is in Jalandhar district
+Punjab,PB74,SDM Nangal,Rupnagar,high,Nangal is in Rupnagar district
+Punjab,PB66,SDM Nihal Singh Wala,Moga,high,Nihal Singh Wala is in Moga district
+Punjab,PB72,SDM Patran,Patiala,high,Patran is in Patiala district
+Punjab,PB38,SDM Patti,Tarn Taran,high,Patti is in Tarn Taran district
+Punjab,PB55,SDM Payal,Ludhiana,high,Payal is in Ludhiana district
+Punjab,PB36,SDM Phagwara,Kapurthala,high,Phagwara is in Kapurthala district
+Punjab,PB37,SDM Phillour,Jalandhar,high,Phillaur is in Jalandhar district
+Punjab,PB56,SDM Raikot,Ludhiana,high,Raikot is in Ludhiana district
+Punjab,PB39,SDM Rajpura,Patiala,high,Rajpura is in Patiala district
+Punjab,PB40,SDM Rampura Phul,Bathinda,high,Rampura Phul is in Bathinda district
+Punjab,PB42,SDM Samana,Patiala,high,Samana is in Patiala district
+Punjab,PB43,SDM Samrala,Ludhiana,high,Samrala is in Ludhiana district
+Punjab,PB51,SDM Sardulgarh,Mansa,high,Sardulgarh is in Mansa district
+Punjab,PB67,SDM Shahkot,Jalandhar,high,Shahkot is in Jalandhar district
+Punjab,PB41,SDM Sultanpur Lodhi,Kapurthala,high,Sultanpur Lodhi is in Kapurthala district
+Punjab,PB44,SDM Sunam,Sangrur,high,Sunam is in Sangrur district
+Punjab,PB45,SDM Talwandi Sabo,Bathinda,high,Talwandi Sabo is in Bathinda district
+Punjab,PB73,SDM Tapa,Barnala,high,Tapa is in Barnala district
+Punjab,PB47,SDM Zira,Ferozepur,high,Zira is in Ferozepur district
+Jharkhand,JH9,Bokaro,Bokaro,high,2011 Census & LGD match
+Jharkhand,JH13,Chatra,Chatra,high,2011 Census & LGD match
+Jharkhand,JH15,Deoghar,Deoghar,high,2011 Census & LGD match
+Jharkhand,JH10,Dhanbad,Dhanbad,high,2011 Census & LGD match
+Jharkhand,JH4,DTO Office Dumka,Dumka,high,2011 Census & LGD match
+Jharkhand,JH5,East Singhbhum (Jamshedpur),East Singhbhum,high,2011 Census: Purbi Singhbhum
+Jharkhand,JH14,Garhwa,Garhwa,high,2011 Census & LGD match
+Jharkhand,JH11,Giridih,Giridih,high,2011 Census & LGD match
+Jharkhand,JH17,Godda,Godda,high,2011 Census & LGD match
+Jharkhand,JH7,Gumla,Gumla,high,2011 Census & LGD match
+Jharkhand,JH2,Hazaribag,Hazaribagh,high,2011 Census & LGD match
+Jharkhand,JH21,Jamtara,Jamtara,high,2011 Census & LGD match
+Jharkhand,JH23,Khunti,Khunti,high,2011 Census & LGD match
+Jharkhand,JH12,Koderma,Koderma,high,2011 Census: Kodarma
+Jharkhand,JH19,Latehar,Latehar,high,2011 Census & LGD match
+Jharkhand,JH8,Lohardaga,Lohardaga,high,2011 Census & LGD match
+Jharkhand,JH16,Pakur,Pakur,high,2011 Census & LGD match
+Jharkhand,JH3,Palamu,Palamu,high,2011 Census & LGD match
+Jharkhand,JH24,Ramgarh,Ramgarh,high,2011 Census & LGD match
+Jharkhand,JH1,Ranchi,Ranchi,high,2011 Census & LGD match
+Jharkhand,JH18,Sahebganj,Sahibganj,high,2011 Census & LGD match
+Jharkhand,JH22,Saraikela-Kharsawan,Seraikela Kharsawan,high,2011 Census: Saraikela-Kharsawan
+Jharkhand,JH20,Simdega,Simdega,high,2011 Census & LGD match
+Jharkhand,JH6,West Singhbhum (Chaibasa),West Singhbhum,high,2011 Census: Pashchimi Singhbhum
+Uttarakhand,UK1,Almora RTO,Almora,high,2011 Census & LGD match
+Uttarakhand,UK2,Bageshwar ARTO,Bageshwar,high,2011 Census & LGD match
+Uttarakhand,UK7,Dehradun RTO,Dehradun,high,2011 Census & LGD match
+Uttarakhand,UK4,Haldwani RTO,Nainital,high,Haldwani RTO is in Nainital district
+Uttarakhand,UK8,Haridwar ARTO,Haridwar,high,2011 Census & LGD match
+Uttarakhand,UK18,Kashipur ARTO,Udham Singh Nagar,high,Kashipur ARTO is in Udham Singh Nagar district
+Uttarakhand,UK15,Kotdwar ARTO,Pauri Garhwal,high,Kotdwar ARTO is in Pauri Garhwal district
+Uttarakhand,UK12,Pauri RTO,Pauri Garhwal,high,2011 Census: Garhwal
+Uttarakhand,UK5,Pithoragarh ARTO,Pithoragarh,high,2011 Census & LGD match
+Uttarakhand,UK19,Ramnagar ARTO,Nainital,high,Ramnagar ARTO is in Nainital district
+Uttarakhand,UK20,Ranikhet ARTO,Almora,high,Ranikhet ARTO is in Almora district
+Uttarakhand,UK14,Rishikesh ARTO,Dehradun,medium,Rishikesh ARTO is in Dehradun district (serves adjacent Tehri/Pauri border areas)
+Uttarakhand,UK17,Roorkee ARTO,Haridwar,high,Roorkee ARTO is in Haridwar district
+Uttarakhand,UK13,Rudraprayag ARTO,Rudraprayag,high,2011 Census & LGD match
+Uttarakhand,UK3,Tanakpur ARTO,Champawat,high,Tanakpur ARTO is in Champawat district
+Uttarakhand,UK9,Tehri ARTO,Tehri Garhwal,high,2011 Census & LGD match
+Uttarakhand,UK6,Udham Singh Nagar ARTO,Udham Singh Nagar,high,2011 Census & LGD match
+Uttarakhand,UK10,Uttarkashi ARTO,Uttarkashi,high,2011 Census & LGD match
+Uttarakhand,UK16,Vikas Nagar ARTO,Dehradun,high,Vikasnagar ARTO is in Dehradun district
+Jammu and Kashmir,JK3,Anantnag ARTO,Anantnag,high,2011 Census & LGD match
+Jammu and Kashmir,JK15,Bandipora ARTO,Bandipora,high,2011 Census: Bandipore
+Jammu and Kashmir,JK5,Baramulla ARTO,Baramulla,high,2011 Census & LGD match
+Jammu and Kashmir,JK4,Budgam ARTO,Budgam,high,2011 Census: Badgam
+Jammu and Kashmir,JK6,Doda ARTO,Doda,high,2011 Census & LGD match
+Jammu and Kashmir,JK16,Ganderbal ARTO,Ganderbal,high,2011 Census & LGD match
+Jammu and Kashmir,JK2,Jammu RTO,Jammu,high,2011 Census & LGD match
+Jammu and Kashmir,JK8,Kathua RTO,Kathua,high,2011 Census & LGD match
+Jammu and Kashmir,JK17,Kishtwar ARTO,Kishtwar,high,2011 Census & LGD match
+Jammu and Kashmir,JK18,Kulgam ARTO,Kulgam,high,2011 Census & LGD match
+Jammu and Kashmir,JK9,Kupwara ARTO,Kupwara,high,2011 Census & LGD match
+Jammu and Kashmir,JK12,Poonch ARTO,Poonch,high,2011 Census: Punch
+Jammu and Kashmir,JK13,Pulwama ARTO,Pulwama,high,2011 Census & LGD match
+Jammu and Kashmir,JK11,Rajouri ARTO,Rajouri,high,2011 Census & LGD match
+Jammu and Kashmir,JK19,Ramban ARTO,Ramban,high,2011 Census & LGD match
+Jammu and Kashmir,JK20,Reasi ARTO,Reasi,high,2011 Census & LGD match
+Jammu and Kashmir,JK21,Samba ARTO,Samba,high,2011 Census & LGD match
+Jammu and Kashmir,JK22,Shopian ARTO,Shopian,high,2011 Census: Shupiyan
+Jammu and Kashmir,JK1,Srinagar RTO,Srinagar,high,2011 Census & LGD match
+Jammu and Kashmir,JK14,Udhampur ARTO,Udhampur,high,2011 Census & LGD match
+Tripura,TR4,Dhalai DTO,Dhalai,high,2011 Census & LGD match
+Tripura,TR3,Gomati DTO,Gomati,medium,Post-2012 district (2011 Census: South Tripura)
+Tripura,TR6,Khowai DTO,Khowai,medium,Post-2012 district (2011 Census: West Tripura)
+Tripura,TR5,North Tripura DTO,North Tripura,high,2011 Census & LGD match
+Tripura,TR7,Sepahijala DTO,Sepahijala,medium,Post-2012 district (2011 Census: West Tripura)
+Tripura,TR8,South Tripura DTO,South Tripura,high,2011 Census & LGD match
+Tripura,TR2,Unakoti DTO,Unakoti,medium,Post-2012 district (2011 Census: North Tripura)
+Tripura,TR1,West Tripura Jtc,West Tripura,high,2011 Census & LGD match
+Goa,GA4,Bicholim RTO,North Goa,high,Bicholim is in North Goa district
+Goa,GA10,Canacona RTO,South Goa,high,Canacona is in South Goa district
+Goa,GA12,Dharbandora RTO,South Goa,high,Dharbandora is in South Goa district
+Goa,GA3,Mapusa RTO,North Goa,high,Mapusa is in North Goa district
+Goa,GA8,Margao RTO,South Goa,high,Margao is HQ of South Goa district
+Goa,GA7,Panaji RTO,North Goa,high,Panaji is HQ of North Goa district
+Goa,GA11,Pernem RTO,North Goa,high,Pernem is in North Goa district
+Goa,GA5,Ponda RTO,South Goa,medium,Ponda taluk moved to South Goa in 2015 (2011 Census: North Goa)
+Goa,GA9,Quepem RTO,South Goa,high,Quepem is in South Goa district
+Goa,GA6,Vasco RTO,South Goa,high,Vasco da Gama (Mormugao) is in South Goa district
+Chandigarh,CH1,Chandigarh UT (RLA And STA),Chandigarh,high,2011 Census & LGD match
+Puducherry,PY11,Bahour,Puducherry,high,Bahour is in Puducherry district
+Puducherry,PY2,Karaikal,Karaikal,high,2011 Census & LGD match
+Puducherry,PY3,Mahe,Mahe,high,2011 Census & LGD match
+Puducherry,PY5,Oulgaret,Puducherry,high,Oulgaret is in Puducherry district
+Puducherry,PY1,Puducherry,Puducherry,high,2011 Census & LGD match
+Puducherry,PY51,Thirubuvanai (Villianur),Puducherry,high,Thirubuvanai (Villianur) is in Puducherry district
+Puducherry,PY4,Yanam,Yanam,high,2011 Census & LGD match
+Himachal Pradesh,HP19,RLA Amb,Una,high,Amb RLA is in Una district
+Himachal Pradesh,HP35,RLA Ani,Kullu,high,Anni RLA is in Kullu district
+Himachal Pradesh,HP11,RLA Arki,Solan,high,Arki RLA is in Solan district
+Himachal Pradesh,HP127,RLA Baddi,Solan,high,Baddi RLA is in Solan district
+Himachal Pradesh,HP53,RLA Baijnath,Kangra,high,Baijnath RLA is in Kangra district
+Himachal Pradesh,HP82,RLA Balh,Mandi,high,Balh RLA is in Mandi district
+Himachal Pradesh,HP123,RLA Balichowki,Mandi,high,Bali Chowki RLA is in Mandi district
+Himachal Pradesh,HP78,RLA Bangana,Una,high,Bangana RLA is in Una district
+Himachal Pradesh,HP49,RLA Banjar,Kullu,high,Banjar RLA is in Kullu district
+Himachal Pradesh,HP21,RLA Barsar,Hamirpur,high,Barsar RLA is in Hamirpur district
+Himachal Pradesh,HP74,RLA Bhoranj,Hamirpur,high,Bhoranj RLA is in Hamirpur district
+Himachal Pradesh,HP24,RLA Bilaspur,Bilaspur,high,2011 Census & LGD match
+Himachal Pradesh,HP48,RLA Chamba,Chamba,high,2011 Census & LGD match
+Himachal Pradesh,HP8,RLA Chopal,Shimla,high,Chopal RLA is in Shimla district
+Himachal Pradesh,HP44,RLA Churah,Chamba,high,Churah RLA is in Chamba district
+Himachal Pradesh,HP57,RLA Chuwari,Chamba,high,Chowari (Bhattiyat) RLA is in Chamba district
+Himachal Pradesh,HP47,RLA Dalhousie,Chamba,high,Dalhousie RLA is in Chamba district
+Himachal Pradesh,HP36,RLA Dehra,Kangra,high,Dehra Gopipur RLA is in Kangra district
+Himachal Pradesh,HP86,RLA Dharampur,Mandi,high,Dharampur RLA is in Mandi district
+Himachal Pradesh,HP39,RLA Dharamshala,Kangra,high,Dharamshala is HQ of Kangra district
+Himachal Pradesh,HP96,RLA Dheera,Kangra,high,Dheera RLA is in Kangra district
+Himachal Pradesh,HP77,RLA Dodra Kawar,Shimla,high,Dodra Kwar RLA is in Shimla district
+Himachal Pradesh,HP88,RLA Fathepur,Kangra,high,Fatehpur RLA is in Kangra district
+Himachal Pradesh,HP101,RLA Gagret,Una,high,Gagret RLA is in Una district
+Himachal Pradesh,HP23,RLA Ghumarvi,Bilaspur,high,Ghumarwin RLA is in Bilaspur district
+Himachal Pradesh,HP32,RLA Gohar,Mandi,high,Gohar (Chachyot) RLA is in Mandi district
+Himachal Pradesh,HP22,RLA Hamirpur,Hamirpur,high,2011 Census & LGD match
+Himachal Pradesh,HP80,RLA Haroli,Una,high,Haroli RLA is in Una district
+Himachal Pradesh,HP97,RLA Indora,Kangra,high,Indora RLA is in Kangra district
+Himachal Pradesh,HP56,RLA Jaisingpur,Kangra,high,Jaisinghpur RLA is in Kangra district
+Himachal Pradesh,HP83,RLA Jawalaji,Kangra,high,Jawalamukhi RLA is in Kangra district
+Himachal Pradesh,HP54,RLA Jawali,Kangra,high,Jawali RLA is in Kangra district
+Himachal Pradesh,HP89,RLA Jhandutta,Bilaspur,high,Jhandutta RLA is in Bilaspur district
+Himachal Pradesh,HP29,RLA Joginder Nagar,Mandi,high,Joginder Nagar RLA is in Mandi district
+Himachal Pradesh,HP75,RLA Jubbal,Shimla,high,Jubbal RLA is in Shimla district
+Himachal Pradesh,HP125,RLA Kaffota,Sirmaur,high,Kaffota RLA is in Sirmaur district
+Himachal Pradesh,HP25,RLA Kalpa,Kinnaur,high,Kalpa is in Kinnaur district
+Himachal Pradesh,HP13,RLA Kandaghat,Solan,high,Kandaghat RLA is in Solan district
+Himachal Pradesh,HP40,RLA Kangra,Kangra,high,2011 Census & LGD match
+Himachal Pradesh,HP30,RLA Karsog,Mandi,high,Karsog RLA is in Mandi district
+Himachal Pradesh,HP98,RLA Kasauli,Solan,high,Kasauli RLA is in Solan district
+Himachal Pradesh,HP42,RLA Kelang,Lahul & Spiti,high,Keylong is HQ of Lahul & Spiti district
+Himachal Pradesh,HP99,RLA Kotkhai,Shimla,high,Kotkhai RLA is in Shimla district
+Himachal Pradesh,HP102,RLA Kotli,Mandi,high,Kotli RLA is in Mandi district
+Himachal Pradesh,HP34,RLA Kulu,Kullu,high,2011 Census & LGD match
+Himachal Pradesh,HP95,RLA Kumarsain,Shimla,high,Kumarsain RLA is in Shimla district
+Himachal Pradesh,HP58,RLA Manali,Kullu,high,Manali RLA is in Kullu district
+Himachal Pradesh,HP33,RLA Mandi,Mandi,high,2011 Census & LGD match
+Himachal Pradesh,HP55,RLA Nadaun,Hamirpur,high,Nadaun RLA is in Hamirpur district
+Himachal Pradesh,HP94,RLA Nagrota Bagwan,Kangra,high,Nagrota Bagwan RLA is in Kangra district
+Himachal Pradesh,HP18,RLA Nahan,Sirmaur,high,Nahan is HQ of Sirmaur district
+Himachal Pradesh,HP12,RLA Nalagarh,Solan,high,Nalagarh RLA is in Solan district
+Himachal Pradesh,HP26,RLA Nichar,Kinnaur,high,Nichar (Bhabanagar) RLA is in Kinnaur district
+Himachal Pradesh,HP38,RLA Nurpur,Kangra,high,Nurpur RLA is in Kangra district
+Himachal Pradesh,HP100,RLA Pachhad,Sirmaur,high,Pachhad (Sarahan) RLA is in Sirmaur district
+Himachal Pradesh,HP76,RLA Paddhar,Mandi,high,Padhar RLA is in Mandi district
+Himachal Pradesh,HP37,RLA Palampur,Kangra,high,Palampur RLA is in Kangra district
+Himachal Pradesh,HP45,RLA Pangi,Chamba,high,Pangi (Killar) RLA is in Chamba district
+Himachal Pradesh,HP17,RLA Paonta Sahib,Sirmaur,high,Paonta Sahib RLA is in Sirmaur district
+Himachal Pradesh,HP15,RLA Parwanoo,Solan,high,Parwanoo RLA is in Solan district
+Himachal Pradesh,HP16,RLA Rajgarh,Sirmaur,high,Rajgarh RLA is in Sirmaur district
+Himachal Pradesh,HP6,RLA Rampur Bushar,Shimla,high,Rampur Bushahr RLA is in Shimla district
+Himachal Pradesh,HP10,RLA Rohru,Shimla,high,Rohru RLA is in Shimla district
+Himachal Pradesh,HP79,RLA Sangrah,Sirmaur,high,Sangrah RLA is in Sirmaur district
+Himachal Pradesh,HP28,RLA Sarkaghat,Mandi,high,Sarkaghat RLA is in Mandi district
+Himachal Pradesh,HP90,RLA Shahpur,Kangra,high,Shahpur RLA is in Kangra district
+Himachal Pradesh,HP85,RLA Shillai,Sirmaur,high,Shillai RLA is in Sirmaur district
+Himachal Pradesh,HP3,RLA Shimla Hp-03/Hp-07 (Urban),Shimla,high,Shimla Urban RLA
+Himachal Pradesh,HP51,RLA Shimla (Rural),Shimla,high,Shimla Rural RLA
+Himachal Pradesh,HP91,RLA Shri Naina Devi Ji Swarghat,Bilaspur,high,Shri Naina Devi Ji (Swarghat) RLA is in Bilaspur district
+Himachal Pradesh,HP14,RLA Solan,Solan,high,2011 Census & LGD match
+Himachal Pradesh,HP84,RLA Sujanpur,Hamirpur,high,Sujanpur RLA is in Hamirpur district
+Himachal Pradesh,HP31,RLA Sundarnagar,Mandi,high,Sundernagar RLA is in Mandi district
+Himachal Pradesh,HP128,RLA Sunni,Shimla,high,Sunni RLA is in Shimla district
+Himachal Pradesh,HP9,RLA Theog,Shimla,high,Theog RLA is in Shimla district
+Himachal Pradesh,HP87,RLA Thunag,Mandi,high,Thunag (Seraj) RLA is in Mandi district
+Himachal Pradesh,HP43,RLA Udaipur,Lahul & Spiti,high,Udaipur RLA is in Lahul & Spiti district
+Himachal Pradesh,HP20,RLA Una,Una,high,2011 Census & LGD match
+Himachal Pradesh,HP93,RTO Baddi (Nalagarh),Solan,high,RTO Baddi (Nalagarh) is in Solan district
+Himachal Pradesh,HP69,RTO Bilaspur,Bilaspur,high,RTO Bilaspur
+Himachal Pradesh,HP73,RTO Chamba,Chamba,high,RTO Chamba
+Himachal Pradesh,HP129,RTO Dehra,Kangra,high,RTO Dehra is in Kangra district
+Himachal Pradesh,HP68,RTO Dharamshala,Kangra,high,RTO Dharamshala is in Kangra district
+Himachal Pradesh,HP67,RTO Hamirpur,Hamirpur,high,RTO Hamirpur
+Himachal Pradesh,HP66,RTO Kullu,Kullu,high,RTO Kullu
+Himachal Pradesh,HP65,RTO Mandi,Mandi,high,RTO Mandi
+Himachal Pradesh,HP71,RTO Nahan,Sirmaur,high,RTO Nahan is in Sirmaur district
+Himachal Pradesh,HP92,RTO Rampur,Shimla,medium,RTO Rampur is in Shimla district (also serves Kinnaur/Kullu border transport)
+Himachal Pradesh,HP63,RTO Shimla,Shimla,high,RTO Shimla
+Himachal Pradesh,HP64,RTO Solan,Solan,high,RTO Solan
+Himachal Pradesh,HP72,RTO Una,Una,high,RTO Una
+Himachal Pradesh,HP62,STA Shimla,,low,Statewide STA Shimla registration unit; cannot assign single district
+Manipur,MN5,Bishnupur,Bishnupur,high,2011 Census & LGD match
+Manipur,MN9,Chandel,Chandel,high,2011 Census & LGD match
+Manipur,MN2,Churachandpur,Churachandpur,high,2011 Census & LGD match
+Manipur,MN13,"DTO, Kakching",Kakching,medium,Post-2016 district (2011 Census: Thoubal)
+Manipur,MN6,Imphal East,Imphal East,high,2011 Census & LGD match
+Manipur,MN1,Imphal West,Imphal West,high,2011 Census & LGD match
+Manipur,MN8,Senapati,Senapati,high,2011 Census & LGD match
+Manipur,MN4,Thoubal,Thoubal,high,2011 Census & LGD match
+Meghalaya,ML14,Ampati,South West Garo Hills,medium,Post-2012 district (2011 Census: West Garo Hills)
+Meghalaya,ML9,Baghmara,South Garo Hills,high,2011 Census & LGD match
+Meghalaya,ML4,Jowai,West Jaintia Hills,medium,Jowai is HQ of West Jaintia Hills (2011 Census: Jaintia Hills)
+Meghalaya,ML11,Khliehriat,East Jaintia Hills,medium,Khliehriat is HQ of East Jaintia Hills (2011 Census: Jaintia Hills)
+Meghalaya,ML15,Mairang,Eastern West Khasi Hills,medium,Mairang is HQ of Eastern West Khasi Hills (2011 Census: West Khasi Hills)
+Meghalaya,ML12,Mawkyrwat,South West Khasi Hills,medium,Mawkyrwat is HQ of South West Khasi Hills (2011 Census: West Khasi Hills)
+Meghalaya,ML10,Nongpoh,Ri Bhoi,high,Nongpoh is HQ of Ri Bhoi district
+Meghalaya,ML6,Nongstoin,West Khasi Hills,high,Nongstoin is HQ of West Khasi Hills district
+Meghalaya,ML13,Resubelpara,North Garo Hills,medium,Resubelpara is HQ of North Garo Hills (2011 Census: East Garo Hills)
+Meghalaya,ML5,Shillong,East Khasi Hills,high,Shillong is HQ of East Khasi Hills district
+Meghalaya,ML8,Tura,West Garo Hills,high,Tura is HQ of West Garo Hills district
+Meghalaya,ML7,Williamnagar,East Garo Hills,high,Williamnagar is HQ of East Garo Hills district
+Mizoram,MZ1,Aizawl DTO,Aizawl,high,2011 Census & LGD match
+Mizoram,MZ4,Champhai,Champhai,high,2011 Census & LGD match
+Mizoram,MZ10,Khawzawl,Khawzawl,medium,Post-2019 district (2011 Census: Champhai)
+Mizoram,MZ5,Kolasib,Kolasib,high,2011 Census & LGD match
+Mizoram,MZ7,Lawngtlai,Lawngtlai,high,2011 Census & LGD match
+Mizoram,MZ2,Lunglei,Lunglei,high,2011 Census & LGD match
+Mizoram,MZ8,Mamit,Mamit,high,2011 Census & LGD match
+Mizoram,MZ3,Saiha,Siaha,high,2011 Census: Saiha
+Mizoram,MZ9,Saitual,Saitual,medium,Post-2019 district (2011 Census: Aizawl/Champhai)
+Mizoram,MZ6,Serchhip,Serchhip,high,2011 Census & LGD match
+UT of DNH and DD,DD3,Daman,Daman,high,2011 Census & LGD match
+UT of DNH and DD,DD2,Diu,Diu,high,2011 Census & LGD match
+UT of DNH and DD,DD1,Silvassa,Dadra & Nagar Haveli,high,Silvassa is HQ of Dadra & Nagar Haveli district
+Andaman & Nicobar Island,AN1,Port Blair DTO,South Andaman,medium,Port Blair DTO is in South Andaman (effectively handles most UT registrations)
+Arunachal Pradesh,AR12,Changlang,Changlang,high,2011 Census & LGD match
+Arunachal Pradesh,AR9,East Siang,East Siang,high,2011 Census & LGD match
+Arunachal Pradesh,AR1,Itanagar Capital Region,Papum Pare,medium,Itanagar Capital Region (2011 Census: Papum Pare; separate LGD Capital Complex)
+Arunachal Pradesh,AR25,Leparada,Lepa Rada,medium,Post-2018 district (2011 Census: Lower Subansiri / West Siang)
+Arunachal Pradesh,AR11,Lohit,Lohit,high,2011 Census & LGD match
+Arunachal Pradesh,AR16,Lower Dibang Valley,Lower Dibang Valley,high,2011 Census & LGD match
+Arunachal Pradesh,AR22,Lower Siang,Lower Siang,medium,Post-2017 district (2011 Census: East Siang / West Siang)
+Arunachal Pradesh,AR6,Lower Subansiri,Lower Subansiri,high,2011 Census & LGD match
+Arunachal Pradesh,AR20,Namsai,Namsai,medium,Post-2014 district (2011 Census: Lohit)
+Arunachal Pradesh,AR7,Upper Subansiri,Upper Subansiri,high,2011 Census & LGD match
+Arunachal Pradesh,AR8,West Siang,West Siang,high,2011 Census & LGD match
+Arunachal Pradesh,AR2,Yupia,Papum Pare,high,Yupia is HQ of Papum Pare district
+Lakshadweep,LD2,Agatti,Lakshadweep,high,Agatti island is in single Lakshadweep district
+Lakshadweep,LD3,Amini,Lakshadweep,high,Amini island is in single Lakshadweep district
+Lakshadweep,LD4,Androth,Lakshadweep,high,Andrott island is in single Lakshadweep district
+Lakshadweep,LD5,Chetlat,Lakshadweep,high,Chetlat island is in single Lakshadweep district
+Lakshadweep,LD6,Kadmat,Lakshadweep,high,Kadmat island is in single Lakshadweep district
+Lakshadweep,LD7,Kalpeni,Lakshadweep,high,Kalpeni island is in single Lakshadweep district
+Lakshadweep,LD1,Kavaratti,Lakshadweep,high,Kavaratti is HQ of single Lakshadweep district
+Lakshadweep,LD8,Kiltan,Lakshadweep,high,Kiltan island is in single Lakshadweep district
+Lakshadweep,LD9,Minicoy,Lakshadweep,high,Minicoy island is in single Lakshadweep district
+Ladakh,LA1,Kargil ARTO,Kargil,high,2011 Census & LGD match
+Ladakh,LA2,Leh ARTO,Leh,high,2011 Census & LGD match
+Nagaland,NL7,Dimapur DTO,Dimapur,high,2011 Census & LGD match (also covers Chumoukedima/Niuland)
+Nagaland,NL1,Kohima RTO,Kohima,high,2011 Census & LGD match
+Nagaland,NL2,Mokokchung RTO,Mokokchung,high,2011 Census & LGD match
+Nagaland,NL3,Tuensang DTO,Tuensang,high,2011 Census & LGD match
+Sikkim,SK2,Gyalsing,Gyalshing,high,2011 Census: West District
+Sikkim,SK4,Jorethang,Namchi,medium,Jorethang is in South Sikkim / Soreng border (2011 Census: South District)
+Sikkim,SK5,Namchi,Namchi,high,2011 Census: South District
+Sikkim,SK7,Pakyong,Pakyong,medium,Post-2021 district (2011 Census: East District)
+Sikkim,SK1,RTO Gangtok,Gangtok,high,2011 Census: East District

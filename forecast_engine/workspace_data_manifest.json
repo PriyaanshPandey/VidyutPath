@@ -1,0 +1,39 @@
+{
+  "vahan_source_dir": "EV-Population\\vahan",
+  "vahan_files_ok": true,
+  "vahan_files": {
+    "ev_rto_bov_master.csv": true,
+    "ev_rto_bov_yearly.csv": true,
+    "ev_state_totals.csv": true,
+    "rto_district_mapping.csv": true
+  },
+  "artifacts_ok": true,
+  "artifacts_files": {
+    "forecasts_state.parquet": true,
+    "history_state.parquet": true,
+    "district_shares.parquet": true,
+    "state_metrics.csv": true,
+    "national_summary.json": true,
+    "leaderboard.csv": true,
+    "geo_coverage.csv": true,
+    "best_params.json": true
+  },
+  "forecast_states_count": 36,
+  "history_months": "2014-01-01 00:00:00 -> 2026-05-01 00:00:00",
+  "forecast_months": "2026-06-01 00:00:00 -> 2035-12-01 00:00:00",
+  "national_summary": {
+    "primary_level": "State",
+    "forecast_end": "2035-12",
+    "last_actual_month": "2026-05-01",
+    "last_actual_stock": 8810476,
+    "projected_2030_stock": 28139168,
+    "projected_2035_stock": 61529923,
+    "winning_benchmark_model": "Ensemble (Top-3 Mean)",
+    "benchmark_pooled_wmape": 15.66,
+    "benchmark_allindia_wmape": 10.12,
+    "pca_verdict": "HURT overall (Mean Full wMAPE=23.95% vs PCA=49.53%)",
+    "saturation_cap_note": "Monthly EV flow capped smoothly using 85% EV penetration ceiling over each state's 4%/yr projected total vehicle market.",
+    "reconciliation_max_diff": 1.1641532182693481e-10,
+    "total_states_forecasted": 36
+  }
+}

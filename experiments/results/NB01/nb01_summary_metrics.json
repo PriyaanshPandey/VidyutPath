@@ -1,0 +1,13 @@
+{
+  "vahan_total_bov": 6429726,
+  "vahan_states_matched": 36,
+  "vahan_rto_count": 1372,
+  "vahan_low_conf_rtos": 8,
+  "vahan_reconciliation_diff": 0.0,
+  "chargers_raw": 39641,
+  "chargers_quarantined_coords": 117,
+  "chargers_outside_boundary": 34,
+  "chargers_deduped": 26703,
+  "chargers_dedup_reduction_pct": 32.44,
+  "synth_dedup_f1": 1.0
+}

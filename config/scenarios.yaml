@@ -1,0 +1,17 @@
+# Scenario & uncertainty configuration (METHODOLOGY §9, EXPERIMENTS §6)
+default_scenario: "base"
+scenarios:
+  low:
+    fleet_growth_multiplier: 0.80 # ASSUM placeholder
+    cost_multiplier: 1.15 # ASSUM placeholder
+  base:
+    fleet_growth_multiplier: 1.00 # ASSUM placeholder
+    cost_multiplier: 1.00 # ASSUM placeholder
+  high:
+    fleet_growth_multiplier: 1.25 # ASSUM placeholder
+    cost_multiplier: 0.90 # ASSUM placeholder
+
+n_lhs_draws: 200 # ASSUM placeholder: uncertainty propagation sample count
+saa_scenarios: 20 # ASSUM placeholder: SAA scenario count
+cvar_beta: 0.90 # ASSUM placeholder: CVaR confidence tail level
+cvar_lambda_r: 0.50 # ASSUM placeholder: CVaR weight in SAA objective

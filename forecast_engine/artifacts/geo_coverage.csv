@@ -1,0 +1,6 @@
+Level,Source,Time_Freq,Entities,First_Period,Last_Period,Median_NZ_Periods,Total_EVs,Pct_Entities_GE24M,Pct_Nat_Vol_in_GE24M
+Town,None available,N/A,0,N/A,N/A,0,0,0.0,0.0
+RTO (5-City Subset),opencity_ev_data,Monthly,45,2021-01-01,2025-06-01,53,636815,100.0,7.23
+RTO (All-India),vahan/ev_rto_bov_yearly,Yearly (13 yrs),1372,2014,2026,10,6376032,0.0,0.0
+District (All-India),vahan + rto_district_mapping,Yearly (13 yrs),725,2014,2026,11,6318652,0.0,0.0
+State (PRIMARY),EV Sales Data.xlsx,Monthly,36,2014-01-01,2026-05-01,128,8810477,88.89,99.86

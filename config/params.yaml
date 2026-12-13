@@ -1,0 +1,104 @@
+# ASSUMPTIONS.md register: every numeric value here is an ASSUM placeholder until sourced.
+seed: 20261212 # ASSUM placeholder: global determinism seed (EXPERIMENTS.md)
+base_year: 2026 # OBS VAHAN snapshot year
+design_year: 2030 # ASSUM placeholder: default planning horizon (METHODOLOGY §1)
+
+demand:
+  kappa_day: 1.0 # ASSUM placeholder: design-day factor (>= 1)
+  phi_pk: 0.10 # ASSUM placeholder (A-03): peak-hour share of daily energy
+  eps_wait: 0.05 # ASSUM placeholder (A-03): Erlang-C target wait probability
+  n_ref: 2 # ASSUM placeholder (A-03, A-12): reference plug count for linear Q_k
+  existing_uptime_default: 0.90 # ASSUM placeholder (A-09): default existing station uptime
+  survival_default: 1.0 # ASSUM placeholder: fleet age survival multiplier
+  forecast_sigma_f: 0.15 # ASSUM placeholder (A-06): annual log-normal forecast uncertainty
+  design_year_blend_lambda_f: 0.5 # ASSUM placeholder (A-07, D-022): blend of design vs base year
+  vehicle_params:
+    2W:
+      daily_km: 30.0 # ASSUM placeholder (A-01, plandraft illustration)
+      daily_km_cv: 0.25 # ASSUM placeholder
+      kwh_per_km: 0.035 # ASSUM placeholder (A-01)
+      kwh_per_km_cv: 0.15 # ASSUM placeholder
+      charge_eff: 0.90 # ASSUM placeholder
+      group: "LEV"
+      session_energy_kwh: 2.5 # ASSUM placeholder
+      home_share_prior: 0.85 # ASSUM placeholder (A-02: 15% public => H=0.85, phi_v=1.0)
+      home_energy_share: 1.0 # ASSUM placeholder (A-02)
+    3W:
+      daily_km: 80.0 # ASSUM placeholder (A-01)
+      daily_km_cv: 0.25 # ASSUM placeholder
+      kwh_per_km: 0.080 # ASSUM placeholder (A-01)
+      kwh_per_km_cv: 0.15 # ASSUM placeholder
+      charge_eff: 0.90 # ASSUM placeholder
+      group: "LEV"
+      session_energy_kwh: 6.0 # ASSUM placeholder
+      home_share_prior: 0.60 # ASSUM placeholder (A-02: 40% public)
+      home_energy_share: 1.0 # ASSUM placeholder (A-02)
+    4W:
+      daily_km: 40.0 # ASSUM placeholder (A-01)
+      daily_km_cv: 0.30 # ASSUM placeholder
+      kwh_per_km: 0.130 # ASSUM placeholder (A-01)
+      kwh_per_km_cv: 0.15 # ASSUM placeholder
+      charge_eff: 0.92 # ASSUM placeholder
+      group: "LMV"
+      session_energy_kwh: 22.0 # ASSUM placeholder
+      home_share_prior: 0.65 # ASSUM placeholder (A-02: 35% public)
+      home_energy_share: 1.0 # ASSUM placeholder (A-02)
+    BUS:
+      daily_km: 180.0 # ASSUM placeholder (A-01)
+      daily_km_cv: 0.20 # ASSUM placeholder
+      kwh_per_km: 0.900 # ASSUM placeholder (A-01)
+      kwh_per_km_cv: 0.15 # ASSUM placeholder
+      charge_eff: 0.92 # ASSUM placeholder
+      group: "HD"
+      session_energy_kwh: 120.0 # ASSUM placeholder
+      home_share_prior: 0.90 # ASSUM placeholder (A-02: 10% public)
+      home_energy_share: 1.0 # ASSUM placeholder (A-02)
+    LCV:
+      daily_km: 90.0 # ASSUM placeholder (A-01)
+      daily_km_cv: 0.25 # ASSUM placeholder
+      kwh_per_km: 0.220 # ASSUM placeholder (A-01)
+      kwh_per_km_cv: 0.15 # ASSUM placeholder
+      charge_eff: 0.92 # ASSUM placeholder
+      group: "LMV"
+      session_energy_kwh: 30.0 # ASSUM placeholder
+      home_share_prior: 0.70 # ASSUM placeholder (A-02)
+      home_energy_share: 1.0 # ASSUM placeholder (A-02)
+
+spatial:
+  crs_storage: "EPSG:4326"
+  crs_metric: "EPSG:7755" # India LCC fallback; per-UTM-zone used when local
+  h3_resolution: 8 # DECISION D-009: ~0.46 km edge
+  decay_family: "linear" # ASSUM placeholder: linear | exponential | gaussian
+  decay_thresholds:
+    urban:
+      tau0_min: 3.0 # ASSUM placeholder (A-04)
+      tau1_min: 10.0 # ASSUM placeholder (A-04)
+    peri_urban:
+      tau0_min: 5.0 # ASSUM placeholder (A-04)
+      tau1_min: 15.0 # ASSUM placeholder (A-04)
+    rural:
+      tau0_min: 10.0 # ASSUM placeholder (A-04)
+      tau1_min: 25.0 # ASSUM placeholder (A-04)
+    village:
+      tau0_min: 10.0 # ASSUM placeholder (A-04)
+      tau1_min: 25.0 # ASSUM placeholder (A-04)
+  congestion_multiplier: 0.75 # ASSUM placeholder (A-05)
+  road_speeds_kph:
+    motorway: 85.0 # ASSUM placeholder (A-05)
+    trunk: 65.0 # ASSUM placeholder (A-05)
+    primary: 45.0 # ASSUM placeholder (A-05)
+    secondary: 35.0 # ASSUM placeholder (A-05)
+    tertiary: 28.0 # ASSUM placeholder (A-05)
+    residential: 20.0 # ASSUM placeholder (A-05)
+    unclassified: 22.0 # ASSUM placeholder (A-05)
+    service: 15.0 # ASSUM placeholder (A-05)
+    default: 25.0 # ASSUM placeholder (A-05)
+  min_candidate_spacing_m: 300.0 # ASSUM placeholder
+  dedup_distance_m: 50.0 # DATA_DICTIONARY D3 dedup rule
+  dedup_name_score_min: 75.0 # ASSUM placeholder
+  theta_acc: 1.0 # Accessibility adequacy threshold (METHODOLOGY §4.2)
+  theta_underserved: 0.5 # Underserved cell Acc threshold (METHODOLOGY §8)
+  gap_cap_eps: 0.05 # Capacity-sufficient threshold (METHODOLOGY §4.4)
+  gap_cov_theta: 0.25 # Spatially-deficient threshold (METHODOLOGY §4.4)
+  downscale_model: "pop_proportional" # Updated after NB05 decision
+  dirichlet_concentration_xi: 50.0 # ASSUM placeholder: Dirichlet dispersion

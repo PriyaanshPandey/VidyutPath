@@ -1,0 +1,1 @@
+"""Optimisation tests package."""

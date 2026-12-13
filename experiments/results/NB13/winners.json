@@ -1,0 +1,12 @@
+{
+  "winners_by_class": {
+    "XS": "A2_milp",
+    "S": "A2_milp",
+    "M": "A2_milp",
+    "L": "A1_greedy",
+    "XL": "A1_greedy"
+  },
+  "friedman_stat": 59.24084350721423,
+  "friedman_p": 6.566199170851384e-10,
+  "rule": "median gap <= 2% and median runtime <= 60s; ties broken by runtime then explainability"
+}

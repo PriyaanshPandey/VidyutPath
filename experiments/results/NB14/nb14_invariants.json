@@ -1,0 +1,10 @@
+{
+  "invariants": {
+    "I1_budget_conservation": true,
+    "I2_non_negativity": true,
+    "I3_placement_feasibility": true,
+    "I4_decimal_ledger_rollup": true
+  },
+  "residual_inr": 20658572.96000004,
+  "rounds": 2
+}

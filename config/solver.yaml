@@ -1,0 +1,20 @@
+# Solver settings (OPTIMISATION_SPECIFICATION §6, DECISION_LOG D-024)
+primary_solver: "highs"
+crosscheck_solver: "ortools"
+mip_gap: 0.005
+threads: 4
+lexicographic_rel_tol: 0.001
+reconciliation_max_rounds: 3
+time_limits_s:
+  XS: 30.0
+  S: 60.0
+  M: 300.0
+  L: 600.0
+  XL: 900.0
+sa_params:
+  iterations: 500 # ASSUM placeholder (tuned in NB12)
+  t0: 100.0 # ASSUM placeholder
+  cooling: 0.99 # ASSUM placeholder
+ga_params:
+  pop_size: 40 # ASSUM placeholder (tuned in NB12)
+  n_gen: 40 # ASSUM placeholder

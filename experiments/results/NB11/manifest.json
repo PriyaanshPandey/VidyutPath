@@ -1,0 +1,20 @@
+{
+  "nb_id": "NB11",
+  "run_id": "30e71c4ebf8369df",
+  "evplan_version": "0.1.0",
+  "git_hash": "no-git",
+  "seed": 20261212,
+  "started_at": "2026-12-12T14:25:39.858579+00:00",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "highspy": "1.16.1",
+    "pydantic": "2.14.4"
+  },
+  "extra": {
+    "fast": true
+  }
+}
