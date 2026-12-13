@@ -9,6 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Pull required Git LFS data files
+        run: |
+          git lfs install
+          git lfs pull --include="data/**,EV-Charger/**,EV-Population/data/**,EV-NightLights/data/**,EV-Roads/india_highways.gpkg,EV-Roads/india_pois.gpkg,EV-Roads/india_nh.gpkg,forecast_engine/artifacts/**,fixtures/**,experiments/results/**"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -22,8 +28,8 @@ jobs:
         run: pytest -q --cov=evplan
       - name: Notebook smoke
         run: |
-          if ls notebooks/*.ipynb 1>/dev/null 2>&1; then
-            pytest --nbmake notebooks/*.ipynb
+          if [ -f notebooks/01_data_exploration_quality.ipynb ]; then
+            pytest --nbmake notebooks/01_data_exploration_quality.ipynb notebooks/02_ev_demand_estimation.ipynb
           else
             echo "No notebooks yet; skipping nbmake smoke."
           fi

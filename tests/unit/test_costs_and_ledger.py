@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import numpy as np
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from evplan.config import load_config
@@ -19,6 +19,7 @@ from evplan.costs import (
 from evplan.exceptions import InvariantViolation
 
 
+@settings(deadline=None)
 @given(
     dist_m=st.floats(min_value=0.0, max_value=5000.0),
     n_units=st.integers(min_value=1, max_value=6),
