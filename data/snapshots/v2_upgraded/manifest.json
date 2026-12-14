@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0.0",
+  "snapshot_id": "v2_upgraded_20261213",
+  "baseline_snapshot_id": "real_india_30e71c4ebf8369df",
+  "tier": "REAL",
+  "snapshot_date": "2026-12-13",
+  "params_sha256": "9efdbc0adc80bc062bea75b7658ab4508166ed55c96f9d34cdf01dffbaa8daa3",
+  "raw_inputs": {
+    "india_fuel_pumps.csv": "286c468af5c5a27cde1030659b08cad5520a14447d7c853ba0bdcc5f28c5aa3c",
+    "ihmcl_jan_2026_matched_traffic.csv": "3decb2e193db1691ba69cbbd19447684acc8c2574d3286f65e154c3a732576e1",
+    "ev_rto_bov_master.csv": "c753573ef23e6ac9cb5e04eacbd5f856057abbcda3eb177a7f341581e5ec97fe",
+    "ev_state_totals.csv": "cd36898b42bc8de63f68fc863330557b921ea284d1cc9640bc0579b3d11e3339"
+  },
+  "tables": {
+    "admin_boundaries.parquet": {
+      "rows": 771,
+      "sha256": "517b97f6d44176d15f493f87f1fe10470df05909b050d4bba06c94c06552ecca"
+    },
+    "charger_units.parquet": {
+      "rows": 39524,
+      "sha256": "e3046ce90d7f0221380f761779b22f3546aea46757759c58d364945376b7e730"
+    },
+    "charging_stations.parquet": {
+      "rows": 26703,
+      "sha256": "cc2629bba2046ef576ded33bed2b8894fba241fe795d92f53870d1ebcb731237"
+    },
+    "dedup_conflicts.parquet": {
+      "rows": 4612,
+      "sha256": "e7548cf3531852fb724bc5efe3ad9d04d959e02a95cbafcecb8ccd040132e910"
+    },
+    "ev_registrations.parquet": {
+      "rows": 6994,
+      "sha256": "4149890891753fef9809fe1b0a46ea41de30e12fdc93e25c7b028a073d4c705c"
+    },
+    "ev_registrations_yearly.parquet": {
+      "rows": 17836,
+      "sha256": "8d505ec373eebb30c6219c65888a9b87f42a32cab57c2985e830a5b91323375c"
+    },
+    "fuel_stations.parquet": {
+      "rows": 104881,
+      "sha256": "5e9e5520dabe76dbb830a79b9ead62137ae600f48a3eba731bd4b96f8af0f07b"
+    },
+    "quarantine_fuel_pumps.parquet": {
+      "rows": 1,
+      "sha256": "13d242e70b0ca5de7cfd73803dbcfc7d202ee5d463c868f8077233931e26d1dd"
+    },
+    "quarantine_traffic.parquet": {
+      "rows": 2382,
+      "sha256": "4c80451658671de1e6170a1725649fcd95a43c8e12f007b4c016b6f6c975637c"
+    },
+    "toll_traffic_monthly.parquet": {
+      "rows": 8763,
+      "sha256": "eede17afe4490af43e3cc0bcf6c6cf7dde8cf5a885037fba14cf3171d5b31f19"
+    }
+  },
+  "quality_gates": {
+    "no_null_geometries": true,
+    "coords_inside_india": true,
+    "no_negative_distances": true,
+    "record_counts_reconcile": true,
+    "vahan_rto_equals_state_totals": true,
+    "vahan_total_bov": 6429726,
+    "fuel_pumps_kept": 104881,
+    "fuel_pumps_quarantined": 1,
+    "traffic_kept": 8763,
+    "traffic_quarantined": 2382
+  }
+}

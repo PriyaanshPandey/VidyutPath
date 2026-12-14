@@ -1,0 +1,1081 @@
+plaza_name_report,plaza_name_source,latitude,longitude,piu,ro,car_jeep_cnt,car_jeep_amt,lcv_cnt,lcv_amt,bus_truck_cnt,bus_truck_amt,3_axle_cnt,3_axle_amt,4_6_axle_cnt,4_6_axle_amt,osv_cnt,osv_amt,total_cnt,total_amt,reporting_month,match_method
+Arifke Fee Plaza,Arifke Fee Plaza,31.0397,74.7468,Chandigarh,Chandigarh,,,,,,,,,,,,,2985,,2026-07,exact
+18th Mile Toll Plaza,18th Mile (Lakshmipur ) Toll Plaza,24.822792,87.96668,Kolkata,Kolkata,,,,,,,,,,,,,24979,,2026-07,normalized_base_name
+3M Toll Plaza,3M Toll Plaza,29.900305,73.675668,Jaipur,Jaipur,,,,,,,,,,,,,16154,,2026-07,exact
+6 ML Toll Plaza,6ML (Sixml) Toll Plaza,29.810574,73.875389,Jaipur,Jaipur,,,,,,,,,,,,,19430,,2026-07,normalized_spacing
+Aaini Toll Plaza,Aaini,27.292105,81.54465,Lucknow - West Lucknow - West,,,,,,,,,,,,,,16034,,2026-07,normalized_punctuation_descriptor
+Aaspur Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,36125,,2026-07,unmatched
+Abul Khurana,Abul Khurana ,30.120780,74.553523,Chandigarh,Chandigarh,,,,,,,,,,,,,9831,,2026-07,exact
+Ahmadpur Toll Plaza,Ahmadpur(Ahamadpur),26.8584617,81.4197804,,Lucknow - West Lucknow - West,,,,,,,,,,,,,112268,,2026-07,normalized_base_name
+Ahmedabad (Ring Road) Toll Plaza,Ahmedabad (Ring Road)  (Entry Exit Toll),22.973846,72.473028,Gandhinagar,Gandhinagar,,,,,,,,,,,,,16880,,2026-07,normalized_punctuation_descriptor
+Ahmedabad Ring Road 2,Ahmedabad Ring Road 2,23.1334265,72.5933495,Gandhinagar,Gandhinagar,,,,,,,,,,,,,4189,,2026-07,exact
+Ahmedabad Toll Plaza,Ahmedabad (Ring Road)  (Entry Exit Toll),22.973846,72.473028,Gandhinagar,Gandhinagar,,,,,,,,,,,,,27479,,2026-07,normalized_base_name
+Ahmednagar Bypass Toll Plaza,Ahilyanagar (Ahmednagar) Bypass Toll Plaza,19.087090,74.697590,Mumbai,Mumbai,,,,,,,,,,,,,13264,,2026-07,normalized_source_alias
+Aihar Toll Plaza,Aihar,26.197,81.0326,varanasi,varanasi,,,,,,,,,,,,,15120,,2026-07,normalized_punctuation_descriptor
+Aindhi Toll Plaza,Aindhi,26.245278,81.593749,varanasi,varanasi,,,,,,,,,,,,,6757,,2026-07,normalized_punctuation_descriptor
+AIT Toll Plaza,Ait,25.879908,79.210298,Lucknow - West Lucknow - West,,,,,,,,,,,,,,62114,,2026-07,normalized_punctuation_descriptor
+Akbarganj Simra (Tikri) Plaza,Akbarganj Simra (Tikri),28.366675,79.799810,Lucknow - West Lucknow - West,,,,,,,,,,,,,,7935,,2026-07,normalized_punctuation_descriptor
+Akhepura,Akhepura,27.508183,75.344369,Jaipur,Jaipur,,,,,,,,,,,,,165511,,2026-07,exact
+Akhtiyari Kotila,Akhtiyari Kotila,25.67127,81.560031,varanasi,varanasi,,,,,,,,,,,,,30567,,2026-07,exact
+Akshda TOLL PLAZA,,,,varanasi,varanasi,,,,,,,,,,,,,4324,,2026-07,unmatched
+Akwabad Toll Plaza,Akwabad,26.339438,80.705428,Lucknow - West Lucknow - West,,,,,,,,,,,,,,14383,,2026-07,normalized_punctuation_descriptor
+Alagapada Toll Plaza,Alagapada Toll Plaza,16.87151,79.639311,Hyderabad,Hyderabad,,,,,,,,,,,,,16485,,2026-07,exact
+Aliyapur Toll Plaza,Aliyapur,26.069752,80.163011,Lucknow - West Lucknow - West,,,,,,,,,,,,,,16571,,2026-07,normalized_punctuation_descriptor
+Amakthadu Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,71588,,2026-07,unmatched
+Amdi TOLL PLAZA,Amdi,26.3683393,82.8865137,varanasi,varanasi,,,,,,,,,,,,,9210,,2026-07,normalized_punctuation_descriptor
+Ammapettai Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,12019,,2026-07,unmatched
+Amoli Toll Plaza,Amoli,27.101301,77.090874,Jaipur,Jaipur,,,,,,,,,,,,,89503,,2026-07,normalized_punctuation_descriptor
+Amora Moiddinpur Kala Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,28172,,2026-07,unmatched
+Anand Toll Plaza,Anand (Close Loop Toll),22.5977977,72.9849471,Gandhinagar,Gandhinagar,,,,,,,,,,,,,14803,,2026-07,normalized_punctuation_descriptor
+Anantram Toll Plaza,Anantram,26.594931,79.268034,Lucknow - West Lucknow - West,,,,,,,,,,,,,,71140,,2026-07,normalized_punctuation_descriptor
+Anewadi Toll Plaza,Anewadi,17.810312,73.971381,Mumbai,Mumbai,,,,,,,,,,,,,128721,,2026-07,normalized_punctuation_descriptor
+Anjan Dham Toll Plaza,,,,Ranchi,Ranchi,,,,,,,,,,,,,6841,,2026-07,unmatched
+Ankadhal,,,,Mumbai,Mumbai,,,,,,,,,,,,,48350,,2026-07,unmatched
+Annampalli Toll Plaza,Annampalli,16.6761,82.1428,Vijayawada,Vijayawada,,,,,,,,,,,,,24608,,2026-07,normalized_punctuation_descriptor
+Anupalle,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,4111,,2026-07,unmatched
+Arathala,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,964,,2026-07,unmatched
+Arjunalli toll plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,44127,,2026-07,unmatched
+Aroli,Aroli,25.09118,75.199063,Jaipur,Jaipur,,,,,,,,,,,,,45860,,2026-07,exact
+Asada Ki Beri,Asada Ki Beri,25.778374,71.217013,Jaipur,Jaipur,,,,,,,,,,,,,3496,,2026-07,exact
+Asanpur Toll Plaza,Asanpur,26.2115951,86.4117899,Patna,Patna,,,,,,,,,,,,,17460,,2026-07,normalized_punctuation_descriptor
+Ashiv TOLL PLAZA,Ashiv,18.127774,76.358179,Nagpur,Nagpur,,,,,,,,,,,,,69638,,2026-07,normalized_punctuation_descriptor
+Ashta Toll Plaza,Ashta Toll Plaza,18.469251,76.751367,Nagpur,Nagpur,,,,,,,,,,,,,56035,,2026-07,exact
+Asroga Toll Plaza,Asroga,26.305027,81.945919,Lucknow - West Lucknow - West,,,,,,,,,,,,,,48594,,2026-07,normalized_punctuation_descriptor
+Athur Toll Plaza,Athur (Tindivanam),12.346862,79.779856,Chennai,Chennai,,,,,,,,,,,,,259974,,2026-07,normalized_base_name
+ATRAILA SHIV GULAM Toll,,,,varanasi,varanasi,,,,,,,,,,,,,17162,,2026-07,unmatched
+ATTIBELLE,Attibele (Betl),12.776883,77.777119,Bangalore,Bangalore,,,,,,,,,,,,,312749,,2026-07,normalized_source_alias
+Attigulipura Toll plaza,Attigulipura Fee Plaza,11.82479883,77.00807821,Bangalore,Bangalore,,,,,,,,,,,,,9700,,2026-07,normalized_punctuation_descriptor
+Ayespur Toll Plaza,,,,Kolkata,Kolkata,,,,,,,,,,,,,65594,,2026-07,unmatched
+Babhaniyawan Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,5790,,2026-07,unmatched
+Babina Toll Plaza,Babina,25.216966,78.464471,Lucknow - West Lucknow - West,,,,,,,,,,,,,,48181,,2026-07,normalized_punctuation_descriptor
+Bachhwan (Bachhuan),,,,Chandigarh,Chandigarh,,,,,,,,,,,,,103132,,2026-07,unmatched
+Badagaom Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,906,,2026-07,unmatched
+Badagaon Toll Plaza,Badagaon (EPE Close Loop Toll),28.86933846808413,77.32394926295241,varanasi,varanasi,,,,,,,,,,,,,3432,,2026-07,normalized_punctuation_descriptor
+Badaiyiguda,Badaiyiguda,19.161402,81.98472,Raipur,Raipur,,,,,,,,,,,,,12533,,2026-07,exact
+Badarpur faridabad Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,523984,,2026-07,unmatched
+Badauri Toll Plaza,Badauri,26.126972,80.585425,Lucknow - West Lucknow - West,,,,,,,,,,,,,,54864,,2026-07,normalized_punctuation_descriptor
+Badava Toll Plaza,Badava,16.850428,80.633633,Vijayawada,Vijayawada,,,,,,,,,,,,,23589,,2026-07,normalized_punctuation_descriptor
+Badbar,Badbar,30.247772,75.640226,Chandigarh,Chandigarh,,,,,,,,,,,,,96728,,2026-07,exact
+Badewadi TOLL PLAZA,Badewadi,19.17306,75.3424,Mumbai,Mumbai,,,,,,,,,,,,,6229,,2026-07,normalized_punctuation_descriptor
+Badgaon Interchange,,,,Delhi,Delhi,,,,,,,,,,,,,3516,,2026-07,unmatched
+Badi Ghati Toll Plaza,Badighati,26.935547,73.979626,Jaipur,Jaipur,,,,,,,,,,,,,22267,,2026-07,normalized_spacing
+Badopatti,Badopatti,29.299265,75.819918,Chandigarh,Chandigarh,,,,,,,,,,,,,97344,,2026-07,exact
+Bagaliya Toll Plaza,Bagaliya,25.884014,74.160275,Jaipur,Jaipur,,,,,,,,,,,,,36828,,2026-07,normalized_punctuation_descriptor
+Bagawas toll plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,10870,,2026-07,unmatched
+Bagepalli Toll Plaza,Bagepalli Toll Plaza,13.793094,77.764384,Bangalore,Bangalore,,,,,,,,,,,,,118647,,2026-07,exact
+Baggar Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,36060,,2026-07,unmatched
+Bagwada Fee Plaza,Bagwada Fee Plaza,22.7816023,77.7316125,Bhopal,Bhopal,,,,,,,,,,,,,27786,,2026-07,exact
+Bahala Toll Plaza,Bahala,27.527173,76.71721,Jaipur,Jaipur,,,,,,,,,,,,,68743,,2026-07,normalized_punctuation_descriptor
+Baharagaon Toll Plaza,Baharagaon Toll Plaza,22.314936,77.249764,Bhopal,Bhopal,,,,,,,,,,,,,10487,,2026-07,exact
+Bahoripar TOLL PLAZA,,,,Bhopal,Bhopal,,,,,,,,,,,,,40081,,2026-07,unmatched
+Baiji Toll Plaza,Baiji Toll Plaza,21.771229,81.502337,Raipur,Raipur,,,,,,,,,,,,,16526,,2026-07,exact
+Baiti Kala Plaza,Baiti Kala Toll Plaza,26.054515,82.339368,varanasi,varanasi,,,,,,,,,,,,,42809,,2026-07,normalized_punctuation_descriptor
+Bajheri Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,128376,,2026-07,unmatched
+Bakhtyarpur Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,12677,,2026-07,unmatched
+Bakori,Bakori,22.8436452,79.3582326,Bhopal,Bhopal,,,,,,,,,,,,,10573,,2026-07,exact
+Balachera,Balachera,24.946554,92.756124,Guwahati,Guwahati,,,,,,,,,,,,,427,,2026-07,exact
+Balana Toll Plaza,Balana,25.293327,73.085753,Jaipur,Jaipur,,,,,,,,,,,,,8934,,2026-07,normalized_punctuation_descriptor
+Balani plaza,Balani toll Plaza,21.587744,84.992368,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,4272,,2026-07,normalized_punctuation_descriptor
+Balenahalli Toll Plaza,Balenahalli Toll Plaza,14.03282099,76.63679778,Bangalore,Bangalore,,,,,,,,,,,,,19444,,2026-07,exact
+Baleni Fee Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,30572,,2026-07,unmatched
+Balgudar Toll Plaza,Balgudar,25.250014,86.034744,Patna,Patna,,,,,,,,,,,,,6898,,2026-07,normalized_punctuation_descriptor
+Balibhasa Toll Plaza,Balibhasa,22.3446262,87.1266524,Kolkata,Kolkata,,,,,,,,,,,,,26080,,2026-07,normalized_base_name
+Balicha,,,,Jaipur,Jaipur,,,,,,,,,,,,,4634,,2026-07,unmatched
+Balleerpur Toll plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,21720,,2026-07,unmatched
+Balluana Toll Plaza,Balluana,30.2275,74.7638,Chandigarh,Chandigarh,,,,,,,,,,,,,38802,,2026-07,normalized_punctuation_descriptor
+Baloh Toll Paza,,,,Shimla,Shimla,,,,,,,,,,,,,54612,,2026-07,unmatched
+Bamhori Kumari Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,12270,,2026-07,unmatched
+Bamla Toll Plaza,Bamla,28.804775,76.223163,Chandigarh,Chandigarh,,,,,,,,,,,,,71421,,2026-07,normalized_punctuation_descriptor
+Banajodi,Banajodi (Padmapur),21.710167,85.5836,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,23144,,2026-07,normalized_base_name
+Banaundi Toll Plaza,Banaundi ,30.449309,77.072417,Chandigarh,Chandigarh,,,,,,,,,,,,,27767,,2026-07,normalized_punctuation_descriptor
+Bandalo/Manguli Toll Plaza,Bandalo (Manguli )Toll Plaza,20.565664,86.011180,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,163034,,2026-07,normalized_punctuation_descriptor
+Bandapalli,Bandapalli,13.30534,79.11473,Vijayawada,Vijayawada,,,,,,,,,,,,,37058,,2026-07,exact
+Bandlapalli Toll Plaza,Bandlapalli,13.336492,78.613056,Vijayawada,Vijayawada,,,,,,,,,,,,,18876,,2026-07,normalized_punctuation_descriptor
+Banglaore-Nelamangala Plaza,Banglaore-Nelamangala Plaza (Towards Bangalore),13.090749,77.400004,Bangalore,Bangalore,,,,,,,,,,,,,385497,,2026-07,normalized_base_name
+Bankapur,Bankapur Toll Plaza,14.91044602,75.27940293,Bangalore,Bangalore,,,,,,,,,,,,,60774,,2026-07,normalized_punctuation_descriptor
+Bann Toll Plaza,Bann,32.838928,74.940536,Jammu,Jammu,,,,,,,,,,,,,94255,,2026-07,normalized_punctuation_descriptor
+Banpimpri Toll Plaza,Banpimpri Toll Plaza,18.824670,74.886262,Mumbai,Mumbai,,,,,,,,,,,,,23232,,2026-07,exact
+Bansidhar Toll Plaza,,,,Ranchi,Ranchi,,,,,,,,,,,,,2180,,2026-07,unmatched
+Banskopa Plaza,Banskopa,23.491222,87.376575,Kolkata,Kolkata,,,,,,,,,,,,,56636,,2026-07,normalized_punctuation_descriptor
+Banthri,,,,Jaipur,Jaipur,,,,,,,,,,,,,3887,,2026-07,unmatched
+Bantikheda Interchange,,,,Delhi,Delhi,,,,,,,,,,,,,12050,,2026-07,unmatched
+Banushi Toll Plaza,Banushi,28.941,79.8157,Dehradun,Dehradun,,,,,,,,,,,,,28155,,2026-07,normalized_punctuation_descriptor
+Bara Toll Plaza,Bara,26.6296984,81.3279137,Lucknow - West Lucknow - West,,,,,,,,,,,,,,67379,,2026-07,normalized_punctuation_descriptor
+Barai Toll Plaza,Barai Toll Plaza,25.6710495,88.0793655,Kolkata,Kolkata,,,,,,,,,,,,,22354,,2026-07,exact
+Barajore toll plaza,Barajore Toll Plaza,26.386389,80.021485,,Lucknow - West Lucknow - West,,,,,,,,,,,,,169733,,2026-07,exact
+Baretha KM 21.120,,,,Morth MP,Morth MP,,,,,,,,,,,,,44653,,2026-07,unmatched
+Baretha or Jajau,,,,Bhopal,Bhopal,,,,,,,,,,,,,74190,,2026-07,unmatched
+Barhima Toll Plaza,Barhima Toll Plaza,26.4019819,84.67210098,Patna,Patna,,,,,,,,,,,,,19885,,2026-07,exact
+Barkheda Toll Plaza,Barkheda (Chandlai),26.68816,75.904726,Jaipur,Jaipur,,,,,,,,,,,,,174422,,2026-07,normalized_base_name
+Baros Toll Plaza,Baros,27.346247,78.032201,Lucknow - West Lucknow - West,,,,,,,,,,,,,,48096,,2026-07,normalized_punctuation_descriptor
+Barsalpur Toll Plaza,Barsalpur,28.047877,72.349573,Jaipur,Jaipur,,,,,,,,,,,,,736,,2026-07,normalized_punctuation_descriptor
+Barsoni Toll Plaza,Barsoni,25.8047412,87.5855615,Patna,Patna,,,,,,,,,,,,,12862,,2026-07,normalized_punctuation_descriptor
+Bartana Toll Plaza,Bartana,29.162500,76.284900,Chandigarh,Chandigarh,,,,,,,,,,,,,49944,,2026-07,normalized_punctuation_descriptor
+Barwaikheda Toll Plaza,Barwaikheda Toll Plaza,22.628611,76.832777,Bhopal,Bhopal,,,,,,,,,,,,,12190,,2026-07,exact
+Basapuram Toll Plaza,Basapuram,14.708361,78.872406,Vijayawada,Vijayawada,,,,,,,,,,,,,24579,,2026-07,normalized_punctuation_descriptor
+Basheerapur Toll Plaza,Basheerapur Toll Plaza,27.0726764,79.8422401,Lucknow - West Lucknow - West,,,,,,,,,,,,,,51233,,2026-07,exact
+Basinenipalli Toll Plaza,Basinenipalli Toll Plaza,14.970518,79.206936,Vijayawada,Vijayawada,,,,,,,,,,,,,1693,,2026-07,exact
+Bass,Bass,29.1266207,76.2092175,Chandigarh,Chandigarh,,,,,,,,,,,,,7379,,2026-07,exact
+Bassi,Bassi,25.033921,74.817676,Jaipur,Jaipur,,,,,,,,,,,,,38593,,2026-07,exact
+Baswant Toll Plaza,Baswant (Pimpalgaon),20.141701,73.976492,Mumbai,Mumbai,,,,,,,,,,,,,129710,,2026-07,normalized_base_name
+Bathalapalli Toll Plaza,Bathalapalli,14.500116,77.796611,Vijayawada,Vijayawada,,,,,,,,,,,,,25936,,2026-07,normalized_punctuation_descriptor
+Bautha Toll Plaza,Bautha Toll Plaza,27.982242,80.659293,Lucknow - West Lucknow - West,,,,,,,,,,,,,,13797,,2026-07,exact
+Bawada Toll Plaza,Bawada Toll plaza,17.940278,75.005833,Mumbai,Mumbai,,,,,,,,,,,,,14160,,2026-07,exact
+Bawani Khera,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,31456,,2026-07,unmatched
+Beel Akbarpur,,,,Delhi,Delhi,,,,,,,,,,,,,7160,,2026-07,unmatched
+Beer Mandi Toll Plaza,Beermandi,24.6426388,76.0274722,Jaipur,Jaipur,,,,,,,,,,,,,25085,,2026-07,normalized_spacing
+beharmpur,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,214890,,2026-07,unmatched
+Behram,Behram,31.204433,75.876799,Chandigarh,Chandigarh,,,,,,,,,,,,,117865,,2026-07,exact
+Bela Toll Plaza,Bela (Baheliya) Toll Plaza,24.493493,81.1428418,Bhopal,Bhopal,,,,,,,,,,,,,23954,,2026-07,normalized_base_name
+Belasar Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,24952,,2026-07,unmatched
+Belekeri,Belekeri,14.71070126,74.29352716,Bangalore,Bangalore,,,,,,,,,,,,,11654,,2026-07,exact
+Belgada Toll Plaza,Belgada,27.119331,82.895889,varanasi,varanasi,,,,,,,,,,,,,9780,,2026-07,normalized_punctuation_descriptor
+Beliyad toll plaza,Beliyad,23.763627,86.79803,Kolkata,Kolkata,,,,,,,,,,,,,28368,,2026-07,normalized_punctuation_descriptor
+Belkuri Toll Plaza,Belkuri Toll Plaza,23.3888879,86.287199,Kolkata,Kolkata,,,,,,,,,,,,,4266,,2026-07,exact
+Bellur Toll Plaza,,,,Bangalore,Bangalore,,,,,,,,,,,,,135782,,2026-07,unmatched
+Belon TOLL PLAZA,Belon,28.1859646,78.3630407,Lucknow - West Lucknow - West,,,,,,,,,,,,,,20146,,2026-07,normalized_punctuation_descriptor
+Bhadarabad TOLL PLAZA,,,,Dehradun,Dehradun,,,,,,,,,,,,,184095,,2026-07,unmatched
+Bhadbhid Fee Plaza,Bhadbhid,21.985008,72.091742,Gandhinagar,Gandhinagar,,,,,,,,,,,,,86540,,2026-07,normalized_punctuation_descriptor
+Bhadesar Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,6440,,2026-07,unmatched
+Bhagada Narayanpur Toll Plaza,Bhagada Narayanpur,20.944516,86.327633,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,79881,,2026-07,normalized_punctuation_descriptor
+Bhagalpur Toll plaza, Jichho Toll Plaza (Bhagalpur),25.23225,87.01002,Patna,Patna,,,,,,,,,,,,,5346,,2026-07,normalized_source_alias
+Bhagan Toll Plaza,Bhagan,29.071967,77.060523,Chandigarh,Chandigarh,,,,,,,,,,,,,686198,,2026-07,normalized_punctuation_descriptor
+Bhagat Talai Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,5146,,2026-07,unmatched
+Bhagemari Fee Plaza,Bhagemari  (Patanswangi ) Toll Plaza,21.343724,79.009038,Nagpur,Nagpur,,,,,,,,,,,,,29577,,2026-07,normalized_base_name
+BHAGOMAJRA TOLL PLAZA,Bhago Majra,30.7609536,76.6078459,Chandigarh,Chandigarh,,,,,,,,,,,,,141149,,2026-07,normalized_spacing
+Bhagupur Toll Plaza,Bhagupur,31.250049,74.827552,Chandigarh,Chandigarh,,,,,,,,,,,,,3662,,2026-07,normalized_punctuation_descriptor
+Bhagwada Toll Plaza,Bhagwada,20.43495,72.917204,Gandhinagar,Gandhinagar,,,,,,,,,,,,,96212,,2026-07,normalized_punctuation_descriptor
+Bhagwanpur Toll Plaza,Bhagwanpur,29.931253,77.820383,Dehradun,Dehradun,,,,,,,,,,,,,70811,,2026-07,normalized_punctuation_descriptor
+Bhalgam,Bhalgam,23.912341,71.783991,Gandhinagar,Gandhinagar,,,,,,,,,,,,,9194,,2026-07,exact
+Bhamb Raja Toll Plaza,Bhamb Raja,20.234893,78.017434,Nagpur,Nagpur,,,,,,,,,,,,,26811,,2026-07,normalized_punctuation_descriptor
+Bhanera,,,,Delhi,Delhi,,,,,,,,,,,,,28900,,2026-07,unmatched
+Bharatkund TOLL PLAZA,Bharatkund,26.640821,82.134434,varanasi,varanasi,,,,,,,,,,,,,31083,,2026-07,normalized_punctuation_descriptor
+Bharudi Toll Plaza,Bharudi,22.082642,70.781004,Gandhinagar,Gandhinagar,,,,,,,,,,,,,151107,,2026-07,normalized_punctuation_descriptor
+Bhat Village Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,22255,,2026-07,unmatched
+Bhatia Toll Plaza,Bhatia,21.190249,72.869085,Gandhinagar,Gandhinagar,,,,,,,,,,,,,161446,,2026-07,normalized_punctuation_descriptor
+Bhatwada Toll Plaza,Bhatwada,22.792886,73.842871,Gandhinagar,Gandhinagar,,,,,,,,,,,,,93884,,2026-07,normalized_punctuation_descriptor
+Bhavaninagar,Bhavaninagar,17.94581,74.65281,Mumbai,Mumbai,,,,,,,,,,,,,21986,,2026-07,exact
+Bhavdeen Plaza,Bhavdeen,29.29914,75.81971,Chandigarh,Chandigarh,,,,,,,,,,,,,86510,,2026-07,normalized_punctuation_descriptor
+Bhiknoor Toll Plaza,Bhiknoor,18.205251,78.398261,Hyderabad,Hyderabad,,,,,,,,,,,,,110270,,2026-07,normalized_punctuation_descriptor
+Bhiladi Toll Plaza,Bhiladi,24.143855,71.977168,Gandhinagar,Gandhinagar,,,,,,,,,,,,,19606,,2026-07,normalized_punctuation_descriptor
+Bhirandiyara,Bhirandiyara Fee Plaza,23.634998,69.69252,Gandhinagar,Gandhinagar,,,,,,,,,,,,,3252,,2026-07,normalized_punctuation_descriptor
+BhitahaToll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,30401,,2026-07,unmatched
+Bhojpur Plaza DME KM 4570,,,,Delhi,Delhi,,,,,,,,,,,,,3309,,2026-07,unmatched
+Bhojpuri Toll Plaza,Bhojpuri,21.950763,82.061806,Raipur,Raipur,,,,,,,,,,,,,74635,,2026-07,normalized_punctuation_descriptor
+Bhordu Toll Plaza,Bhordu,24.447181,71.751233,Gandhinagar,Gandhinagar,,,,,,,,,,,,,1720,,2026-07,normalized_punctuation_descriptor
+Bhramanapalli Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,14591,,2026-07,unmatched
+Bhuni Toll Plaza,Bhuni,29.1258156,77.576857,Delhi,Delhi,,,,,,,,,,,,,69750,,2026-07,normalized_punctuation_descriptor
+Bideibadkudar,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,9686,,2026-07,unmatched
+Biharibigha toll,Biharibigha Toll Plaza,25.58056,84.76861,Patna,Patna,,,,,,,,,,,,,33902,,2026-07,normalized_punctuation_descriptor
+Bijora Toll plaza,Bijora,19.712792,77.729483,Nagpur,Nagpur,,,,,,,,,,,,,21585,,2026-07,normalized_punctuation_descriptor
+Bijwasan,Bijwasan Toll Plaza ,28.52277778,77.37111111,Delhi,Delhi,,,,,,,,,,,,,1222827,,2026-07,normalized_punctuation_descriptor
+Binaswas Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,43597,,2026-07,unmatched
+BIRAMI,Birami,25.371114,73.201486,Jaipur,Jaipur,,,,,,,,,,,,,52373,,2026-07,exact
+Biratiya Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,42095,,2026-07,unmatched
+Bisalwas Toll Plaza,Bisalwas,28.46956,75.890932,Chandigarh,Chandigarh,,,,,,,,,,,,,15333,,2026-07,normalized_punctuation_descriptor
+Bishunpurwa Toll Plaza,Bishunpurwa,26.997191,84.375456,Patna,Patna,,,,,,,,,,,,,3990,,2026-07,normalized_punctuation_descriptor
+Bogalur,Bogalur,9.398195,78.71394,Madurai,Madurai,,,,,,,,,,,,,31258,,2026-07,exact
+Bolangir,Bolangir,20.740808,83.631083,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,2742,,2026-07,exact
+Bollapalli Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,126455,,2026-07,unmatched
+Boothakudi,Boothakudi,10.64127,78.581277,Madurai,Madurai,,,,,,,,,,,,,113801,,2026-07,exact
+Bor Charnan Toll Plaza,Bor Charnan,25.102663,71.557717,Jaipur,Jaipur,,,,,,,,,,,,,5885,,2026-07,normalized_punctuation_descriptor
+Borgaon Toll Plaza,Borgaon,17.002954,74.787389,Mumbai,Mumbai,,,,,,,,,,,,,60853,,2026-07,normalized_punctuation_descriptor
+Boriach Toll Plaza,Boriach,20.885548,73.052162,Gandhinagar,Gandhinagar,,,,,,,,,,,,,107078,,2026-07,normalized_punctuation_descriptor
+BORKHEDI TOLL PLAZA,Borkhedi (Nagpur Bypass),20.85612,78.963632,Nagpur,Nagpur,,,,,,,,,,,,,56560,,2026-07,normalized_base_name
+Borvihir Toll Plaza,Borvihir Toll Plaza,20.776778,74.832167,Nagpur,Nagpur,,,,,,,,,,,,,47682,,2026-07,exact
+Brahamarakotlu Toll Plaza,,,,Bangalore,Bangalore,,,,,,,,,,,,,34058,,2026-07,unmatched
+Brijghat Toll Plaza,Brijghat,28.767149,78.110043,,Lucknow - West Lucknow - West,,,,,,,,,,,,,422026,,2026-07,normalized_punctuation_descriptor
+Brindawan Fee Plaza,,,,Patna,Patna,,,,,,,,,,,,,9521,,2026-07,unmatched
+Buchireddypalem Toll Plaza,Buchireddypalem,14.543265,79.862348,Vijayawada,Vijayawada,,,,,,,,,,,,,34114,,2026-07,normalized_punctuation_descriptor
+Budhanam Plaza (NH- 16),Budhanam Fee Plaza,14.059589,79.894624,Vijayawada,Vijayawada,,,,,,,,,,,,,144542,,2026-07,normalized_base_name
+Burakayala kota Toll Plaza,Burakayalakota,13.714039,78.369977,Vijayawada,Vijayawada,,,,,,,,,,,,,20016,,2026-07,normalized_spacing
+Chachadgaon Toll Plaza,Chachadgaon,20.2236158,73.6648489,Mumbai,Mumbai,,,,,,,,,,,,,8180,,2026-07,normalized_punctuation_descriptor
+Chagalmarri Toll Plaza,Chagalmarri,14.979577,78.574764,Vijayawada,Vijayawada,,,,,,,,,,,,,57126,,2026-07,normalized_punctuation_descriptor
+Chahar,Chahar,30.9887,75.7908,Chandigarh,Chandigarh,,,,,,,,,,,,,100147,,2026-07,exact
+Chak Bamniya Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,28465,,2026-07,unmatched
+Chalageri Toll Plaza,Chalageri Toll Plaza,14.556778,75.728025,Bangalore,Bangalore,,,,,,,,,,,,,75060,,2026-07,normalized_base_name
+Chalakwadi toll plaza,Chalakwadi,19.170738,74.074993,Mumbai,Mumbai,,,,,,,,,,,,,61675,,2026-07,normalized_punctuation_descriptor
+Chamari Toll Plaza,Usaka ( Chamari),26.036608,79.577976,Lucknow - West Lucknow - West,,,,,,,,,,,,,,64126,,2026-07,normalized_source_alias
+Champa Toll Plaza,Champa Toll Plaza,20.967493,79.205077,Nagpur,Nagpur,,,,,,,,,,,,,38785,,2026-07,exact
+Chandermore Plaza,Chandermore (Kishorpur  ) Toll Plaza,24.563182,88.019993,Kolkata,Kolkata,,,,,,,,,,,,,28055,,2026-07,normalized_base_name
+Chandi Toll Plaza,Chandi Toll Plaza,29.007097,76.508305,Chandigarh,Chandigarh,,,,,,,,,,,,,74911,,2026-07,exact
+Chandimandir Toll Plaza,Chandimandir,30.738834,76.897977,Chandigarh,Chandigarh,,,,,,,,,,,,,229889,,2026-07,normalized_punctuation_descriptor
+Chandithan Toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,12632,,2026-07,unmatched
+Chandwad toll plaza,Chandwad,20.325014,74.210751,Mumbai,Mumbai,,,,,,,,,,,,,135073,,2026-07,normalized_punctuation_descriptor
+Chapirevula,Chapirevula,15.460382812823102,78.45187850939416,Vijayawada,Vijayawada,,,,,,,,,,,,,55842,,2026-07,exact
+Chapra,Chapra (Bioara - Dewas),23.657222,76.614862,Bhopal,Bhopal,,,,,,,,,,,,,42779,,2026-07,normalized_base_name
+Chapraitha Fee Plaza,Chainwa (Chapraitha)  Fee Plaza,26.0265694,84.4909778,Patna,Patna,,,,,,,,,,,,,4892,,2026-07,normalized_source_alias
+Charoti Toll Plaza,Charoti,19.890544,72.942644,Mumbai,Mumbai,,,,,,,,,,,,,78230,,2026-07,normalized_punctuation_descriptor
+Chatrapatti Toll Plaza,Chatrapatti ,10.4804872,77.6369547,Madurai,Madurai,,,,,,,,,,,,,60317,,2026-07,normalized_punctuation_descriptor
+Chaudhrivyas,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,57475,,2026-07,unmatched
+Chaukadi Toll Plaza,Chaukadi,26.7814606,82.4158285,varanasi,varanasi,,,,,,,,,,,,,45191,,2026-07,normalized_punctuation_descriptor
+Chaukiman Toll plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,93968,,2026-07,unmatched
+Chennasamaduram Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,150740,,2026-07,unmatched
+Chhajarsi Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,641428,,2026-07,unmatched
+Chhajju Nagar,,,,Delhi,Delhi,,,,,,,,,,,,,4442,,2026-07,unmatched
+Chhapar TOLL PLAZA,Chhapar,29.585833,77.778333,Dehradun,Dehradun,,,,,,,,,,,,,191025,,2026-07,normalized_punctuation_descriptor
+Chhara Toll Plaza,Chhara,28.712879,76.724937,Chandigarh,Chandigarh,,,,,,,,,,,,,36965,,2026-07,normalized_punctuation_descriptor
+Chhegaon Makhan Toll Plaza,Chhegaon Makhan Toll Plaza,21.784182,76.240264,Bhopal,Bhopal,,,,,,,,,,,,,15788,,2026-07,exact
+Chhoti Villor Fee Plaza,Chhoti Villor,24.6739351,71.8270341,Jaipur,Jaipur,,,,,,,,,,,,,10549,,2026-07,normalized_punctuation_descriptor
+Chhuhipali Toll Plaza,Chhuhipali,21.299829,82.94286,Raipur,Raipur,,,,,,,,,,,,,36295,,2026-07,normalized_punctuation_descriptor
+Chiddan Toll Plaza,Chiddan,31.617167,74.692378,Chandigarh,Chandigarh,,,,,,,,,,,,,9382,,2026-07,normalized_punctuation_descriptor
+Chikhalikala,,,,Bhopal,Bhopal,,,,,,,,,,,,,6848,,2026-07,unmatched
+Chilla Chond Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,10946,,2026-07,unmatched
+Chillakallu,Chillakallu,16.885015,80.160654,Hyderabad,Hyderabad,,,,,,,,,,,,,145443,,2026-07,exact
+Chinaganjam Fee Plaza,Chinaganjam Toll Plaza,15.6834263,80.1917229,Vijayawada,Vijayawada,,,,,,,,,,,,,23818,,2026-07,normalized_base_name
+Chinthalapalem toll plaza,Chinthalapalem,13.788513,79.589614,Vijayawada,Vijayawada,,,,,,,,,,,,,16028,,2026-07,normalized_punctuation_descriptor
+Chinthapally Toll Plaza,Chinthapally,17.471578,79.980527,Hyderabad,Hyderabad,,,,,,,,,,,,,4743,,2026-07,normalized_punctuation_descriptor
+Chitlapalli Toll Plaza,Chitlapalli,17.078508,77.581042,Hyderabad,Hyderabad,,,,,,,,,,,,,6173,,2026-07,normalized_punctuation_descriptor
+Chitora,Chitora Toll Plaza,23.725268,78.809133,Bhopal,Bhopal,,,,,,,,,,,,,19977,,2026-07,normalized_punctuation_descriptor
+Chittampatti Toll Plaza,Chittampatti,9.989594,78.244086,Madurai,Madurai,,,,,,,,,,,,,115094,,2026-07,normalized_punctuation_descriptor
+Chokkenahalli toll plaza,Chokkenahalli Toll Plaza,13.302065,77.161956,Bangalore,Bangalore,,,,,,,,,,,,,164656,,2026-07,exact
+Cholasamundram Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,13237,,2026-07,unmatched
+Chollang,Chollang,31.623756,75.640462,Chandigarh,Chandigarh,,,,,,,,,,,,,120656,,2026-07,exact
+Chota Mawana,Chota Mawana Toll Plaza,29.115952,77.875636,Delhi,Delhi,,,,,,,,,,,,,28800,,2026-07,normalized_punctuation_descriptor
+Chotiya TOLL PLAZA,Chotiya,22.7777,82.48068,Raipur,Raipur,,,,,,,,,,,,,14718,,2026-07,normalized_punctuation_descriptor
+Chottian User fee Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,6803,,2026-07,unmatched
+Choundha,Choundha Toll Plaza,26.467309,78.010916,Bhopal,Bhopal,,,,,,,,,,,,,65067,,2026-07,normalized_punctuation_descriptor
+Chowlagere Toll Plaza,,,,Bangalore,Bangalore,,,,,,,,,,,,,64865,,2026-07,unmatched
+D C Palli Toll Plaza,D C Palli,14.6854,79.5156,Vijayawada,Vijayawada,,,,,,,,,,,,,15129,,2026-07,normalized_punctuation_descriptor
+Dabhedi Toll Plaza,Dabhedi Toll Plaza,29.64618329907777,77.43287412883566,Delhi,Delhi,,,,,,,,,,,,,30983,,2026-07,exact
+Daffi Toll Plaza,Daffi,25.24944488,82.99940227,Patna,Patna,,,,,,,,,,,,,50844,,2026-07,normalized_punctuation_descriptor
+Dagrai Toll Plaza,Dagrai Toll Plaza,25.616104,78.478988,Bhopal,Bhopal,,,,,,,,,,,,,71268,,2026-07,exact
+Dahalapara Toll Plaza,,,,Guwahati,Guwahati,,,,,,,,,,,,,19975,,2026-07,unmatched
+Dahar Toll Plaza,Dahar,29.31922,76.918442,Chandigarh,Chandigarh,,,,,,,,,,,,,112622,,2026-07,normalized_punctuation_descriptor
+Dakan Kotra,Dakan Kotra,24.500543,73.720874,Jaipur,Jaipur,,,,,,,,,,,,,44352,,2026-07,exact
+Dakhina Shekpur Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,95077,,2026-07,unmatched
+Dakuamunda Toll Plaza,Dakuamunda Toll Plaza,21.025349964706884,84.46851057808378,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,13089,,2026-07,exact
+Dalsagar Toll Plaza,Dalsagar,25.580548,84.060688,Patna,Patna,,,,,,,,,,,,,15785,,2026-07,normalized_punctuation_descriptor
+Danamaiahgaaripalli Toll Plaza,Danamaiahgaaripalli Toll Plaza,13.037127,78.515082,Vijayawada,Vijayawada,,,,,,,,,,,,,18435,,2026-07,exact
+Dangiyawas,Dangiyawas,26.266826,73.231858,Jaipur,Jaipur,,,,,,,,,,,,,37829,,2026-07,exact
+Dankuni,,,,Kolkata,Kolkata,,,,,,,,,,,,,87171,,2026-07,unmatched
+Darapur Toll Plaza,Darapur,30.840280,74.976308,Chandigarh,Chandigarh,,,,,,,,,,,,,33492,,2026-07,normalized_punctuation_descriptor
+Dari Toll Plaza,Dari,20.961287,70.334349,Gandhinagar,Gandhinagar,,,,,,,,,,,,,78604,,2026-07,normalized_punctuation_descriptor
+Darjing Toll Plaza,Darjing Toll Plaza,21.9314712,84.8929657,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,13051,,2026-07,exact
+Daroada,,,,Nagpur,Nagpur,,,,,,,,,,,,,20570,,2026-07,unmatched
+Darwha Toll plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,4401,,2026-07,unmatched
+Dasana,,,,Delhi,Delhi,,,,,,,,,,,,,12005,,2026-07,unmatched
+Dasarkhed Toll Plaza,Dasarkhed Toll Plaza,20.9725608,76.1792864,Nagpur,Nagpur,,,,,,,,,,,,,26943,,2026-07,exact
+Dasna Plaza DME KM 2760,,,,Delhi,Delhi,,,,,,,,,,,,,3231,,2026-07,unmatched
+Daulatpura Fee Plaza,Daulatpura Fee Plaza (KOTA),25.883916,76.530155,Jaipur,Jaipur,,,,,,,,,,,,,6651,,2026-07,normalized_base_name
+Davaluru,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,119895,,2026-07,unmatched
+Debra toll plaza,Debra,22.397144,87.522855,Kolkata,Kolkata,,,,,,,,,,,,,70069,,2026-07,normalized_punctuation_descriptor
+Deingpasoh Toll Plaza,,,,Guwahati,Guwahati,,,,,,,,,,,,,821,,2026-07,unmatched
+DEORIYA,,,,Dehradun,Dehradun,,,,,,,,,,,,,97802,,2026-07,unmatched
+Derhi Toll Plaza,Derhi Toll Plaza,25.518048,82.998103,varanasi,varanasi,,,,,,,,,,,,,24845,,2026-07,exact
+Devanahalli Toll Plaza,Devanahalli ( Sadahalli) Toll Plaza,13.19357978,77.64970853,Bangalore,Bangalore,,,,,,,,,,,,,420625,,2026-07,normalized_base_name
+Devgaon Toll Plaza,Devgaon Plaza,24.782403,79.817065,Bhopal,Bhopal,,,,,,,,,,,,,17140,,2026-07,normalized_punctuation_descriptor
+Devghat Toll plaza,Devghat  Toll Plaza,19.746234,79.036936,Nagpur,Nagpur,,,,,,,,,,,,,4185,,2026-07,exact
+Devikulam Plaza,Devikulam Plaza,10.056735,77.1049570,Kerala,Kerala,,,,,,,,,,,,,7710,,2026-07,exact
+Devkuli Toll Plaza,Devkuli Toll Plaza,25.1366,84.9862,Patna,Patna,,,,,,,,,,,,,41130,,2026-07,exact
+Dhadhar,Dhadhar,28.345808,75.070354,Jaipur,Jaipur,,,,,,,,,,,,,38162,,2026-07,exact
+Dhaneshwar,Dhaneshwar,25.072621,75.598467,Jaipur,Jaipur,,,,,,,,,,,,,43544,,2026-07,exact
+Dhank Toll Plaza,Dhank,21.226901,82.422438,Raipur,Raipur,,,,,,,,,,,,,37442,,2026-07,normalized_punctuation_descriptor
+Dharampur Danta Toll Plaza,Dharampur-Danta,22.14529,69.41035,Gandhinagar,Gandhinagar,,,,,,,,,,,,,61708,,2026-07,normalized_punctuation_descriptor
+Dharer Azizpur Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,138295,,2026-07,unmatched
+Dhareri Jattan Toll Plaza,Dhareri Jattan,30.3912,76.499525,Chandigarh,Chandigarh,,,,,,,,,,,,,166564,,2026-07,normalized_punctuation_descriptor
+Dharmaram Toll Plaza,Dharmaram,18.2658,77.7871,Hyderabad,Hyderabad,,,,,,,,,,,,,15626,,2026-07,normalized_punctuation_descriptor
+Dhoki TOLL PLAZA,Dhoki,19.15597,74.41116,Mumbai,Mumbai,,,,,,,,,,,,,8542,,2026-07,normalized_punctuation_descriptor
+Dhulepura Toll Plaza,Dhulepura,25.5316666,74.5197222,Jaipur,Jaipur,,,,,,,,,,,,,26011,,2026-07,normalized_punctuation_descriptor
+Dhumiyani Toll Plaza,Dhumiyani,21.751451,70.326793,Gandhinagar,Gandhinagar,,,,,,,,,,,,,47671,,2026-07,normalized_punctuation_descriptor
+Dhumka Tondgaon Toll Plaza,Dhumka Tondgaon,20.01351,77.13994,Nagpur,Nagpur,,,,,,,,,,,,,19626,,2026-07,normalized_punctuation_descriptor
+DidarGanj,,,,Patna,Patna,,,,,,,,,,,,,49533,,2026-07,unmatched
+Dighal Toll Plaza,Dighal Toll Plaza,28.06734,75.34098,Chandigarh,Chandigarh,,,,,,,,,,,,,59239,,2026-07,exact
+Dilawarpur fee plaza,Dilawarpur,19.0990474,78.2133991,Hyderabad,Hyderabad,,,,,,,,,,,,,20648,,2026-07,normalized_punctuation_descriptor
+Doli Toll Plaza,Doli,26.062927,72.673202,Jaipur,Jaipur,,,,,,,,,,,,,22546,,2026-07,normalized_punctuation_descriptor
+Dondpur plaza,Dondpur,32.676,74.766,Jammu,Jammu,,,,,,,,,,,,,10062,,2026-07,normalized_punctuation_descriptor
+Dongrale Toll Plaza,Dongrale Toll Plaza,20.766214,74.574654,Mumbai,Mumbai,,,,,,,,,,,,,10978,,2026-07,exact
+Duhai,Duhai (EPE Close Loop Toll),28.73377,77.47471,Delhi,Delhi,,,,,,,,,,,,,7146,,2026-07,normalized_punctuation_descriptor
+Dukkavanipalem Toll Plaza,Dukkavanipalem,17.89709,83.34555,Vijayawada,Vijayawada,,,,,,,,,,,,,41905,,2026-07,normalized_punctuation_descriptor
+Dularpur,Dularpur,27.5786686,81.6335653,varanasi,varanasi,,,,,,,,,,,,,4438,,2026-07,exact
+Dumbarwadi,,,,Mumbai,Mumbai,,,,,,,,,,,,,3818,,2026-07,unmatched
+Dumpalagattu Paatimeeda Palli,Dumpalagattu Paatimeeda Palli,14.624771,78.783205,Vijayawada,Vijayawada,,,,,,,,,,,,,77368,,2026-07,exact
+Dundahera Plaza DME KM 1990,,,,Delhi,Delhi,,,,,,,,,,,,,4194,,2026-07,unmatched
+Durg Bypass,Durg Bypass (Dhamdanaka),21.214518,81.287962,Raipur,Raipur,,,,,,,,,,,,,32093,,2026-07,normalized_base_name
+Durgamvaripalli Toll Plaza,Durgamvaripalli,13.7143,78.873269,Vijayawada,Vijayawada,,,,,,,,,,,,,25683,,2026-07,normalized_punctuation_descriptor
+Edalhatu Toll Plaza,Edalhatu Toll Plaza,23.180503,85.57528,Ranchi,Ranchi,,,,,,,,,,,,,42155,,2026-07,exact
+Eethakota at Km.946.300,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,70692,,2026-07,unmatched
+ELECTRONIC CITY Phase 1,,,,Bangalore,Bangalore,,,,,,,,,,,,,395213,,2026-07,unmatched
+Elliyarpathy,,,,Madurai,Madurai,,,,,,,,,,,,,73795,,2026-07,unmatched
+Elurpatti Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,34243,,2026-07,unmatched
+Enamkariyandal Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,35966,,2026-07,unmatched
+EPE Rasoolpur Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,3621,,2026-07,unmatched
+Etaura Bujurg Toll Plaza,Etaura Bujurg Toll Plaza,26.0025,81.284911,varanasi,varanasi,,,,,,,,,,,,,37552,,2026-07,exact
+Etturvattam Toll Plaza,Etturvattam,9.385445,77.914347,Madurai,Madurai,,,,,,,,,,,,,94132,,2026-07,normalized_punctuation_descriptor
+Faridpur Toll Plaza,Faridpur,28.234214,79.523771,Lucknow - West Lucknow - West,,,,,,,,,,,,,,95994,,2026-07,normalized_punctuation_descriptor
+Fatehpur Rampur,Fatehpur Rampur (EPE Close Loop Toll),28.43818,77.58719,Delhi,Delhi,,,,,,,,,,,,,6325,,2026-07,normalized_punctuation_descriptor
+Fatehpur Toll Plaza,Fatehpur,25.122,76.572806,Jaipur,Jaipur,,,,,,,,,,,,,34175,,2026-07,normalized_punctuation_descriptor
+Fulara,Fulara Toll Plaza,22.041228,79.422331,Bhopal,Bhopal,,,,,,,,,,,,,15913,,2026-07,normalized_punctuation_descriptor
+Fulval Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,6792,,2026-07,unmatched
+GABHANA(somna) Tollplaza,,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,145723,,2026-07,unmatched
+Gadanki toll plaza,Gadanki,13.478827,79.188024,Vijayawada,Vijayawada,,,,,,,,,,,,,151001,,2026-07,normalized_punctuation_descriptor
+Gadha Plaza,Gadha Toll Plaza,21.921497,77.737957,Bhopal,Bhopal,,,,,,,,,,,,,14502,,2026-07,normalized_punctuation_descriptor
+Gadoi Toll Plaza,Gadoi,21.425234,70.295437,Gandhinagar,Gandhinagar,,,,,,,,,,,,,86213,,2026-07,normalized_punctuation_descriptor
+Gadpuri Toll Plaza,Gadpuri,28.27806,77.29797,Delhi,Delhi,,,,,,,,,,,,,382797,,2026-07,normalized_punctuation_descriptor
+Gadra Toll Plaza,Gadra Toll Plaza,25.740142,70.645659,Jaipur,Jaipur,,,,,,,,,,,,,1183,,2026-07,exact
+Gajangarh,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,60373,,2026-07,unmatched
+Galia Toll Plaza,Galia,26.44236896,91.04887551,Guwahati,Guwahati,,,,,,,,,,,,,22666,,2026-07,normalized_base_name
+Gamjal Toll Plaza,Gamjal,19.026592,78.362705,Hyderabad,Hyderabad,,,,,,,,,,,,,56675,,2026-07,normalized_punctuation_descriptor
+Gananguru Toll Plaza,Gananguru Plaza,12.472697,76.760373,Bangalore,Bangalore,,,,,,,,,,,,,269445,,2026-07,normalized_punctuation_descriptor
+Gandaboyanapalle Toll Plaza,Gandaboyanapalle Toll Plaza,13.643564,78.755219,Vijayawada,Vijayawada,,,,,,,,,,,,,31950,,2026-07,exact
+Ganebail Toll Plaza,Ganebail Toll Plaza,15.69158618,74.50351799,Bangalore,Bangalore,,,,,,,,,,,,,9361,,2026-07,exact
+Ganeshpur Toll plaza,,,,Dehradun,Dehradun,,,,,,,,,,,,,213118,,2026-07,unmatched
+Gangajali Toll Plaza,Gangajali,28.4755637,72.618886,Jaipur,Jaipur,,,,,,,,,,,,,716,,2026-07,normalized_punctuation_descriptor
+Gangarampalayam Toll Plaza,Gangarampalayam,11.920771,79.616346,Chennai,Chennai,,,,,,,,,,,,,74840,,2026-07,normalized_punctuation_descriptor
+Gantyada Toll Plaza,Gantyada,18.1458333,83.2836111,Vijayawada,Vijayawada,,,,,,,,,,,,,6716,,2026-07,normalized_punctuation_descriptor
+Garhdevi Toll Plaza,Garhdevi Toll Plaza,24.303400,84.159270,Ranchi,Ranchi,,,,,,,,,,,,,2960,,2026-07,exact
+Gazole Toll Plaza,Gazole (Bagsarai )Toll Plaza,25.194964,88.182156,Kolkata,Kolkata,,,,,,,,,,,,,33221,,2026-07,normalized_base_name
+Gegal,Gegal,26.5513492,74.7776251,Jaipur,Jaipur,,,,,,,,,,,,,176091,,2026-07,exact
+Ghagghar Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,280045,,2026-07,unmatched
+Ghamroj Sohna Road Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,506839,,2026-07,unmatched
+Ghanghri Toll Plaza,Ghanghri,24.009354,85.983323,Ranchi,Ranchi,,,,,,,,,,,,,24569,,2026-07,normalized_punctuation_descriptor
+Ghatta Toll Plaza,Ghatta Toll Plaza,32.02941,76.246884,Shimla,Shimla,,,,,,,,,,,,,24368,,2026-07,exact
+Ghogarkuthi Fee Toll Plaza,Ghogarkuthi,26.3049388,89.6188889,Kolkata,Kolkata,,,,,,,,,,,,,3935,,2026-07,normalized_punctuation_descriptor
+Ghoti toll plaza,Ghoti,19.361481,73.165874,Mumbai,Mumbai,,,,,,,,,,,,,107342,,2026-07,normalized_punctuation_descriptor
+GHULAL Toll Plaza,Ghulal,30.84737,76.13282,Chandigarh,Chandigarh,,,,,,,,,,,,,90099,,2026-07,normalized_punctuation_descriptor
+GMR dapar,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,367416,,2026-07,unmatched
+Gogelao,,,,Jaipur,Jaipur,,,,,,,,,,,,,9600,,2026-07,unmatched
+Gogunda,Gogunda (Jaswantgarh),24.766166,73.523999,Jaipur,Jaipur,,,,,,,,,,,,,33873,,2026-07,normalized_base_name
+Gollaprolu,Gollaprolu,17.1387,82.2718,Vijayawada,Vijayawada,,,,,,,,,,,,,45754,,2026-07,exact
+Gondkhairi Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,53284,,2026-07,unmatched
+Gopalpur Toll Plaza,Gopalpur Toll Plaza,25.166454,82.479512,varanasi,varanasi,,,,,,,,,,,,,13796,,2026-07,exact
+Goragaon Toll Plaza,Goragaon Toll Plaza,25.973317,78.835357,Bhopal,Bhopal,,,,,,,,,,,,,3818,,2026-07,exact
+Gorribanda Toll Plaza,Gorribanda,18.62015,84.040908,Vijayawada,Vijayawada,,,,,,,,,,,,,8199,,2026-07,normalized_punctuation_descriptor
+Gorsar Toll Plaza,Gorsar,21.318554,69.909762,Gandhinagar,Gandhinagar,,,,,,,,,,,,,25766,,2026-07,normalized_punctuation_descriptor
+Govindpur (Murlitol),Govindpur,25.590289,85.875945,Patna,Patna,,,,,,,,,,,,,11424,,2026-07,normalized_base_name
+Govindpur Toll Plaza,Govindpur,25.590289,85.875945,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,5567,,2026-07,normalized_punctuation_descriptor
+Gowraram Toll Plaza,Gowraram,17.268021,80.679776,Hyderabad,Hyderabad,,,,,,,,,,,,,12373,,2026-07,normalized_punctuation_descriptor
+Guabari Toll Plaza,Guabari,26.4766156,89.7539573,Kolkata,Kolkata,,,,,,,,,,,,,9276,,2026-07,normalized_punctuation_descriptor
+Gudipada or Gangapada Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,39499,,2026-07,unmatched
+Guduru Toll Plaza,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,184036,,2026-07,unmatched
+Guilalu Toll Plaza,Guilalu Toll Plaza,14.053778,76.560573,Bangalore,Bangalore,,,,,,,,,,,,,111589,,2026-07,exact
+Gulalpurva Toll Plaza,Gulalpurva,27.825548,81.527252,varanasi,varanasi,,,,,,,,,,,,,13482,,2026-07,normalized_punctuation_descriptor
+Gulhaura Toll Plaza,Gulhaura,27.443591,82.924243,varanasi,varanasi,,,,,,,,,,,,,1916,,2026-07,normalized_punctuation_descriptor
+Gumanpura,Gumanpura,25.992661,75.9384815,Jaipur,Jaipur,,,,,,,,,,,,,15623,,2026-07,exact
+Gummadidala Toll Plaza,Gummadidala,17.673312,78.371721,Hyderabad,Hyderabad,,,,,,,,,,,,,21257,,2026-07,normalized_punctuation_descriptor
+Gurapali Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,31153,,2026-07,unmatched
+Gurau (Formerly Semra Atikabad) Toll Plaza,Gurau (Semra Atikabad),26.996524,78.777334,Lucknow - West Lucknow - West,,,,,,,,,,,,,,45447,,2026-07,normalized_base_name
+H. Pudhupatti,H.Pudhupatti,11.96768,78.42593,Chennai,Chennai,,,,,,,,,,,,,27598,,2026-07,normalized_punctuation_descriptor
+Hadwa TOLL PLAZA,Hadwa,27.08318,83.232649,varanasi,varanasi,,,,,,,,,,,,,5900,,2026-07,normalized_punctuation_descriptor
+Haladgaon Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,35963,,2026-07,unmatched
+Halaharvi TOLL PLAZA,Halaharvi,15.818714,77.453999,Vijayawada,Vijayawada,,,,,,,,,,,,,18584,,2026-07,normalized_punctuation_descriptor
+Halligudi Fee Plaza,Halligudi,15.3909,75.8551,Bangalore,Bangalore,,,,,,,,,,,,,24465,,2026-07,normalized_punctuation_descriptor
+Hariabara,Hariabara,26.1527315,87.4401775,Patna,Patna,,,,,,,,,,,,,16359,,2026-07,exact
+Hariharnath Toll Plaza,Kauwakhoh (Hariharnath)Toll Plaza,24.5052777,84.2472222,Ranchi,Ranchi,,,,,,,,,,,,,4901,,2026-07,normalized_source_alias
+Harimma,Harimma,27.261126,73.849745,Jaipur,Jaipur,,,,,,,,,,,,,8229,,2026-07,exact
+Harro Toll Plaza near Ganne,Harro Near Ganne,25.11559,81.75417,varanasi,varanasi,,,,,,,,,,,,,31375,,2026-07,normalized_punctuation_descriptor
+Harsa Mansar,Harsa Mansar,32.061637,75.614349,Chandigarh,Chandigarh,,,,,,,,,,,,,84018,,2026-07,exact
+Harshili Toll Plaza,Harshili Toll Plaza,23.018177,78.121077,Bhopal,Bhopal,,,,,,,,,,,,,32037,,2026-07,exact
+Harwal TOLL PLAZA,Harwal Toll Plaza,17.021227,76.6828832,Bangalore,Bangalore,,,,,,,,,,,,,9091,,2026-07,exact
+Hasanpur,Hasanpur (Sainkul),21.147001,86.117538,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,31356,,2026-07,normalized_base_name
+Hathitala Toll Plaza,Hathitala,25.562272,71.407666,Jaipur,Jaipur,,,,,,,,,,,,,7138,,2026-07,normalized_punctuation_descriptor
+Hatibari Toll Plaza,Hatibari Toll Plaza,21.32169416524077,84.0997248781604,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,14529,,2026-07,exact
+Hatnoor Toll Plaza,Hatnoor,20.170518,75.132249,Nagpur,Nagpur,,,,,,,,,,,,,50058,,2026-07,normalized_punctuation_descriptor
+Hattargi,Hattargi,16.1433,74.51696,Bangalore,Bangalore,,,,,,,,,,,,,50798,,2026-07,exact
+Hauj Fee Plaza,Hauj (Sirakonee ),25.675505,82.725104,varanasi,varanasi,,,,,,,,,,,,,57863,,2026-07,normalized_base_name
+HAZARIBAGH-RANCHI EXPRESSWAY (Pundag),,,,Ranchi,Ranchi,,,,,,,,,,,,,81608,,2026-07,unmatched
+Hebbalu Toll Plaza,Hebbalu,14.375564,76.106875,Bangalore,Bangalore,,,,,,,,,,,,,90139,,2026-07,normalized_base_name
+Heeran Khedi,Heeran Khedi,23.98798,76.801104,Morth MP,Morth MP,,,,,,,,,,,,,12879,,2026-07,exact
+HEJAMADI TOLL PLAZA,,,,Bangalore,Bangalore,,,,,,,,,,,,,54390,,2026-07,unmatched
+Hingonia Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,135723,,2026-07,unmatched
+Hirapur Toll Plaza,Hirapur Toll Plaza,20.1049444,79.8300278,Nagpur,Nagpur,,,,,,,,,,,,,3945,,2026-07,exact
+Hirebgewadi toll plaza,Hirebgewadi Toll plaza,15.76311,74.64785,Bangalore,Bangalore,,,,,,,,,,,,,49877,,2026-07,exact
+Hirehalli,Hirehalli Toll Plaza,14.524962,76.664474,Bangalore,Bangalore,,,,,,,,,,,,,23168,,2026-07,normalized_punctuation_descriptor
+Hitnal,Hitnal,15.323649,76.303646,Bangalore,Bangalore,,,,,,,,,,,,,51068,,2026-07,exact
+Hitouta Toll Plaza,Hitouta,28.264748,80.250888,Lucknow - West Lucknow - West,,,,,,,,,,,,,,13091,,2026-07,normalized_punctuation_descriptor
+Hiwargaon pavasa toll plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,68292,,2026-07,unmatched
+Holegadde,Holegadde Toll Plaza ,14.3593904,74.419155,Bangalore,Bangalore,,,,,,,,,,,,,19835,,2026-07,normalized_punctuation_descriptor
+Hoskote Toll Plaza,Hoskote Toll Plaza,13.059436,77.770734,Bangalore,Bangalore,,,,,,,,,,,,,309692,,2026-07,exact
+Hulikunte,Hulikunte,13.27084,77.34821,Bangalore,Bangalore,,,,,,,,,,,,,48006,,2026-07,exact
+Husludanga Toll Plaza,Husludanga,26.5605725,88.9195854,Kolkata,Kolkata,,,,,,,,,,,,,21437,,2026-07,normalized_punctuation_descriptor
+Husnapur,Husnapur,20.551197,78.039108,Nagpur,Nagpur,,,,,,,,,,,,,27396,,2026-07,exact
+Ichgaon,Ichgaon,17.5934168,75.5925004,Mumbai,Mumbai,,,,,,,,,,,,,48270,,2026-07,exact
+IDTL Toll Plaza-A,IDTL Toll Plaza-A,22.824668,75.938533,Bhopal,Bhopal,,,,,,,,,,,,,133732,,2026-07,exact
+IDTL Toll Plaza-B,IDTL Toll Plaza-B,22.82805,75.93473,Bhopal,Bhopal,,,,,,,,,,,,,34364,,2026-07,exact
+Inagaluru Toll plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,14945,,2026-07,unmatched
+Indalwai,Indalwai,18.538266,78.239734,Hyderabad,Hyderabad,,,,,,,,,,,,,99669,,2026-07,exact
+Indirapuram Plaza DME KM 9500,,,,Delhi,Delhi,,,,,,,,,,,,,2596,,2026-07,unmatched
+Indranagar,Indranagar,25.829687,73.459843,Jaipur,Jaipur,,,,,,,,,,,,,46898,,2026-07,exact
+Itapa Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,32450,,2026-07,unmatched
+Itaunja Toll Plaza,,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,112062,,2026-07,unmatched
+Jagaheri fee plaza,,,,Delhi,Delhi,,,,,,,,,,,,,123761,,2026-07,unmatched
+Jagtapur Patti Toll Plaza,,,,Dehradun,Dehradun,,,,,,,,,,,,,59596,,2026-07,unmatched
+Jagtara TOLL PLAZA,Jagtara,20.604749,81.419576,Raipur,Raipur,,,,,,,,,,,,,26496,,2026-07,normalized_punctuation_descriptor
+Jaitpur Toll Plaza (RO- Bhopal),Jaitpur Toll Plaza,22.834179,79.237723,Bhopal,Bhopal,,,,,,,,,,,,,4778,,2026-07,normalized_base_name
+Jajirakallu Toll Plaza,Jajirakallu  Toll Plaza,14.9813715,76.8341285,Bangalore,Bangalore,,,,,,,,,,,,,21101,,2026-07,exact
+Jaladhulagori toll plaza,Jaladhulagori (Dhulagarh),22.57319,88.181739,Kolkata,Kolkata,,,,,,,,,,,,,166033,,2026-07,normalized_base_name
+Jalalpur Interchange,,,,Delhi,Delhi,,,,,,,,,,,,,5308,,2026-07,unmatched
+JalalpurGodhaneshvar tollplaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,8139,,2026-07,unmatched
+Jaloli Fee Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,147282,,2026-07,unmatched
+Jamli Toll Pllaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,51681,,2026-07,unmatched
+Jamnipali Toll Plaza,Jamnipali Toll Plaza,22.118972,82.685320,Raipur,Raipur,,,,,,,,,,,,,11950,,2026-07,exact
+Jamudihi Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,3640,,2026-07,unmatched
+Janasanpur Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,4782,,2026-07,unmatched
+Jasnathnagar Toll Plaza,Jasnathnagar,26.316161,72.755739,Jaipur,Jaipur,,,,,,,,,,,,,21514,,2026-07,normalized_punctuation_descriptor
+Jaswantpura Toll Plaza,Jaswantpura Toll Plaza,24.82435,72.45910,Jaipur,Jaipur,,,,,,,,,,,,,10495,,2026-07,exact
+Jat Gangaicha Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,50737,,2026-07,unmatched
+JATL Dhilwan Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,138071,,2026-07,unmatched
+JATL Nijjerpura Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,113630,,2026-07,unmatched
+Jawahar Nagar Toll Plaza,Jawahar Nagar,18.212094,80.028503,Hyderabad,Hyderabad,,,,,,,,,,,,,11298,,2026-07,normalized_punctuation_descriptor
+JawrToll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,35072,,2026-07,unmatched
+Jeerangachh toll Plaza,Jeerangachh Toll Plaza,26.34924,88.0535763,Patna,Patna,,,,,,,,,,,,,9579,,2026-07,exact
+Jellipalli Toll Plaza,Jelli Palli,14.7928655,77.3621177,Vijayawada,Vijayawada,,,,,,,,,,,,,21229,,2026-07,normalized_spacing
+Jhalmala Toll Plaza,Jhalmala Toll Plaza,21.817222,83.434444,Raipur,Raipur,,,,,,,,,,,,,5414,,2026-07,exact
+Jharoti Toll Plaza,Jharoti,28.921999,76.953192,Chandigarh,Chandigarh,,,,,,,,,,,,,67636,,2026-07,normalized_base_name
+Jharpokharia Toll Plaza,Jharpokharia,22.180518,86.636253,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,3201,,2026-07,normalized_punctuation_descriptor
+Jhinjholi Toll Plaza,Jhinjholi Toll Plaza,28.850034,77.018906,Chandigarh,Chandigarh,,,,,,,,,,,,,76217,,2026-07,exact
+Jhiriya Toll Plaza,,,,Morth MP,Morth MP,,,,,,,,,,,,,27034,,2026-07,unmatched
+Jindapur Toll Plaza,Jindapur Toll Plaza,24.6721,84.9609,Patna,Patna,,,,,,,,,,,,,46175,,2026-07,exact
+Jindpur Toll Plaza,Jindpur,25.865,80.691,varanasi,varanasi,,,,,,,,,,,,,1737,,2026-07,normalized_punctuation_descriptor
+Jiwana Toll plaza,Jiwana,29.164995,77.276135,Delhi,Delhi,,,,,,,,,,,,,32533,,2026-07,normalized_punctuation_descriptor
+Jodi Dharmapuram Toll Plaza,Jodi Dharmapuram,14.987394,77.915283,Vijayawada,Vijayawada,,,,,,,,,,,,,11145,,2026-07,normalized_punctuation_descriptor
+Jogipur Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,46215,,2026-07,unmatched
+Jognihai,Jognihai ,24.548877,81.403164,Morth MP,Morth MP,,,,,,,,,,,,,51750,,2026-07,exact
+Johariya Sheikh Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,12756,,2026-07,unmatched
+Jojro Ka Kheda Toll Plaza,Jojro Ka Kheda,25.082161,74.624260,Jaipur,Jaipur,,,,,,,,,,,,,91252,,2026-07,normalized_punctuation_descriptor
+Jonnada Toll Plaza,Jonnada,18.011291,83.407712,Vijayawada,Vijayawada,,,,,,,,,,,,,38444,,2026-07,normalized_punctuation_descriptor
+Jorwara Toll Plaza,Jorwara,25.144848,81.16331,varanasi,varanasi,,,,,,,,,,,,,10644,,2026-07,normalized_punctuation_descriptor
+Joya Toll Plaza,Joya,28.836176,78.420749,,Lucknow - West Lucknow - West,,,,,,,,,,,,,313084,,2026-07,normalized_punctuation_descriptor
+Jungawani,Jungawani Toll Plaza,22.380277,79.152763,Bhopal,Bhopal,,,,,,,,,,,,,5606,,2026-07,normalized_punctuation_descriptor
+K N Huindy,K N Huindy,12.21316507,76.66257327,Bangalore,Bangalore,,,,,,,,,,,,,73785,,2026-07,exact
+Kachnaria,Kachnaria,23.879731,76.909815,Bhopal,Bhopal,,,,,,,,,,,,,25251,,2026-07,exact
+Kachwar Fee Plaza,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,16852,,2026-07,unmatched
+Kadabhalli (Kirasave) Toll Plaza,Kadabhalli (Kirasave) Toll Plaza,12.958304,76.623563,Bangalore,Bangalore,,,,,,,,,,,,,117169,,2026-07,exact
+Kadaligarh Toll Plaza,Kadaligarh Toll PLaza,20.958433,84.313559,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,3728,,2026-07,exact
+Kadarampalli Fee Plaza,Kadarampalli Toll Plaza,14.6995,77.004255,Vijayawada,Vijayawada,,,,,,,,,,,,,6039,,2026-07,normalized_punctuation_descriptor
+Kadhavani Toll Plaza,Kadhavani Toll Plaza,12.375194,78.545639,Chennai,Chennai,,,,,,,,,,,,,20698,,2026-07,exact
+Kadisahena Toll Plaza,Kadisahena,25.634774,75.002799,Jaipur,Jaipur,,,,,,,,,,,,,13532,,2026-07,normalized_punctuation_descriptor
+Kadthal Toll Plaza,Kadthal,16.985586,78.50172,Hyderabad,Hyderabad,,,,,,,,,,,,,45040,,2026-07,normalized_punctuation_descriptor
+Kaichachkoot Toll Plaza,Kaichachkoot Toll Plaza,33.87457,75.04281,Jammu,Jammu,,,,,,,,,,,,,66321,,2026-07,exact
+Kair Fakir Ki Dhani toll plaza,Kair Fakir Ki Dhani,26.630978,71.205575,Jaipur,Jaipur,,,,,,,,,,,,,4216,,2026-07,normalized_punctuation_descriptor
+Kaithi plaza,Kaithi,25.494937,83.147623,varanasi,varanasi,,,,,,,,,,,,,72498,,2026-07,normalized_punctuation_descriptor
+Kakan Toll Plaza,Kakan Toll Plaza,26.144405,87.580533,Patna,Patna,,,,,,,,,,,,,12060,,2026-07,exact
+Kala Tibba Toll Plaza,Kala Tibba,30.1043537,74.26151,Chandigarh,Chandigarh,,,,,,,,,,,,,7900,,2026-07,normalized_punctuation_descriptor
+Kalajhar Toll Plaza,Kalajhar,30.265789,76.148309,Chandigarh,Chandigarh,,,,,,,,,,,,,108280,,2026-07,normalized_punctuation_descriptor
+Kalaparru Toll Plaza,Kalaparru,16.6643911,81.0027648,Vijayawada,Vijayawada,,,,,,,,,,,,,202350,,2026-07,normalized_punctuation_descriptor
+Kalapathar Toll Plaza,Kalapathar,23.21784,86.936479,Kolkata,Kolkata,,,,,,,,,,,,,1715,,2026-07,normalized_punctuation_descriptor
+Kallakudi Toll plaza,Kallakudi,10.9971037,78.9667498,Chennai,Chennai,,,,,,,,,,,,,23788,,2026-07,normalized_punctuation_descriptor
+Kamkole,Kamkole Toll Plaza,17.645717,77.820114,Bangalore,Bangalore,,,,,,,,,,,,,96985,,2026-07,normalized_punctuation_descriptor
+Kamptee Kanhan Bypass Check Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,29653,,2026-07,unmatched
+Kananakatte,Kananakatte,14.53805878,76.42680472,Bangalore,Bangalore,,,,,,,,,,,,,36622,,2026-07,exact
+Kandra Toll Plaza,Kandra Toll Plaza,22.0521055,85.4941527,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,15242,,2026-07,exact
+Kaniminike Toll Plaza,Kaniminike Toll Plaza,12.8596555,77.4311167,Bangalore,Bangalore,,,,,,,,,,,,,206206,,2026-07,exact
+Kannegala TOLL PLAZA,Kannegala Toll Plaza,11.78008,76.61368,Bangalore,Bangalore,,,,,,,,,,,,,13072,,2026-07,exact
+Kannole TOLL PLAZA,,,,Bangalore,Bangalore,,,,,,,,,,,,,19703,,2026-07,unmatched
+Kantaghar,Kantaghar (Dhenkikote),21.508544,85.826198,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,22062,,2026-07,normalized_base_name
+Kappalur,Kappalur,9.844294,78.011209,Madurai,Madurai,,,,,,,,,,,,,184588,,2026-07,exact
+Karagadahalli Toll Plaza,Karagadahalli Toll Plaza,12.2606576,78.0796283,Chennai,Chennai,,,,,,,,,,,,,85603,,2026-07,exact
+Karahewala Toll Plaza,Karahewala,31.053752,75.049948,Chandigarh,Chandigarh,,,,,,,,,,,,,14421,,2026-07,normalized_punctuation_descriptor
+Karanja Toll Plaza,Karanja (Ghadge),21.162103,78.399287,Nagpur,Nagpur,,,,,,,,,,,,,40828,,2026-07,normalized_base_name
+Karapadu Toll Plaza,Karapadu (Old Bellupada),19.111282,84.699281,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,25578,,2026-07,normalized_base_name
+Karaunda Interchange,,,,Delhi,Delhi,,,,,,,,,,,,,6868,,2026-07,unmatched
+Karel Toll Plaza,Karel,24.212801,73.352112,Jaipur,Jaipur,,,,,,,,,,,,,802,,2026-07,normalized_punctuation_descriptor
+Karigawan fee,Karigawan,24.6804174,85.5054165,Patna,Patna,,,,,,,,,,,,,18142,,2026-07,normalized_punctuation_descriptor
+Kariyamanglam Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,49459,,2026-07,unmatched
+Karjeevanhally Toll Plaza,Karjeevanhally Toll Plaza,13.61217058,76.95413234,Bangalore,Bangalore,,,,,,,,,,,,,130942,,2026-07,exact
+Karman Toll Plaza,Karman,27.855659,77.403025,Delhi,Delhi,,,,,,,,,,,,,293781,,2026-07,normalized_punctuation_descriptor
+Karodi,Karodi,19.890841,75.205602,Nagpur,Nagpur,,,,,,,,,,,,,47849,,2026-07,exact
+Karrapur Fee Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,11677,,2026-07,unmatched
+Kasaba Toll Plaza,Bijapur (Kasaba) Toll Plaza,16.786741,75.739648,Bangalore,Bangalore,,,,,,,,,,,,,36491,,2026-07,normalized_source_alias
+Kasepalli Toll Plaza,Kasepalli,15.061783,77.630325,Vijayawada,Vijayawada,,,,,,,,,,,,,76077,,2026-07,normalized_punctuation_descriptor
+Kashi Plaza DME KM 5823,,,,Delhi,Delhi,,,,,,,,,,,,,17968,,2026-07,unmatched
+Katha Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,43685,,2026-07,unmatched
+Katha Virtual,,,,Delhi,Delhi,,,,,,,,,,,,,21008,,2026-07,unmatched
+Kathpur Toll Plaza,Kathpur,23.410181,72.828618,Gandhinagar,Gandhinagar,,,,,,,,,,,,,122456,,2026-07,normalized_punctuation_descriptor
+Kathuwas Toll Plaza,Kathuwas,28.14161,76.36003,Delhi,Delhi,,,,,,,,,,,,,68238,,2026-07,normalized_punctuation_descriptor
+Katiryara Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,14168,,2026-07,unmatched
+Katoghan Toll Plaza,Katoghan,25.749487,81.170481,Lucknow - West Lucknow - West,,,,,,,,,,,,,,35399,,2026-07,normalized_punctuation_descriptor
+Kaza Toll Plaza Mangalgiri,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,378314,,2026-07,unmatched
+"Keesara Plaza (NH-65), (old NH-9)",Keesara Fee Plaza,16.718077,80.324314,Vijayawada,Vijayawada,,,,,,,,,,,,,172398,,2026-07,normalized_base_name
+Keezhkuppam Toll Plaza,Keezhkuppam,11.576895,78.936138,Chennai,Chennai,,,,,,,,,,,,,20545,,2026-07,normalized_punctuation_descriptor
+Kelapur,Kelapur,20.019307,78.54022,Nagpur,Nagpur,,,,,,,,,,,,,17550,,2026-07,exact
+Kelwad,Kelwad Toll Plaza,21.471322,78.8726,Bhopal,Bhopal,,,,,,,,,,,,,25449,,2026-07,normalized_punctuation_descriptor
+Kesla Plaza,Kesla Toll Plaza,22.0177564,82.8726927,Raipur,Raipur,,,,,,,,,,,,,12863,,2026-07,normalized_punctuation_descriptor
+Khachrol,Khachrol (Hoda),25.226492,75.048871,Jaipur,Jaipur,,,,,,,,,,,,,24101,,2026-07,normalized_base_name
+Khadaka Toll Plaza,Khadaka  Toll Plaza,21.038525,78.979667,Nagpur,Nagpur,,,,,,,,,,,,,12676,,2026-07,exact
+Khadda Toll Plaza,Khadda Toll Plaza,24.522264,81.365223,Bhopal,Bhopal,,,,,,,,,,,,,18228,,2026-07,exact
+Khadernagar Toll Plaza,Khadernagar Toll Plaza,17.905790,77.364310,Bangalore,Bangalore,,,,,,,,,,,,,15469,,2026-07,exact
+Khairabad Toll Plaza,Khairabad (Barabhari),27.558744,80.661034,Lucknow - West Lucknow - West,,,,,,,,,,,,,,82755,,2026-07,normalized_base_name
+Khairamunda Toll Plaza,Khairamunda Toll Plaza,20.93738889,85.29427222,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,12527,,2026-07,exact
+Khalghat Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,66911,,2026-07,unmatched
+Khamara Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,8204,,2026-07,unmatched
+Khambara Toll Plaza,Khambara,21.693812,78.387824,Nagpur,Nagpur,,,,,,,,,,,,,25858,,2026-07,normalized_punctuation_descriptor
+Khandi Obri Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,89573,,2026-07,unmatched
+Khaniwade Toll Plaza,Khaniwade,19.520454,72.916883,Mumbai,Mumbai,,,,,,,,,,,,,85146,,2026-07,normalized_punctuation_descriptor
+Khanna Toll Plaza,Khanna,25.543293,80.060095,Lucknow - West Lucknow - West,,,,,,,,,,,,,,5681,,2026-07,normalized_punctuation_descriptor
+Khanori Toll Plaza,Motisar (Khanori),26.581252,72.325670,Jaipur,Jaipur,,,,,,,,,,,,,12923,,2026-07,normalized_source_alias
+Kharbi Toll Plaza,Kharbi,20.60611,79.82361,Nagpur,Nagpur,,,,,,,,,,,,,9852,,2026-07,normalized_punctuation_descriptor
+Kharik,Kharik,25.385796,87.01154,Patna,Patna,,,,,,,,,,,,,10041,,2026-07,exact
+Kharpada Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,19544,,2026-07,unmatched
+Kharsodkhurd Toll Plaza,Kharsodkhurd Toll Plaza,23.126630,75.475851,Bhopal,Bhopal,,,,,,,,,,,,,34665,,2026-07,exact
+Khatkar Toll plaza,Khatkar,29.394776,76.252134,Chandigarh,Chandigarh,,,,,,,,,,,,,65906,,2026-07,normalized_punctuation_descriptor
+Khawasa Toll Plaza,Khawasa,21.702194,79.433229,Bhopal,Bhopal,,,,,,,,,,,,,37703,,2026-07,normalized_punctuation_descriptor
+Kheda,Radhvanaj (Kheda ) Toll Plaza,22.715971,72.740887,Gandhinagar,Gandhinagar,,,,,,,,,,,,,80344,,2026-07,normalized_source_alias
+Khedi,Khedi,26.104125,74.685331,Jaipur,Jaipur,,,,,,,,,,,,,92264,,2026-07,exact
+Khed-Shivapur Toll Plaza,Khed Shivapur,18.3313849,73.8525197,Mumbai,Mumbai,,,,,,,,,,,,,165370,,2026-07,normalized_punctuation_descriptor
+Kheerwa Toll Plaza,Kheerwa,27.2833780,72.323165,Jaipur,Jaipur,,,,,,,,,,,,,6023,,2026-07,normalized_punctuation_descriptor
+KHEMANA TOLL PLAZA,Khemana,24.241335,72.462709,Gandhinagar,Gandhinagar,,,,,,,,,,,,,47555,,2026-07,normalized_punctuation_descriptor
+Kherki Daula Toll Plaza,Kherki Daula,28.395604,76.98176,Delhi,Delhi,,,,,,,,,,,,,603664,,2026-07,normalized_punctuation_descriptor
+Kherwasani TOLL PLAZA,Kherwasani Toll Plaza,24.122464,80.599361,Bhopal,Bhopal,,,,,,,,,,,,,39708,,2026-07,normalized_base_name
+Khireitangiri Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,10838,,2026-07,unmatched
+Khiriya Fee Plaza,Khiriya Toll Plaza,23.089011,78.484877,Bhopal,Bhopal,,,,,,,,,,,,,22956,,2026-07,normalized_punctuation_descriptor
+Khuian Malkna,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,37161,,2026-07,unmatched
+Khuian Sarvar Plaza,Khuian Sarvar Plaza,30.089223,74.027322,Chandigarh,Chandigarh,,,,,,,,,,,,,25170,,2026-07,exact
+Khyawadi Fee Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,3237,,2026-07,unmatched
+Kingaon Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,7228,,2026-07,unmatched
+Kini Toll Plaza,Kini,16.8767054,74.2983001,Mumbai,Mumbai,,,,,,,,,,,,,80819,,2026-07,normalized_punctuation_descriptor
+Kiranj Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,206548,,2026-07,unmatched
+Kiratpur fee plaza,Kiratpur,27.7918903,78.286552,Lucknow - West Lucknow - West,,,,,,,,,,,,,,58047,,2026-07,normalized_punctuation_descriptor
+Kishangarh Plaza,Kishangarh (Badgaon),26.595329,74.939169,Jaipur,Jaipur,,,,,,,,,,,,,201290,,2026-07,normalized_base_name
+Kishanpura toll plaza,Kishanpura toll plaza,23.9317731,78.5485793,Bhopal,Bhopal,,,,,,,,,,,,,7149,,2026-07,exact
+Kishorepura Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,56853,,2026-07,unmatched
+Kitlana,Kitlana,28.69299,76.158534,Chandigarh,Chandigarh,,,,,,,,,,,,,26939,,2026-07,exact
+Kobadi Toll Plaza,Kobadi,21.61976,72.1415933,Gandhinagar,Gandhinagar,,,,,,,,,,,,,84195,,2026-07,normalized_punctuation_descriptor
+Kodikottai Toll Plaza,Kodikottai,9.8879515,78.8477001,Madurai,Madurai,,,,,,,,,,,,,14060,,2026-07,normalized_punctuation_descriptor
+Kognoli,Kognoli Toll Plaza,16.5422,74.31825,Bangalore,Bangalore,,,,,,,,,,,,,66012,,2026-07,normalized_punctuation_descriptor
+KOKPARA TOLL PLAZA,Kokpara Toll Plaza,22.44634,86.59847,Ranchi,Ranchi,,,,,,,,,,,,,19758,,2026-07,exact
+Komalla Fee Plaza,Komalla,17.463853,79.170604,Hyderabad,Hyderabad,,,,,,,,,,,,,92431,,2026-07,normalized_punctuation_descriptor
+Komatipalli Fee Plaza,Komatipalli,18.011824,79.295938,Hyderabad,Hyderabad,,,,,,,,,,,,,22501,,2026-07,normalized_punctuation_descriptor
+Kondar Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,9215,,2026-07,unmatched
+Konetipuram,Konetipuram,16.608082,78.677722,Hyderabad,Hyderabad,,,,,,,,,,,,,22341,,2026-07,exact
+Koralaphad,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,198920,,2026-07,unmatched
+Kot Karora Kalan Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,30239,,2026-07,unmatched
+Kota Bypass Toll Plaza,Kota Bypass (Sakatpura ),25.156200,75.776748,Jaipur,Jaipur,,,,,,,,,,,,,56644,,2026-07,normalized_base_name
+Kothagudem Toll Plaza,Kothagudem,17.406428,79.6421309,Hyderabad,Hyderabad,,,,,,,,,,,,,4249,,2026-07,normalized_base_name
+Kothapalli Toll Plaza,Kothapalli,15.09369641012573,79.16530395133555,Vijayawada,Vijayawada,,,,,,,,,,,,,1537,,2026-07,normalized_punctuation_descriptor
+Kothiya,Kothiya,24.54,86.95,Ranchi,Ranchi,,,,,,,,,,,,,2121,,2026-07,exact
+Kotthatai,,,,Chennai,Chennai,,,,,,,,,,,,,65616,,2026-07,unmatched
+Kovilvenni Toll Plaza,Kovilvenni Toll Plaza,10.782061,79.353558,Madurai,Madurai,,,,,,,,,,,,,29231,,2026-07,exact
+Koyla TOLL PLAZA,Koyla,28.83044,79.09648,Dehradun,Dehradun,,,,,,,,,,,,,101213,,2026-07,normalized_punctuation_descriptor
+Kozhinjiipatti Plaza,,,,Madurai,Madurai,,,,,,,,,,,,,133881,,2026-07,unmatched
+Krishnagiri Plaza,Krishnagiri,12.544583,78.201132,Chennai,Chennai,,,,,,,,,,,,,219793,,2026-07,normalized_punctuation_descriptor
+Krishnavaram,Krishnavaram,17.215448,82.1107,Vijayawada,Vijayawada,,,,,,,,,,,,,87047,,2026-07,exact
+Kuchadi Toll Plaza,Kuchadi,21.6975366,69.5328098,Gandhinagar,Gandhinagar,,,,,,,,,,,,,32050,,2026-07,normalized_punctuation_descriptor
+Kuchera Toll Plaza,Butati (Kuchera),26.935575,73.97961,Jaipur,Jaipur,,,,,,,,,,,,,8875,,2026-07,normalized_source_alias
+Kudaiya,Kudaiya Toll Plaza,27.816366,79.669052,Lucknow - West Lucknow - West,,,,,,,,,,,,,,16686,,2026-07,normalized_punctuation_descriptor
+Kukma Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,39835,,2026-07,unmatched
+Kulhariya fee plaza,Kulhariya,25.58056,84.76861,Patna,Patna,,,,,,,,,,,,,32943,,2026-07,normalized_punctuation_descriptor
+Kulumapalya toll plaza,Kulumapalya Toll Plaza,13.114638,77.37463,Bangalore,Bangalore,,,,,,,,,,,,,176011,,2026-07,exact
+Kumarajapet,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,1216,,2026-07,unmatched
+Kumbalam Toll Plaza,Kumbalam,9.89525,76.313542,Kerala,Kerala,,,,,,,,,,,,,37555,,2026-07,normalized_punctuation_descriptor
+Kumhari,Kumhari,21.252824,81.537318,Raipur,Raipur,,,,,,,,,,,,,71803,,2026-07,exact
+Kundi Toll Plaza,Kundi Toll Plaza,22.230295,77.8938052,Bhopal,Bhopal,,,,,,,,,,,,,21764,,2026-07,exact
+Kunwarpur,Kunwarpur,25.674873,82.32499,varanasi,varanasi,,,,,,,,,,,,,15967,,2026-07,exact
+Kurana Toll Plaza,Kurana,28.62808,77.78575,Delhi,Delhi,,,,,,,,,,,,,89749,,2026-07,normalized_punctuation_descriptor
+Kurankhed Toll Plaza,Kurankhed Toll Plaza,20.6952865,77.2625729,Nagpur,Nagpur,,,,,,,,,,,,,37430,,2026-07,exact
+Kurungudi,Kurungudi ( Veerananallur ),11.268025,79.545356,Chennai,Chennai,,,,,,,,,,,,,16138,,2026-07,normalized_base_name
+L&T Krishnagiri Thopur Toll Plaza(Palayam),L and T Krishnagiri Thopur (Palayam) Toll Plaza,12.00643,78.08042,Chennai,Chennai,,,,,,,,,,,,,188677,,2026-07,normalized_source_alias
+L&T PANIPAT,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,591686,,2026-07,unmatched
+L&T Vadodra (Bharthana),,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,98894,,2026-07,unmatched
+Lachiwala Toll Plaza,,,,Dehradun,Dehradun,,,,,,,,,,,,,147673,,2026-07,unmatched
+Ladowal Toll Plaza,Ladowal,30.989048,75.790418,Chandigarh,Chandigarh,,,,,,,,,,,,,291992,,2026-07,normalized_punctuation_descriptor
+LADPALWAN TOLL PLAZA,Ladpalwan,32.197881,75.533697,Chandigarh,Chandigarh,,,,,,,,,,,,,71246,,2026-07,normalized_punctuation_descriptor
+Lakhanpur Toll Plaza,Lakhanpur,32.382605,75.598788,Jammu,Jammu,,,,,,,,,,,,,65463,,2026-07,normalized_punctuation_descriptor
+Lakhasar,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,28770,,2026-07,unmatched
+Lal ka Khera,Lal Ka Khera,25.488133,75.313381,Jaipur,Jaipur,,,,,,,,,,,,,5664,,2026-07,exact
+Lalanagar Toll Plaza,Lalanagar,25.266948,82.491513,varanasi,varanasi,,,,,,,,,,,,,74096,,2026-07,normalized_punctuation_descriptor
+Laling toll plaza,Laling (Dhule),20.833054,74.754192,Mumbai,Mumbai,,,,,,,,,,,,,104113,,2026-07,normalized_base_name
+Lamber toll plaza,Lamber,33.50381,75.18015,Jammu,Jammu,,,,,,,,,,,,,17083,,2026-07,normalized_punctuation_descriptor
+Lambiya Kalan,,,,Jaipur,Jaipur,,,,,,,,,,,,,104617,,2026-07,unmatched
+Landhari Toll Plaza,Landhari,29.292067,75.648213,Chandigarh,Chandigarh,,,,,,,,,,,,,137226,,2026-07,normalized_punctuation_descriptor
+Lanela Plaza,Lanela Toll Plaza,27.064272,70.824783,Jaipur,Jaipur,,,,,,,,,,,,,5714,,2026-07,normalized_punctuation_descriptor
+Lasedi,Lasedi,28.701582,75.476192,Jaipur,Jaipur,,,,,,,,,,,,,37384,,2026-07,exact
+Lathi,Lathi,27.0298347,71.446434,Jaipur,Jaipur,,,,,,,,,,,,,7982,,2026-07,exact
+Laxamannath Plaza,,,,Kolkata,Kolkata,,,,,,,,,,,,,16016,,2026-07,unmatched
+Laxmipuram,Laxmipuram,18.05799,83.52111,Vijayawada,Vijayawada,,,,,,,,,,,,,28787,,2026-07,exact
+Lebhera Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,49115,,2026-07,unmatched
+Lechchumanapatti,Lechchumanapatti,10.624244,78.747767,Madurai,Madurai,,,,,,,,,,,,,55605,,2026-07,exact
+Leelamba Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,4238,,2026-07,unmatched
+Lehra Begga Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,82384,,2026-07,unmatched
+Lembalakudi,Lembalakudi,10.299776,78.770713,Madurai,Madurai,,,,,,,,,,,,,48836,,2026-07,exact
+Limdi Toll Plaza,Limdi,23.0344110,74.1526500,Gandhinagar,Gandhinagar,,,,,,,,,,,,,10165,,2026-07,normalized_punctuation_descriptor
+Limha Toll Plaza,Limha,22.2892962,82.3030303,Raipur,Raipur,,,,,,,,,,,,,32893,,2026-07,normalized_punctuation_descriptor
+Linglapura,Linglapura,13.44391,76.13782,Bangalore,Bangalore,,,,,,,,,,,,,21491,,2026-07,exact
+Lodam Toll Plaza,Lodam Toll Plaza,22.9544,84.36016,Raipur,Raipur,,,,,,,,,,,,,3153,,2026-07,exact
+Lohari Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,50212,,2026-07,unmatched
+Lomshinong,,,,Guwahati,Guwahati,,,,,,,,,,,,,166,,2026-07,unmatched
+Loni Toll Plaza,Loni Toll Plaza,19.324600,76.200001,Delhi,Delhi,,,,,,,,,,,,,20688,,2026-07,exact
+Loni Toll Plaza,Loni Toll Plaza,19.324600,76.200001,Nagpur,Nagpur,,,,,,,,,,,,,2159,,2026-07,exact
+Ludhwai Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,95825,,2026-07,unmatched
+LUHARLI Toll plaza,,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,339729,,2026-07,unmatched
+Mada toll plaza,Mada ,33.024637,75.252118,Jammu,Jammu,,,,,,,,,,,,,21663,,2026-07,normalized_punctuation_descriptor
+Madai Fee Plaza,Madai Toll Plaza,22.5498808,79.6004994,Bhopal,Bhopal,,,,,,,,,,,,,41865,,2026-07,normalized_punctuation_descriptor
+Madangundi,Madangundi,24.368912,85.483071,Ranchi,Ranchi,,,,,,,,,,,,,17398,,2026-07,exact
+Madanpur,Madanpur Toll Plaza,22.45491,82.48317,Raipur,Raipur,,,,,,,,,,,,,26268,,2026-07,normalized_punctuation_descriptor
+Madanpur Toll Plaza,Madanpur Toll Plaza,22.45491,82.48317,Guwahati,Guwahati,,,,,,,,,,,,,46174,,2026-07,exact
+Madapam Toll Plaza,Madapam,18.377344,84.000528,Vijayawada,Vijayawada,,,,,,,,,,,,,68413,,2026-07,normalized_punctuation_descriptor
+Madina Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,163101,,2026-07,unmatched
+Madrak Toll Plaza,Madrak,27.804002,78.087022,Lucknow - West Lucknow - West,,,,,,,,,,,,,,61999,,2026-07,normalized_punctuation_descriptor
+Madukkarai Toll Plaza,Madukkarai,10.895638,76.945815,Chennai,Chennai,,,,,,,,,,,,,71214,,2026-07,normalized_punctuation_descriptor
+Mahanadpur toll plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,15725,,2026-07,unmatched
+Mahant Maniyari,,,,Patna,Patna,,,,,,,,,,,,,10652,,2026-07,unmatched
+Maharajpur Toll Plaza,Maharajpur Toll Plaza,23.29528,82.383803,Raipur,Raipur,,,,,,,,,,,,,5775,,2026-07,exact
+Mahasamudram,Mahasamudram,13.194889,79.017469,Vijayawada,Vijayawada,,,,,,,,,,,,,142846,,2026-07,exact
+Mahauri Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,15786,,2026-07,unmatched
+Mahuvan Toll Plaza,Mahuvan Toll Plaza,27.337188,77.737458,Delhi,Delhi,,,,,,,,,,,,,153058,,2026-07,exact
+Maigalganj Toll Plaza,Maigalganj,27.7391899,80.2962499,Lucknow - West Lucknow - West,,,,,,,,,,,,,,38864,,2026-07,normalized_punctuation_descriptor
+Main Plaza Village Jakhauli,,,,Delhi,Delhi,,,,,,,,,,,,,15212,,2026-07,unmatched
+Maithi,Maithi,26.112648,85.564827,Patna,Patna,,,,,,,,,,,,,31590,,2026-07,exact
+Majhgawan,Majhgawan Toll Plaza,23.817048,80.510961,Bhopal,Bhopal,,,,,,,,,,,,,8936,,2026-07,normalized_punctuation_descriptor
+Makhel Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,13928,,2026-07,unmatched
+Makrauli Kalan Toll Plaza,Makrauli Kalan,28.944307,76.609736,Chandigarh,Chandigarh,,,,,,,,,,,,,78879,,2026-07,normalized_punctuation_descriptor
+Malegaon Toll Plaza,Malegaon Toll Plaza,18.829528,77.013361,Nagpur,Nagpur,,,,,,,,,,,,,33473,,2026-07,exact
+Malera,Malera,24.712368,73.093755,Jaipur,Jaipur,,,,,,,,,,,,,28678,,2026-07,exact
+Malhipur,Malhipur Toll Plaza,25.426448,86.442151,Patna,Patna,,,,,,,,,,,,,12380,,2026-07,normalized_punctuation_descriptor
+Maliwadi-bhokarwadi TP,,,,Nagpur,Nagpur,,,,,,,,,,,,,62330,,2026-07,unmatched
+Mallian Plaza,Mallian Toll Plaza,30.4466509,75.430072,Chandigarh,Chandigarh,,,,,,,,,,,,,28683,,2026-07,normalized_punctuation_descriptor
+Malthone,Malthone Toll Plaza,24.322069,78.526217,Bhopal,Bhopal,,,,,,,,,,,,,15596,,2026-07,normalized_punctuation_descriptor
+Mamrejpur Fee Plaza,Mamrejpur Fee Plaza,25.486270,84.998221,Patna,Patna,,,,,,,,,,,,,17426,,2026-07,exact
+Mana Toll Plaza,Mana Toll Plaza ,24.000064,76.230685,Bhopal,Bhopal,,,,,,,,,,,,,3971,,2026-07,exact
+Managethi Toll Plaza,Managethi,11.133873,79.242871,Chennai,Chennai,,,,,,,,,,,,,19889,,2026-07,normalized_punctuation_descriptor
+Manaklaw TP-02,,,,Jaipur,Jaipur,,,,,,,,,,,,,4759,,2026-07,unmatched
+Manambadi,Manambadi Toll Plaza,11.07103,79.42715,Madurai,Madurai,,,,,,,,,,,,,51534,,2026-07,normalized_punctuation_descriptor
+Manan Toll Plaza,Manan,31.516036,74.800179,Chandigarh,Chandigarh,,,,,,,,,,,,,5277,,2026-07,normalized_punctuation_descriptor
+Manapuram Toll Plaza,Manapuram Toll Plaza,18.36998388,83.33476543,Vijayawada,Vijayawada,,,,,,,,,,,,,19984,,2026-07,exact
+Manavasi Plaza,Manavasi,10.930934,78.215268,Madurai,Madurai,,,,,,,,,,,,,44935,,2026-07,normalized_punctuation_descriptor
+Mandal Toll Plaza,Mandal (Vyara),21.134676,73.478511,Gandhinagar,Gandhinagar,,,,,,,,,,,,,65992,,2026-07,normalized_base_name
+Mandamarri Toll Plaza,Mandamarri Toll Plaza,19.011289,79.478191,Hyderabad,Hyderabad,,,,,,,,,,,,,14510,,2026-07,exact
+Mandana Toll Plaza,Mandana (Kota),24.966405,75.93462,Jaipur,Jaipur,,,,,,,,,,,,,63080,,2026-07,normalized_base_name
+Mandawara Toll Plaza,Mandawara ( Close Loop Toll ),25.38196,76.198655,Jaipur,Jaipur,,,,,,,,,,,,,65483,,2026-07,normalized_punctuation_descriptor
+Mandawnagar Toll Plaza,Mandawnagar,26.7967445,82.6939678,varanasi,varanasi,,,,,,,,,,,,,37687,,2026-07,normalized_punctuation_descriptor
+Manderdisa,Manderdisa,25.7197,93.1279,Guwahati,Guwahati,,,,,,,,,,,,,797,,2026-07,exact
+Mandir Hasaud Toll Plaza,Mandir Hasaud,21.23198,81.7591667,Raipur,Raipur,,,,,,,,,,,,,66962,,2026-07,normalized_punctuation_descriptor
+Mandva Toll Plaza,Mandva,21.702698,73.059975,Gandhinagar,Gandhinagar,,,,,,,,,,,,,39389,,2026-07,normalized_punctuation_descriptor
+Mandwara,Mandwara Toll Plaza,22.050986,75.119180,Bhopal,Bhopal,,,,,,,,,,,,,6753,,2026-07,normalized_punctuation_descriptor
+Mangalgi,Mangalgi Toll Plaza,17.745596,77.317882,Bangalore,Bangalore,,,,,,,,,,,,,48186,,2026-07,normalized_punctuation_descriptor
+Mangapatnam Toll Plaza,Mangapatnam Toll Plaza,14.734112,78.264120,Vijayawada,Vijayawada,,,,,,,,,,,,,14655,,2026-07,exact
+Manoharabad,Manoharabad,17.801103,78.471683,Hyderabad,Hyderabad,,,,,,,,,,,,,123894,,2026-07,exact
+Manoharpura Toll plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,1506,,2026-07,unmatched
+Mansar Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,41432,,2026-07,unmatched
+Maranga Toll Plaza,Maranga,25.728646,87.458249,Patna,Patna,,,,,,,,,,,,,7978,,2026-07,normalized_punctuation_descriptor
+Maroud Toll Plaza,Maroud Toll Plaza,20.887544,81.689274,Raipur,Raipur,,,,,,,,,,,,,37437,,2026-07,exact
+Marripalem Toll Plaza,Marripalem,17.76724,83.06185,Vijayawada,Vijayawada,,,,,,,,,,,,,58462,,2026-07,normalized_punctuation_descriptor
+Marur Toll Plaza,Marur,14.499817,77.631127,Vijayawada,Vijayawada,,,,,,,,,,,,,93007,,2026-07,normalized_punctuation_descriptor
+Mashora Toll Plaza,,,,Raipur,Raipur,,,,,,,,,,,,,16451,,2026-07,unmatched
+Masuriha,Masuriha ,24.760163,82.064809,Morth MP,Morth MP,,,,,,,,,,,,,16997,,2026-07,exact
+Mathni,,,,Nagpur,Nagpur,,,,,,,,,,,,,66684,,2026-07,unmatched
+Maujpur,Maujpur (EPE Close Loop Toll),28.2810361,77.4389116,Delhi,Delhi,,,,,,,,,,,,,2134,,2026-07,normalized_punctuation_descriptor
+Mavikala,,,,Delhi,Delhi,,,,,,,,,,,,,9821,,2026-07,unmatched
+Mayar Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,209620,,2026-07,unmatched
+Medapi Toll plaza,Medapi,16.026029,79.48465,Vijayawada,Vijayawada,,,,,,,,,,,,,24551,,2026-07,normalized_punctuation_descriptor
+Medininagar Toll Plaza,,,,Ranchi,Ranchi,,,,,,,,,,,,,6412,,2026-07,unmatched
+Medipally,Medipally Toll Plaza,18.554968,79.923385,Hyderabad,Hyderabad,,,,,,,,,,,,,5357,,2026-07,normalized_punctuation_descriptor
+Medshi Sawarkheda,,,,Nagpur,Nagpur,,,,,,,,,,,,,23134,,2026-07,unmatched
+Mehra Toll Plaza,Mehra (Gwalior Bypass) Toll Plaza,26.197589,78.240691,Bhopal,Bhopal,,,,,,,,,,,,,33116,,2026-07,normalized_base_name
+Mejia Toll Plaza,Mejia,23.537809,87.12463,Kolkata,Kolkata,,,,,,,,,,,,,3823,,2026-07,normalized_punctuation_descriptor
+Mekalavaripalli Toll Plaza,Mekalavaripalli Fee Plaza,15.412411,79.497541,Vijayawada,Vijayawada,,,,,,,,,,,,,14104,,2026-07,normalized_punctuation_descriptor
+Mengaon Toll Plaza,Mengaon Toll Plaza,21.901118277001423,75.60459026368291,Bhopal,Bhopal,,,,,,,,,,,,,12978,,2026-07,exact
+MERLAPAKA TOLL PLAZA,Merlapaka Fee Plaza,13.703536,79.595097,Vijayawada,Vijayawada,,,,,,,,,,,,,146427,,2026-07,normalized_punctuation_descriptor
+Methoon Toll Plaza,Methoon,24.420042,76.503896,Jaipur,Jaipur,,,,,,,,,,,,,22538,,2026-07,normalized_punctuation_descriptor
+Mettupatti Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,133078,,2026-07,unmatched
+Mikirati Hawgaon Toll Plaza,Mikirati Hawgaon,26.1311484,92.8389911,Guwahati,Guwahati,,,,,,,,,,,,,17498,,2026-07,normalized_punctuation_descriptor
+Milanpur Toll Plaza,Milanpur,21.864457,77.961508,Nagpur,Nagpur,,,,,,,,,,,,,36914,,2026-07,normalized_punctuation_descriptor
+MilkMajra Toll Plaza,Milk Majra,30.21128,77.194411,Chandigarh,Chandigarh,,,,,,,,,,,,,171045,,2026-07,normalized_spacing
+Millampali,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,7822,,2026-07,unmatched
+Mirzapur / Kyampur Toll Plaza,Mirzapur  ( Kyampur ),25.68614,83.54639,varanasi,varanasi,,,,,,,,,,,,,38303,,2026-07,normalized_punctuation_descriptor
+Mithegaon Toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,22920,,2026-07,unmatched
+Mohammad Ibrahimpur,Mohammad Ibrahimpur,28.5798201,78.7958556,Lucknow - West Lucknow - West,,,,,,,,,,,,,,28426,,2026-07,exact
+Mohana Toll Plaza,Mohana Toll Plaza,29.04000000,76.87444444,Chandigarh,Chandigarh,,,,,,,,,,,,,81915,,2026-07,exact
+Mohania Toll Plaza,Mohania,25.18834928,83.56179035,Patna,Patna,,,,,,,,,,,,,51018,,2026-07,normalized_punctuation_descriptor
+Mohtara Toll Plaza,Mohtara Toll Plaza,23.4335191,80.0872809,Bhopal,Bhopal,,,,,,,,,,,,,62135,,2026-07,exact
+Mokha Toll Plaza,Mokha,22.934663,69.801655,Gandhinagar,Gandhinagar,,,,,,,,,,,,,12926,,2026-07,normalized_punctuation_descriptor
+Mopidevi Toll Plaza,Mopidevi,16.05478,80.914134,Vijayawada,Vijayawada,,,,,,,,,,,,,24363,,2026-07,normalized_punctuation_descriptor
+Morani Toll Plaza,Morani (Pokaran),26.892336,71.95332,Jaipur,Jaipur,,,,,,,,,,,,,2192,,2026-07,normalized_base_name
+Morwala Toll Plaza,Morwala,28.641001,76.381516,Chandigarh,Chandigarh,,,,,,,,,,,,,21356,,2026-07,normalized_punctuation_descriptor
+Moura Fee Plaza,Moura Toll Plaza,31.2120516,76.6407424,Shimla,Shimla,,,,,,,,,,,,,70500,,2026-07,normalized_punctuation_descriptor
+Mud Kheda,Mud Kheda Toll Plaza,25.6812956,77.728199,Bhopal,Bhopal,,,,,,,,,,,,,38609,,2026-07,normalized_punctuation_descriptor
+Mudhipar TOLL PLAZA,,,,Raipur,Raipur,,,,,,,,,,,,,13703,,2026-07,unmatched
+Mudiveedu Toll Plaza,Mudiveedu,13.698528,78.518474,Vijayawada,Vijayawada,,,,,,,,,,,,,21957,,2026-07,normalized_punctuation_descriptor
+Mudiyapara Fee Plaza,Mudiyapara,22.092115,81.134289,Raipur,Raipur,,,,,,,,,,,,,4910,,2026-07,normalized_punctuation_descriptor
+Mujhera Toll Plaza,Mujhera Fee Plaza,29.303119,77.921096,Delhi,Delhi,,,,,,,,,,,,,42586,,2026-07,normalized_punctuation_descriptor
+Mujras Toll Plaza,Mujras,25.274995,74.492879,Jaipur,Jaipur,,,,,,,,,,,,,56807,,2026-07,normalized_punctuation_descriptor
+Mulawad Toll Plaza,Mulawad Toll Plaza,16.636787,75.731832,Bangalore,Bangalore,,,,,,,,,,,,,17740,,2026-07,exact
+Mulbagal Toll Plaza,Mulbagal Toll Plaza,13.148469,78.290548,Bangalore,Bangalore,,,,,,,,,,,,,88879,,2026-07,exact
+Mundiyar Toll Plaza,Mundiyar Toll Plaza,25.208647,77.136059,Bhopal,Bhopal,,,,,,,,,,,,,17104,,2026-07,exact
+Mungari,Mungari,25.29878,81.94765,varanasi,varanasi,,,,,,,,,,,,,15274,,2026-07,exact
+Mungwari Toll Plaza,Mungwari Toll Plaza,24.644141,79.336369,Bhopal,Bhopal,,,,,,,,,,,,,10064,,2026-07,exact
+Munjuluru Toll Plaza,Munjuluru,16.31996,81.220732,Vijayawada,Vijayawada,,,,,,,,,,,,,25434,,2026-07,normalized_punctuation_descriptor
+Munnanur Toll Plaza,Munnanur,16.74527,78.2858,Hyderabad,Hyderabad,,,,,,,,,,,,,9102,,2026-07,normalized_punctuation_descriptor
+Murma Toll Plaza,(Murma) Hesmi Mandar,23.472,85.0597,Ranchi,Ranchi,,,,,,,,,,,,,16227,,2026-07,normalized_source_alias
+Mustapur,Mustapur Fee Plaza,18.09757612,77.4506187,Bangalore,Bangalore,,,,,,,,,,,,,8249,,2026-07,normalized_punctuation_descriptor
+Musunur Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,117495,,2026-07,unmatched
+Muthojipet,Muthojipet,18.002244,79.903564,Hyderabad,Hyderabad,,,,,,,,,,,,,3140,,2026-07,exact
+Muzaina Hetim Toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,39006,,2026-07,unmatched
+Nadiad Toll Plaza,Nadiad,22.6977994,72.8966397,Gandhinagar,Gandhinagar,,,,,,,,,,,,,10515,,2026-07,normalized_punctuation_descriptor
+Nagampatti Toll Plaza,Nagampatti Fee Plaza,12.401137,78.392131,Chennai,Chennai,,,,,,,,,,,,,41075,,2026-07,normalized_punctuation_descriptor
+Nagarhalla Toll Plaza,Nagarhalla Toll Plaza,16.292989,75.921069,Bangalore,Bangalore,,,,,,,,,,,,,16930,,2026-07,exact
+Nageshri Toll Plaza,Nageshri,20.916389,71.321944,Gandhinagar,Gandhinagar,,,,,,,,,,,,,28273,,2026-07,normalized_punctuation_descriptor
+Nagla Toll Plaza,Nagla Toll Plaza ,29.0333184,79.493450,Dehradun,Dehradun,,,,,,,,,,,,,28839,,2026-07,exact
+Naglikondan Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,44466,,2026-07,unmatched
+NAGPUR BYPASS CHECK TOLL PLAZA,NAGPUR BYPASS CHECK TOLL PLAZA,20.2299353,79.0131934,Nagpur,Nagpur,,,,,,,,,,,,,43413,,2026-07,exact
+Nagwan Toll plaza,Nagwan,24.0445,85.3861,Ranchi,Ranchi,,,,,,,,,,,,,32654,,2026-07,normalized_punctuation_descriptor
+Nainsar,Nainsar,26.9209,83.297,varanasi,varanasi,,,,,,,,,,,,,25729,,2026-07,exact
+Nalavadi,Nalavadi Toll Plaza,15.36991351,75.35690104,Bangalore,Bangalore,,,,,,,,,,,,,40069,,2026-07,normalized_punctuation_descriptor
+Nallur Toll Plaza,Nallur,13.216958,80.169353,Chennai,Chennai,,,,,,,,,,,,,154602,,2026-07,normalized_punctuation_descriptor
+Nalluru Devanahalli,Nalluru Devanahalli Toll Plaza,13.20745569,77.76247749,Bangalore,Bangalore,,,,,,,,,,,,,113195,,2026-07,normalized_punctuation_descriptor
+Namkhana Fee Toll Plaza,Namkhana,21.7575,88.233611,Kolkata,Kolkata,,,,,,,,,,,,,601,,2026-07,normalized_punctuation_descriptor
+Nandini,,,,Mumbai,Mumbai,,,,,,,,,,,,,34606,,2026-07,unmatched
+Nangli Toll Plaza,Nangli Toll Plaza (Gaddurur),13.194218,78.545197,Bangalore,Bangalore,,,,,,,,,,,,,69169,,2026-07,normalized_base_name
+Nanguneri Toll Plaza,Nanguneri,8.527035,77.663289,Madurai,Madurai,,,,,,,,,,,,,106272,,2026-07,normalized_punctuation_descriptor
+Nannur,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,99321,,2026-07,unmatched
+Narasimha Rajapuram,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,338,,2026-07,unmatched
+Narayanpura Toll Plaza,Narayanpura,24.613469,74.23173,Jaipur,Jaipur,,,,,,,,,,,,,90026,,2026-07,normalized_punctuation_descriptor
+Narsana,Narsana,25.485729,72.569789,Jaipur,Jaipur,,,,,,,,,,,,,5576,,2026-07,exact
+Narsingharh,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,10619,,2026-07,unmatched
+Narwana,Narwana,29.578554,76.088477,Chandigarh,Chandigarh,,,,,,,,,,,,,78686,,2026-07,exact
+Nasaratpur toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,5917,,2026-07,unmatched
+Nashik Sinner Tollways Limited,Nashik Sinner Tollways Limited,19.9119216,73.9006299,Morth MH,Morth MH,,,,,,,,,,,,,99954,,2026-07,exact
+Nashirabad Toll Plaza,Nashirabad,21.0171682,75.68514,Nagpur,Nagpur,,,,,,,,,,,,,52439,,2026-07,normalized_punctuation_descriptor
+Nashri toll plaza,Nashri,33.174771,75.303421,Jammu,Jammu,,,,,,,,,,,,,24125,,2026-07,normalized_punctuation_descriptor
+Nathakkarai Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,106475,,2026-07,unmatched
+Nathampatti Toll Plaza,,,,Madurai,Madurai,,,,,,,,,,,,,50640,,2026-07,unmatched
+Nathavalasa,Nathavalasa,18.057967,83.521081,Vijayawada,Vijayawada,,,,,,,,,,,,,79333,,2026-07,exact
+Navasari,Navasari,24.285173,86.348624,Ranchi,Ranchi,,,,,,,,,,,,,6002,,2026-07,exact
+Nawabganj Toll Plaza,Nawabganj (Lucknow),26.623172,80.694765,Lucknow - West Lucknow - West,,,,,,,,,,,,,,84293,,2026-07,normalized_base_name
+Nayagaon Toll Plaza,Nayagaon Toll Plaza,19.799842,76.394048,Nagpur,Nagpur,,,,,,,,,,,,,1730,,2026-07,exact
+Nazirakhat Toll Plaza,Nazirakhat Toll Plaza,26.100258,91.879125,Guwahati,Guwahati,,,,,,,,,,,,,38803,,2026-07,exact
+Negadiya Toll Plaza,Negadiya,24.799787,73.760951,Jaipur,Jaipur,,,,,,,,,,,,,146685,,2026-07,normalized_punctuation_descriptor
+Nekawala,Nekawala,27.242283,76.064202,Jaipur,Jaipur,,,,,,,,,,,,,33773,,2026-07,exact
+Nelamangala Toll Plaza,Nelamangala Toll Plaza (Doddakarenahalli ),13.09267233,77.39452412,Bangalore,Bangalore,,,,,,,,,,,,,168074,,2026-07,normalized_base_name
+Nellore Plaza (NH- 16),,,,Vijayawada,Vijayawada,,,,,,,,,,,,,163442,,2026-07,unmatched
+Netra,Netra,26.578605,73.15355,Jaipur,Jaipur,,,,,,,,,,,,,19953,,2026-07,exact
+Newada Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,73562,,2026-07,unmatched
+Newli Fee Plaza,Newli Toll Plaza,24.0758799,77.371164,Bhopal,Bhopal,,,,,,,,,,,,,3767,,2026-07,normalized_punctuation_descriptor
+Nimbaheda,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,43430,,2026-07,unmatched
+Nimbali,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,66035,,2026-07,unmatched
+Nimbasar,Nimbasar,26.151196,71.280432,Jaipur,Jaipur,,,,,,,,,,,,,6725,,2026-07,exact
+Nimbayani,,,,Jaipur,Jaipur,,,,,,,,,,,,,11276,,2026-07,unmatched
+Nimbhi,Nimbhi ,21.255970,77.967044,Nagpur,Nagpur,,,,,,,,,,,,,11208,,2026-07,exact
+Nimbi Jodha,Nimbi Jodha,27.514906,74.320930,Jaipur,Jaipur,,,,,,,,,,,,,7358,,2026-07,exact
+Nimgaon Khalu Toll Plaza,Nimgaon Khalu Fee Plaza,18.49946408607375,74.57615783588396,Mumbai,Mumbai,,,,,,,,,,,,,26444,,2026-07,normalized_punctuation_descriptor
+Nipaniya Fee Plaza,Nipaniya Toll Plaza,23.302192,75.828565,Bhopal,Bhopal,,,,,,,,,,,,,24192,,2026-07,normalized_punctuation_descriptor
+Niyamatpur Ekrotiya Toll Plaz,,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,237125,,2026-07,unmatched
+Nokhra Toll Plaza,Nokhra,27.668231,72.675073,Jaipur,Jaipur,,,,,,,,,,,,,4227,,2026-07,normalized_punctuation_descriptor
+Nunmath Toll Plaza,Nunmath Toll Plaza,20.28276,83.295998,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,2149,,2026-07,exact
+Nuruddinpur toll plaza,Nuruddinpur,26.035838,81.43825,varanasi,varanasi,,,,,,,,,,,,,7880,,2026-07,normalized_punctuation_descriptor
+Ochadi,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,57705,,2026-07,unmatched
+Odaki Pipkhar,Odaki Pipkhar Toll Plaza,24.404862,81.079578,Bhopal,Bhopal,,,,,,,,,,,,,37430,,2026-07,normalized_punctuation_descriptor
+Okhamadi Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,53483,,2026-07,unmatched
+Olavanna Fee Plaza,Olavanna Fee Plaza,11.238336,75.840869,Kerala,Kerala,,,,,,,,,,,,,155796,,2026-07,exact
+Omalur Toll Plaza,Omalur (Kottagoundapatty),11.72034,78.07338,Chennai,Chennai,,,,,,,,,,,,,201545,,2026-07,normalized_base_name
+Pachira,Pachira,23.19516981,82.92528471,Raipur,Raipur,,,,,,,,,,,,,9560,,2026-07,exact
+Pachwara Toll Plaza,Pachwara,25.1337646,79.3757943,Bhopal,Bhopal,,,,,,,,,,,,,28877,,2026-07,normalized_punctuation_descriptor
+Padalshingi TP,,,,Nagpur,Nagpur,,,,,,,,,,,,,78171,,2026-07,unmatched
+Padla Hadliya Plaza,Padla Hadliya Plaza,23.690826,73.941889,Jaipur,Jaipur,,,,,,,,,,,,,11805,,2026-07,exact
+Padmanavapur Toll Plaza,Padmanavapur,21.62325,86.925376,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,25423,,2026-07,normalized_punctuation_descriptor
+Pagara Toll Plaza,Pagara Toll Plaza,24.5073154,77.1857425,Bhopal,Bhopal,,,,,,,,,,,,,51095,,2026-07,exact
+Pahammawlein Toll Plaza,Pahammawlein,25.992753,91.860387,Guwahati,Guwahati,,,,,,,,,,,,,11668,,2026-07,normalized_punctuation_descriptor
+Painampalli Toll Plaza,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,32141,,2026-07,unmatched
+Paind Toll Plaza,Paind,29.8888099,76.101446,Chandigarh,Chandigarh,,,,,,,,,,,,,28050,,2026-07,normalized_punctuation_descriptor
+Paithna,Paithna,25.297260,85.524077,Patna,Patna,,,,,,,,,,,,,38591,,2026-07,exact
+Palaya Gandharvakottai,Palaya Gandharvakottai,10.612499,79.0306,Madurai,Madurai,,,,,,,,,,,,,19506,,2026-07,exact
+Palhan Toll Plaza,Palhan Toll Plaza,24.7707361,81.4009207,Bhopal,Bhopal,,,,,,,,,,,,,4488,,2026-07,exact
+Paliyekkara Toll plaza,Paliyekkara,10.442868,76.260179,Kerala,Kerala,,,,,,,,,,,,,99984,,2026-07,normalized_punctuation_descriptor
+Palkhanda,Palkhanda Toll Plaza,23.028984,75.964711,Bhopal,Bhopal,,,,,,,,,,,,,93423,,2026-07,normalized_punctuation_descriptor
+Pallai,Pallai,25.884209,75.958515,Jaipur,Jaipur,,,,,,,,,,,,,7706,,2026-07,exact
+Pallikonda Toll Plaza,Pallikonda,12.905829,78.951686,Chennai,Chennai,,,,,,,,,,,,,173402,,2026-07,normalized_punctuation_descriptor
+Palsit,Palsit,23.178722,88.026395,Kolkata,Kolkata,,,,,,,,,,,,,66857,,2026-07,exact
+Paluvai Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,7776,,2026-07,unmatched
+PamPamPallam Toll Plaza,Chullimada Hamlet (Pampampallam),10.81311,76.798051,Kerala,Kerala,,,,,,,,,,,,,92190,,2026-07,normalized_source_alias
+Panchvati Colony(Vishakapatnam Port Connectivity),Panchvati Colony(Vishakapatnam Port Connectivity),17.713856,83.2079988,Vijayawada,Vijayawada,,,,,,,,,,,,,50741,,2026-07,exact
+Pandane,Pandane Toll Plaza,20.372390,73.846437,Mumbai,Mumbai,,,,,,,,,,,,,13989,,2026-07,normalized_punctuation_descriptor
+Pandillapalli Toll plaza,Pandillapalli,15.46596,79.07232,Vijayawada,Vijayawada,,,,,,,,,,,,,16856,,2026-07,normalized_punctuation_descriptor
+Pandutala Toll Plaza,Pandutala Toll Plaza,22.3906876,80.8075934,Bhopal,Bhopal,,,,,,,,,,,,,4331,,2026-07,exact
+Panihar,,,,Bhopal,Bhopal,,,,,,,,,,,,,47517,,2026-07,unmatched
+Panikauri Toll Plaza,Panikauri,26.573915,88.522596,Kolkata,Kolkata,,,,,,,,,,,,,29458,,2026-07,normalized_punctuation_descriptor
+Paniyankara Toll Plaza,,,,Kerala,Kerala,,,,,,,,,,,,,83647,,2026-07,unmatched
+Pantangi,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,282916,,2026-07,unmatched
+Panthawada toll plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,1300,,2026-07,unmatched
+Para Fee Plaza,Para Toll Plaza,25.798882,74.351686,Bhopal,Bhopal,,,,,,,,,,,,,1158,,2026-07,normalized_punctuation_descriptor
+Para Toll Plaza,Para Toll Plaza,25.798882,74.351686,Jaipur,Jaipur,,,,,,,,,,,,,6017,,2026-07,exact
+Paraghat Toll Plaza,Paraghat,22.010617,82.323591,Raipur,Raipur,,,,,,,,,,,,,29423,,2026-07,normalized_punctuation_descriptor
+Paranur,Paranur (Chengalpet),12.723887,79.981917,Chennai,Chennai,,,,,,,,,,,,,268353,,2026-07,normalized_base_name
+Pardi Makta TP,,,,Nagpur,Nagpur,,,,,,,,,,,,,41929,,2026-07,unmatched
+Parei Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,1755,,2026-07,unmatched
+Parewar Toll Plaza,Parewar Toll Plaza,27.304704,70.803130,Jaipur,Jaipur,,,,,,,,,,,,,687,,2026-07,exact
+Pargaon TP,,,,Nagpur,Nagpur,,,,,,,,,,,,,37221,,2026-07,unmatched
+Parsoni Khem,Parsoni Khem,26.451663,85.022711,Patna,Patna,,,,,,,,,,,,,33829,,2026-07,exact
+Parwa Toll Plaza,Parwa,27.692702,73.375066,Jaipur,Jaipur,,,,,,,,,,,,,15097,,2026-07,normalized_punctuation_descriptor
+Paschim Madati,Paschim Madati,26.568967,88.275366,Kolkata,Kolkata,,,,,,,,,,,,,26319,,2026-07,exact
+Pasyih Toll Plaza,Pasyih,25.4817,92.2882,Guwahati,Guwahati,,,,,,,,,,,,,899,,2026-07,normalized_punctuation_descriptor
+Pata Toll Plaza,Pata Toll Plaza,22.930186,86.063803,Ranchi,Ranchi,,,,,,,,,,,,,39069,,2026-07,exact
+Patariya Goyal Toll Plaza,Patariya Goyal Toll Plaza,23.131971,76.689998,Bhopal,Bhopal,,,,,,,,,,,,,4893,,2026-07,exact
+Patas Plaza,Patas,18.424491,74.466193,Mumbai,Mumbai,,,,,,,,,,,,,81694,,2026-07,normalized_punctuation_descriptor
+Patgaon Toll Plaza,Patgaon( Kokrajhar ),26.565182,90.238792,Guwahati,Guwahati,,,,,,,,,,,,,8776,,2026-07,normalized_base_name
+Patharahata Toll Plaza,Patharahata Toll Plaza,24.351322,80.796604,Bhopal,Bhopal,,,,,,,,,,,,,13025,,2026-07,exact
+Pathoroundi Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,4849,,2026-07,unmatched
+Patnipratapur,Patni Pratapur,29.5305813,77.1987441,Delhi,Delhi,,,,,,,,,,,,,49130,,2026-07,normalized_spacing
+Patrachauli,Patrachauli Toll Plaza,23.3215317,85.1503319,Ranchi,Ranchi,,,,,,,,,,,,,10791,,2026-07,normalized_punctuation_descriptor
+Patroda Toll Plaza,Patroda,29.058493,73.095444,Jaipur,Jaipur,,,,,,,,,,,,,7783,,2026-07,normalized_punctuation_descriptor
+Pattarai Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,32855,,2026-07,unmatched
+PawangaonFee Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,10988,,2026-07,unmatched
+Pedagaruvu Toll Plaza,Pedagaruvu Toll Plaza,18.1773686,82.7445108,Vijayawada,Vijayawada,,,,,,,,,,,,,2721,,2026-07,exact
+Peddakonduru TollPlaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,7833,,2026-07,unmatched
+Peelak Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,1239,,2026-07,unmatched
+Penur Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,40410,,2026-07,unmatched
+Peont,Peont,29.624188,76.786401,Chandigarh,Chandigarh,,,,,,,,,,,,,35050,,2026-07,exact
+Phoop (Barahi) KM 105.300,,,,Morth MP,Morth MP,,,,,,,,,,,,,21331,,2026-07,unmatched
+Phulwadi Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,24432,,2026-07,unmatched
+Phulwaria Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,11286,,2026-07,unmatched
+Pidhi Toll Plaza,Pidhi,26.3395,82.244267,varanasi,varanasi,,,,,,,,,,,,,6568,,2026-07,normalized_punctuation_descriptor
+Pimparkhed User Fee Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,5871,,2026-07,unmatched
+Pimparwadi Toll Plaza,Pimparwadi,19.81034,74.27611,Mumbai,Mumbai,,,,,,,,,,,,,18649,,2026-07,normalized_punctuation_descriptor
+Pipalaz,Pipalaz,26.158466,74.371725,Jaipur,Jaipur,,,,,,,,,,,,,105284,,2026-07,exact
+Pipalwas Plaza,Pipalwas Plaza,24.467640,73.593834,Jaipur,Jaipur,,,,,,,,,,,,,5639,,2026-07,exact
+Pipili Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,126953,,2026-07,unmatched
+Pippalwada,Pippalwada,19.781093,78.565772,Hyderabad,Hyderabad,,,,,,,,,,,,,22188,,2026-07,exact
+Pithadiya Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,114832,,2026-07,unmatched
+Pithai Toll Plaza,Pithai,22.9128,72.957428,Gandhinagar,Gandhinagar,,,,,,,,,,,,,45244,,2026-07,normalized_punctuation_descriptor
+Pokhraira Fee Plaza,Pokhraira,26.055956,85.182733,Patna,Patna,,,,,,,,,,,,,5968,,2026-07,normalized_punctuation_descriptor
+Pondavakkam,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,5093,,2026-07,unmatched
+Pondicherry Tindivanam Toll P,,,,Chennai,Chennai,,,,,,,,,,,,,95819,,2026-07,unmatched
+Pongalur,Pongalur Toll Plaza,10.977841,77.345121,Chennai,Chennai,,,,,,,,,,,,,54290,,2026-07,normalized_punctuation_descriptor
+Ponnalagaram Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,17552,,2026-07,unmatched
+Ponnambalapatti Plaza,Ponnambalapatti,10.536361,78.257067,Madurai,Madurai,,,,,,,,,,,,,58433,,2026-07,normalized_punctuation_descriptor
+Poonarimangalam,,,,Kerala,Kerala,,,,,,,,,,,,,24188,,2026-07,unmatched
+Pratappur Toll Plaza,Pratappur,25.177356,82.97345,varanasi,varanasi,,,,,,,,,,,,,17431,,2026-07,normalized_punctuation_descriptor
+Pudapada Nildungri Toll Plaza,Pudapada-Nildungri,21.44999,84.1155,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,5484,,2026-07,normalized_punctuation_descriptor
+Pudur Toll Plaza,Pudur,10.11105862537124,78.1789878,Madurai,Madurai,,,,,,,,,,,,,45568,,2026-07,normalized_punctuation_descriptor
+Pudurpandiyapuram,,,,Madurai,Madurai,,,,,,,,,,,,,63898,,2026-07,unmatched
+Pullur Toll Plaza,Pullur,15.887742,78.016978,Hyderabad,Hyderabad,,,,,,,,,,,,,144821,,2026-07,normalized_punctuation_descriptor
+Pupunki Toll Plaza,Pupunki,23.70796466381554,86.2007986885629,Ranchi,Ranchi,,,,,,,,,,,,,9557,,2026-07,normalized_punctuation_descriptor
+Puraini Toll Plaza,Puraini,29.407553,78.446612,Dehradun,Dehradun,,,,,,,,,,,,,60966,,2026-07,normalized_punctuation_descriptor
+Purankhedi Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,51102,,2026-07,unmatched
+Pusla Toll Plaza,Pusla Toll Plaza,21.491503,78.373023,Nagpur,Nagpur,,,,,,,,,,,,,3152,,2026-07,exact
+Putru Toll Plaza,Putru Toll Plaza,22.681591,86.397471,Ranchi,Ranchi,,,,,,,,,,,,,25700,,2026-07,exact
+R Kothapalli Toll palza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,5599,,2026-07,unmatched
+Rabawata,Rabawata,26.500317,76.998323,Jaipur,Jaipur,,,,,,,,,,,,,44550,,2026-07,exact
+Raha,Raha(Saragaon),26.245678,92.541521,Guwahati,Guwahati,,,,,,,,,,,,,31806,,2026-07,normalized_base_name
+Rahua Toll Plaza,,,,Patna,Patna,,,,,,,,,,,,,2075,,2026-07,unmatched
+Raibha,Raibha,27.177493,77.811532,Lucknow - West Lucknow - West,,,,,,,,,,,,,,49228,,2026-07,exact
+Raikal Toll Plaza,Raikal,17.005867,78.194493,Hyderabad,Hyderabad,,,,,,,,,,,,,207666,,2026-07,normalized_punctuation_descriptor
+Raipur,Raipur,26.063535,74.05947,Jaipur,Jaipur,,,,,,,,,,,,,35422,,2026-07,exact
+RaisinghNagar,Thakri (Raisinghnagar) Toll plaza,29.486832,73.391000,Jaipur,Jaipur,,,,,,,,,,,,,8690,,2026-07,normalized_source_alias
+Rajadhok Toll Plaza,Rajadhok,26.8590345,76.1041233,Jaipur,Jaipur,,,,,,,,,,,,,123314,,2026-07,normalized_punctuation_descriptor
+Rajatadripura Toll Plaza,Rajatadripura Toll Plaza,13.3189383,76.6962659,Bangalore,Bangalore,,,,,,,,,,,,,19819,,2026-07,exact
+Rajchandrapur Toll Plaza,,,,Kolkata,Kolkata,,,,,,,,,,,,,145035,,2026-07,unmatched
+Raje Toll Plaza (T-2),Raje(Old Naraur),26.225984,86.153489,Patna,Patna,,,,,,,,,,,,,26805,,2026-07,normalized_base_name
+Rajora Khurd,Rajorakhurd,26.854146,77.722488,Jaipur,Jaipur,,,,,,,,,,,,,19104,,2026-07,normalized_spacing
+Raksha Toll Plaza,Raksha Toll Plaza,25.461841,78.451052,Bhopal,Bhopal,,,,,,,,,,,,,38867,,2026-07,normalized_base_name
+Ramanathapuram Toll Plaza,Ramanathapuram Toll Plaza,12.953609,78.582352,Vijayawada,Vijayawada,,,,,,,,,,,,,19985,,2026-07,exact
+Ramdevara,,,,Jaipur,Jaipur,,,,,,,,,,,,,8392,,2026-07,unmatched
+Ramgarh Toll Plaza,Ramgarh Toll Plaza,27.475561,70.461750,Jaipur,Jaipur,,,,,,,,,,,,,1825,,2026-07,exact
+Ramnagar,Ramnagar Toll Plaza,25.2790238,77.6132342,Bhopal,Bhopal,,,,,,,,,,,,,13226,,2026-07,normalized_punctuation_descriptor
+Ramnagar Gansiyari,Ramnagar Gansiyari,25.7261111,81.9255555,varanasi,varanasi,,,,,,,,,,,,,31841,,2026-07,exact
+Rampei Toll Plaza,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,40597,,2026-07,unmatched
+Rampur Toll Plaza,,,,Bangalore,Bangalore,,,,,,,,,,,,,11734,,2026-07,unmatched
+Rampura Plaza,Rampura,22.24076,87.39207,Kolkata,Kolkata,,,,,,,,,,,,,28004,,2026-07,normalized_punctuation_descriptor
+Rangalibazna Fee Plaza,Rangalibazna,26.6847777,89.2308333,Kolkata,Kolkata,,,,,,,,,,,,,12434,,2026-07,normalized_punctuation_descriptor
+Rangamati Fee Plaza,Rangamati Toll Plaza,26.631082,93.726099,Guwahati,Guwahati,,,,,,,,,,,,,6881,,2026-07,normalized_punctuation_descriptor
+Rangamatia,Rangamatia Toll Plaza,20.365667,84.793588,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,2980,,2026-07,normalized_punctuation_descriptor
+Rapur Toll Plaza,Rapur,14.24585,79.53576,Vijayawada,Vijayawada,,,,,,,,,,,,,10295,,2026-07,normalized_punctuation_descriptor
+Rasampalayam Plaza,Rasampalayam,11.193895,78.103219,Chennai,Chennai,,,,,,,,,,,,,88663,,2026-07,normalized_punctuation_descriptor
+Rashidpura,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,80486,,2026-07,unmatched
+Rasoiya Dhamna Toll Plaza,Rasoiya Dhamna,24.3234,85.3881,Ranchi,Ranchi,,,,,,,,,,,,,33706,,2026-07,normalized_punctuation_descriptor
+Rasoolpur Fee Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,30031,,2026-07,unmatched
+Rasoolpur Sikrod DME KM 3134,,,,Delhi,Delhi,,,,,,,,,,,,,7542,,2026-07,unmatched
+Ratirampura,Rati Rampura Plaza,26.624141,78.1411461,Bhopal,Bhopal,,,,,,,,,,,,,9635,,2026-07,normalized_spacing
+Raviguntapalli Toll Plaza,Raviguntapalli,15.197922,79.450868,Vijayawada,Vijayawada,,,,,,,,,,,,,9669,,2026-07,normalized_punctuation_descriptor
+Reddypalem Toll Plaza,Reddypalem Toll Plaza,15.9934,80.598593,Vijayawada,Vijayawada,,,,,,,,,,,,,16978,,2026-07,exact
+Rohad Toll Plaza,Rohad,28.754563,76.795216,Chandigarh,Chandigarh,,,,,,,,,,,,,299763,,2026-07,normalized_punctuation_descriptor
+Rohisa Toll Plaza,Rohisa,21.190534,71.8638496,Gandhinagar,Gandhinagar,,,,,,,,,,,,,48624,,2026-07,normalized_punctuation_descriptor
+Rojwas,Rojwas Toll Plaza,23.330918,76.175973,Bhopal,Bhopal,,,,,,,,,,,,,59742,,2026-07,normalized_punctuation_descriptor
+Roll Toll Plaza,ROll Toll Plaza,27.171099,73.90608,Vijayawada,Vijayawada,,,,,,,,,,,,,1782,,2026-07,exact
+Rolmamda Toll Plaza,Rolmamda,19.28019,78.409222,Hyderabad,Hyderabad,,,,,,,,,,,,,40561,,2026-07,normalized_base_name
+Ronahi Toll Plaza,Ronahi(Raunahi),26.7679111,81.9492506,varanasi,varanasi,,,,,,,,,,,,,105283,,2026-07,normalized_base_name
+Routara Toll Plaza,Routara,25.673552,87.522361,Patna,Patna,,,,,,,,,,,,,17265,,2026-07,normalized_punctuation_descriptor
+Rudravaram Toll plaza,Rudravaram Toll Plaza,15.853633830876676,78.46229423631988,Vijayawada,Vijayawada,,,,,,,,,,,,,17997,,2026-07,exact
+Runni Shaidpur Toll Plaza,Runni Shaidpur Toll Plaza,26.373615,85.493984,Patna,Patna,,,,,,,,,,,,,16298,,2026-07,exact
+Rupakheda Toll Plaza,Rupakheda,25.110565,73.988241,Jaipur,Jaipur,,,,,,,,,,,,,47981,,2026-07,normalized_punctuation_descriptor
+S.V Puram Toll Plaza,S V Puram,13.525577,79.532925,Chennai,Chennai,,,,,,,,,,,,,64460,,2026-07,normalized_punctuation_descriptor
+Sabli Toll Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,7988,,2026-07,unmatched
+Saidpur Patedha Toll Plaza,Saidpur Patedha,25.802861,85.283461,Patna,Patna,,,,,,,,,,,,,62537,,2026-07,normalized_punctuation_descriptor
+Saini Majra Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,127909,,2026-07,unmatched
+Sakapur Toll plaza,,,,Hyderabad,Hyderabad,,,,,,,,,,,,,148565,,2026-07,unmatched
+Salaipudur,,,,Madurai,Madurai,,,,,,,,,,,,,88164,,2026-07,unmatched
+Salasar Toll Plaza,Salasar,28.004151,73.114542,Jaipur,Jaipur,,,,,,,,,,,,,15501,,2026-07,normalized_punctuation_descriptor
+Salava Jharoda Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,21145,,2026-07,unmatched
+Salemgarh Toll Plaza,Salemgarh,26.632223,84.237191,varanasi,varanasi,,,,,,,,,,,,,18850,,2026-07,normalized_punctuation_descriptor
+Sali Bamandanga,Sali Bamandanga,23.629195,88.36003,Kolkata,Kolkata,,,,,,,,,,,,,24092,,2026-07,exact
+Saliwada Toll Plaza,Saliwada Toll Plaza,23.1047992,80.0299399,Bhopal,Bhopal,,,,,,,,,,,,,13374,,2026-07,exact
+Samakhiali,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,57706,,2026-07,unmatched
+Samayapuram Toll Plaza,Samayapuram,10.92937,78.744056,Madurai,Madurai,,,,,,,,,,,,,161024,,2026-07,normalized_punctuation_descriptor
+Sambalpur Baragarh Tollways,,,,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,23572,,2026-07,unmatched
+Sameerapalem Toll Plaza,Sameerapalem Toll Plaza,15.103900,79.463900,Vijayawada,Vijayawada,,,,,,,,,,,,,16892,,2026-07,exact
+Sanwara Toll Plaza,Sanwara,30.892075,77.004646,Shimla,Shimla,,,,,,,,,,,,,110107,,2026-07,normalized_punctuation_descriptor
+Sarai Kale Khan DME KM 0000,,,,Delhi,Delhi,,,,,,,,,,,,,4293,,2026-07,unmatched
+Sarai Sundarpur Fee Plaza,,,,Lucknow - West Lucknow - West,,,,,,,,,,,,,,24539,,2026-07,unmatched
+Sarandi,Sarandi Toll Plaza,19.4514954,79.3150454,Hyderabad,Hyderabad,,,,,,,,,,,,,4400,,2026-07,normalized_punctuation_descriptor
+Sarasdol Toll Plaza,Sarasdol Toll Plaza,23.1157557,79.0490847,Bhopal,Bhopal,,,,,,,,,,,,,21809,,2026-07,exact
+Sardewadi Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,67788,,2026-07,unmatched
+Sarsawa Toll Plaza,Sarsawa,30.04082,77.38787,Dehradun,Dehradun,,,,,,,,,,,,,124099,,2026-07,normalized_punctuation_descriptor
+Sasaram Toll Plaza,Sasaram,24.957125,83.954997,Patna,Patna,,,,,,,,,,,,,39733,,2026-07,normalized_punctuation_descriptor
+Sasthan Toll Plaza,Gundmi (Sasthan ) Toll Plaza,13.47641,74.713082,Bangalore,Bangalore,,,,,,,,,,,,,45770,,2026-07,normalized_source_alias
+Satbhaiya Fee Toll Plaza,Satbhaiya,26.687284,88.230461,Kolkata,Kolkata,,,,,,,,,,,,,7716,,2026-07,normalized_punctuation_descriptor
+Sathyagala,Sathyagala Toll Plaza ,12.28523252,77.13164659,Bangalore,Bangalore,,,,,,,,,,,,,26135,,2026-07,normalized_punctuation_descriptor
+Saukala Toll Plaza,Saukala,24.599579,84.70284,Patna,Patna,,,,,,,,,,,,,32398,,2026-07,normalized_punctuation_descriptor
+Sawaleshwar Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,100943,,2026-07,unmatched
+Sayyad Mazra Toll Plaza,,,,Dehradun,Dehradun,,,,,,,,,,,,,229637,,2026-07,unmatched
+Seetharampuram Toll Plaza,Seetharampuram,16.42327,81.6388,Vijayawada,Vijayawada,,,,,,,,,,,,,15984,,2026-07,normalized_punctuation_descriptor
+Sehatganj,,,,Bhopal,Bhopal,,,,,,,,,,,,,19023,,2026-07,unmatched
+Seliyamedu Toll Plaza,Seliyamedu Fee Plaza,11.823296,79.759146,Chennai,Chennai,,,,,,,,,,,,,48493,,2026-07,normalized_punctuation_descriptor
+Selu Amba Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,25133,,2026-07,unmatched
+Selu Toll Plaza,Selu,21.1929176,78.8967733,Nagpur,Nagpur,,,,,,,,,,,,,5202,,2026-07,normalized_punctuation_descriptor
+Semalkhedi Fee Plaza,Pagariya (Semalkhedi )Toll Plaza,23.873439253024667,76.10706513012457,Bhopal,Bhopal,,,,,,,,,,,,,13733,,2026-07,normalized_source_alias
+Semra Toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,10256,,2026-07,unmatched
+Semri Toll Plaza,Semri,25.637124,78.875044,Lucknow - West Lucknow - West,,,,,,,,,,,,,,68655,,2026-07,normalized_punctuation_descriptor
+Sendurwafa,Sendurwafa,21.088119,80.032855,Nagpur,Nagpur,,,,,,,,,,,,,27861,,2026-07,exact
+Sengurichi Toll Plaza,Sengurichi,11.706434,79.322335,Madurai,Madurai,,,,,,,,,,,,,198658,,2026-07,normalized_punctuation_descriptor
+Seora,Sawara (Seora) Toll Plaza,27.525702,72.274557,Jaipur,Jaipur,,,,,,,,,,,,,1141,,2026-07,normalized_source_alias
+SERGARH TOLL PLAZA,Sergarh,21.429986,86.836853,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,66081,,2026-07,normalized_punctuation_descriptor
+Shadol/Dhuwar,,,,Bhopal,Bhopal,,,,,,,,,,,,,9982,,2026-07,unmatched
+Shahabpur Toll Plaza,Shahabpur,26.94928,81.25645,Lucknow - West Lucknow - West,,,,,,,,,,,,,,41918,,2026-07,normalized_punctuation_descriptor
+Shahapur,Shahapur,15.357898,76.312781,Bangalore,Bangalore,,,,,,,,,,,,,26475,,2026-07,exact
+Shahjahanpur Toll Plaza,Shahjahanpur,27.99978,76.430522,Jaipur,Jaipur,,,,,,,,,,,,,97307,,2026-07,normalized_punctuation_descriptor
+Shahpur Kalyanpur Fee Plaza,Shahpur Kalyanpur,30.412142,77.711422,Dehradun,Dehradun,,,,,,,,,,,,,28839,,2026-07,normalized_punctuation_descriptor
+Shahpur Toll Plaza,Shahpur,25.410189,86.212352,Patna,Patna,,,,,,,,,,,,,28487,,2026-07,normalized_punctuation_descriptor
+Shahpura,Shahpura Toll Plaza,23.150638,79.722055,Bhopal,Bhopal,,,,,,,,,,,,,31530,,2026-07,normalized_punctuation_descriptor
+Shantigrama Toll Plaza,Shantigrama  Toll Plaza,12.982709,76.228913,Bangalore,Bangalore,,,,,,,,,,,,,102897,,2026-07,exact
+Shekhpura Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,5996,,2026-07,unmatched
+Shembal Toll Plaza,Shembal,20.173582,79.007495,Nagpur,Nagpur,,,,,,,,,,,,,12767,,2026-07,normalized_punctuation_descriptor
+Shenbagampettai toll plaza,Shenbagampettai,10.158744,78.651128,Madurai,Madurai,,,,,,,,,,,,,13832,,2026-07,normalized_punctuation_descriptor
+Sherpur Chamraha Toll Plaza,,,,varanasi,varanasi,,,,,,,,,,,,,12031,,2026-07,unmatched
+Sheshagirihalli Toll Plaza,Sheshagirihalli Toll Plaza,12.840393417724071,77.41831598915633,Bangalore,Bangalore,,,,,,,,,,,,,204817,,2026-07,exact
+Shibpur Plaza,Shibpur Toll Plaza,24.150449,88.18629,Kolkata,Kolkata,,,,,,,,,,,,,29385,,2026-07,normalized_punctuation_descriptor
+Shirpur,Shirpur,21.319718,74.889291,Nagpur,Nagpur,,,,,,,,,,,,,60335,,2026-07,exact
+Shirur,Shirur Toll Plaza,13.933567,74.59650595,Bangalore,Bangalore,,,,,,,,,,,,,26128,,2026-07,normalized_punctuation_descriptor
+Shrishikalan Toll Plaza,Shrishikalan,25.435025,80.12783,varanasi,varanasi,,,,,,,,,,,,,6040,,2026-07,normalized_punctuation_descriptor
+Sidhpura,,,,Morth RJ,Morth RJ,,,,,,,,,,,,,6890,,2026-07,unmatched
+Sikandra Toll Plaza,Sikandra Toll Toll Plaza,26.978589,76.573914,Jaipur,Jaipur,,,,,,,,,,,,,127958,,2026-07,normalized_punctuation_descriptor
+Similiya Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,72896,,2026-07,unmatched
+Singarajupally Toll Plaza,Singarajupally,17.590143,79.276497,Hyderabad,Hyderabad,,,,,,,,,,,,,11702,,2026-07,normalized_punctuation_descriptor
+Singarenipalli Toll Plaza,Singarenipalli,17.191787,79.871305,Hyderabad,Hyderabad,,,,,,,,,,,,,68452,,2026-07,normalized_punctuation_descriptor
+Sirohi Bahali TOLL PLAZA,Sirohi Bahali,27.9327,76.12727,Delhi,Delhi,,,,,,,,,,,,,40012,,2026-07,normalized_punctuation_descriptor
+Sisiya toll plaza,,,,varanasi,varanasi,,,,,,,,,,,,,5168,,2026-07,unmatched
+Sitarampura Toll Plaza,Sitarampura,26.7472222,75.7686111,Jaipur,Jaipur,,,,,,,,,,,,,98249,,2026-07,normalized_punctuation_descriptor
+Sivaya Toll Plaza,,,,Delhi,Delhi,,,,,,,,,,,,,262555,,2026-07,unmatched
+Sobhasar,,,,Jaipur,Jaipur,,,,,,,,,,,,,35745,,2026-07,unmatched
+Somanahalli,Somanahalli Toll Plaza,12.783658,77.500957,Bangalore,Bangalore,,,,,,,,,,,,,91841,,2026-07,normalized_punctuation_descriptor
+Sonapetya,Sonapetya,22.335479,87.869477,Kolkata,Kolkata,,,,,,,,,,,,,64613,,2026-07,exact
+Sonari Toll Plaza,,,,Nagpur,Nagpur,,,,,,,,,,,,,5651,,2026-07,unmatched
+Songir,Songir,21.050995,74.785116,Nagpur,Nagpur,,,,,,,,,,,,,80442,,2026-07,exact
+Sonho Fee Plaza,Sonho,25.924072,84.967898,Patna,Patna,,,,,,,,,,,,,3901,,2026-07,normalized_punctuation_descriptor
+Sonkacch,Sonkacch,23.359605,77.221079,Bhopal,Bhopal,,,,,,,,,,,,,39088,,2026-07,exact
+Sonvarsha Toll Plaza,Sonvarsha Toll Plaza,24.395686,81.803255,Bhopal,Bhopal,,,,,,,,,,,,,15237,,2026-07,exact
+Sonwa Toll Plaza,Sonwa (Sonva),26.109852,75.744832,Jaipur,Jaipur,,,,,,,,,,,,,62857,,2026-07,normalized_base_name
+SONWAY Toll Plaza,,,,Bhopal,Bhopal,,,,,,,,,,,,,78151,,2026-07,unmatched
+Sosokhurd Toll Plaza,Sosokhurd,23.548753,85.756866,Ranchi,Ranchi,,,,,,,,,,,,,21232,,2026-07,normalized_punctuation_descriptor
+SriPerumbadur,,,,Chennai,Chennai,,,,,,,,,,,,,115600,,2026-07,unmatched
+Srirampur toll plaza,Srirampur Toll plaza,20.678864,86.165581,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,14577,,2026-07,exact
+Sub Gavhan Kh Toll Plaza,Sub Gavhan Kh (Sabgavhan ),20.863029,74.971346,Nagpur,Nagpur,,,,,,,,,,,,,39160,,2026-07,normalized_base_name
+Sukhuapada Toll Plaza,Sukhuapada Toll Plaza,22.07456,86.643509,Bhubaneswar Bhubaneswar,,,,,,,,,,,,,,20375,,2026-07,exact
+Sulkhapara Fee Plaza,Sulkhapara,26.8733055,88.9147222,Kolkata,Kolkata,,,,,,,,,,,,,5253,,2026-07,normalized_punctuation_descriptor
+"Sullurpet Plaza (NH- 16), (old NH-5)",Sullurpet,13.744936,79.990993,Vijayawada,Vijayawada,,,,,,,,,,,,,73927,,2026-07,normalized_base_name
+Sulung Fee Plaza,Sulung  Toll Plaza,26.56802516569943,92.86942640515431,Guwahati,Guwahati,,,,,,,,,,,,,13941,,2026-07,normalized_punctuation_descriptor
+Sundarpara,Sundarpara Toll Plaza,20.901721,70.515003,Gandhinagar,Gandhinagar,,,,,,,,,,,,,52030,,2026-07,normalized_punctuation_descriptor
+Surajbari Toll Plaza,Surajbari,23.233738,70.689457,Gandhinagar,Gandhinagar,,,,,,,,,,,,,51768,,2026-07,normalized_punctuation_descriptor
+SURAPATTU TOLL PLAZA,Surapattu (Chennai Bypass II),13.136678,80.181624,Chennai,Chennai,,,,,,,,,,,,,118889,,2026-07,normalized_base_name
+Surjapur Toll Plaza,Surjapur,25.933485,87.843205,Kolkata,Kolkata,,,,,,,,,,,,,20205,,2026-07,normalized_punctuation_descriptor
+Taddanpally Toll Plaza,Taddanpally Toll Plaza,17.696657,78.095291,Hyderabad,Hyderabad,,,,,,,,,,,,,43777,,2026-07,exact
+TALAPADY TOLL PLAZA,Talapady,12.75958,74.874087,Bangalore,Bangalore,,,,,,,,,,,,,39100,,2026-07,normalized_punctuation_descriptor
+Talen Mirzapur Toll Plaza,Talen (Mirzapur),23.585443,76.737047,Bhopal,Bhopal,,,,,,,,,,,,,6310,,2026-07,normalized_punctuation_descriptor
+Talmod Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,30535,,2026-07,unmatched
+Tamalwadi Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,95546,,2026-07,unmatched
+Tamdoli,Tamdoli,26.870121,74.293129,Jaipur,Jaipur,,,,,,,,,,,,,3482,,2026-07,exact
+Tamsabad Toll Plaza,Tamsabad,29.390801,77.135678,Delhi,Delhi,,,,,,,,,,,,,84535,,2026-07,normalized_punctuation_descriptor
+Tand Balidih Toll Plaza,Tand Balidih,23.668354,86.045229,Ranchi,Ranchi,,,,,,,,,,,,,14419,,2026-07,normalized_punctuation_descriptor
+Tangatur Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,152621,,2026-07,unmatched
+Tankala,,,,Jaipur,Jaipur,,,,,,,,,,,,,12484,,2026-07,unmatched
+Tarana Toll Plaza,Tarana,22.741732,70.488654,Gandhinagar,Gandhinagar,,,,,,,,,,,,,8394,,2026-07,normalized_punctuation_descriptor
+Tarapoungi plaza,,,,Raipur,Raipur,,,,,,,,,,,,,95571,,2026-07,unmatched
+Taroda-Kasba Toll Plaza,Taroda Kasba,20.6660558,76.7181721,Nagpur,Nagpur,,,,,,,,,,,,,31624,,2026-07,normalized_punctuation_descriptor
+Tarwa Deva,Tarwa Deva,27.1958545,79.3644237,Lucknow - West Lucknow - West,,,,,,,,,,,,,,29950,,2026-07,exact
+TASAWADE TOLL PLAZA,Tasawade,17.365756,74.122928,Mumbai,Mumbai,,,,,,,,,,,,,104789,,2026-07,normalized_punctuation_descriptor
+Tatiawas Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,252892,,2026-07,unmatched
+Tatiri Interchange,,,,Delhi,Delhi,,,,,,,,,,,,,6066,,2026-07,unmatched
+TeliparaToll Plaza,,,,Guwahati,Guwahati,,,,,,,,,,,,,9951,,2026-07,unmatched
+Tendua Toll Plaza,Tendua ,26.723807,83.273924,varanasi,varanasi,,,,,,,,,,,,,22633,,2026-07,normalized_punctuation_descriptor
+Tetla Toll Plaza,Tetla Toll Plaza ,22.963702,86.109463,Kolkata,Kolkata,,,,,,,,,,,,,4205,,2026-07,exact
+Thakurtola,Thakurtola (End Of Durg Bypass),21.117914,81.122298,Raipur,Raipur,,,,,,,,,,,,,33331,,2026-07,normalized_base_name
+Thana Village Toll Plaza,,,,Chandigarh,Chandigarh,,,,,,,,,,,,,66471,,2026-07,unmatched
+Thenepalli Plaza,Thenepalli,13.3921666,79.0783889,Vijayawada,Vijayawada,,,,,,,,,,,,,17061,,2026-07,normalized_punctuation_descriptor
+Thennamadevi Toll Plaza,Thennamadevi,11.9829,79.4835,Chennai,Chennai,,,,,,,,,,,,,14497,,2026-07,normalized_punctuation_descriptor
+Thikariya Toll Plaza,Thikariya (Jaipur),26.843328,75.615578,Jaipur,Jaipur,,,,,,,,,,,,,276278,,2026-07,normalized_base_name
+Thimmalapura,Thimmalapura Toll Plaza,15.057368,76.3569133,Bangalore,Bangalore,,,,,,,,,,,,,37812,,2026-07,normalized_punctuation_descriptor
+Thiriya Khetal Toll Plaza,Thiriya Khetal Fee Plaza,28.480289,79.283886,,Lucknow - West Lucknow - West,,,,,,,,,,,,,126516,,2026-07,normalized_punctuation_descriptor
+THIRPALI BADI Toll Plaza,,,,Jaipur,Jaipur,,,,,,,,,,,,,6336,,2026-07,unmatched
+Thirumandurai Toll Plaza,Thirumandurai,11.396808,78.99356,Madurai,Madurai,,,,,,,,,,,,,145885,,2026-07,normalized_punctuation_descriptor
+Thiruparaithurai Plaza,Thiruparaithurai,10.885791,78.557668,Madurai,Madurai,,,,,,,,,,,,,52644,,2026-07,normalized_punctuation_descriptor
+Thirupathisaram Toll Plaza,Thirupathisaram,8.2062014,77.4602893,Madurai,Madurai,,,,,,,,,,,,,57873,,2026-07,normalized_punctuation_descriptor
+Thiruvallam Toll Plaza,Thiruvallam,8.4326672,76.959595,Kerala,Kerala,,,,,,,,,,,,,48487,,2026-07,normalized_punctuation_descriptor
+Thiruvangad Toll Plaza,Thiruvangad Toll Plaza,11.771619,75.493803,Kerala,Kerala,,,,,,,,,,,,,19886,,2026-07,exact
+Tidagundi,,,,Mumbai,Mumbai,,,,,,,,,,,,,45613,,2026-07,unmatched
+Tidiayasar,Tidiayasar,28.057867,74.747246,Morth RJ,Morth RJ,,,,,,,,,,,,,31251,,2026-07,exact
+Tirupachethi,,,,Madurai,Madurai,,,,,,,,,,,,,48381,,2026-07,unmatched
+Titarpani,Titarpani,25.2790238,77.6132342,Bhopal,Bhopal,,,,,,,,,,,,,16723,,2026-07,exact
+Titoli,Titoli,26.7706,76.339247,Jaipur,Jaipur,,,,,,,,,,,,,18574,,2026-07,exact
+Toda Toll Plaza,Toda,25.2426039,85.7863632,Patna,Patna,,,,,,,,,,,,,7000,,2026-07,normalized_punctuation_descriptor
+Tundla Toll Plaza,Tundla,27.218247,78.272821,,Lucknow - West Lucknow - West,,,,,,,,,,,,,134692,,2026-07,normalized_punctuation_descriptor
+Tuptakli Toll Plaza,Tuptakli Toll Plaza,20.079417,77.762278,Nagpur,Nagpur,,,,,,,,,,,,,8812,,2026-07,exact
+Turup Toll Plaza,Turup Toll Plaza,23.405017,85.4669895,Ranchi,Ranchi,,,,,,,,,,,,,14728,,2026-07,exact
+Udairamsar,Udairamsar,28.023441,73.413482,Morth RJ,Morth RJ,,,,,,,,,,,,,5005,,2026-07,exact
+Ujara,Ujara Toll Plaza,25.085635,79.708403,Bhopal,Bhopal,,,,,,,,,,,,,7536,,2026-07,normalized_punctuation_descriptor
+Ujroo toll plaza,Ujroo,33.5661,75.18689,Jammu,Jammu,,,,,,,,,,,,,19533,,2026-07,normalized_punctuation_descriptor
+Umapur TOLL PLAZA,Umapur,25.27192,81.74293,varanasi,varanasi,,,,,,,,,,,,,17655,,2026-07,normalized_punctuation_descriptor
+Umred,Umred,20.293963,78.683800,Nagpur,Nagpur,,,,,,,,,,,,,2584,,2026-07,exact
+UMRI TOLL PLAZA,Umri Toll Plaza,18.737284,76.003798,Nagpur,Nagpur,,,,,,,,,,,,,29259,,2026-07,exact
+Undewadi Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,17630,,2026-07,unmatched
+Undri Toll Plaza,Undri,20.439943,76.459241,Nagpur,Nagpur,,,,,,,,,,,,,5704,,2026-07,normalized_punctuation_descriptor
+UNDVARIYA TOLL PLAZA,Undvariya,24.633512,72.907054,Gandhinagar,Gandhinagar,,,,,,,,,,,,,61978,,2026-07,normalized_punctuation_descriptor
+Unguturu Toll Plaza,Unguturu,16.823729,81.430664,Vijayawada,Vijayawada,,,,,,,,,,,,,74160,,2026-07,normalized_punctuation_descriptor
+Upparpatti,Upparpatti,9.942697,77.419667,Madurai,Madurai,,,,,,,,,,,,,31543,,2026-07,exact
+Upputuru Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,30062,,2026-07,unmatched
+Usma,Usma,31.37021,74.95469,Chandigarh,Chandigarh,,,,,,,,,,,,,32462,,2026-07,exact
+UTHMAN,,,,Jaipur,Jaipur,,,,,,,,,,,,,52363,,2026-07,unmatched
+Vaddupalli Toll Plaza,Vaddupalli,14.67048,77.45172,Vijayawada,Vijayawada,,,,,,,,,,,,,18831,,2026-07,normalized_punctuation_descriptor
+Vadodara Toll Plaza,Vadodara  (Close Loop Toll),22.96882,72.65872,Gandhinagar,Gandhinagar,,,,,,,,,,,,,47212,,2026-07,normalized_punctuation_descriptor
+VAGAIKULAM Toll Plaza,Pudukottai (Vagaikulam),8.755472,78.065264,Madurai,Madurai,,,,,,,,,,,,,51000,,2026-07,normalized_source_alias
+Vaghasiya Toll Plaza,Vaghasiya,22.42301,71.088805,Gandhinagar,Gandhinagar,,,,,,,,,,,,,26252,,2026-07,normalized_punctuation_descriptor
+Vaidyakinhi Toll Plaza,Vaidyakinhi,18.7896671,75.578125,Nagpur,Nagpur,,,,,,,,,,,,,8019,,2026-07,normalized_punctuation_descriptor
+Vaiguntham Toll Plaza,Vaiguntham,11.513282,77.923946,Chennai,Chennai,,,,,,,,,,,,,171487,,2026-07,normalized_punctuation_descriptor
+Valinda Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,22523,,2026-07,unmatched
+Vallam Toll Plaza,Vallam,12.770442,79.148816,Chennai,Chennai,,,,,,,,,,,,,42967,,2026-07,normalized_punctuation_descriptor
+Valsang Toll Plaza,Valsang,17.5901,76.0748,Mumbai,Mumbai,,,,,,,,,,,,,49516,,2026-07,normalized_punctuation_descriptor
+Valvanthankottai,,,,Madurai,Madurai,,,,,,,,,,,,,98309,,2026-07,unmatched
+Vanagaram Toll Plaza,Vanagaram (Chennai Bypass),13.043526,80.149598,Chennai,Chennai,,,,,,,,,,,,,256507,,2026-07,normalized_base_name
+Vanagiri,,,,Bangalore,Bangalore,,,,,,,,,,,,,23328,,2026-07,unmatched
+Vanana Toll Plaza,Vanana,21.664929,69.709536,Gandhinagar,Gandhinagar,,,,,,,,,,,,,50131,,2026-07,normalized_punctuation_descriptor
+Vaniyambadi Toll Plaza,Vaniyambadi,12.648554,78.5833,Chennai,Chennai,,,,,,,,,,,,,109034,,2026-07,normalized_punctuation_descriptor
+Vantada Toll Plaza,Vantada,23.61615,73.254472,Gandhinagar,Gandhinagar,,,,,,,,,,,,,64807,,2026-07,normalized_punctuation_descriptor
+Varahi Toll Plaza,Varahi,23.791263,71.427652,Gandhinagar,Gandhinagar,,,,,,,,,,,,,13082,,2026-07,normalized_punctuation_descriptor
+Varshamedi Fee Plaza,Varshamedi Toll Plaza,23.146133,70.108406,Gandhinagar,Gandhinagar,,,,,,,,,,,,,28175,,2026-07,normalized_punctuation_descriptor
+Varwade Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,52640,,2026-07,unmatched
+Vasad,Vasad Toll Plaza,22.453254,73.070539,Gandhinagar,Gandhinagar,,,,,,,,,,,,,215504,,2026-07,normalized_punctuation_descriptor
+Vavadi Toll Plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,41450,,2026-07,unmatched
+Vedurupavuluru,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,102975,,2026-07,unmatched
+Veeracholapuram Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,86394,,2026-07,unmatched
+Veerakaverirajapuram,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,2042,,2026-07,unmatched
+Veeranjaneyapuram Fee Plaza,Veeranjaneyapuram,16.530970997573757,79.38207841412947,Vijayawada,Vijayawada,,,,,,,,,,,,,10684,,2026-07,normalized_punctuation_descriptor
+VeeraValli TOLL PLAZA,Veeravalli,16.947115,82.2122222,Vijayawada,Vijayawada,,,,,,,,,,,,,96774,,2026-07,normalized_punctuation_descriptor
+Vejalka toll plaza,,,,Gandhinagar,Gandhinagar,,,,,,,,,,,,,11287,,2026-07,unmatched
+Velampatti fee plaza,Velampatti Toll Plaza,10.99368,77.41802,Chennai,Chennai,,,,,,,,,,,,,24776,,2026-07,normalized_punctuation_descriptor
+Velanchettiyur,Velanchettiyur,10.194266,77.909368,Madurai,Madurai,,,,,,,,,,,,,80053,,2026-07,exact
+Vellar,,,,Chennai,Chennai,,,,,,,,,,,,,15249,,2026-07,unmatched
+Velva Toll Plaza,Velva Toll Plaza,20.805689,70.813503,Gandhinagar,Gandhinagar,,,,,,,,,,,,,45301,,2026-07,exact
+Vembukudi,Vembukudi Toll Plaza,10.874965,79.211381,Madurai,Madurai,,,,,,,,,,,,,66850,,2026-07,normalized_punctuation_descriptor
+Vempadu,Vempadu,17.397831,82.67582,Vijayawada,Vijayawada,,,,,,,,,,,,,95364,,2026-07,exact
+Venkatapalem Toll Plaza,,,,Vijayawada,Vijayawada,,,,,,,,,,,,,132891,,2026-07,unmatched
+Vennathur Toll Plaza,Vennathur,9.5424934,78.8632246,Madurai,Madurai,,,,,,,,,,,,,11894,,2026-07,normalized_punctuation_descriptor
+Vettichira Toll Plaza,Vettichira Toll Plaza,10.92749,76.02848,Kerala,Kerala,,,,,,,,,,,,,117179,,2026-07,exact
+Vighakhet Toll Plaza,Vighakhet,24.789564,78.448812,Lucknow - West Lucknow - West,,,,,,,,,,,,,,34572,,2026-07,normalized_punctuation_descriptor
+Vijayamangalam Toll Plaza,Vijayamangalam Toll Plaza,11.245714,77.519702,Chennai,Chennai,,,,,,,,,,,,,235624,,2026-07,exact
+Vikkravandi Toll Plaza,,,,Chennai,Chennai,,,,,,,,,,,,,209931,,2026-07,unmatched
+Vishankheda,Vishankheda Toll Plaza,23.022194,77.570611,Bhopal,Bhopal,,,,,,,,,,,,,63716,,2026-07,normalized_punctuation_descriptor
+Wadgaon,Wadgaon ,20.449097,78.37049,Nagpur,Nagpur,,,,,,,,,,,,,6987,,2026-07,exact
+Waryam Nangal,Waryam Nangal,31.732676,75.042588,Chandigarh,Chandigarh,,,,,,,,,,,,,85233,,2026-07,exact
+Yedashi Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,45190,,2026-07,unmatched
+Yeddore Toll Plaza,Yeddore,12.2437,76.88332,Bangalore,Bangalore,,,,,,,,,,,,,19344,,2026-07,normalized_punctuation_descriptor
+Yerkaram Toll Plaza,Yerkaram,17.14501,79.34495,Hyderabad,Hyderabad,,,,,,,,,,,,,10983,,2026-07,normalized_punctuation_descriptor
+yerradoddi,Yerradoddi,14.1691649,78.1349519,Vijayawada,Vijayawada,,,,,,,,,,,,,19004,,2026-07,exact
+Yevlewadi Toll Plaza,,,,Mumbai,Mumbai,,,,,,,,,,,,,5481,,2026-07,unmatched
+Zidda Toll Plaza,Zidda,30.3848746,74.9829043,Chandigarh,Chandigarh,,,,,,,,,,,,,40541,,2026-07,normalized_punctuation_descriptor
