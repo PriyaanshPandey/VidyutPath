@@ -191,17 +191,17 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#16141A",
-          "line-width": 3.0,
-          "line-opacity": [
+          "line-width": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            0.92,
+            2.8,
             ["==", ["get", "is_selected"], 1],
-            0.95,
+            3.0,
             ["==", ["get", "is_highlighted"], 1],
-            0.95,
-            0,
+            3.0,
+            1.3,
           ],
+          "line-opacity": 0.85,
           "line-blur": 0.2,
         },
       });
@@ -217,26 +217,21 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             "#5EEAD4",
             ["==", ["get", "is_highlighted"], 1],
             "#FDE047",
+            ["boolean", ["feature-state", "hover"], false],
             "#FFFDF7",
+            "rgba(255, 249, 240, 0.36)",
           ],
           "line-width": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            2.1,
+            2.2,
             ["==", ["get", "is_highlighted"], 1],
-            2.1,
-            1.6,
-          ],
-          "line-opacity": [
-            "case",
+            2.2,
             ["boolean", ["feature-state", "hover"], false],
-            1,
-            ["==", ["get", "is_selected"], 1],
-            1,
-            ["==", ["get", "is_highlighted"], 1],
-            1,
-            0,
+            1.9,
+            0.65,
           ],
+          "line-opacity": 1,
           "line-blur": 0.15,
         },
       });
@@ -280,15 +275,15 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#16141A",
-          "line-width": 2.4,
-          "line-opacity": [
+          "line-width": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            0.9,
+            2.4,
             ["==", ["get", "is_selected"], 1],
-            0.95,
-            0,
+            2.6,
+            1.1,
           ],
+          "line-opacity": 0.85,
           "line-blur": 0.15,
         },
       });
@@ -302,17 +297,19 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             "case",
             ["==", ["get", "is_selected"], 1],
             "#5EEAD4",
-            "#FFFDF7",
-          ],
-          "line-width": 1.6,
-          "line-opacity": [
-            "case",
             ["boolean", ["feature-state", "hover"], false],
-            1,
-            ["==", ["get", "is_selected"], 1],
-            1,
-            0,
+            "#FFFDF7",
+            "rgba(255, 249, 240, 0.36)",
           ],
+          "line-width": [
+            "case",
+            ["==", ["get", "is_selected"], 1],
+            2.2,
+            ["boolean", ["feature-state", "hover"], false],
+            1.8,
+            0.55,
+          ],
+          "line-opacity": 1,
         },
       });
 
@@ -387,6 +384,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       let hoveredDistId: string | number | null = null;
 
       map.on("mousemove", "states-fill", (e) => {
+        if (map.queryRenderedFeatures(e.point, { layers: ["districts-fill"] }).length > 0) {
+          return;
+        }
         map.getCanvas().style.cursor = "pointer";
         const feat = e.features?.[0];
         const sc = String(feat?.properties?.state_code ?? "");
@@ -412,6 +412,12 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       });
 
       map.on("click", "states-fill", (e) => {
+        if (
+          map.queryRenderedFeatures(e.point, { layers: ["districts-fill", "charger-points"] })
+            .length > 0
+        ) {
+          return;
+        }
         const feat = e.features?.[0];
         if (!feat) return;
         const sc = String(feat.properties?.state_code ?? "");
@@ -448,6 +454,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       });
 
       map.on("click", "districts-fill", (e) => {
+        if (map.queryRenderedFeatures(e.point, { layers: ["charger-points"] }).length > 0) {
+          return;
+        }
         const feat = e.features?.[0];
         if (!feat) return;
         const stCode = String(feat.properties?.state_code ?? "");
@@ -608,7 +617,25 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       }),
     };
     src?.setData(enrichedDistricts);
+
+    if (selectedDistrictCode) {
+      map.setPaintProperty("states-fill", "fill-opacity", 0.12);
+      map.setPaintProperty("districts-fill", "fill-opacity", [
+        "case",
+        ["==", ["get", "is_selected"], 1],
+        0.94,
+        0.28,
+      ]);
+      const dMatch = enrichedDistricts.features.find((f) => f.properties?.is_selected === 1);
+      const dBbox = dMatch ? bboxOfFeature(dMatch) : undefined;
+      if (dBbox) {
+        map.fitBounds(dBbox, { padding: 110, duration: reduced ? 0 : 750, maxZoom: 11.2 });
+        return;
+      }
+    }
+
     map.setPaintProperty("states-fill", "fill-opacity", 0.22);
+    map.setPaintProperty("districts-fill", "fill-opacity", 0.90);
 
     const match = statesGeo?.features.find(
       (f) => String(f.properties?.state_code ?? "") === selectedStateCode,
