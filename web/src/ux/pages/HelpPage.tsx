@@ -37,17 +37,17 @@ const FORMULA_CARDS = [
 
 export const HelpPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0E1217] text-[#E6EDF3] p-6">
+    <div className="min-h-screen bg-[#16141A] text-[#F5F2EB] p-6">
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-[#8B98A5] hover:text-[#2DD4BF]"
+            className="inline-flex items-center gap-1.5 text-xs text-[#A69FA8] hover:text-[#2DD4BF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to EV Control Room</span>
           </Link>
-          <span className="text-xs text-[#8B98A5]">Data as of 2026-03-31 · National Empirical Tier</span>
+          <span className="text-xs text-[#A69FA8]">National Empirical Planning Platform</span>
         </div>
 
         <div className="ux-panel rounded-2xl p-6 space-y-2">

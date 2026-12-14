@@ -27,8 +27,6 @@ interface ControlRoomMapProps {
   monitorProgress: MonitorProgress | null;
   compareMode: boolean;
   year: number;
-  dataAsOf: string;
-  tier: string;
   onHoverRegion: (info: { level: "state" | "district"; id: string } | null) => void;
   onSelectState: (stateCode: string, bounds?: [[number, number], [number, number]]) => void;
   onSelectDistrict: (districtCode: string) => void;
@@ -49,41 +47,10 @@ function makeBlankStyle(durationMs: number): maplibregl.StyleSpecification {
       {
         id: "ocean-bg",
         type: "background",
-        paint: { "background-color": "#0E1217" },
+        paint: { "background-color": "#16141A" },
       },
     ],
   };
-}
-
-function buildGraticuleGeo(): GeoJSON.FeatureCollection {
-  const feats: GeoJSON.Feature[] = [];
-  for (let lon = 65; lon <= 100; lon += 5) {
-    feats.push({
-      type: "Feature",
-      properties: {},
-      geometry: {
-        type: "LineString",
-        coordinates: [
-          [lon, 4],
-          [lon, 40],
-        ],
-      },
-    });
-  }
-  for (let lat = 5; lat <= 40; lat += 5) {
-    feats.push({
-      type: "Feature",
-      properties: {},
-      geometry: {
-        type: "LineString",
-        coordinates: [
-          [65, lat],
-          [100, lat],
-        ],
-      },
-    });
-  }
-  return { type: "FeatureCollection", features: feats };
 }
 
 function bboxOfFeature(feat: GeoJSON.Feature): [[number, number], [number, number]] | undefined {
@@ -112,53 +79,6 @@ function bboxOfFeature(feat: GeoJSON.Feature): [[number, number], [number, numbe
   ];
 }
 
-function registerMapPatternsAndIcons(map: maplibregl.Map): void {
-  if (!map.hasImage("top-decile-hatch")) {
-    const size = 16;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-2, size + 2);
-      ctx.lineTo(size + 2, -2);
-      ctx.moveTo(-2, 2);
-      ctx.lineTo(2, -2);
-      ctx.moveTo(size - 2, size + 2);
-      ctx.lineTo(size + 2, size - 2);
-      ctx.stroke();
-      const imgData = ctx.getImageData(0, 0, size, size);
-      map.addImage("top-decile-hatch", { width: size, height: size, data: imgData.data });
-    }
-  }
-
-  const iconSpecs: { name: string; color: string; bolt: string }[] = [
-    { name: "charger-ac_slow", color: "#38BDF8", bolt: "#0E1217" },
-    { name: "charger-ac_fast", color: "#2DD4BF", bolt: "#0E1217" },
-    { name: "charger-dc_fast", color: "#F59E0B", bolt: "#0E1217" },
-    { name: "charger-dc_ultra", color: "#FB7185", bolt: "#0E1217" },
-    { name: "charger-other", color: "#94A3B8", bolt: "#0E1217" },
-  ];
-
-  for (const spec of iconSpecs) {
-    if (map.hasImage(spec.name)) continue;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9.5" fill="${spec.color}" stroke="#0E1217" stroke-width="2"/>
-      <path d="M13 6L8.5 12.5h3.3L11 18l4.5-6.5h-3.3L13 6z" fill="${spec.bolt}"/>
-    </svg>`;
-    const img = new Image(24, 24);
-    img.onload = () => {
-      if (!map.hasImage(spec.name)) {
-        map.addImage(spec.name, img);
-      }
-    };
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }
-}
-
 export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   statesGeo,
   compareNowGeo,
@@ -175,8 +95,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   monitorProgress,
   compareMode,
   year,
-  dataAsOf,
-  tier,
   onHoverRegion,
   onSelectState,
   onSelectDistrict,
@@ -191,7 +109,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   const [mapReady, setMapReady] = useState(false);
   const [compareReady, setCompareReady] = useState(false);
 
-  // Decluttered default layers: chargers + disparity ONLY; highways & tolls opt-in
   const [layerMenuOpen, setLayerMenuOpen] = useState(false);
   const [showChargers, setShowChargers] = useState(true);
   const [showHighways, setShowHighways] = useState(false);
@@ -199,9 +116,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   const [curtainPct, setCurtainPct] = useState(50);
   const [draggingCurtain, setDraggingCurtain] = useState(false);
 
-  const graticuleGeo = useMemo(() => buildGraticuleGeo(), []);
-
-  // Merge Central lens values dynamically into states GeoJSON properties
   const enrichedStatesGeo = useMemo<GeoJSON.FeatureCollection | null>(() => {
     if (!statesGeo) return null;
     const propByState = new Map<string, Proposal>();
@@ -234,7 +148,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     };
   }, [statesGeo, proposals, allocationPreview, monitorProgress, highlightedStateCode]);
 
-  // Initialize Primary MapLibre Instance
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
@@ -249,16 +162,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
     map.on("load", () => {
-      registerMapPatternsAndIcons(map);
-
-      map.addSource("graticule", { type: "geojson", data: graticuleGeo });
-      map.addLayer({
-        id: "graticule-lines",
-        type: "line",
-        source: "graticule",
-        paint: { "line-color": "rgba(139, 152, 165, 0.08)", "line-width": 1 },
-      });
-
       map.addSource("states", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -275,17 +178,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.78,
-        },
-      });
-      map.addLayer({
-        id: "states-hatch",
-        type: "fill",
-        source: "states",
-        filter: ["==", ["get", "top_decile_deficit"], true],
-        paint: {
-          "fill-pattern": "top-decile-hatch",
-          "fill-opacity": 0.45,
+          "fill-opacity": 0.84,
         },
       });
       map.addLayer({
@@ -296,10 +189,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#2DD4BF",
+            "#FFFFFF",
             ["==", ["get", "is_highlighted"], 1],
             "#FBBF24",
-            "rgba(230, 237, 243, 0.25)",
+            "rgba(255, 245, 235, 0.34)",
           ],
           "line-width": [
             "case",
@@ -307,7 +200,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             2.2,
             ["==", ["get", "is_highlighted"], 1],
             2.5,
-            0.9,
+            1.0,
           ],
         },
       });
@@ -340,15 +233,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.82,
+          "fill-opacity": 0.86,
         },
-      });
-      map.addLayer({
-        id: "districts-hatch",
-        type: "fill",
-        source: "districts",
-        filter: ["==", ["get", "top_decile_deficit"], true],
-        paint: { "fill-pattern": "top-decile-hatch", "fill-opacity": 0.45 },
       });
       map.addLayer({
         id: "districts-outline",
@@ -358,10 +244,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#2DD4BF",
-            "rgba(230, 237, 243, 0.35)",
+            "#FFFFFF",
+            "rgba(255, 245, 235, 0.40)",
           ],
-          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.0, 0.7],
+          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.0, 0.75],
         },
       });
 
@@ -372,7 +258,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         type: "line",
         source: "highways",
         layout: { visibility: "none" },
-        paint: { "line-color": "#38BDF8", "line-width": 1.3, "line-opacity": 0.55 },
+        paint: { "line-color": "#7DD3FC", "line-width": 1.3, "line-opacity": 0.6 },
       });
 
       // Opt-in FASTag Toll Plazas
@@ -383,50 +269,52 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         source: "tolls",
         layout: { visibility: "none" },
         paint: {
-          "circle-radius": 4.2,
-          "circle-color": "#A78BFA",
-          "circle-stroke-color": "#0E1217",
+          "circle-radius": 3.5,
+          "circle-color": "#C084FC",
+          "circle-stroke-color": "#16141A",
           "circle-stroke-width": 1,
         },
       });
 
-      // Clustered Existing EV Chargers (default ON)
+      // Direct, sharp, unclustered EV Charger points across the entire map
       map.addSource("chargers", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
-        cluster: true,
-        clusterMaxZoom: 10,
-        clusterRadius: 42,
-      });
-      map.addLayer({
-        id: "charger-clusters",
-        type: "circle",
-        source: "chargers",
-        filter: ["has", "point_count"],
-        paint: {
-          "circle-color": [
-            "step",
-            ["get", "point_count"],
-            "rgba(45, 212, 191, 0.85)",
-            100,
-            "rgba(56, 189, 248, 0.88)",
-            500,
-            "rgba(251, 191, 36, 0.90)",
-          ],
-          "circle-radius": ["step", ["get", "point_count"], 7, 100, 10, 500, 14],
-          "circle-stroke-width": 3,
-          "circle-stroke-color": "rgba(14, 18, 23, 0.72)",
-        },
       });
       map.addLayer({
         id: "charger-points",
-        type: "symbol",
+        type: "circle",
         source: "chargers",
-        filter: ["!", ["has", "point_count"]],
-        layout: {
-          "icon-image": ["concat", "charger-", ["coalesce", ["get", "charger_category"], "other"]],
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.45, 10, 0.78, 14, 1.05],
-          "icon-allow-overlap": true,
+        paint: {
+          "circle-radius": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            3.5,
+            1.25,
+            6.5,
+            2.2,
+            10,
+            3.5,
+            14,
+            5.0,
+          ],
+          "circle-color": [
+            "match",
+            ["coalesce", ["get", "charger_category"], "other"],
+            "ac_slow",
+            "#38BDF8",
+            "ac_fast",
+            "#2DD4BF",
+            "dc_fast",
+            "#FACC15",
+            "dc_ultra",
+            "#FB7185",
+            "#E2E8F0",
+          ],
+          "circle-opacity": 0.94,
+          "circle-stroke-width": 0.45,
+          "circle-stroke-color": "rgba(16, 14, 20, 0.85)",
         },
       });
 
@@ -505,16 +393,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         }
       });
 
-      map.on("click", "charger-clusters", (e) => {
-        const feats = map.queryRenderedFeatures(e.point, { layers: ["charger-clusters"] });
-        const cid = feats[0]?.properties?.cluster_id as number | undefined;
-        const src = map.getSource("chargers") as maplibregl.GeoJSONSource | undefined;
-        if (cid !== undefined && src) {
-          void src.getClusterExpansionZoom(cid).then((z) => {
-            const coords = (feats[0].geometry as GeoJSON.Point).coordinates as [number, number];
-            map.easeTo({ center: coords, zoom: z + 0.5, duration: reduced ? 0 : 450 });
-          });
-        }
+      map.on("mouseenter", "charger-points", () => {
+        map.getCanvas().style.cursor = "pointer";
       });
 
       map.on("click", "charger-points", (e) => {
@@ -528,9 +408,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           .setHTML(
             `<div style="font-size:12px">
               <div style="color:#2DD4BF;font-weight:700">${String(p.station_name || "EV Charger")}</div>
-              <div style="color:#8B98A5;font-size:11px;margin-top:2px">${String(p.operator || "Public CPO")}</div>
+              <div style="color:#A69FA8;font-size:11px;margin-top:2px">${String(p.operator || "Public CPO")}</div>
               <div style="margin-top:4px;font-size:11px">${String(p.charger_summary || p.charger_category)}</div>
-              <div style="color:#8B98A5;font-size:10px;margin-top:2px">${Number(p.total_connectors || 1)} connectors · ${Number(p.effective_supply_kwh_day || 0)} kWh/d capacity</div>
+              <div style="color:#A69FA8;font-size:10px;margin-top:2px">${Number(p.total_connectors || 1)} connectors · ${Number(p.effective_supply_kwh_day || 0)} kWh/d capacity</div>
             </div>`,
           )
           .addTo(map);
@@ -554,7 +434,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     const src = map.getSource("states") as maplibregl.GeoJSONSource | undefined;
     src?.setData(enrichedStatesGeo);
 
-    // Switch fill color smoothly based on active lens
     if (lens === "disparity") {
       map.setPaintProperty("states-fill", "fill-color", [
         "interpolate",
@@ -562,7 +441,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         ["coalesce", ["get", "g_eff"], 0.45],
         ...DISPARITY_COLOR_STOPS.flat(),
       ]);
-      map.setLayoutProperty("states-hatch", "visibility", "visible");
     } else if (lens === "proposals") {
       map.setPaintProperty("states-fill", "fill-color", [
         "match",
@@ -572,7 +450,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         "RETURNED",
         "#F43F5E",
         "ALLOCATED",
-        "#14B8A6",
+        "#00D4C6",
         "PLAN_CONFIRMED",
         "#10B981",
         "IN_EXECUTION",
@@ -581,33 +459,31 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         "#059669",
         "DRAFT",
         "#F59E0B",
-        "#1F2937",
+        "#2B2834",
       ]);
-      map.setLayoutProperty("states-hatch", "visibility", "none");
     } else if (lens === "allocation") {
       map.setPaintProperty("states-fill", "fill-color", [
         "interpolate",
         ["linear"],
         ["coalesce", ["get", "allocated_cr"], 0],
         0,
-        "#1E293B",
+        "#2B2834",
         25,
-        "#0F766E",
+        "#0891B2",
         100,
-        "#14B8A6",
+        "#06B6D4",
         250,
         "#2DD4BF",
         500,
         "#6EE7B7",
       ]);
-      map.setLayoutProperty("states-hatch", "visibility", "none");
     } else if (lens === "progress") {
       map.setPaintProperty("states-fill", "fill-color", [
         "interpolate",
         ["linear"],
         ["coalesce", ["get", "progress_pct"], 0],
         0,
-        "#334155",
+        "#332E3D",
         25,
         "#F59E0B",
         60,
@@ -615,11 +491,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         100,
         "#10B981",
       ]);
-      map.setLayoutProperty("states-hatch", "visibility", "none");
     }
   }, [enrichedStatesGeo, lens, mapReady]);
 
-  // Pulse once on top-5 changed states when switching to forecast year
+  // Subtle pulse on top-5 changed regions when switching to forecast year
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || reduced || year <= 2026) return;
@@ -651,16 +526,15 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     const src = map.getSource("districts") as maplibregl.GeoJSONSource | undefined;
     if (!selectedStateCode || !districtsGeo) {
       src?.setData({ type: "FeatureCollection", features: [] });
-      map.setPaintProperty("states-fill", "fill-opacity", 0.78);
+      map.setPaintProperty("states-fill", "fill-opacity", 0.84);
       if (!selectedStateCode) {
         map.fitBounds(INDIA_BOUNDS, { padding: 36, duration: reduced ? 0 : 650 });
       }
       return;
     }
     src?.setData(districtsGeo);
-    map.setPaintProperty("states-fill", "fill-opacity", 0.2);
+    map.setPaintProperty("states-fill", "fill-opacity", 0.22);
 
-    // Zoom cleanly to selected state bbox if found in statesGeo
     const match = statesGeo?.features.find(
       (f) => String(f.properties?.state_code ?? "") === selectedStateCode,
     );
@@ -678,10 +552,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       const src = map.getSource("chargers") as maplibregl.GeoJSONSource | undefined;
       src?.setData(chargersGeo);
     }
-    const vis = showChargers ? "visible" : "none";
-    ["charger-clusters", "charger-points"].forEach((id) => {
-      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis);
-    });
+    if (map.getLayer("charger-points")) {
+      map.setLayoutProperty("charger-points", "visibility", showChargers ? "visible" : "none");
+    }
   }, [chargersGeo, showChargers, mapReady]);
 
   useEffect(() => {
@@ -716,7 +589,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     }
   }, [tollPlazas, showTolls, mapReady]);
 
-  // Compare Curtain Overlay Map (Now baseline on left side)
+  // Compare Curtain Overlay Map
   useEffect(() => {
     if (!compareMode || !compareContainerRef.current) {
       if (compareMapRef.current) {
@@ -736,7 +609,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       attributionControl: false,
     });
     cMap.on("load", () => {
-      registerMapPatternsAndIcons(cMap);
       cMap.addSource("now-states", {
         type: "geojson",
         data: compareNowGeo ?? { type: "FeatureCollection", features: [] },
@@ -752,14 +624,14 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.85,
+          "fill-opacity": 0.86,
         },
       });
       cMap.addLayer({
         id: "now-states-line",
         type: "line",
         source: "now-states",
-        paint: { "line-color": "rgba(230,237,243,0.3)", "line-width": 0.9 },
+        paint: { "line-color": "rgba(255, 245, 235, 0.34)", "line-width": 1.0 },
       });
       setCompareReady(true);
     });
@@ -791,7 +663,6 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     }
   }, [compareNowGeo, compareReady]);
 
-  // Curtain drag pointer handlers
   useEffect(() => {
     if (!draggingCurtain) return;
     const onMove = (ev: MouseEvent) => {
@@ -808,7 +679,13 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   }, [draggingCurtain]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0E1217]">
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#16141A]"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 52% 48%, rgba(255, 198, 130, 0.05) 0%, rgba(22, 20, 26, 0) 68%)",
+      }}
+    >
       {/* Primary Interactive Official India Map */}
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
@@ -819,8 +696,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           style={{ clipPath: `inset(0 ${100 - curtainPct}% 0 0)` }}
         >
           <div ref={compareContainerRef} className="h-full w-full" />
-          <div className="absolute bottom-24 left-1/4 rounded-md bg-[#0E1217]/90 border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-teal-300">
-            Now (2026 Observed)
+          <div className="absolute bottom-24 left-1/4 rounded-md bg-[#16141A]/90 border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-teal-300">
+            Now (Present Baseline)
           </div>
         </div>
       )}
@@ -836,11 +713,11 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             type="button"
             aria-label="Drag comparison split"
             onMouseDown={() => setDraggingCurtain(true)}
-            className="pointer-events-auto -ml-4 flex h-9 w-9 cursor-ew-resize items-center justify-center rounded-full bg-[#2DD4BF] text-[#0E1217] shadow-xl border-2 border-[#0E1217]"
+            className="pointer-events-auto -ml-4 flex h-9 w-9 cursor-ew-resize items-center justify-center rounded-full bg-[#2DD4BF] text-[#16141A] shadow-xl border-2 border-[#16141A]"
           >
             <MoveHorizontal className="h-4 w-4" />
           </button>
-          <div className="pointer-events-none absolute bottom-24 left-4 whitespace-nowrap rounded-md bg-[#0E1217]/90 border border-sky-400/35 px-2.5 py-1 text-[11px] font-semibold text-sky-300">
+          <div className="pointer-events-none absolute bottom-24 left-4 whitespace-nowrap rounded-md bg-[#16141A]/90 border border-sky-400/35 px-2.5 py-1 text-[11px] font-semibold text-sky-300">
             Forecast {year}
           </div>
         </div>
@@ -849,43 +726,37 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       {/* Bottom Floating Legend + Layer Switcher */}
       <div className="pointer-events-none absolute bottom-4 left-4 right-14 z-20 flex flex-wrap items-end justify-between gap-3">
         <div className="pointer-events-auto ux-panel rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-4 text-[11px]">
-          {/* Dynamic Legend per Lens */}
           {lens === "disparity" && (
             <div className="flex items-center gap-2.5">
-              <span className="flex items-center gap-1 text-[#8B98A5] font-medium">
+              <span className="flex items-center gap-1 text-[#A69FA8] font-medium">
                 <span>Disparity Index</span>
                 <MetricInfoButton
                   align="right"
                   spec={{
                     title: "Disparity Index Scale",
-                    summary: "Regional charging stress from teal (well supplied) to crimson (critical shortage).",
+                    summary: "Regional charging stress from cyan (well supplied) to coral crimson (severe deficit).",
                     formula: "0.55 × Capacity Deficit + 0.25 × Coverage Gap + 0.20 × Accessibility",
                   }}
                 />
               </span>
-              <span className="text-teal-300">Supplied</span>
+              <span className="text-[#00D4C6] font-medium">Supplied</span>
               <div
-                className="h-2.5 w-28 rounded-full"
+                className="h-2.5 w-32 rounded-full"
                 style={{
-                  background: "linear-gradient(90deg, #14B8A6 0%, #475569 45%, #F59E0B 68%, #DC2626 100%)",
+                  background:
+                    "linear-gradient(90deg, #00D4C6 0%, #22B8CF 25%, #5C7CFA 45%, #F59E0B 62%, #F97316 80%, #F43F5E 100%)",
                 }}
               />
-              <span className="text-rose-400">Deficit</span>
-              <span className="flex items-center gap-1.5 border-l border-white/15 pl-2.5 text-[#8B98A5]">
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-sm border border-white/30"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(-45deg, rgba(255,255,255,0.45) 0 1.5px, transparent 1.5px 4px)",
-                  }}
-                />
-                <span>Top-decile</span>
+              <span className="text-[#F43F5E] font-medium">Deficit</span>
+              <span className="flex items-center gap-1.5 border-l border-white/15 pl-2.5 text-[#A69FA8]">
+                <span className="h-2 w-2 rounded-full bg-[#FACC15]" />
+                <span>Chargers</span>
               </span>
             </div>
           )}
           {lens === "proposals" && (
             <div className="flex items-center gap-3 text-[11px]">
-              <span className="text-[#8B98A5]">Proposals:</span>
+              <span className="text-[#A69FA8]">Proposals:</span>
               <span className="flex items-center gap-1.5 text-sky-300">
                 <span className="h-2 w-2 rounded-full bg-sky-400" /> Submitted
               </span>
@@ -899,17 +770,17 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           )}
           {lens === "allocation" && (
             <div className="flex items-center gap-2">
-              <span className="text-[#8B98A5]">Sanctioned Split (₹ Cr):</span>
+              <span className="text-[#A69FA8]">Sanctioned Split (₹ Cr):</span>
               <span className="text-slate-400">₹0</span>
-              <div className="h-2.5 w-24 rounded-full bg-gradient-to-r from-[#1E293B] via-[#14B8A6] to-[#6EE7B7]" />
+              <div className="h-2.5 w-24 rounded-full bg-gradient-to-r from-[#2B2834] via-[#06B6D4] to-[#6EE7B7]" />
               <span className="text-emerald-300">₹500+ Cr</span>
             </div>
           )}
           {lens === "progress" && (
             <div className="flex items-center gap-2">
-              <span className="text-[#8B98A5]">Execution Progress:</span>
+              <span className="text-[#A69FA8]">Execution Progress:</span>
               <span className="text-amber-300">Installing</span>
-              <div className="h-2.5 w-20 rounded-full bg-gradient-to-r from-[#334155] via-[#F59E0B] to-[#10B981]" />
+              <div className="h-2.5 w-20 rounded-full bg-gradient-to-r from-[#332E3D] via-[#F59E0B] to-[#10B981]" />
               <span className="text-emerald-300">100%</span>
             </div>
           )}
@@ -919,16 +790,16 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             <button
               type="button"
               onClick={() => setLayerMenuOpen((o) => !o)}
-              className="flex items-center gap-1.5 text-[#E6EDF3] hover:text-[#2DD4BF] font-medium"
+              className="flex items-center gap-1.5 text-[#F5F2EB] hover:text-[#2DD4BF] font-medium"
             >
               <Layers className="h-3.5 w-3.5 text-[#2DD4BF]" />
               <span>Layers</span>
-              <ChevronDown className="h-3.5 w-3.5 text-[#8B98A5]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#A69FA8]" />
             </button>
             {layerMenuOpen && (
-              <div className="ux-fade-up absolute bottom-9 left-0 w-52 rounded-xl bg-[#151B22] border border-white/15 p-2.5 shadow-2xl space-y-2 z-40">
-                <label className="flex items-center justify-between text-xs text-[#E6EDF3] cursor-pointer">
-                  <span>EV Chargers (Clusters)</span>
+              <div className="ux-fade-up absolute bottom-9 left-0 w-52 rounded-xl bg-[#1F1C26] border border-white/15 p-2.5 shadow-2xl space-y-2 z-40">
+                <label className="flex items-center justify-between text-xs text-[#F5F2EB] cursor-pointer">
+                  <span>EV Chargers (All Points)</span>
                   <input
                     type="checkbox"
                     checked={showChargers}
@@ -936,7 +807,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                     className="accent-[#2DD4BF]"
                   />
                 </label>
-                <label className="flex items-center justify-between text-xs text-[#E6EDF3] cursor-pointer">
+                <label className="flex items-center justify-between text-xs text-[#F5F2EB] cursor-pointer">
                   <span>National Highways</span>
                   <input
                     type="checkbox"
@@ -945,7 +816,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                     className="accent-[#2DD4BF]"
                   />
                 </label>
-                <label className="flex items-center justify-between text-xs text-[#E6EDF3] cursor-pointer">
+                <label className="flex items-center justify-between text-xs text-[#F5F2EB] cursor-pointer">
                   <span>FASTag Toll Plazas</span>
                   <input
                     type="checkbox"
@@ -970,9 +841,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           )}
         </div>
 
-        <div className="pointer-events-auto rounded-lg bg-[#0E1217]/80 border border-white/10 px-2.5 py-1 text-[10px] text-[#8B98A5] tabular-nums">
-          Official India Boundaries · Data as of {dataAsOf} · {tier}
-          {selectedDistrictCode ? " · District Pinned" : ""}
+        <div className="pointer-events-auto rounded-lg bg-[#1F1C26]/85 border border-white/10 px-3 py-1 text-[10.5px] font-medium text-[#A69FA8]">
+          Official India Boundaries{selectedDistrictCode ? " · District View" : ""}
         </div>
       </div>
     </div>

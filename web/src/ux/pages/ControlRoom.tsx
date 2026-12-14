@@ -217,7 +217,7 @@ export const ControlRoom: React.FC = () => {
   const activeId = selectedDistrictCode ?? selectedStateCode ?? null;
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#0E1217] select-none">
+    <div className="relative h-screen w-screen overflow-hidden bg-[#16141A] select-none">
       {/* Full-bleed Official India Map */}
       <ControlRoomMap
         statesGeo={statesGeo}
@@ -235,8 +235,6 @@ export const ControlRoom: React.FC = () => {
         monitorProgress={monitorProgress}
         compareMode={compareMode && year > 2026}
         year={year}
-        dataAsOf={meta?.data_as_of ?? "2026-03-31"}
-        tier={meta?.tier ?? "REAL"}
         onHoverRegion={(h) => setHoverTarget(h)}
         onSelectState={handleSelectState}
         onSelectDistrict={handleSelectDistrict}
@@ -263,7 +261,6 @@ export const ControlRoom: React.FC = () => {
             onSync={handleSync}
             syncing={syncing}
             syncStage={syncStage}
-            lastSyncIso={meta?.last_sync ?? "2026-03-31"}
             user={user}
             onLogout={logout}
             lens={lens}

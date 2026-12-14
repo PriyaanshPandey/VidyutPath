@@ -51,33 +51,33 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
     (summary.is_forecast || summary.forecast.p10_evs !== summary.forecast.p90_evs);
 
   return (
-    <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-xl p-4 flex flex-col gap-3 max-h-[calc(100vh-120px)] overflow-y-auto">
+    <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-2xl p-4 flex flex-col gap-3 max-h-[calc(100vh-116px)] overflow-y-auto">
       {loading && !summary ? (
         <div className="space-y-3 animate-pulse">
           <div className="h-6 w-48 rounded bg-white/10" />
-          <div className="h-24 rounded-lg bg-white/5" />
-          <div className="h-24 rounded-lg bg-white/5" />
+          <div className="h-24 rounded-xl bg-white/5" />
+          <div className="h-24 rounded-xl bg-white/5" />
         </div>
       ) : summary ? (
         <>
           {/* Title Bar */}
-          <div className="flex items-start justify-between gap-2 pb-2 border-b border-white/10">
+          <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/10">
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                <span className="rounded bg-teal-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
                   {summary.unit_label}
                 </span>
                 {summary.top_decile_deficit && (
                   <span className="rounded bg-rose-500/20 border border-rose-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-rose-300">
-                    Top-decile deficit
+                    High deficit
                   </span>
                 )}
               </div>
-              <h2 className="text-base font-bold text-[#E6EDF3] leading-snug mt-0.5">
+              <h2 className="text-lg font-extrabold tracking-tight text-[#F5F2EB] leading-snug mt-1">
                 {summary.name}
               </h2>
               {summary.level === "district" && summary.state_name && (
-                <p className="text-[11px] text-[#8B98A5]">{summary.state_name}</p>
+                <p className="text-xs font-medium text-[#A69FA8]">{summary.state_name}</p>
               )}
             </div>
             <div className="flex items-center gap-1">

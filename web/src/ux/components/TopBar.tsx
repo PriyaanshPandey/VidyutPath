@@ -30,7 +30,6 @@ interface TopBarProps {
   onSync: () => Promise<void>;
   syncing: boolean;
   syncStage: string | null;
-  lastSyncIso: string;
   user: AuthUser | null;
   onLogout: () => Promise<void>;
   lens: MapLens;
@@ -55,7 +54,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSync,
   syncing,
   syncStage,
-  lastSyncIso,
   user,
   onLogout,
   lens,
@@ -258,8 +256,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={() => void onSync()}
           disabled={syncing}
-          title={`Last sync: ${lastSyncIso.slice(0, 10)}`}
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#8B98A5] hover:text-[#E6EDF3] border border-white/10 bg-[#0E1217]/70 transition-colors"
+          title="Sync external telemetry feeds"
+          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#A69FA8] hover:text-[#F5F2EB] border border-white/10 bg-[#16141A]/80 transition-colors"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin text-[#2DD4BF]" : ""}`} />
           <span className="hidden lg:inline">{syncStage ?? "Sync"}</span>

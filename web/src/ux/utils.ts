@@ -37,7 +37,6 @@ export function useAnimatedNumber(target: number, durationMs = 700): number {
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / durationMs);
-      // Cubic ease-out
       const eased = 1 - Math.pow(1 - t, 3);
       const next = startVal + (target - startVal) * eased;
       setVal(next);
@@ -78,11 +77,12 @@ export function fmtCrore(cr: number): string {
   return `₹${cr.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr`;
 }
 
+/** High-contrast cool-to-warm disparity scale against warm obsidian canvas. */
 export const DISPARITY_COLOR_STOPS: [number, string][] = [
-  [0.0, "#14B8A6"], // well-supplied teal
-  [0.25, "#2DD4BF"],
-  [0.45, "#475569"], // balanced neutral
-  [0.65, "#F59E0B"], // amber stress
-  [0.82, "#EA580C"], // high deficit orange
-  [1.0, "#DC2626"], // critical deficit crimson
+  [0.0, "#00D4C6"],  // luminous turquoise (well supplied)
+  [0.25, "#22B8CF"], // bright cool cyan
+  [0.45, "#5C7CFA"], // crisp cobalt blue (balanced)
+  [0.62, "#F59E0B"], // warm amber gold (moderate stress)
+  [0.80, "#F97316"], // bright tangerine (high deficit)
+  [1.0, "#F43F5E"],  // vivid coral crimson (critical deficit)
 ];
