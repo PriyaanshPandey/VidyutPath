@@ -142,11 +142,12 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         props.proposal_ask = prop?.ask_inr_cr ?? 0;
         props.allocated_cr = allocByState.get(sc) ?? prop?.allocated_inr_cr ?? 0;
         props.progress_pct = progByState.get(sc) ?? 0;
+        props.is_selected = selectedStateCode === sc ? 1 : 0;
         props.is_highlighted = highlightedStateCode === sc ? 1 : 0;
         return { ...f, properties: props };
       }),
     };
-  }, [statesGeo, proposals, allocationPreview, monitorProgress, highlightedStateCode]);
+  }, [statesGeo, proposals, allocationPreview, monitorProgress, selectedStateCode, highlightedStateCode]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -190,8 +191,17 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#16141A",
-          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 8, 2.2],
-          "line-opacity": 0.94,
+          "line-width": 3.0,
+          "line-opacity": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            0.92,
+            ["==", ["get", "is_selected"], 1],
+            0.95,
+            ["==", ["get", "is_highlighted"], 1],
+            0.95,
+            0,
+          ],
           "line-blur": 0.2,
         },
       });
@@ -203,19 +213,29 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         paint: {
           "line-color": [
             "case",
-            ["boolean", ["feature-state", "hover"], false],
-            "#FFFDF7",
+            ["==", ["get", "is_selected"], 1],
+            "#5EEAD4",
             ["==", ["get", "is_highlighted"], 1],
             "#FDE047",
-            "rgba(255, 248, 238, 0.30)",
+            "#FFFDF7",
           ],
           "line-width": [
             "case",
-            ["boolean", ["feature-state", "hover"], false],
-            2.0,
+            ["==", ["get", "is_selected"], 1],
+            2.1,
             ["==", ["get", "is_highlighted"], 1],
-            2.2,
-            0.55,
+            2.1,
+            1.6,
+          ],
+          "line-opacity": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            1,
+            ["==", ["get", "is_selected"], 1],
+            1,
+            ["==", ["get", "is_highlighted"], 1],
+            1,
+            0,
           ],
           "line-blur": 0.15,
         },
@@ -260,8 +280,15 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#16141A",
-          "line-width": 1.0,
-          "line-opacity": 0.85,
+          "line-width": 2.4,
+          "line-opacity": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            0.9,
+            ["==", ["get", "is_selected"], 1],
+            0.95,
+            0,
+          ],
           "line-blur": 0.15,
         },
       });
@@ -273,11 +300,19 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         paint: {
           "line-color": [
             "case",
-            ["boolean", ["feature-state", "hover"], false],
+            ["==", ["get", "is_selected"], 1],
+            "#5EEAD4",
             "#FFFDF7",
-            "rgba(255, 248, 238, 0.30)",
           ],
-          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0.5],
+          "line-width": 1.6,
+          "line-opacity": [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            1,
+            ["==", ["get", "is_selected"], 1],
+            1,
+            0,
+          ],
         },
       });
 
@@ -555,13 +590,24 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     const src = map.getSource("districts") as maplibregl.GeoJSONSource | undefined;
     if (!selectedStateCode || !districtsGeo) {
       src?.setData({ type: "FeatureCollection", features: [] });
-      map.setPaintProperty("states-fill", "fill-opacity", 0.84);
+      map.setPaintProperty("states-fill", "fill-opacity", 0.92);
       if (!selectedStateCode) {
         map.fitBounds(INDIA_BOUNDS, { padding: 36, duration: reduced ? 0 : 650 });
       }
       return;
     }
-    src?.setData(districtsGeo);
+    const enrichedDistricts: GeoJSON.FeatureCollection = {
+      type: "FeatureCollection",
+      features: districtsGeo.features.map((f) => {
+        const props = { ...(f.properties ?? {}) };
+        const stCode = String(props.state_code ?? "");
+        const dn = String(props.district_name ?? "");
+        const key = `${stCode}::${dn}`;
+        props.is_selected = selectedDistrictCode === key ? 1 : 0;
+        return { ...f, properties: props };
+      }),
+    };
+    src?.setData(enrichedDistricts);
     map.setPaintProperty("states-fill", "fill-opacity", 0.22);
 
     const match = statesGeo?.features.find(
@@ -571,7 +617,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
     if (bbox) {
       map.fitBounds(bbox, { padding: 72, duration: reduced ? 0 : 750 });
     }
-  }, [selectedStateCode, districtsGeo, mapReady]);
+  }, [selectedStateCode, selectedDistrictCode, districtsGeo, mapReady]);
 
   // Chargers, highways, tolls updates
   useEffect(() => {
