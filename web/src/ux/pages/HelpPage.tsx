@@ -79,7 +79,7 @@ export const HelpPage: React.FC = () => {
               <span>Forecasting & Capacity Honesty</span>
             </h2>
             <p className="text-xs text-[#8B98A5] leading-relaxed">
-              2027–2035 projections blend SARIMAX, XGBoost, and Ridge ensembles across Low (P10), Base (P50), and High (P90) adoption pathways validated with walk-forward wMAPE backtests.
+              2027–2035 projections blend SARIMAX, XGBoost, and Ridge ensembles across Low (P10), Base (P50), and High (P90) adoption pathways validated with historical error-margin backtests (weighted Mean Absolute Percentage Error).
             </p>
             <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2.5">
               <strong>Capacity note:</strong> Supply figures represent <em>effective charging supply capacity (kWh/day)</em> modeled from rated hardware and uptime norms, rather than metered utility billing sessions.

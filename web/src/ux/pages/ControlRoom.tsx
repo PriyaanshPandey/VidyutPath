@@ -280,7 +280,7 @@ export const ControlRoom: React.FC = () => {
               <Info className="h-3.5 w-3.5 text-sky-300" />
               <span>
                 FORECAST {year} · <strong className="capitalize">{scenario}</strong> · ±
-                {(railSummary?.forecast.backtest_wmape_pct ?? 5.8).toFixed(1)}% backtest wMAPE
+                {(railSummary?.forecast.backtest_wmape_pct ?? 5.8).toFixed(1)}% historical error margin
               </span>
             </div>
           )}

@@ -190,14 +190,14 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
             <section className="rounded-xl bg-[#0E1217] border border-white/10 p-4">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                  3. Out-of-Sample Backtest Error (wMAPE %)
+                  3. Historical Forecast Error Margin by State
                 </h3>
                 <MetricInfoButton
                   align="left"
                   spec={{
-                    title: "Weighted Mean Absolute Percentage Error",
-                    summary: "Walk-forward holdout error measured across historical VAHAN monthly waves.",
-                    formula: "wMAPE = Sum(|Actual − Predicted|) / Sum(Actual) × 100%",
+                    title: "Historical Forecast Error Margin",
+                    summary: "Measures average deviation between past model predictions and actual historical EV registrations (lower means better accuracy).",
+                    formula: "Error Margin = Sum(|Actual − Predicted|) / Sum(Actual) × 100%",
                   }}
                 />
               </div>

@@ -309,25 +309,25 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             </div>
           </div>
 
-          {/* Clean Single-Line Model Backtest Confidence / Forecast Envelope */}
+          {/* Clean Single-Line Model Confidence / Forecast Envelope */}
           <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] px-3 py-2.5 text-[11px]">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-1.5 text-[#A69FA8] whitespace-nowrap">
                 <TrendingUp className="h-3.5 w-3.5 text-sky-300 shrink-0" />
-                <span>{hasForecastRange ? "Forecast Range" : "Backtest Error"}</span>
+                <span>{hasForecastRange ? "Forecast Range" : "Forecast Confidence"}</span>
                 <MetricInfoButton
                   align="left"
                   spec={{
-                    title: "Forecast Uncertainty & Backtest Error",
+                    title: "Historical Forecast Error Margin",
                     summary:
-                      "Out-of-sample weighted Mean Absolute Percentage Error (wMAPE) across state-level EV adoption backtests.",
-                    formula: "wMAPE = Sum(|Actual − Predicted|) / Sum(Actual)",
-                    liveBreakdown: `Model: ${summary.forecast.model} (±${summary.forecast.backtest_wmape_pct.toFixed(1)}% error)`,
+                      "Shows how closely past forecast models matched actual historical EV registrations (weighted Mean Absolute Percentage Error). Smaller margin means higher reliability.",
+                    formula: "Error Margin = Sum(|Actual − Predicted|) / Sum(Actual)",
+                    liveBreakdown: `${summary.forecast.model}: ±${summary.forecast.backtest_wmape_pct.toFixed(1)}% historical deviation`,
                   }}
                 />
               </span>
-              <span className="whitespace-nowrap rounded-md bg-sky-500/15 border border-sky-400/25 px-2 py-0.5 text-[10.5px] font-semibold text-sky-200 tabular-nums">
-                ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% wMAPE
+              <span className="whitespace-nowrap rounded-md bg-white/[0.06] border border-white/10 px-2 py-0.5 text-[10.5px] font-medium text-[#D8D3DE] tabular-nums">
+                ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% error margin
               </span>
             </div>
             {hasForecastRange && (
