@@ -1273,24 +1273,30 @@ class UXAnalyticsAdapter:
 
         within_district = bool(dist_poly.contains(pt)) if dist_poly is not None else True
 
-        # Snap-to-road distance from highways GeoJSON / geometries
+        # Snap-to-road distance from highways GeoJSON (scan all features accurately)
         snap_m = 450.0
         try:
             hw = self.svc.highways_geojson()
-            best_deg = float("inf")
-            for feat in hw.get("features", [])[:1500]:
-                coords = feat.get("geometry", {}).get("coordinates", [])
+            cos_lat = max(0.2, math.cos(math.radians(float(new_lat))))
+            best_m = float("inf")
+            for feat in hw.get("features", []):
+                geom = feat.get("geometry") or {}
+                gtype = geom.get("type", "")
+                coords = geom.get("coordinates") or []
                 if not coords:
                     continue
-                if isinstance(coords[0], (int, float)):
-                    continue
-                line_pts = coords if isinstance(coords[0][0], (int, float)) else coords[0]
-                for c in line_pts[:: max(1, len(line_pts) // 6)]:
-                    d = math.hypot(float(c[0]) - float(new_lon), float(c[1]) - float(new_lat))
-                    if d < best_deg:
-                        best_deg = d
-            if best_deg < float("inf"):
-                snap_m = round(best_deg * 111320.0, 1)
+                lines = [coords] if gtype == "LineString" else coords if gtype == "MultiLineString" else []
+                for line_pts in lines:
+                    if not line_pts:
+                        continue
+                    for c in line_pts:
+                        dlon_m = (float(c[0]) - float(new_lon)) * 111320.0 * cos_lat
+                        dlat_m = (float(c[1]) - float(new_lat)) * 111320.0
+                        dm = math.hypot(dlon_m, dlat_m)
+                        if dm < best_m:
+                            best_m = dm
+            if best_m < float("inf"):
+                snap_m = round(best_m, 1)
         except Exception:
             snap_m = 320.0
 
@@ -1319,7 +1325,10 @@ class UXAnalyticsAdapter:
         dist_factor = math.exp(-shift_km / 18.0)
         district_factor = 1.0 if within_district else 0.65
 
-        base_kwh = max(120.0, float(orig_marginal_kwh or 320.0))
+        base_kwh = max(
+            10.0,
+            float(orig_marginal_kwh) if (orig_marginal_kwh is not None and orig_marginal_kwh > 0) else 120.0,
+        )
         new_est_kwh = base_kwh * road_factor * spacing_bonus * dist_factor * district_factor
         delta_served_kwh = round(new_est_kwh - base_kwh, 1)
         delta_coverage_pct = round((delta_served_kwh / max(1.0, base_kwh)) * 100.0 * 0.18, 2)
