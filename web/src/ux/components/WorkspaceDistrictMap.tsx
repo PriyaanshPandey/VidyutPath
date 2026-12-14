@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Layers, Maximize2, Move } from "lucide-react";
+import { Crosshair, Layers, Maximize2, Minimize2, Move } from "lucide-react";
 import type { RankedSiteOption, TrackedSite } from "../types";
 import { DISPARITY_COLOR_STOPS } from "../utils";
 
@@ -124,6 +124,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   const popupRef = useRef<maplibregl.Popup | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [showChargers, setShowChargers] = useState(true);
   const [showHighways, setShowHighways] = useState(Boolean(replaceMode));
   const [showReserveCandidates, setShowReserveCandidates] = useState(true);
@@ -185,72 +186,74 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     const map = mapRef.current;
     if (!map) return;
 
-    if (replaceMode) {
-      // Zoom neatly to district around original + replacement pin so district context & highways are visible
-      const matchingDist = districtsGeo?.features.filter(
-        (f) => normDistrict(String(f.properties?.district_name ?? "")) === focusedNorm,
-      );
-      const distBox = matchingDist && matchingDist.length > 0 ? bboxFromFeatures(matchingDist) : null;
-      if (distBox) {
-        map.fitBounds(distBox, { padding: 36, duration: 550, maxZoom: 12.2 });
-        return;
-      }
-      const dLon = Math.max(0.08, Math.abs(replaceMode.customLon - replaceMode.origLon) * 2.2);
-      const dLat = Math.max(0.08, Math.abs(replaceMode.customLat - replaceMode.origLat) * 2.2);
-      const midLon = (replaceMode.origLon + replaceMode.customLon) / 2;
-      const midLat = (replaceMode.origLat + replaceMode.customLat) / 2;
-      map.fitBounds(
-        [
-          [midLon - dLon, midLat - dLat],
-          [midLon + dLon, midLat + dLat],
-        ],
-        { padding: 48, duration: 550, maxZoom: 12.5 },
-      );
-      return;
-    }
+    window.requestAnimationFrame(() => {
+      map.resize();
 
-    if (focusedDistrict && districtsGeo) {
-      const match = districtsGeo.features.filter(
-        (f) => normDistrict(String(f.properties?.district_name ?? "")) === focusedNorm,
-      );
-      const distBox = bboxFromFeatures(match);
-      if (distBox) {
-        map.fitBounds(distBox, { padding: 46, duration: 600, maxZoom: 11.4 });
+      if (replaceMode) {
+        const matchingDist = districtsGeo?.features.filter(
+          (f) => normDistrict(String(f.properties?.district_name ?? "")) === focusedNorm,
+        );
+        const distBox = matchingDist && matchingDist.length > 0 ? bboxFromFeatures(matchingDist) : null;
+        if (distBox) {
+          map.fitBounds(distBox, { padding: 36, duration: 550, maxZoom: 12.2 });
+          return;
+        }
+        const dLon = Math.max(0.08, Math.abs(replaceMode.customLon - replaceMode.origLon) * 2.2);
+        const dLat = Math.max(0.08, Math.abs(replaceMode.customLat - replaceMode.origLat) * 2.2);
+        const midLon = (replaceMode.origLon + replaceMode.customLon) / 2;
+        const midLat = (replaceMode.origLat + replaceMode.customLat) / 2;
+        map.fitBounds(
+          [
+            [midLon - dLon, midLat - dLat],
+            [midLon + dLon, midLat + dLat],
+          ],
+          { padding: 48, duration: 550, maxZoom: 12.5 },
+        );
         return;
       }
-      // Fallback: if "Rest of State", zoom around sites matching that district label
-      const distSites = sites.filter((s) => normDistrict(s.district_name) === focusedNorm);
-      if (distSites.length > 0) {
-        const pts: GeoJSON.Feature[] = distSites.map((s) => ({
+
+      if (focusedDistrict && districtsGeo) {
+        const match = districtsGeo.features.filter(
+          (f) => normDistrict(String(f.properties?.district_name ?? "")) === focusedNorm,
+        );
+        const distBox = bboxFromFeatures(match);
+        if (distBox) {
+          map.fitBounds(distBox, { padding: 40, duration: 600, maxZoom: 11.8 });
+          return;
+        }
+        const distSites = sites.filter((s) => normDistrict(s.district_name) === focusedNorm);
+        if (distSites.length > 0) {
+          const pts: GeoJSON.Feature[] = distSites.map((s) => ({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [s.lon, s.lat] },
+            properties: {},
+          }));
+          const sBox = bboxFromFeatures(pts);
+          if (sBox) {
+            map.fitBounds(sBox, { padding: 60, duration: 600, maxZoom: 10.6 });
+            return;
+          }
+        }
+      }
+
+      if (districtsGeo && districtsGeo.features.length > 0) {
+        const stateBox = bboxFromFeatures(districtsGeo.features);
+        if (stateBox) {
+          map.fitBounds(stateBox, { padding: 28, duration: 600 });
+          return;
+        }
+      }
+
+      if (sites.length > 0) {
+        const pts: GeoJSON.Feature[] = sites.map((s) => ({
           type: "Feature",
           geometry: { type: "Point", coordinates: [s.lon, s.lat] },
           properties: {},
         }));
         const sBox = bboxFromFeatures(pts);
-        if (sBox) {
-          map.fitBounds(sBox, { padding: 60, duration: 600, maxZoom: 10.2 });
-          return;
-        }
+        if (sBox) map.fitBounds(sBox, { padding: 44, duration: 600 });
       }
-    }
-
-    if (districtsGeo && districtsGeo.features.length > 0) {
-      const stateBox = bboxFromFeatures(districtsGeo.features);
-      if (stateBox) {
-        map.fitBounds(stateBox, { padding: 36, duration: 600 });
-        return;
-      }
-    }
-
-    if (sites.length > 0) {
-      const pts: GeoJSON.Feature[] = sites.map((s) => ({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [s.lon, s.lat] },
-        properties: {},
-      }));
-      const sBox = bboxFromFeatures(pts);
-      if (sBox) map.fitBounds(sBox, { padding: 48, duration: 600 });
-    }
+    });
   };
 
   // Initialize MapLibre once
@@ -463,7 +466,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
             "#FDE047",
             ["==", ["get", "is_open"], 1],
             "#10B981",
-            "#CBD5E1",
+            "#FBBF24",
           ],
           "circle-stroke-color": [
             "case",
@@ -596,7 +599,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       focusedNorm ? 0.24 : 0.88,
     ]);
     fitFocusBounds();
-  }, [enrichedDistricts, focusedNorm, mapReady]);
+  }, [enrichedDistricts, focusedNorm, mapReady, sites.length]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    window.requestAnimationFrame(() => map.resize());
+  }, [expanded, mapReady]);
 
   // Push highways
   useEffect(() => {
@@ -692,7 +701,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   ]);
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl border border-white/15 bg-[#131118] overflow-hidden`}>
+    <div
+      className={
+        expanded
+          ? "fixed inset-3 z-30 rounded-2xl border border-white/20 bg-[#131118] overflow-hidden shadow-2xl"
+          : `relative w-full ${heightClass} rounded-2xl border border-white/15 bg-[#131118] overflow-hidden`
+      }
+    >
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
       {/* Top-Left District & Pin Guidance Chip */}
@@ -708,16 +723,29 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         )}
       </div>
 
-      {/* Top-Right Fit District / Reset Zoom Button */}
-      <button
-        type="button"
-        onClick={fitFocusBounds}
-        title="Fit district boundaries"
-        className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 backdrop-blur-md transition-colors"
-      >
-        <Maximize2 className="h-3 w-3" />
-        <span>Fit District</span>
-      </button>
+      {/* Top-Right Fit District + Fullscreen Expand Controls */}
+      <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={fitFocusBounds}
+          title="Fit district boundaries"
+          className="flex items-center gap-1.5 rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 backdrop-blur-md transition-colors"
+        >
+          <Crosshair className="h-3 w-3" />
+          <span>Fit District</span>
+        </button>
+        {!replaceMode && (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            title={expanded ? "Exit full map" : "Expand map to full view"}
+            className="flex items-center gap-1.5 rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 backdrop-blur-md transition-colors"
+          >
+            {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+            <span>{expanded ? "Collapse" : "Full Map"}</span>
+          </button>
+        )}
+      </div>
 
       {/* Bottom-Left Compact Legend + Disparity Bar + Layer Toggles */}
       <div className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-2.5 rounded-xl bg-[#1B1824]/92 border border-white/15 px-3 py-2 text-[10.5px] text-[#D8D3DE] backdrop-blur-md shadow-xl">
@@ -741,7 +769,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           onClick={() => setShowReserveCandidates((v) => !v)}
           className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-45"}`}
         >
-          <span className="h-2 w-2 rounded-full bg-[#CBD5E1]" />
+          <span className="h-2 w-2 rounded-full bg-[#FBBF24]" />
           <span>Candidates</span>
         </button>
         <button

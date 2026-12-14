@@ -772,22 +772,20 @@ export const StateWorkspace: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-                <div className="xl:col-span-6">
-                  <WorkspaceDistrictMap
-                    districtsGeo={districtsGeo}
-                    chargersGeo={chargersGeo}
-                    highwaysGeo={highwaysGeo}
-                    focusedDistrict={focusedDistrict}
-                    sites={workspaceSites}
-                    selectedSiteId={selectedSiteId}
-                    onSelectSite={handleSelectSite}
-                    onSelectDistrict={(dName) => setFocusedDistrict(dName)}
-                    heightClass="h-[384px]"
-                  />
-                </div>
-                <div className="xl:col-span-6 rounded-xl border border-white/10 overflow-hidden">
-                  <div className="max-h-96 overflow-y-auto">
+              <div className="space-y-4">
+                <WorkspaceDistrictMap
+                  districtsGeo={districtsGeo}
+                  chargersGeo={chargersGeo}
+                  highwaysGeo={highwaysGeo}
+                  focusedDistrict={focusedDistrict}
+                  sites={workspaceSites}
+                  selectedSiteId={selectedSiteId}
+                  onSelectSite={handleSelectSite}
+                  onSelectDistrict={(dName) => setFocusedDistrict(dName)}
+                  heightClass="h-[520px]"
+                />
+                <div className="rounded-xl border border-white/10 overflow-hidden">
+                  <div className="max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs tabular-nums">
                       <thead className="bg-[#0E1217] text-[#8B98A5] sticky top-0">
                         <tr>
@@ -1140,23 +1138,21 @@ export const StateWorkspace: React.FC = () => {
                 })}
               </div>
 
-              {/* District Map + Interactive Ranked Sites Side-by-Side */}
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-                <div className="xl:col-span-6">
-                  <WorkspaceDistrictMap
-                    districtsGeo={districtsGeo}
-                    chargersGeo={chargersGeo}
-                    highwaysGeo={highwaysGeo}
-                    focusedDistrict={focusedDistrict}
-                    sites={workspaceSites}
-                    selectedSiteId={selectedSiteId}
-                    onSelectSite={handleSelectSite}
-                    onSelectDistrict={(dName) => setFocusedDistrict(dName)}
-                    heightClass="h-[430px]"
-                  />
-                </div>
+              {/* Full-Width Zoomed District Map + Interactive Ranked Sites Below */}
+              <div className="space-y-4">
+                <WorkspaceDistrictMap
+                  districtsGeo={districtsGeo}
+                  chargersGeo={chargersGeo}
+                  highwaysGeo={highwaysGeo}
+                  focusedDistrict={focusedDistrict}
+                  sites={workspaceSites}
+                  selectedSiteId={selectedSiteId}
+                  onSelectSite={handleSelectSite}
+                  onSelectDistrict={(dName) => setFocusedDistrict(dName)}
+                  heightClass="h-[560px]"
+                />
 
-                <div className="xl:col-span-6 space-y-2">
+                <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-1.5">
                       <button
@@ -1232,10 +1228,10 @@ export const StateWorkspace: React.FC = () => {
                                 <div className="font-medium text-[#F5F2EB] flex items-center gap-1.5">
                                   <span
                                     className={`h-2 w-2 rounded-full shrink-0 ${
-                                      s.is_open ? "bg-[#10B981]" : "bg-[#94A3B8]"
+                                      s.is_open ? "bg-[#10B981]" : "bg-[#FBBF24]"
                                     }`}
                                   />
-                                  <span className="truncate max-w-[140px]">{s.site_name}</span>
+                                  <span className="truncate max-w-[240px]">{s.site_name}</span>
                                 </div>
                               </td>
                               <td className="px-2.5 py-2 text-[#B8B1BE]">{s.district_name}</td>
@@ -1280,22 +1276,20 @@ export const StateWorkspace: React.FC = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-                <div className="xl:col-span-6">
-                  <WorkspaceDistrictMap
-                    districtsGeo={districtsGeo}
-                    chargersGeo={chargersGeo}
-                    highwaysGeo={highwaysGeo}
-                    focusedDistrict={focusedDistrict}
-                    sites={workspaceSites}
-                    selectedSiteId={selectedSiteId}
-                    onSelectSite={handleSelectSite}
-                    onSelectDistrict={(dName) => setFocusedDistrict(dName)}
-                    heightClass="h-[460px]"
-                  />
-                </div>
+              <div className="space-y-4">
+                <WorkspaceDistrictMap
+                  districtsGeo={districtsGeo}
+                  chargersGeo={chargersGeo}
+                  highwaysGeo={highwaysGeo}
+                  focusedDistrict={focusedDistrict}
+                  sites={workspaceSites}
+                  selectedSiteId={selectedSiteId}
+                  onSelectSite={handleSelectSite}
+                  onSelectDistrict={(dName) => setFocusedDistrict(dName)}
+                  heightClass="h-[520px]"
+                />
 
-                <div className="xl:col-span-6 space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                   {trackedSites
                     .filter((s) => !focusedDistrict || s.district_name === focusedDistrict)
                     .map((s) => {
