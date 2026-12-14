@@ -77,12 +77,12 @@ export function fmtCrore(cr: number): string {
   return `₹${cr.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr`;
 }
 
-/** High-contrast cool-to-warm disparity scale against warm obsidian canvas. */
+/** Harmonious complementary Teal -> Slate-Indigo -> Terracotta-Ruby cartographic scale. */
 export const DISPARITY_COLOR_STOPS: [number, string][] = [
-  [0.0, "#00D4C6"],  // luminous turquoise (well supplied)
-  [0.25, "#22B8CF"], // bright cool cyan
-  [0.45, "#5C7CFA"], // crisp cobalt blue (balanced)
-  [0.62, "#F59E0B"], // warm amber gold (moderate stress)
-  [0.80, "#F97316"], // bright tangerine (high deficit)
-  [1.0, "#F43F5E"],  // vivid coral crimson (critical deficit)
+  [0.0, "#0D7377"],  // deep emerald-teal (well supplied)
+  [0.25, "#14919B"], // aegean teal
+  [0.45, "#4B4E7D"], // balanced slate plum-indigo
+  [0.62, "#C87D2F"], // warm terracotta ochre
+  [0.80, "#D95338"], // burnt vermilion
+  [1.0, "#C82D4C"],  // rich ruby crimson (critical deficit)
 ];

@@ -178,29 +178,40 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.84,
+          "fill-opacity": 0.90,
+        },
+      });
+      map.addLayer({
+        id: "states-casing",
+        type: "line",
+        source: "states",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": "rgba(10, 9, 14, 0.80)",
+          "line-width": 2.4,
         },
       });
       map.addLayer({
         id: "states-outline",
         type: "line",
         source: "states",
+        layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#FFFFFF",
+            "#FFF9EE",
             ["==", ["get", "is_highlighted"], 1],
-            "#FBBF24",
-            "rgba(255, 245, 235, 0.34)",
+            "#FDE047",
+            "rgba(255, 249, 240, 0.56)",
           ],
           "line-width": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            2.2,
+            2.4,
             ["==", ["get", "is_highlighted"], 1],
-            2.5,
-            1.0,
+            2.6,
+            1.1,
           ],
         },
       });
@@ -233,21 +244,32 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.86,
+          "fill-opacity": 0.88,
+        },
+      });
+      map.addLayer({
+        id: "districts-casing",
+        type: "line",
+        source: "districts",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": "rgba(10, 9, 14, 0.70)",
+          "line-width": 1.6,
         },
       });
       map.addLayer({
         id: "districts-outline",
         type: "line",
         source: "districts",
+        layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#FFFFFF",
-            "rgba(255, 245, 235, 0.40)",
+            "#FFF9EE",
+            "rgba(255, 249, 240, 0.55)",
           ],
-          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.0, 0.75],
+          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.0, 0.85],
         },
       });
 
@@ -303,16 +325,16 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             "match",
             ["coalesce", ["get", "c"], ["get", "charger_category"], "other"],
             "ac_slow",
-            "#38BDF8",
+            "#7CE8FF",
             "ac_fast",
-            "#2DD4BF",
+            "#5EEAD4",
             "dc_fast",
-            "#FACC15",
+            "#FDE68A",
             "dc_ultra",
-            "#FB7185",
-            "#E2E8F0",
+            "#FDA4AF",
+            "#F1F5F9",
           ],
-          "circle-opacity": 0.88,
+          "circle-opacity": 0.90,
           "circle-stroke-width": 0,
         },
       });
@@ -738,17 +760,17 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                   }}
                 />
               </span>
-              <span className="text-[#00D4C6] font-medium">Supplied</span>
+              <span className="text-[#5EEAD4] font-medium">Supplied</span>
               <div
                 className="h-2.5 w-32 rounded-full"
                 style={{
                   background:
-                    "linear-gradient(90deg, #00D4C6 0%, #22B8CF 25%, #5C7CFA 45%, #F59E0B 62%, #F97316 80%, #F43F5E 100%)",
+                    "linear-gradient(90deg, #0D7377 0%, #14919B 25%, #4B4E7D 45%, #C87D2F 62%, #D95338 80%, #C82D4C 100%)",
                 }}
               />
-              <span className="text-[#F43F5E] font-medium">Deficit</span>
+              <span className="text-[#FDA4AF] font-medium">Deficit</span>
               <span className="flex items-center gap-1.5 border-l border-white/15 pl-2.5 text-[#A69FA8]">
-                <span className="h-2 w-2 rounded-full bg-[#FACC15]" />
+                <span className="h-2 w-2 rounded-full bg-[#FDE68A]" />
                 <span>Chargers</span>
               </span>
             </div>
