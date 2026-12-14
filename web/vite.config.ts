@@ -3,14 +3,13 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  css: {
-    postcss: {
-      plugins: [],
-    },
-  },
   server: {
     proxy: {
       "/v1": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+      "/ux": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },

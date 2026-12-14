@@ -14,6 +14,10 @@ __pycache__/
 # Frontend build & dependencies
 web/node_modules/
 web/dist/
+web/tsconfig.tsbuildinfo
+
+# Local UX workflow SQLite database
+data/ux_workflow.sqlite*
 
 # Generated notebook layer exports
 notebooks/data/
