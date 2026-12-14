@@ -370,10 +370,10 @@ export const ControlRoom: React.FC = () => {
         )}
       </div>
 
-      {/* Auto-sync Stub Toast */}
-      {toastMsg && (
-        <div className="ux-fade-up fixed bottom-16 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-[#151B22] border border-teal-400/40 px-4 py-2.5 text-xs font-medium text-[#E6EDF3] shadow-2xl">
-          {toastMsg}
+      {/* Auto-sync Stage / Stub Toast */}
+      {(syncStage || toastMsg) && (
+        <div className="ux-fade-up fixed bottom-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#1B1824]/95 border border-teal-400/40 px-4 py-1.5 text-xs font-medium text-[#F5F2EB] shadow-2xl">
+          {syncStage ? `Syncing feeds · ${syncStage}...` : toastMsg}
         </div>
       )}
 

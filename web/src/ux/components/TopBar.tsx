@@ -92,11 +92,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         type="button"
         onClick={() => void onSync()}
         disabled={syncing}
-        title="Sync external telemetry feeds"
-        className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium text-[#D8D3DE] hover:text-[#F5F2EB] border border-white/15 bg-[#16141A]/85 transition-colors"
+        title={syncStage ? `Syncing: ${syncStage}` : "Sync external telemetry feeds"}
+        className="w-[70px] shrink-0 flex items-center justify-center gap-1.5 rounded-full py-1 text-[11.5px] font-medium text-[#D8D3DE] hover:text-[#F5F2EB] border border-white/15 bg-[#16141A]/85 transition-colors"
       >
-        <RefreshCw className={`h-3 w-3 text-[#2DD4BF] ${syncing ? "animate-spin" : ""}`} />
-        <span>{syncStage ?? "Sync"}</span>
+        <RefreshCw className={`h-3 w-3 shrink-0 text-[#2DD4BF] ${syncing ? "animate-spin" : ""}`} />
+        <span>Sync</span>
       </button>
 
       {isCentral && (
