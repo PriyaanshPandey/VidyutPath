@@ -20,7 +20,7 @@ import {
 import { uxApi } from "../api";
 import { useAuth } from "../AuthContext";
 import { ProposalPdfModal } from "../components/ProposalPdfModal";
-import { ProvenanceBadge } from "../components/ProvenanceBadge";
+import { MetricInfoButton } from "../components/MetricInfoButton";
 import type {
   OverrideCheckResult,
   Proposal,
@@ -268,13 +268,13 @@ const PinReplaceModal: React.FC<{
             {check && (
               <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3 space-y-1.5 text-xs tabular-nums">
                 <div className="font-semibold text-[#2DD4BF] flex items-center justify-between">
-                  <span>Live Impact & Spatial Check [MODEL]</span>
+                  <span>Live Impact & Spatial Check</span>
                   {checking && <span className="text-[10px] text-[#8B98A5]">Checking...</span>}
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#8B98A5]">Inside district polygon</span>
                   <span className={check.within_district ? "text-emerald-300" : "text-rose-300"}>
-                    {check.within_district ? "Yes ✓" : "Outside !"}
+                    {check.within_district ? "Verified inside boundary" : "Outside district"}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -621,28 +621,52 @@ export const StateWorkspace: React.FC = () => {
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
                     <span>Active EVs</span>
-                    <ProvenanceBadge code={summary.provenance.evs} />
+                    <MetricInfoButton
+                      spec={{
+                        title: "Active EV Fleet",
+                        summary: "Registered EVs across 2W, 3W, 4W & HD classes.",
+                        formula: "Valid VAHAN & State RTO Stock",
+                      }}
+                    />
                   </div>
                   <div className="text-lg font-bold mt-1">{fmtCompact(summary.evs)}</div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
                     <span>Existing Chargers</span>
-                    <ProvenanceBadge code="OBS" />
+                    <MetricInfoButton
+                      spec={{
+                        title: "Existing Chargers",
+                        summary: "Operational public stations in state registry.",
+                        formula: "AC Slow + AC Fast + DC Fast + DC Ultra",
+                      }}
+                    />
                   </div>
                   <div className="text-lg font-bold mt-1">{summary.existing_chargers}</div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
-                    <span>Disparity Gap</span>
-                    <ProvenanceBadge code="MODEL" />
+                    <span>Disparity Index</span>
+                    <MetricInfoButton
+                      spec={{
+                        title: "Disparity Index",
+                        summary: "Composite regional charging stress index.",
+                        formula: "0.55 × Capacity + 0.25 × Coverage + 0.20 × Access",
+                      }}
+                    />
                   </div>
                   <div className="text-lg font-bold text-amber-300 mt-1">{summary.gap_pct}%</div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
                     <span>Cost to Close</span>
-                    <ProvenanceBadge code="ASSUM" />
+                    <MetricInfoButton
+                      spec={{
+                        title: "Estimated Cost to Close Gap",
+                        summary: "Hardware CapEx + 22% DISCOM feeder/civil works.",
+                        formula: "(AC × Unit Cost + DC × Unit Cost) × 1.22",
+                      }}
+                    />
                   </div>
                   <div className="text-lg font-bold text-[#2DD4BF] mt-1">
                     {fmtCrore(summary.cost_to_close.total_inr_cr)}

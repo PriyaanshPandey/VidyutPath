@@ -87,21 +87,21 @@ const ProposalA4Document: React.FC<{
         <Text style={pdfStyles.sectionTitle}>2. State EV & Charging Infrastructure Profile</Text>
         <View style={pdfStyles.box}>
           <Text>
-            Active EVs: {doc.state_profile.evs.toLocaleString("en-IN")} [OBS/FCST] | Existing Chargers:{" "}
-            {doc.state_profile.existing_chargers.toLocaleString("en-IN")} [OBS]
+            Active EVs: {doc.state_profile.evs.toLocaleString("en-IN")} | Existing Chargers:{" "}
+            {doc.state_profile.existing_chargers.toLocaleString("en-IN")}
           </Text>
           <Text style={{ marginTop: 3 }}>
-            Effective Charging Supply Capacity: {fmtEnergy(doc.state_profile.effective_supply_kwh_day)} [MODEL] | Public Demand:{" "}
-            {fmtEnergy(doc.state_profile.demand_kwh_day)} [MODEL] | Disparity Gap: {doc.state_profile.gap_pct}%
+            Effective Charging Supply Capacity: {fmtEnergy(doc.state_profile.effective_supply_kwh_day)} | Public Demand:{" "}
+            {fmtEnergy(doc.state_profile.demand_kwh_day)} | Disparity Index: {doc.state_profile.gap_pct}%
           </Text>
           <Text style={{ marginTop: 3, fontWeight: "bold" }}>
             Investment Ask: ₹{doc.state_profile.ask_inr_cr.toFixed(2)} Cr (Model Estimate: ₹{doc.state_profile.model_need_inr_cr.toFixed(2)} Cr)
           </Text>
         </View>
 
-        <Text style={pdfStyles.sectionTitle}>3. Methodology & Provenance Note</Text>
+        <Text style={pdfStyles.sectionTitle}>3. Methodology Note</Text>
         <Text style={{ fontSize: 8.5, color: "#334155" }}>
-          Formula: {doc.method_note.formula}. {doc.method_note.description} Provenance Tags: {doc.method_note.provenance_legend.join(", ")}.
+          Disparity Formula: 0.55 x Capacity Deficit + 0.25 x Spatial Coverage Gap + 0.20 x Accessibility Friction. {doc.method_note.description}
         </Text>
 
         <Text style={pdfStyles.sectionTitle}>4. District-Wise Investment & Charger Table</Text>
@@ -234,7 +234,7 @@ export const ProposalPdfModal: React.FC<{
             <span className="text-[#8B98A5]">State Govt / DISCOM Logo slot</span>
             <span className="inline-flex items-center gap-1 text-[#2DD4BF]">
               <Upload className="h-3.5 w-3.5" />
-              {stateLogo ? "Uploaded ✓" : "Upload PNG/JPG"}
+              {stateLogo ? "Logo uploaded" : "Upload PNG/JPG"}
             </span>
             <input type="file" accept="image/*" onChange={handleUpload(setStateLogo)} className="hidden" />
           </label>
@@ -242,7 +242,7 @@ export const ProposalPdfModal: React.FC<{
             <span className="text-[#8B98A5]">MHI / Scheme Agency Logo slot</span>
             <span className="inline-flex items-center gap-1 text-[#2DD4BF]">
               <Upload className="h-3.5 w-3.5" />
-              {mhiLogo ? "Uploaded ✓" : "Upload PNG/JPG"}
+              {mhiLogo ? "Logo uploaded" : "Upload PNG/JPG"}
             </span>
             <input type="file" accept="image/*" onChange={handleUpload(setMhiLogo)} className="hidden" />
           </label>
@@ -273,22 +273,22 @@ export const ProposalPdfModal: React.FC<{
 
             <div className="grid grid-cols-4 gap-2 rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs tabular-nums">
               <div>
-                <div className="text-slate-500 text-[10px]">Active EVs [OBS/FCST]</div>
+                <div className="text-slate-500 text-[10px]">Active EVs</div>
                 <div className="font-bold">{fmtCompact(payload.document.state_profile.evs)}</div>
               </div>
               <div>
-                <div className="text-slate-500 text-[10px]">Existing Chargers [OBS]</div>
+                <div className="text-slate-500 text-[10px]">Existing Chargers</div>
                 <div className="font-bold">{payload.document.state_profile.existing_chargers}</div>
               </div>
               <div>
-                <div className="text-slate-500 text-[10px]">Supply / Demand [MODEL]</div>
+                <div className="text-slate-500 text-[10px]">Supply / Demand</div>
                 <div className="font-bold">
                   {fmtEnergy(payload.document.state_profile.effective_supply_kwh_day)} /{" "}
                   {fmtEnergy(payload.document.state_profile.demand_kwh_day)}
                 </div>
               </div>
               <div>
-                <div className="text-slate-500 text-[10px]">Proposal Ask [ASSUM]</div>
+                <div className="text-slate-500 text-[10px]">Proposal Ask</div>
                 <div className="font-bold text-teal-800">{fmtCrore(payload.document.state_profile.ask_inr_cr)}</div>
               </div>
             </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Layers, Maximize2, MoveHorizontal } from "lucide-react";
+import { ChevronDown, Layers, Maximize2, MoveHorizontal } from "lucide-react";
 import type {
   AllocationPreview,
   MapLens,
@@ -9,6 +9,7 @@ import type {
   Proposal,
 } from "../types";
 import { DISPARITY_COLOR_STOPS, usePrefersReducedMotion } from "../utils";
+import { MetricInfoButton } from "./MetricInfoButton";
 
 interface ControlRoomMapProps {
   statesGeo: GeoJSON.FeatureCollection | null;
@@ -529,7 +530,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
               <div style="color:#2DD4BF;font-weight:700">${String(p.station_name || "EV Charger")}</div>
               <div style="color:#8B98A5;font-size:11px;margin-top:2px">${String(p.operator || "Public CPO")}</div>
               <div style="margin-top:4px;font-size:11px">${String(p.charger_summary || p.charger_category)}</div>
-              <div style="color:#8B98A5;font-size:10px;margin-top:2px">${Number(p.total_connectors || 1)} connectors · ${Number(p.effective_supply_kwh_day || 0)} kWh/d cap [OBS]</div>
+              <div style="color:#8B98A5;font-size:10px;margin-top:2px">${Number(p.total_connectors || 1)} connectors · ${Number(p.effective_supply_kwh_day || 0)} kWh/d capacity</div>
             </div>`,
           )
           .addTo(map);
@@ -850,8 +851,18 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         <div className="pointer-events-auto ux-panel rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-4 text-[11px]">
           {/* Dynamic Legend per Lens */}
           {lens === "disparity" && (
-            <div className="flex items-center gap-2.5" title="g_eff = 0.55·g_cap + 0.25·g_cov + 0.20·g_acc">
-              <span className="text-[#8B98A5] font-medium">Disparity (g_eff):</span>
+            <div className="flex items-center gap-2.5">
+              <span className="flex items-center gap-1 text-[#8B98A5] font-medium">
+                <span>Disparity Index</span>
+                <MetricInfoButton
+                  align="right"
+                  spec={{
+                    title: "Disparity Index Scale",
+                    summary: "Regional charging stress from teal (well supplied) to crimson (critical shortage).",
+                    formula: "0.55 × Capacity Deficit + 0.25 × Coverage Gap + 0.20 × Accessibility",
+                  }}
+                />
+              </span>
               <span className="text-teal-300">Supplied</span>
               <div
                 className="h-2.5 w-28 rounded-full"
@@ -860,17 +871,30 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                 }}
               />
               <span className="text-rose-400">Deficit</span>
-              <span className="border-l border-white/15 pl-2.5 text-[#8B98A5]">
-                ▨ Top-decile
+              <span className="flex items-center gap-1.5 border-l border-white/15 pl-2.5 text-[#8B98A5]">
+                <span
+                  className="inline-block h-2.5 w-2.5 rounded-sm border border-white/30"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(-45deg, rgba(255,255,255,0.45) 0 1.5px, transparent 1.5px 4px)",
+                  }}
+                />
+                <span>Top-decile</span>
               </span>
             </div>
           )}
           {lens === "proposals" && (
             <div className="flex items-center gap-3 text-[11px]">
               <span className="text-[#8B98A5]">Proposals:</span>
-              <span className="text-sky-300">● Submitted</span>
-              <span className="text-emerald-300">● Allocated/Confirmed</span>
-              <span className="text-rose-300">● Returned</span>
+              <span className="flex items-center gap-1.5 text-sky-300">
+                <span className="h-2 w-2 rounded-full bg-sky-400" /> Submitted
+              </span>
+              <span className="flex items-center gap-1.5 text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" /> Allocated
+              </span>
+              <span className="flex items-center gap-1.5 text-rose-300">
+                <span className="h-2 w-2 rounded-full bg-rose-400" /> Returned
+              </span>
             </div>
           )}
           {lens === "allocation" && (
@@ -898,7 +922,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
               className="flex items-center gap-1.5 text-[#E6EDF3] hover:text-[#2DD4BF] font-medium"
             >
               <Layers className="h-3.5 w-3.5 text-[#2DD4BF]" />
-              <span>Layers ▾</span>
+              <span>Layers</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#8B98A5]" />
             </button>
             {layerMenuOpen && (
               <div className="ux-fade-up absolute bottom-9 left-0 w-52 rounded-xl bg-[#151B22] border border-white/15 p-2.5 shadow-2xl space-y-2 z-40">

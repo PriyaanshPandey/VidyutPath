@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { UxSummary } from "../types";
 import { fmtCompact, fmtEnergy, useAnimatedNumber } from "../utils";
-import { ProvenanceBadge } from "./ProvenanceBadge";
+import { MetricInfoButton } from "./MetricInfoButton";
 
 interface KpiRailProps {
   summary: UxSummary | null;
@@ -85,7 +85,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
         className="pointer-events-auto ux-panel flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#E6EDF3] hover:border-teal-400/40 transition-colors"
       >
         <ChevronRight className="h-4 w-4 text-[#2DD4BF]" />
-        <span>KPIs</span>
+        <span>Metrics</span>
       </button>
     );
   }
@@ -106,7 +106,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </button>
           {summary && summary.level !== "national" && summary.state_code && (
             <>
-              <span className="text-[#8B98A5]/50">›</span>
+              <ChevronRight className="h-3 w-3 text-[#8B98A5]/60" />
               <button
                 type="button"
                 onClick={() => onBreadcrumbState(summary.state_code!)}
@@ -120,7 +120,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           )}
           {summary && summary.level === "district" && (
             <>
-              <span className="text-[#8B98A5]/50">›</span>
+              <ChevronRight className="h-3 w-3 text-[#8B98A5]/60" />
               <span className="text-[#2DD4BF] font-semibold truncate max-w-[90px]">
                 {summary.name}
               </span>
@@ -130,7 +130,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
         <button
           type="button"
           onClick={() => setCollapsed(true)}
-          aria-label="Collapse KPI rail"
+          aria-label="Collapse metrics rail"
           className="text-[#8B98A5] hover:text-[#E6EDF3]"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -145,11 +145,22 @@ export const KpiRail: React.FC<KpiRailProps> = ({
         </div>
       ) : summary ? (
         <div className="flex flex-col gap-2">
-          {/* 1. EVs */}
+          {/* 1. Active EV Fleet */}
           <div className="rounded-lg bg-[#0E1217]/75 border border-white/5 p-2.5">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
               <span>Active EV Fleet</span>
-              <ProvenanceBadge code={summary.provenance.evs} />
+              <MetricInfoButton
+                align="right"
+                spec={{
+                  title: "Active EV Fleet",
+                  summary:
+                    "Cumulative operational electric vehicles across 2W, 3W, 4W, and Heavy-Duty segments.",
+                  formula: summary.is_forecast
+                    ? "Fleet(t) = Present Stock × Growth Multiplier(t, scenario)"
+                    : "Fleet = Validated VAHAN & RTO EV Registrations",
+                  sourceNote: "Source: VAHAN 4 & OpenCity telemetry",
+                }}
+              />
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className="text-lg font-semibold text-[#E6EDF3] tabular-nums">
@@ -157,17 +168,26 @@ export const KpiRail: React.FC<KpiRailProps> = ({
               </span>
               {summary.is_forecast && (
                 <span className="text-[11px] font-medium text-sky-300 tabular-nums">
-                  Now {fmtCompact(summary.evs_now)} → +{summary.evs_delta_pct}%
+                  Now {fmtCompact(summary.evs_now)} (+{summary.evs_delta_pct}%)
                 </span>
               )}
             </div>
           </div>
 
-          {/* 2. Existing Chargers + Mini Donut */}
+          {/* 2. Existing Chargers */}
           <div className="rounded-lg bg-[#0E1217]/75 border border-white/5 p-2.5">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
               <span>Existing Chargers</span>
-              <ProvenanceBadge code={summary.provenance.chargers} />
+              <MetricInfoButton
+                align="right"
+                spec={{
+                  title: "Existing Public Chargers",
+                  summary:
+                    "Physical public charging stations deduplicated across national CPO registries and OpenStreetMap.",
+                  formula: "Total = AC Slow (≤11 kW) + AC Fast (12–43 kW) + DC Fast + DC Ultra",
+                  sourceNote: "Source: BEE Registry & OSM Overpass",
+                }}
+              />
             </div>
             <div className="mt-0.5 text-lg font-semibold text-[#E6EDF3] tabular-nums">
               {Math.round(animChargers).toLocaleString("en-IN")}
@@ -175,27 +195,41 @@ export const KpiRail: React.FC<KpiRailProps> = ({
             <MiniTypeDonut summary={summary} />
           </div>
 
-          {/* 3. Effective Charging Supply Capacity (honesty label) */}
+          {/* 3. Effective Supply Capacity */}
           <div className="rounded-lg bg-[#0E1217]/75 border border-white/5 p-2.5">
             <div className="flex items-center justify-between gap-1 text-[11px] text-[#8B98A5]">
-              <span title="Model estimate; real delivered energy requires CPO session telemetry">
-                Effective Supply Cap.
-              </span>
-              <ProvenanceBadge code={summary.provenance.effective_supply} />
+              <span>Effective Supply Capacity</span>
+              <MetricInfoButton
+                align="right"
+                spec={{
+                  title: "Effective Charging Supply Capacity",
+                  summary:
+                    "Maximum usable daily energy deliverable under realistic charger efficiency, uptime, and peak-hour concurrency.",
+                  formula: "Supply = Sum(Rated kW × Efficiency × Uptime × Peak Hours)",
+                  sourceNote: "Capacity estimate (not metered CPO kWh sessions)",
+                }}
+              />
             </div>
             <div className="mt-1 text-base font-semibold text-teal-300 tabular-nums">
               {fmtEnergy(animSupply)}
             </div>
-            <div className="text-[10px] text-[#8B98A5]/80">
-              Modeled effective supply capacity
-            </div>
+            <div className="text-[10px] text-[#8B98A5]/80">Usable daily network output</div>
           </div>
 
-          {/* 4. Demand */}
+          {/* 4. Public EV Demand */}
           <div className="rounded-lg bg-[#0E1217]/75 border border-white/5 p-2.5">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
               <span>Public EV Demand</span>
-              <ProvenanceBadge code={summary.provenance.demand} />
+              <MetricInfoButton
+                align="right"
+                spec={{
+                  title: "Public EV Charging Demand",
+                  summary:
+                    "Daily public grid energy required by active EVs after excluding private/home charging share.",
+                  formula: "Demand = Sum(Vehicles × Daily km × kWh/km × Public Share)",
+                  sourceNote: "Weighted across LEV (2W/3W), LMV (4W), and Heavy-Duty",
+                }}
+              />
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className="text-base font-semibold text-[#E6EDF3] tabular-nums">
@@ -209,11 +243,20 @@ export const KpiRail: React.FC<KpiRailProps> = ({
             </div>
           </div>
 
-          {/* 5. Effective Disparity Gap % */}
+          {/* 5. Disparity Index */}
           <div className="rounded-lg bg-[#0E1217]/75 border border-white/5 p-2.5">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
-              <span>Disparity Gap (g_eff)</span>
-              <ProvenanceBadge code={summary.provenance.gap} />
+              <span>Disparity Index</span>
+              <MetricInfoButton
+                align="right"
+                spec={{
+                  title: "Composite Disparity Index",
+                  summary:
+                    "Weighted stress score (0% well-supplied to 100% severe deficit) combining capacity shortfall, geographic blind spots, and charger access.",
+                  formula: "Index = (0.55 × Capacity Deficit) + (0.25 × Coverage Gap) + (0.20 × Accessibility)",
+                  liveBreakdown: `0.55(${summary.gap_decomposition.capacity.toFixed(1)}%) + 0.25(${summary.gap_decomposition.coverage.toFixed(1)}%) + 0.20(${summary.gap_decomposition.accessibility.toFixed(1)}%) = ${summary.gap_pct.toFixed(1)}%`,
+                }}
+              />
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span
@@ -243,8 +286,8 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </div>
 
           <div className="pt-1 text-[10px] text-[#8B98A5] flex items-center justify-between tabular-nums">
-            <span>Data as of {summary.data_as_of} · {summary.tier}</span>
-            <span>Esc: up level</span>
+            <span>Data as of {summary.data_as_of}</span>
+            <span>Esc: back</span>
           </div>
         </div>
       ) : null}

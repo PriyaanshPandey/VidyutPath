@@ -1,9 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Pin, PinOff, Sparkles, X, Zap } from "lucide-react";
+import { ArrowRight, Pin, PinOff, TrendingUp, X, Zap } from "lucide-react";
 import type { AuthUser, UxSummary } from "../types";
 import { fmtCompact, fmtCrore, fmtEnergy } from "../utils";
-import { ProvenanceBadge } from "./ProvenanceBadge";
+import { MetricInfoButton } from "./MetricInfoButton";
 
 interface ContextSidebarProps {
   summary: UxSummary | null;
@@ -45,6 +45,10 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
       navigate("/?console=inbox");
     }
   };
+
+  const hasForecastRange =
+    summary &&
+    (summary.is_forecast || summary.forecast.p10_evs !== summary.forecast.p90_evs);
 
   return (
     <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-xl p-4 flex flex-col gap-3 max-h-[calc(100vh-120px)] overflow-y-auto">
@@ -103,7 +107,16 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-2.5">
               <div className="flex items-center justify-between text-[10px] text-[#8B98A5]">
                 <span>Active EVs</span>
-                <ProvenanceBadge code={summary.provenance.evs} />
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Active EV Fleet",
+                    summary: "Total active electric vehicles in this administrative unit.",
+                    formula: summary.is_forecast
+                      ? "Stock(t) = Present Stock × Growth Multiplier(t)"
+                      : "Stock = Registered VAHAN Active EV Count",
+                  }}
+                />
               </div>
               <div className="text-base font-semibold text-[#E6EDF3] tabular-nums mt-0.5">
                 {fmtCompact(summary.evs)}
@@ -111,8 +124,16 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             </div>
             <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-2.5">
               <div className="flex items-center justify-between text-[10px] text-[#8B98A5]">
-                <span>Effective Gap</span>
-                <ProvenanceBadge code={summary.provenance.gap} />
+                <span>Disparity Index</span>
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Composite Disparity Index",
+                    summary: "Combined capacity, spatial coverage, and accessibility gap score.",
+                    formula: "0.55 × Capacity + 0.25 × Coverage + 0.20 × Accessibility",
+                    liveBreakdown: `Composite score: ${summary.gap_pct.toFixed(1)}%`,
+                  }}
+                />
               </div>
               <div
                 className={`text-base font-bold tabular-nums mt-0.5 ${
@@ -131,8 +152,17 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           {/* Supply vs Demand Bar */}
           <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5] mb-1.5">
-              <span>Effective Supply Cap. vs Demand</span>
-              <ProvenanceBadge code={summary.provenance.effective_supply} />
+              <span>Effective Supply vs Demand</span>
+              <MetricInfoButton
+                align="left"
+                spec={{
+                  title: "Effective Supply vs Public Demand",
+                  summary:
+                    "Compares modeled usable charger output against daily public EV charging energy required.",
+                  formula: "Coverage Ratio = Effective Supply (kWh/d) / Public Demand (kWh/d)",
+                  liveBreakdown: `${supDemRatio.toFixed(1)}% of daily demand covered`,
+                }}
+              />
             </div>
             <div className="h-2.5 w-full rounded-full bg-rose-500/20 overflow-hidden">
               <div
@@ -153,7 +183,15 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 <Zap className="h-3 w-3 text-[#2DD4BF]" />
                 Chargers by Type ({summary.existing_chargers.toLocaleString("en-IN")})
               </span>
-              <ProvenanceBadge code={summary.provenance.chargers} />
+              <MetricInfoButton
+                align="left"
+                spec={{
+                  title: "Charger Hardware Classification",
+                  summary:
+                    "Stations grouped by connector rating per connector: AC Slow (≤11 kW), AC Fast (12–43 kW), DC Fast (44–119 kW), DC Ultra (≥120 kW).",
+                  formula: "Station Count = Sum across verified public CPO & OSM sites",
+                }}
+              />
             </div>
             <div className="grid grid-cols-5 gap-1 text-center tabular-nums">
               {[
@@ -171,21 +209,69 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             </div>
           </div>
 
-          {/* Gap Decomposition (Capacity / Coverage / Accessibility) */}
-          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3 space-y-2">
+          {/* Disparity Breakdown */}
+          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3 space-y-2.5">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
-              <span>Disparity Decomposition</span>
-              <span className="text-[10px] font-mono">0.55·cap + 0.25·cov + 0.20·acc</span>
+              <span>Disparity Breakdown</span>
+              <MetricInfoButton
+                align="left"
+                spec={{
+                  title: "Disparity Index Formula",
+                  summary:
+                    "Weighted average of three physical shortage dimensions scaled from 0% to 100%.",
+                  formula: "0.55 × Capacity Deficit + 0.25 × Coverage Gap + 0.20 × Accessibility",
+                  liveBreakdown: `0.55(${summary.gap_decomposition.capacity.toFixed(1)}%) + 0.25(${summary.gap_decomposition.coverage.toFixed(1)}%) + 0.20(${summary.gap_decomposition.accessibility.toFixed(1)}%) = ${summary.gap_pct.toFixed(1)}%`,
+                }}
+              />
             </div>
             {[
-              { name: "Capacity deficit (g_cap)", val: summary.gap_decomposition.capacity, col: "bg-rose-400" },
-              { name: "Spatial coverage gap (g_cov)", val: summary.gap_decomposition.coverage, col: "bg-amber-400" },
-              { name: "Accessibility friction (g_acc)", val: summary.gap_decomposition.accessibility, col: "bg-sky-400" },
+              {
+                name: "Capacity Deficit",
+                weight: "55% wt",
+                val: summary.gap_decomposition.capacity,
+                col: "bg-rose-400",
+                spec: {
+                  title: "Capacity Deficit (55% Weight)",
+                  summary: "Unmet fraction of daily EV charging demand relative to existing supply.",
+                  formula: "(Demand − Effective Supply) / Demand",
+                  liveBreakdown: `${summary.gap_decomposition.capacity.toFixed(1)}% unmet energy share`,
+                },
+              },
+              {
+                name: "Spatial Coverage Gap",
+                weight: "25% wt",
+                val: summary.gap_decomposition.coverage,
+                col: "bg-amber-400",
+                spec: {
+                  title: "Spatial Coverage Gap (25% Weight)",
+                  summary: "Share of districts or sub-regions without active public charging infrastructure.",
+                  formula: "1 − (Covered Zones / Total Zones × 0.85)",
+                  liveBreakdown: `${summary.gap_decomposition.coverage.toFixed(1)}% spatial blind-spot score`,
+                },
+              },
+              {
+                name: "Accessibility Friction",
+                weight: "20% wt",
+                val: summary.gap_decomposition.accessibility,
+                col: "bg-sky-400",
+                spec: {
+                  title: "Accessibility Friction (20% Weight)",
+                  summary: "Distance & queue friction based on stations per 10,000 EVs against readiness target.",
+                  formula: "1 − min(1, Stations per 10k EVs / 120)",
+                  liveBreakdown: `${summary.gap_decomposition.accessibility.toFixed(1)}% friction index`,
+                },
+              },
             ].map((row) => (
               <div key={row.name}>
-                <div className="flex justify-between text-[11px] text-[#E6EDF3] tabular-nums mb-0.5">
-                  <span className="text-[#8B98A5]">{row.name}</span>
-                  <span>{row.val.toFixed(1)}%</span>
+                <div className="flex items-center justify-between text-[11px] text-[#E6EDF3] tabular-nums mb-1">
+                  <span className="flex items-center gap-1.5 text-[#8B98A5]">
+                    <span>{row.name}</span>
+                    <MetricInfoButton align="left" spec={row.spec} />
+                  </span>
+                  <span className="font-medium">
+                    <span className="text-[10px] text-[#8B98A5] mr-1.5">{row.weight}</span>
+                    {row.val.toFixed(1)}%
+                  </span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                   <div
@@ -201,7 +287,16 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           <div className="rounded-lg bg-gradient-to-br from-teal-500/10 to-[#0E1217] border border-teal-400/25 p-3">
             <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
               <span>Estimated Cost to Close Gap</span>
-              <ProvenanceBadge code={summary.provenance.cost} />
+              <MetricInfoButton
+                align="left"
+                spec={{
+                  title: "Cost to Close Disparity Gap",
+                  summary:
+                    "Estimated capital expenditure for required AC 7.4 kW and DC 60 kW chargers plus 22% DISCOM feeder and civil works.",
+                  formula: "CapEx = (AC × Unit Cost + DC × Unit Cost) × 1.22",
+                  liveBreakdown: `${summary.cost_to_close.needed_ac_units.toLocaleString("en-IN")} AC + ${summary.cost_to_close.needed_dc_units.toLocaleString("en-IN")} DC units`,
+                }}
+              />
             </div>
             <div className="mt-1 flex items-baseline justify-between">
               <span className="text-lg font-bold text-[#2DD4BF] tabular-nums">
@@ -214,22 +309,38 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             </div>
           </div>
 
-          {/* Forecast Range P10–P90 + Backtest Error Badge */}
+          {/* Forecast Confidence / Range */}
           <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3 text-[11px]">
-            <div className="flex items-center justify-between text-[#8B98A5] mb-1">
-              <span className="flex items-center gap-1">
-                <Sparkles className="h-3 w-3 text-sky-300" />
-                Forecast Envelope (P10–P90)
+            <div className="flex items-center justify-between text-[#8B98A5]">
+              <span className="flex items-center gap-1.5">
+                <TrendingUp className="h-3.5 w-3.5 text-sky-300" />
+                <span>{hasForecastRange ? "Forecast Envelope (P10–P90)" : "Forecast Model Accuracy"}</span>
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Forecast Uncertainty & Backtest Error",
+                    summary:
+                      "Out-of-sample weighted Mean Absolute Percentage Error (wMAPE) across state-level EV adoption backtests.",
+                    formula: "wMAPE = Sum(|Actual − Predicted|) / Sum(Actual)",
+                    liveBreakdown: `Model: ${summary.forecast.model} (±${summary.forecast.backtest_wmape_pct.toFixed(1)}% error)`,
+                  }}
+                />
               </span>
               <span className="rounded bg-sky-500/15 border border-sky-400/30 px-1.5 py-0.5 text-[10px] text-sky-200 tabular-nums">
                 ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% wMAPE
               </span>
             </div>
-            <div className="flex items-center justify-between text-[#E6EDF3] tabular-nums">
-              <span>Low {fmtCompact(summary.forecast.p10_evs)}</span>
-              <span className="font-semibold text-teal-300">Base {fmtCompact(summary.forecast.p50_evs)}</span>
-              <span>High {fmtCompact(summary.forecast.p90_evs)}</span>
-            </div>
+            {hasForecastRange ? (
+              <div className="mt-1.5 flex items-center justify-between text-[#E6EDF3] tabular-nums">
+                <span>Low {fmtCompact(summary.forecast.p10_evs)}</span>
+                <span className="font-semibold text-teal-300">Base {fmtCompact(summary.forecast.p50_evs)}</span>
+                <span>High {fmtCompact(summary.forecast.p90_evs)}</span>
+              </div>
+            ) : (
+              <div className="mt-1 text-[10px] text-[#8B98A5]">
+                Select 2027–2035 in the top bar to view P10–P90 projections.
+              </div>
+            )}
           </div>
 
           {/* Open Planning Workspace CTA */}

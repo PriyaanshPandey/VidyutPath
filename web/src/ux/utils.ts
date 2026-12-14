@@ -78,40 +78,6 @@ export function fmtCrore(cr: number): string {
   return `₹${cr.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr`;
 }
 
-export const PROVENANCE_STYLES: Record<string, { label: string; cls: string; tip: string }> = {
-  OBS: {
-    label: "OBS",
-    cls: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
-    tip: "Observed empirical registry/VAHAN/CPO telemetry",
-  },
-  FCST: {
-    label: "FCST",
-    cls: "border-sky-400/40 bg-sky-500/10 text-sky-300",
-    tip: "Ensemble time-series EV adoption forecast (2027–2035)",
-  },
-  MODEL: {
-    label: "MODEL",
-    cls: "border-amber-400/40 bg-amber-500/10 text-amber-300",
-    tip: "Modeled capacity/disparity estimate via E2SFCA & LP",
-  },
-  "FCST/MODEL": {
-    label: "FCST/MODEL",
-    cls: "border-sky-400/40 bg-sky-500/10 text-sky-300",
-    tip: "Modeled demand driven by forecast fleet growth",
-  },
-  ASSUM: {
-    label: "ASSUM",
-    cls: "border-purple-400/40 bg-purple-500/10 text-purple-300",
-    tip: "Benchmark hardware & DISCOM feeder CapEx assumptions",
-  },
-  SYNTH: {
-    label: "SYNTH",
-    cls: "border-slate-500/40 bg-slate-500/10 text-slate-300",
-    tip: "Synthetic test baseline",
-  },
-};
-
-/** Sequential-diverging colorblind-safe disparity scale (teal -> slate-neutral -> amber -> red). */
 export const DISPARITY_COLOR_STOPS: [number, string][] = [
   [0.0, "#14B8A6"], // well-supplied teal
   [0.25, "#2DD4BF"],

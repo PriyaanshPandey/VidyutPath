@@ -1,7 +1,39 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Database, Globe2, ShieldCheck, Sparkles } from "lucide-react";
-import { ProvenanceBadge } from "../components/ProvenanceBadge";
+import { ArrowLeft, Calculator, Database, Globe2, TrendingUp } from "lucide-react";
+
+const FORMULA_CARDS = [
+  {
+    title: "Composite Disparity Index",
+    formula: "Index = (0.55 × Capacity Deficit) + (0.25 × Coverage Gap) + (0.20 × Accessibility Friction)",
+    desc: "Encodes overall EV charging stress from 0% (well supplied) to 100% (severe shortage). Top-decile deficit regions receive diagonal hatching on the national map.",
+  },
+  {
+    title: "Capacity Deficit (55% Weight)",
+    formula: "Capacity Deficit = max(0, Public Demand − Effective Supply) / Public Demand",
+    desc: "Measures the unmet share of daily EV charging energy demand across public stations.",
+  },
+  {
+    title: "Spatial Coverage Gap (25% Weight)",
+    formula: "Coverage Gap = 1 − (Covered Sub-Regions / Total Sub-Regions × 0.85)",
+    desc: "Captures geographic blind spots where districts or planning zones lack operational public chargers.",
+  },
+  {
+    title: "Accessibility Friction (20% Weight)",
+    formula: "Accessibility Friction = 1 − min(1, Stations per 10,000 EVs / 120)",
+    desc: "Captures queueing and travel friction relative to a benchmark density of 120 public stations per 10,000 active EVs.",
+  },
+  {
+    title: "Effective Charging Supply Capacity",
+    formula: "Effective Supply = Sum(Connector kW × Efficiency × Uptime × Peak Hours/Day)",
+    desc: "Models usable daily energy output rather than nameplate rating. Measured electricity consumption appears only when live CPO session logs are linked.",
+  },
+  {
+    title: "Estimated Cost to Close Gap",
+    formula: "CapEx = (Needed AC × AC Unit Cost + Needed DC × DC Unit Cost) × 1.22",
+    desc: "Estimates capital needed for AC (7.4 kW) and DC (60 kW) chargers to close deficits, adding 22% for DISCOM grid upgrades and civil commissioning.",
+  },
+];
 
 export const HelpPage: React.FC = () => {
   return (
@@ -15,15 +47,15 @@ export const HelpPage: React.FC = () => {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to EV Control Room</span>
           </Link>
-          <span className="text-xs text-[#8B98A5]">Data as of 2026-03-31 · REAL Tier</span>
+          <span className="text-xs text-[#8B98A5]">Data as of 2026-03-31 · National Empirical Tier</span>
         </div>
 
         <div className="ux-panel rounded-2xl p-6 space-y-2">
           <h1 className="text-xl font-bold text-[#2DD4BF]">
-            Methodology, Data Sources & Provenance Reference
+            Methodology, Metric Formulas & Data Sources
           </h1>
           <p className="text-sm text-[#8B98A5]">
-            VidyutPath is a transparent public-infrastructure planning console built over strictly empirical registries, spatial optimization models, and peer-reviewed forecasting backtests.
+            VidyutPath is a transparent public-infrastructure planning console built on empirical registries, spatial optimization models, and validated time-series adoption forecasts.
           </p>
         </div>
 
@@ -43,35 +75,31 @@ export const HelpPage: React.FC = () => {
 
           <section className="ux-panel rounded-xl p-5 space-y-2.5">
             <h2 className="text-sm font-bold flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-sky-300" />
-              <span>Disparity & Honesty Labels</span>
+              <TrendingUp className="h-4 w-4 text-sky-300" />
+              <span>Forecasting & Capacity Honesty</span>
             </h2>
             <p className="text-xs text-[#8B98A5] leading-relaxed">
-              The Control Room color ramp encodes effective disparity <code className="text-[#E6EDF3]">g_eff = 0.55·g_cap + 0.25·g_cov + 0.20·g_acc</code> using an enhanced 2-step floating catchment area (E2SFCA) capacity ratio.
+              2027–2035 projections blend SARIMAX, XGBoost, and Ridge ensembles across Low (P10), Base (P50), and High (P90) adoption pathways validated with walk-forward wMAPE backtests.
             </p>
             <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2.5">
-              <strong>Honesty notice:</strong> Supply capacity is presented explicitly as <em>effective charging supply capacity (kWh/day)</em> — a modeled capacity estimate. Measured kWh consumption requires live CPO session feeds.
+              <strong>Capacity note:</strong> Supply figures represent <em>effective charging supply capacity (kWh/day)</em> modeled from rated hardware and uptime norms, rather than metered utility billing sessions.
             </p>
           </section>
         </div>
 
         <section className="ux-panel rounded-xl p-5 space-y-3">
           <h2 className="text-sm font-bold flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-emerald-300" />
-            <span>Provenance Legend</span>
+            <Calculator className="h-4 w-4 text-[#2DD4BF]" />
+            <span>Metric Formula Reference</span>
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            {[
-              { code: "OBS", desc: "Direct empirical observation from VAHAN/BEE/IHMCL." },
-              { code: "FCST", desc: "Ensemble time-series forecast (SARIMAX + XGBoost + Ridge, 2027–2035)." },
-              { code: "MODEL", desc: "Calculated by E2SFCA catchment, LP flow dispatch, or site placement." },
-              { code: "FCST/MODEL", desc: "Modeled kWh demand scaled by forecast fleet trajectories." },
-              { code: "ASSUM", desc: "PM E-DRIVE benchmark hardware, civil & grid hookup cost norms." },
-              { code: "SYNTH", desc: "Synthetic benchmark datasets reserved strictly for isolated solver checks." },
-            ].map((item) => (
-              <div key={item.code} className="rounded-lg bg-[#0E1217] border border-white/10 p-3 space-y-1.5">
-                <ProvenanceBadge code={item.code} />
-                <p className="text-[#8B98A5] leading-snug">{item.desc}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            {FORMULA_CARDS.map((card) => (
+              <div key={card.title} className="rounded-lg bg-[#0E1217] border border-white/10 p-3.5 space-y-2">
+                <div className="font-semibold text-[#E6EDF3]">{card.title}</div>
+                <div className="rounded bg-[#151B22] border border-white/5 px-2.5 py-1.5 text-[11px] font-medium text-[#2DD4BF]">
+                  {card.formula}
+                </div>
+                <p className="text-[#8B98A5] leading-snug">{card.desc}</p>
               </div>
             ))}
           </div>

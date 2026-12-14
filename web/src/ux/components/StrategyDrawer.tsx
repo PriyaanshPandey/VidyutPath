@@ -3,7 +3,7 @@ import { BookOpen, X } from "lucide-react";
 import { uxApi } from "../api";
 import type { ScenarioId, StrategyMetrics, SummaryLevel } from "../types";
 import { fmtCompact } from "../utils";
-import { ProvenanceBadge } from "./ProvenanceBadge";
+import { MetricInfoButton } from "./MetricInfoButton";
 
 interface StrategyDrawerProps {
   open: boolean;
@@ -35,7 +35,6 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
 
   if (!open) return null;
 
-  // Fan Chart SVG coordinates
   const fan = data?.fan_chart ?? [];
   const maxStock = Math.max(1, ...fan.map((d) => d.p90_stock));
   const w = 360;
@@ -76,10 +75,10 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
             <BookOpen className="h-5 w-5 text-[#2DD4BF]" />
             <div>
               <h2 className="text-base font-bold text-[#E6EDF3]">
-                How We Know — {data?.entity_name ?? "Methodology & Provenance"}
+                How We Know — {data?.entity_name ?? "Methodology & Formulas"}
               </h2>
               <p className="text-xs text-[#8B98A5]">
-                Transparent model pipeline, P10–P90 forecast spread, backtest error & disparity formula
+                Model pipeline, P10–P90 forecast spread, backtest accuracy & composite disparity breakdown
               </p>
             </div>
           </div>
@@ -102,19 +101,27 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
           <div className="mt-5 grid grid-cols-1 gap-4">
             {/* Chart 1: Fleet -> Energy -> Capacity -> Gap Pipeline */}
             <section className="rounded-xl bg-[#0E1217] border border-white/10 p-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF] mb-3">
-                1. Fleet → Energy → Capacity → Gap Pipeline
-              </h3>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                  1. Fleet to Disparity Pipeline
+                </h3>
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "End-to-End Calculation Pipeline",
+                    summary:
+                      "Traces raw vehicle stock into daily kWh demand, compares against usable charger output, and computes regional disparity.",
+                    formula: "Fleet → Daily kWh Demand − Usable Supply → Composite Disparity",
+                  }}
+                />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
                 {data.pipeline.map((st, idx) => (
                   <div
                     key={st.stage}
                     className="rounded-lg bg-[#151B22] border border-white/5 p-2.5 flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-[10px] text-[#8B98A5]">Step {idx + 1}</span>
-                      <ProvenanceBadge code={st.provenance} />
-                    </div>
+                    <span className="text-[10px] text-[#8B98A5] mb-1">Step {idx + 1}</span>
                     <div className="text-xs font-medium text-[#E6EDF3]">{st.stage}</div>
                     <div className="mt-1 text-sm font-bold text-[#2DD4BF] tabular-nums">
                       {st.value.toLocaleString("en-IN", { maximumFractionDigits: 1 })} {st.unit}
@@ -130,7 +137,15 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-300">
                   2. EV Stock Forecast Fan Chart (P10 – P50 – P90)
                 </h3>
-                <ProvenanceBadge code="FCST" />
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Multi-Horizon Forecast Envelope",
+                    summary:
+                      "Shaded band shows Conservative (P10) to Optimistic (P90) monthly stock projections through 2035.",
+                    formula: "Ensemble = Blend(SARIMAX, XGBoost, Ridge) calibrated via Optuna",
+                  }}
+                />
               </div>
               {fan.length > 1 ? (
                 <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 overflow-visible">
@@ -139,27 +154,35 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                   {fan.map((d, i) => (
                     <g key={d.year}>
                       {i % 3 === 0 || i === fan.length - 1 ? (
-                        <text
-                          x={xFor(i)}
-                          y={h - 2}
-                          textAnchor="middle"
-                          fontSize="9"
-                          fill="#8B98A5"
-                        >
+                        <text x={xFor(i)} y={h - 2} textAnchor="middle" fontSize="9" fill="#8B98A5">
                           {d.year}
                         </text>
                       ) : null}
                     </g>
                   ))}
-                  <text x={xFor(fan.length - 1) - 4} y={yFor(fan[fan.length - 1].p90_stock) - 4} textAnchor="end" fontSize="9" fill="#38BDF8">
+                  <text
+                    x={xFor(fan.length - 1) - 4}
+                    y={yFor(fan[fan.length - 1].p90_stock) - 4}
+                    textAnchor="end"
+                    fontSize="9"
+                    fill="#38BDF8"
+                  >
                     P90: {fmtCompact(fan[fan.length - 1].p90_stock)}
                   </text>
-                  <text x={xFor(fan.length - 1) - 4} y={yFor(fan[fan.length - 1].p50_stock) + 12} textAnchor="end" fontSize="9" fill="#2DD4BF">
+                  <text
+                    x={xFor(fan.length - 1) - 4}
+                    y={yFor(fan[fan.length - 1].p50_stock) + 12}
+                    textAnchor="end"
+                    fontSize="9"
+                    fill="#2DD4BF"
+                  >
                     P50: {fmtCompact(fan[fan.length - 1].p50_stock)}
                   </text>
                 </svg>
               ) : (
-                <p className="text-xs text-[#8B98A5]">National/State forecast fan available at state or national selection.</p>
+                <p className="text-xs text-[#8B98A5]">
+                  Forecast fan chart is available at state and national levels.
+                </p>
               )}
             </section>
 
@@ -169,7 +192,14 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
                   3. Out-of-Sample Backtest Error (wMAPE %)
                 </h3>
-                <ProvenanceBadge code="OBS" />
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Weighted Mean Absolute Percentage Error",
+                    summary: "Walk-forward holdout error measured across historical VAHAN monthly waves.",
+                    formula: "wMAPE = Sum(|Actual − Predicted|) / Sum(Actual) × 100%",
+                  }}
+                />
               </div>
               <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                 {data.backtest_accuracy.map((row) => (
@@ -191,25 +221,48 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
             </section>
 
             {/* Chart 4: Worked Disparity Example */}
-            <section className="rounded-xl bg-[#0E1217] border border-teal-400/25 p-4">
-              <div className="flex items-center justify-between mb-2">
+            <section className="rounded-xl bg-[#0E1217] border border-teal-400/25 p-4 space-y-3">
+              <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
-                  4. Disparity Formula — Worked Example
+                  4. Composite Disparity Index — Worked Calculation
                 </h3>
-                <ProvenanceBadge code="MODEL" />
+                <MetricInfoButton
+                  align="left"
+                  spec={{
+                    title: "Composite Disparity Weights",
+                    summary:
+                      "Balances immediate energy shortfalls (55%) with spatial coverage blind spots (25%) and access friction (20%).",
+                    formula: "Index = 0.55(Capacity) + 0.25(Coverage) + 0.20(Accessibility)",
+                  }}
+                />
               </div>
-              <p className="font-mono text-xs text-[#E6EDF3] bg-[#151B22] rounded-lg px-3 py-2 border border-white/5">
-                {data.disparity_worked_example.formula}
-              </p>
-              <p className="mt-2.5 text-xs text-[#8B98A5] tabular-nums leading-relaxed">
-                For <strong className="text-[#E6EDF3]">{data.entity_name}</strong>: 0.55 ×{" "}
-                <span className="text-rose-300">{data.disparity_worked_example.g_cap_pct.toFixed(1)}%</span> + 0.25 ×{" "}
-                <span className="text-amber-300">{data.disparity_worked_example.g_cov_pct.toFixed(1)}%</span> + 0.20 ×{" "}
-                <span className="text-sky-300">{data.disparity_worked_example.g_acc_pct.toFixed(1)}%</span> ={" "}
-                <strong className="text-[#2DD4BF] text-sm">
-                  {data.disparity_worked_example.g_eff_pct.toFixed(1)}%
-                </strong>
-              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs tabular-nums">
+                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
+                  <div className="text-[10px] text-[#8B98A5]">55% × Capacity Deficit</div>
+                  <div className="mt-1 font-semibold text-rose-300">
+                    {data.disparity_worked_example.g_cap_pct.toFixed(1)}%
+                  </div>
+                </div>
+                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
+                  <div className="text-[10px] text-[#8B98A5]">25% × Coverage Gap</div>
+                  <div className="mt-1 font-semibold text-amber-300">
+                    {data.disparity_worked_example.g_cov_pct.toFixed(1)}%
+                  </div>
+                </div>
+                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
+                  <div className="text-[10px] text-[#8B98A5]">20% × Accessibility</div>
+                  <div className="mt-1 font-semibold text-sky-300">
+                    {data.disparity_worked_example.g_acc_pct.toFixed(1)}%
+                  </div>
+                </div>
+                <div className="rounded-lg bg-teal-500/15 border border-teal-400/35 p-2.5">
+                  <div className="text-[10px] text-teal-200">Result ({data.entity_name})</div>
+                  <div className="mt-1 text-base font-bold text-[#2DD4BF]">
+                    {data.disparity_worked_example.g_eff_pct.toFixed(1)}%
+                  </div>
+                </div>
+              </div>
             </section>
           </div>
         ) : null}
