@@ -276,7 +276,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         },
       });
 
-      // Direct, sharp, unclustered EV Charger points across the entire map
+      // Direct, crisp, individual EV Charger pinpoints across the entire map
       map.addSource("chargers", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -291,17 +291,17 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             ["linear"],
             ["zoom"],
             3.5,
-            1.25,
+            1.0,
             6.5,
-            2.2,
+            1.6,
             10,
-            3.5,
+            2.8,
             14,
-            5.0,
+            4.2,
           ],
           "circle-color": [
             "match",
-            ["coalesce", ["get", "charger_category"], "other"],
+            ["coalesce", ["get", "c"], ["get", "charger_category"], "other"],
             "ac_slow",
             "#38BDF8",
             "ac_fast",
@@ -312,9 +312,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             "#FB7185",
             "#E2E8F0",
           ],
-          "circle-opacity": 0.94,
-          "circle-stroke-width": 0.45,
-          "circle-stroke-color": "rgba(16, 14, 20, 0.85)",
+          "circle-opacity": 0.88,
+          "circle-stroke-width": 0,
         },
       });
 
@@ -407,10 +406,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           .setLngLat(coords)
           .setHTML(
             `<div style="font-size:12px">
-              <div style="color:#2DD4BF;font-weight:700">${String(p.station_name || "EV Charger")}</div>
-              <div style="color:#A69FA8;font-size:11px;margin-top:2px">${String(p.operator || "Public CPO")}</div>
-              <div style="margin-top:4px;font-size:11px">${String(p.charger_summary || p.charger_category)}</div>
-              <div style="color:#A69FA8;font-size:10px;margin-top:2px">${Number(p.total_connectors || 1)} connectors · ${Number(p.effective_supply_kwh_day || 0)} kWh/d capacity</div>
+              <div style="color:#2DD4BF;font-weight:700">${String(p.n || p.station_name || "EV Charger")}</div>
+              <div style="color:#A69FA8;font-size:11px;margin-top:2px">${String(p.o || p.operator || "Public CPO")}</div>
+              <div style="margin-top:4px;font-size:11px;text-transform:uppercase">${String(p.c || p.charger_category || "charger").replace("_", " ")}</div>
+              <div style="color:#A69FA8;font-size:10px;margin-top:2px">${Number(p.k || p.total_connectors || 1)} connectors · ${Number(p.p || p.effective_supply_kwh_day || 0)} kWh/d capacity</div>
             </div>`,
           )
           .addTo(map);

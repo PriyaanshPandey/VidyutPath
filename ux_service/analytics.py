@@ -934,25 +934,23 @@ class UXAnalyticsAdapter:
 
         feats: list[dict[str, Any]] = []
         for r in df.itertuples(index=False):
+            lat = float(r.lat)
+            lon = float(r.lon)
+            if not (6.5 <= lat <= 37.5 and 68.0 <= lon <= 97.5):
+                continue
             feats.append(
                 {
                     "type": "Feature",
                     "geometry": {
                         "type": "Point",
-                        "coordinates": [round(float(r.lon), 5), round(float(r.lat), 5)],
+                        "coordinates": [round(lon, 4), round(lat, 4)],
                     },
                     "properties": {
-                        "station_id": str(getattr(r, "station_id", "")),
-                        "state_code": str(getattr(r, "state_code", "")),
-                        "station_name": str(getattr(r, "station_name", "Charging Station")),
-                        "operator": str(getattr(r, "operator", "Public CPO")),
-                        "charger_category": str(getattr(r, "charger_category", "other")),
-                        "charger_summary": str(getattr(r, "charger_summary", "")),
-                        "total_connectors": int(getattr(r, "total_connectors", 1) or 1),
-                        "total_power_kw": round(float(getattr(r, "total_power_kw", 0.0) or 0.0), 1),
-                        "effective_supply_kwh_day": round(
-                            float(getattr(r, "effective_supply_kwh_day", 0.0) or 0.0), 1
-                        ),
+                        "c": str(getattr(r, "charger_category", "other")),
+                        "n": str(getattr(r, "station_name", "Charging Station")),
+                        "o": str(getattr(r, "operator", "Public CPO")),
+                        "k": int(getattr(r, "total_connectors", 1) or 1),
+                        "p": round(float(getattr(r, "effective_supply_kwh_day", 0.0) or 0.0), 1),
                     },
                 }
             )
