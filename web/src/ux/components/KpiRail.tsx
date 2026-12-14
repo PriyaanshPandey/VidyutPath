@@ -1,12 +1,19 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-import type { UxSummary } from "../types";
+import { Calendar, ChevronDown, ChevronLeft, ChevronRight, Columns2, MapPin } from "lucide-react";
+import type { ScenarioId, UxSummary } from "../types";
 import { fmtCompact, fmtEnergy, useAnimatedNumber } from "../utils";
 import { MetricInfoButton } from "./MetricInfoButton";
 
 interface KpiRailProps {
   summary: UxSummary | null;
   loading: boolean;
+  year: number;
+  years: number[];
+  scenario: ScenarioId;
+  compareMode: boolean;
+  onYearChange: (y: number) => void;
+  onScenarioChange: (s: ScenarioId) => void;
+  onToggleCompare: () => void;
   onBreadcrumbIndia: () => void;
   onBreadcrumbState: (stateCode: string) => void;
 }
@@ -14,6 +21,13 @@ interface KpiRailProps {
 export const KpiRail: React.FC<KpiRailProps> = ({
   summary,
   loading,
+  year,
+  years,
+  scenario,
+  compareMode,
+  onYearChange,
+  onScenarioChange,
+  onToggleCompare,
   onBreadcrumbIndia,
   onBreadcrumbState,
 }) => {
@@ -42,11 +56,12 @@ export const KpiRail: React.FC<KpiRailProps> = ({
   const dcCount = summary ? summary.chargers_by_type.dc_fast + summary.chargers_by_type.dc_ultra : 0;
   const acPct = summary && summary.existing_chargers > 0 ? (acCount / summary.existing_chargers) * 100 : 0;
   const dcPct = summary && summary.existing_chargers > 0 ? (dcCount / summary.existing_chargers) * 100 : 0;
+  const isForecast = year > 2026;
 
   return (
     <aside className="pointer-events-auto w-72 ux-panel rounded-2xl p-3.5 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
-      {/* Clear Location Header & Breadcrumb */}
-      <div className="pb-2.5 border-b border-white/10">
+      {/* Location Header & Breadcrumb */}
+      <div className="pb-2.5 border-b border-white/15">
         <div className="flex items-center justify-between gap-2">
           <nav aria-label="Geographic breadcrumb" className="flex flex-wrap items-center gap-1 text-[11px] font-medium">
             <button
@@ -54,22 +69,22 @@ export const KpiRail: React.FC<KpiRailProps> = ({
               onClick={onBreadcrumbIndia}
               className={`rounded-md px-1.5 py-0.5 transition-colors ${
                 summary?.level === "national"
-                  ? "bg-teal-500/15 text-[#2DD4BF] font-semibold"
-                  : "bg-white/5 text-[#D8D3DE] hover:text-white"
+                  ? "bg-teal-500/20 text-[#5EEAD4] font-semibold"
+                  : "bg-white/10 text-[#E5E0EA] hover:text-white"
               }`}
             >
               India
             </button>
             {summary && summary.level !== "national" && summary.state_code && (
               <>
-                <ChevronRight className="h-3 w-3 text-[#A69FA8]" />
+                <ChevronRight className="h-3 w-3 text-[#B8B1BE]" />
                 <button
                   type="button"
                   onClick={() => onBreadcrumbState(summary.state_code!)}
                   className={`rounded-md px-1.5 py-0.5 truncate max-w-[120px] transition-colors ${
                     summary.level === "state"
-                      ? "bg-teal-500/15 text-[#2DD4BF] font-semibold"
-                      : "bg-white/5 text-[#D8D3DE] hover:text-white"
+                      ? "bg-teal-500/20 text-[#5EEAD4] font-semibold"
+                      : "bg-white/10 text-[#E5E0EA] hover:text-white"
                   }`}
                 >
                   {summary.level === "state" ? summary.name : summary.state_name ?? summary.iso_code}
@@ -81,13 +96,12 @@ export const KpiRail: React.FC<KpiRailProps> = ({
             type="button"
             onClick={() => setCollapsed(true)}
             aria-label="Collapse metrics rail"
-            className="rounded-lg p-1 text-[#A69FA8] hover:text-[#F5F2EB] hover:bg-white/5"
+            className="rounded-lg p-1 text-[#B8B1BE] hover:text-[#F5F2EB] hover:bg-white/10"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Prominent Active Region Heading */}
         <div className="mt-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <MapPin className="h-4 w-4 text-[#2DD4BF] shrink-0" />
@@ -96,11 +110,74 @@ export const KpiRail: React.FC<KpiRailProps> = ({
             </h2>
           </div>
           {summary && (
-            <span className="shrink-0 rounded-md bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+            <span className="shrink-0 rounded-md bg-white/[0.08] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#D8D3DE]">
               {summary.unit_label}
             </span>
           )}
         </div>
+      </div>
+
+      {/* Sleek Horizon Year Dropdown + Contextual Scenario Controls */}
+      <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-2.5 space-y-2">
+        <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+          <span className="flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            <span>Planning Horizon</span>
+          </span>
+        </div>
+
+        <div className="relative">
+          <select
+            aria-label="Select planning year"
+            value={year}
+            onChange={(e) => onYearChange(Number(e.target.value))}
+            className="w-full appearance-none rounded-lg bg-[#231F2C] border border-white/15 px-3 py-2 pr-8 text-xs font-semibold text-[#F5F2EB] tabular-nums focus:border-[#2DD4BF] focus:outline-none cursor-pointer hover:border-teal-400/45 transition-colors"
+          >
+            {years.map((y) => (
+              <option key={y} value={y} className="bg-[#1C1924] text-[#F5F2EB]">
+                {y === 2026 ? "Now — Present Baseline" : `${y} Forecast Horizon`}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#2DD4BF]" />
+        </div>
+
+        {isForecast && (
+          <div className="ux-fade-up flex items-center justify-between gap-1.5 pt-0.5">
+            <div
+              role="group"
+              aria-label="Forecast scenario"
+              className="flex flex-1 items-center rounded-lg bg-[#231F2C] p-0.5 border border-white/10"
+            >
+              {(["low", "base", "high"] as ScenarioId[]).map((sc) => (
+                <button
+                  key={sc}
+                  type="button"
+                  onClick={() => onScenarioChange(sc)}
+                  className={`flex-1 py-1 text-[11px] font-medium capitalize rounded-md transition-all ${
+                    scenario === sc
+                      ? "bg-[#2DD4BF] text-[#16141A] font-semibold"
+                      : "text-[#B8B1BE] hover:text-[#F5F2EB]"
+                  }`}
+                >
+                  {sc}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={onToggleCompare}
+              title="Compare Present vs Forecast"
+              className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-medium border transition-colors ${
+                compareMode
+                  ? "border-teal-400/60 bg-teal-500/20 text-[#5EEAD4]"
+                  : "border-white/15 bg-[#231F2C] text-[#D8D3DE] hover:text-[#F5F2EB]"
+              }`}
+            >
+              <Columns2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
       </div>
 
       {loading && !summary ? (
@@ -112,8 +189,8 @@ export const KpiRail: React.FC<KpiRailProps> = ({
       ) : summary ? (
         <div className="flex flex-col gap-2.5">
           {/* 1. Active EV Fleet */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 transition-colors hover:border-white/15">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 transition-colors hover:border-white/20">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Active EV Fleet</span>
               <MetricInfoButton
                 align="right"
@@ -141,8 +218,8 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </div>
 
           {/* 2. Existing Chargers + Crisp Split Bar */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 transition-colors hover:border-white/15">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 transition-colors hover:border-white/20">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Existing Chargers</span>
               <MetricInfoButton
                 align="right"
@@ -159,11 +236,11 @@ export const KpiRail: React.FC<KpiRailProps> = ({
               <span className="text-2xl font-bold tracking-tight text-[#F5F2EB] tabular-nums">
                 {Math.round(animChargers).toLocaleString("en-IN")}
               </span>
-              <span className="text-[11px] text-[#A69FA8] tabular-nums">
+              <span className="text-[11px] font-medium text-[#D8D3DE] tabular-nums">
                 {acCount.toLocaleString("en-IN")} AC · {dcCount.toLocaleString("en-IN")} DC
               </span>
             </div>
-            <div className="mt-2 h-2 w-full rounded-full bg-white/[0.07] overflow-hidden flex">
+            <div className="mt-2 h-2 w-full rounded-full bg-white/10 overflow-hidden flex">
               <div
                 className="h-full bg-[#38BDF8] transition-all duration-500"
                 style={{ width: `${acPct}%` }}
@@ -176,8 +253,8 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </div>
 
           {/* 3. Effective Supply Capacity */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 transition-colors hover:border-white/15">
-            <div className="flex items-center justify-between gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 transition-colors hover:border-white/20">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Effective Supply</span>
               <MetricInfoButton
                 align="right"
@@ -190,15 +267,15 @@ export const KpiRail: React.FC<KpiRailProps> = ({
                 }}
               />
             </div>
-            <div className="mt-1.5 text-xl font-bold tracking-tight text-[#00D4C6] tabular-nums">
+            <div className="mt-1.5 text-xl font-bold tracking-tight text-[#5EEAD4] tabular-nums">
               {fmtEnergy(animSupply)}
             </div>
-            <div className="text-[11px] text-[#A69FA8] mt-0.5">Usable daily network output</div>
+            <div className="text-[11px] text-[#B8B1BE] mt-0.5">Usable daily network output</div>
           </div>
 
           {/* 4. Public EV Demand */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 transition-colors hover:border-white/15">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 transition-colors hover:border-white/20">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Public EV Demand</span>
               <MetricInfoButton
                 align="right"
@@ -224,8 +301,8 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </div>
 
           {/* 5. Disparity Index */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 transition-colors hover:border-white/15">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 transition-colors hover:border-white/20">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Disparity Index</span>
               <MetricInfoButton
                 align="right"
@@ -242,10 +319,10 @@ export const KpiRail: React.FC<KpiRailProps> = ({
               <span
                 className={`text-2xl font-extrabold tracking-tight tabular-nums ${
                   animGap >= 65
-                    ? "text-[#F43F5E]"
+                    ? "text-[#FB7185]"
                     : animGap >= 40
-                      ? "text-[#F59E0B]"
-                      : "text-[#00D4C6]"
+                      ? "text-[#FBBF24]"
+                      : "text-[#5EEAD4]"
                 }`}
               >
                 {animGap.toFixed(1)}%
@@ -266,7 +343,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </div>
 
           {summary.level !== "national" && (
-            <div className="text-[10.5px] text-[#A69FA8] text-right pt-0.5">
+            <div className="text-[10.5px] text-[#B8B1BE] text-right pt-0.5">
               Press <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-[#F5F2EB]">Esc</kbd> to step up
             </div>
           )}

@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Pin, PinOff, TrendingUp, X, Zap } from "lucide-react";
+import { ArrowRight, MapPin, Pin, PinOff, TrendingUp, X, Zap } from "lucide-react";
 import type { AuthUser, UxSummary } from "../types";
 import { fmtCompact, fmtCrore, fmtEnergy } from "../utils";
 import { MetricInfoButton } from "./MetricInfoButton";
@@ -51,7 +51,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
     (summary.is_forecast || summary.forecast.p10_evs !== summary.forecast.p90_evs);
 
   return (
-    <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-2xl p-4 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
+    <aside className="pointer-events-auto ux-slide-right w-[344px] ux-panel rounded-2xl p-4 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
       {loading && !summary ? (
         <div className="space-y-3 animate-pulse">
           <div className="h-6 w-48 rounded bg-white/10" />
@@ -60,33 +60,36 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
         </div>
       ) : summary ? (
         <>
-          {/* Title Bar */}
-          <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/10">
-            <div>
+          {/* Clear High-Contrast Location Header */}
+          <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/15">
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="rounded bg-teal-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                <span className="rounded-md bg-teal-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
                   {summary.unit_label}
                 </span>
                 {summary.top_decile_deficit && (
-                  <span className="rounded bg-rose-500/20 border border-rose-400/40 px-1.5 py-0.5 text-[10px] font-semibold text-rose-300">
+                  <span className="rounded-md bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
                     High deficit
                   </span>
                 )}
               </div>
-              <h2 className="text-lg font-extrabold tracking-tight text-[#F5F2EB] leading-snug mt-1">
-                {summary.name}
-              </h2>
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-[#2DD4BF] shrink-0" />
+                <h2 className="text-lg font-extrabold tracking-tight text-[#F5F2EB] leading-snug truncate">
+                  {summary.name}
+                </h2>
+              </div>
               {summary.level === "district" && summary.state_name && (
-                <p className="text-xs font-medium text-[#A69FA8]">{summary.state_name}</p>
+                <p className="text-xs font-medium text-[#D8D3DE] mt-0.5 pl-5">{summary.state_name}</p>
               )}
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               {pinned && (
                 <button
                   type="button"
                   onClick={onUnpin}
                   title="Unpin selection (Esc)"
-                  className="rounded-lg p-1.5 text-[#2DD4BF] hover:bg-white/10 transition-colors"
+                  className="rounded-lg p-1.5 text-[#5EEAD4] hover:bg-white/10 transition-colors"
                 >
                   <Pin className="h-3.5 w-3.5" />
                 </button>
@@ -95,7 +98,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close sidebar"
-                className="rounded-lg p-1.5 text-[#8B98A5] hover:text-[#E6EDF3] hover:bg-white/10 transition-colors"
+                className="rounded-lg p-1.5 text-[#B8B1BE] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors"
               >
                 {pinned ? <PinOff className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
               </button>
@@ -103,9 +106,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Key Snapshot Row */}
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-2.5">
-              <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
                 <span>Active EVs</span>
                 <MetricInfoButton
                   align="left"
@@ -118,12 +121,12 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                   }}
                 />
               </div>
-              <div className="text-lg font-bold text-[#F5F2EB] tabular-nums mt-1">
+              <div className="text-xl font-bold text-[#F5F2EB] tabular-nums mt-1">
                 {fmtCompact(summary.evs)}
               </div>
             </div>
-            <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-2.5">
-              <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+            <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
                 <span>Disparity</span>
                 <MetricInfoButton
                   align="left"
@@ -136,11 +139,11 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 />
               </div>
               <div
-                className={`text-lg font-bold tabular-nums mt-1 ${
+                className={`text-xl font-extrabold tabular-nums mt-1 ${
                   summary.gap_pct >= 65
-                    ? "text-[#F43F5E]"
+                    ? "text-[#FB7185]"
                     : summary.gap_pct >= 40
-                      ? "text-[#F59E0B]"
+                      ? "text-[#FBBF24]"
                       : "text-[#5EEAD4]"
                 }`}
               >
@@ -150,9 +153,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Supply vs Demand Bar */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#A69FA8] mb-1.5">
-              <span>Effective Supply vs Demand</span>
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA] mb-2">
+              <span>Supply vs Demand</span>
               <MetricInfoButton
                 align="left"
                 spec={{
@@ -170,18 +173,18 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 style={{ width: `${Math.max(3, supDemRatio)}%` }}
               />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-[#5EEAD4] font-medium">{fmtEnergy(summary.effective_supply_kwh_day)}</span>
-              <span className="text-[#A69FA8]">of {fmtEnergy(summary.demand_kwh_day)}</span>
+            <div className="mt-2 flex items-center justify-between text-xs tabular-nums">
+              <span className="text-[#5EEAD4] font-semibold">{fmtEnergy(summary.effective_supply_kwh_day)}</span>
+              <span className="text-[#D8D3DE]">of {fmtEnergy(summary.demand_kwh_day)}</span>
             </div>
           </div>
 
           {/* Chargers by Type */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#A69FA8] mb-2">
-              <span className="flex items-center gap-1">
-                <Zap className="h-3 w-3 text-[#2DD4BF]" />
-                Chargers by Type ({summary.existing_chargers.toLocaleString("en-IN")})
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA] mb-2">
+              <span className="flex items-center gap-1.5">
+                <Zap className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                <span>Chargers ({summary.existing_chargers.toLocaleString("en-IN")})</span>
               </span>
               <MetricInfoButton
                 align="left"
@@ -193,25 +196,25 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 }}
               />
             </div>
-            <div className="grid grid-cols-5 gap-1 text-center tabular-nums">
+            <div className="grid grid-cols-5 gap-1.5 text-center tabular-nums">
               {[
                 { label: "AC Slow", v: summary.chargers_by_type.ac_slow, cls: "text-[#7CE8FF]" },
                 { label: "AC Fast", v: summary.chargers_by_type.ac_fast, cls: "text-[#5EEAD4]" },
                 { label: "DC Fast", v: summary.chargers_by_type.dc_fast, cls: "text-[#FDE68A]" },
                 { label: "DC Ultra", v: summary.chargers_by_type.dc_ultra, cls: "text-[#FDA4AF]" },
-                { label: "Other", v: summary.chargers_by_type.other, cls: "text-slate-300" },
+                { label: "Other", v: summary.chargers_by_type.other, cls: "text-slate-200" },
               ].map((c) => (
-                <div key={c.label} className="rounded-lg bg-white/[0.04] px-1 py-1.5">
-                  <div className={`text-xs font-semibold ${c.cls}`}>{c.v}</div>
-                  <div className="text-[9px] text-[#A69FA8] truncate">{c.label}</div>
+                <div key={c.label} className="rounded-lg bg-white/[0.06] px-1 py-1.5">
+                  <div className={`text-xs font-bold ${c.cls}`}>{c.v}</div>
+                  <div className="text-[9.5px] font-medium text-[#D8D3DE] truncate">{c.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Disparity Breakdown */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 space-y-2.5">
-            <div className="flex items-center justify-between text-[11px] text-[#A69FA8]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 space-y-2.5">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
               <span>Disparity Breakdown</span>
               <MetricInfoButton
                 align="left"
@@ -227,9 +230,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             {[
               {
                 name: "Capacity Deficit",
-                weight: "55% wt",
+                weight: "55%",
                 val: summary.gap_decomposition.capacity,
-                col: "bg-rose-400",
+                col: "bg-[#FB7185]",
                 spec: {
                   title: "Capacity Deficit (55% Weight)",
                   summary: "Unmet fraction of daily EV charging demand relative to existing supply.",
@@ -239,9 +242,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
               {
                 name: "Spatial Coverage Gap",
-                weight: "25% wt",
+                weight: "25%",
                 val: summary.gap_decomposition.coverage,
-                col: "bg-amber-400",
+                col: "bg-[#FBBF24]",
                 spec: {
                   title: "Spatial Coverage Gap (25% Weight)",
                   summary: "Share of districts or sub-regions without active public charging infrastructure.",
@@ -251,9 +254,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
               {
                 name: "Accessibility Friction",
-                weight: "20% wt",
+                weight: "20%",
                 val: summary.gap_decomposition.accessibility,
-                col: "bg-sky-400",
+                col: "bg-[#38BDF8]",
                 spec: {
                   title: "Accessibility Friction (20% Weight)",
                   summary: "Distance & queue friction based on stations per 10,000 EVs against readiness target.",
@@ -263,17 +266,17 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
             ].map((row) => (
               <div key={row.name}>
-                <div className="flex items-center justify-between text-[11px] text-[#E6EDF3] tabular-nums mb-1">
-                  <span className="flex items-center gap-1.5 text-[#8B98A5]">
+                <div className="flex items-center justify-between text-xs text-[#F5F2EB] tabular-nums mb-1">
+                  <span className="flex items-center gap-1.5 font-medium text-[#E5E0EA]">
                     <span>{row.name}</span>
                     <MetricInfoButton align="left" spec={row.spec} />
                   </span>
-                  <span className="font-medium">
-                    <span className="text-[10px] text-[#8B98A5] mr-1.5">{row.weight}</span>
+                  <span className="font-semibold">
+                    <span className="text-[10.5px] font-medium text-[#B8B1BE] mr-1.5">{row.weight}</span>
                     {row.val.toFixed(1)}%
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
                   <div
                     className={`h-full rounded-full ${row.col} transition-all duration-500`}
                     style={{ width: `${Math.min(100, row.val)}%` }}
@@ -284,9 +287,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Cost to Close */}
-          <div className="rounded-xl bg-gradient-to-br from-teal-500/12 to-[#16141A] border border-teal-400/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#A69FA8]">
-              <span>Estimated Cost to Close Gap</span>
+          <div className="rounded-xl bg-gradient-to-br from-teal-500/15 to-[#16141A] border border-teal-400/35 p-3">
+            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+              <span>Cost to Close Gap</span>
               <MetricInfoButton
                 align="left"
                 spec={{
@@ -298,11 +301,11 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 }}
               />
             </div>
-            <div className="mt-1 flex items-baseline justify-between">
-              <span className="text-lg font-bold text-[#2DD4BF] tabular-nums">
+            <div className="mt-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-xl font-extrabold text-[#5EEAD4] tabular-nums">
                 {fmtCrore(summary.cost_to_close.total_inr_cr)}
               </span>
-              <span className="text-[11px] text-[#A69FA8] tabular-nums">
+              <span className="text-[11px] font-medium text-[#D8D3DE] tabular-nums whitespace-nowrap">
                 {summary.cost_to_close.needed_ac_units.toLocaleString("en-IN")} AC ·{" "}
                 {summary.cost_to_close.needed_dc_units.toLocaleString("en-IN")} DC
               </span>
@@ -310,9 +313,9 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Clean Single-Line Model Confidence / Forecast Envelope */}
-          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] px-3 py-2.5 text-[11px]">
+          <div className="rounded-xl bg-[#16141A]/85 border border-white/10 px-3 py-2.5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-[#A69FA8] whitespace-nowrap">
+              <span className="flex items-center gap-1.5 font-medium text-[#E5E0EA] whitespace-nowrap">
                 <TrendingUp className="h-3.5 w-3.5 text-sky-300 shrink-0" />
                 <span>{hasForecastRange ? "Forecast Range" : "Forecast Confidence"}</span>
                 <MetricInfoButton
@@ -326,12 +329,12 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                   }}
                 />
               </span>
-              <span className="whitespace-nowrap rounded-md bg-white/[0.06] border border-white/10 px-2 py-0.5 text-[10.5px] font-medium text-[#D8D3DE] tabular-nums">
-                ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% error margin
+              <span className="shrink-0 whitespace-nowrap rounded-md bg-white/[0.08] border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#F5F2EB] tabular-nums">
+                ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% margin
               </span>
             </div>
             {hasForecastRange && (
-              <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[#F5F2EB] tabular-nums">
+              <div className="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-xs text-[#F5F2EB] tabular-nums">
                 <span>Low {fmtCompact(summary.forecast.p10_evs)}</span>
                 <span className="font-semibold text-[#5EEAD4]">Base {fmtCompact(summary.forecast.p50_evs)}</span>
                 <span>High {fmtCompact(summary.forecast.p90_evs)}</span>
@@ -344,7 +347,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             <button
               type="button"
               onClick={handleOpenWorkspace}
-              className="mt-0.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-3 py-2.5 text-xs font-bold text-[#16141A] hover:bg-teal-300 transition-colors shadow-lg shadow-teal-500/15"
+              className="mt-0.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-3 py-2.5 text-xs font-bold text-[#16141A] hover:bg-teal-300 transition-colors shadow-lg shadow-teal-500/20"
             >
               <span>Open planning workspace</span>
               <ArrowRight className="h-3.5 w-3.5" />

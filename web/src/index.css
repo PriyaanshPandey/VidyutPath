@@ -4,11 +4,11 @@
 
 :root {
   --ux-surface: #16141A;
-  --ux-panel: #1F1C26;
-  --ux-panel-elevated: rgba(31, 28, 38, 0.90);
-  --ux-border: rgba(255, 245, 235, 0.11);
+  --ux-panel: #1C1924;
+  --ux-panel-elevated: rgba(27, 24, 34, 0.94);
+  --ux-border: rgba(255, 248, 240, 0.14);
   --ux-text: #F5F2EB;
-  --ux-muted: #A69FA8;
+  --ux-muted: #B8B1BE;
   --ux-accent: #2DD4BF;
 }
 

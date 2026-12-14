@@ -245,19 +245,6 @@ export const ControlRoom: React.FC = () => {
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-4">
         <div className="space-y-2">
           <TopBar
-            year={year}
-            years={meta?.years ?? [2026, 2027, 2028, 2029, 2030, 2035]}
-            scenario={scenario}
-            onYearChange={(y) => {
-              setYear(y);
-              if (y === 2026) setCompareMode(false);
-            }}
-            onScenarioChange={setScenario}
-            states={meta?.states ?? []}
-            onSelectState={handleSelectState}
-            compareMode={compareMode}
-            onToggleCompare={() => setCompareMode((c) => !c)}
-            onOpenStrategy={() => setStrategyOpen(true)}
             onSync={handleSync}
             syncing={syncing}
             syncStage={syncStage}
@@ -291,6 +278,16 @@ export const ControlRoom: React.FC = () => {
           <KpiRail
             summary={railSummary}
             loading={railLoading}
+            year={year}
+            years={meta?.years ?? [2026, 2027, 2028, 2029, 2030, 2035]}
+            scenario={scenario}
+            compareMode={compareMode}
+            onYearChange={(y) => {
+              setYear(y);
+              if (y === 2026) setCompareMode(false);
+            }}
+            onScenarioChange={setScenario}
+            onToggleCompare={() => setCompareMode((c) => !c)}
             onBreadcrumbIndia={handleResetNational}
             onBreadcrumbState={(sc) => handleSelectState(sc)}
           />
