@@ -3,11 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeft,
-  CheckCircle2,
   ClipboardList,
   FileText,
   Lock,
   MapPin,
+  Plus,
   RotateCcw,
   Save,
   Send,
@@ -362,6 +362,8 @@ export const StateWorkspace: React.FC = () => {
   const [onlyRecommended, setOnlyRecommended] = useState<boolean>(false);
 
   // Proposal form fields (Step 2)
+  const [proposals, setProposals] = useState<Proposal[]>([]);
+  const [creatingNewProposal, setCreatingNewProposal] = useState<boolean>(false);
   const [scopeMode, setScopeMode] = useState<"ALL_DISTRICTS" | "SELECTED_DISTRICTS">("ALL_DISTRICTS");
   const [selectedProposalDists, setSelectedProposalDists] = useState<string[]>([]);
   const [askCr, setAskCr] = useState<number>(100);
@@ -388,18 +390,20 @@ export const StateWorkspace: React.FC = () => {
     if (!code) return;
     setError(null);
     try {
-      const [sRes, gjRes, spRes, sitesRes, chRes, hwRes] = await Promise.all([
+      const [sRes, gjRes, spRes, sitesRes, chRes, hwRes, propRes] = await Promise.all([
         uxApi.getSummary("state", code, 2026, "base"),
         uxApi.getDistrictsGeo(code, 2026, "base"),
         uxApi.getStatePlan(code, 2026, "base"),
         uxApi.listStateSites(code),
         uxApi.getChargersGeo(code).catch(() => null),
         uxApi.getHighwaysGeo().catch(() => null),
+        uxApi.listProposals().catch(() => ({ proposals: [] as Proposal[] })),
       ]);
       setSummary(sRes);
       setDistrictsGeo(gjRes);
       setPlanBundle(spRes);
       setTrackedSites(sitesRes.sites);
+      setProposals(propRes.proposals ?? []);
       if (chRes) setChargersGeo(chRes);
       if (hwRes) setHighwaysGeo(hwRes);
 
@@ -544,6 +548,7 @@ export const StateWorkspace: React.FC = () => {
         scenario: "base",
       });
       await loadWorkspace();
+      setCreatingNewProposal(false);
       return res.proposal;
     } finally {
       setSavingProp(false);
@@ -551,18 +556,39 @@ export const StateWorkspace: React.FC = () => {
   };
 
   const handleSubmitProposal = async () => {
-    let targetId = proposal?.id;
-    if (!targetId) {
-      const created = await saveDraft();
-      targetId = created?.id;
-    } else if (proposal && ["DRAFT", "RETURNED"].includes(proposal.status)) {
-      await saveDraft();
-    }
+    const saved = await saveDraft();
+    const targetId = saved?.id ?? proposal?.id;
     if (targetId) {
       await uxApi.submitProposal(targetId);
       await loadWorkspace();
+      setCreatingNewProposal(false);
     }
   };
+
+  const startFreshProposal = () => {
+    const needCr = summary?.cost_to_close.total_inr_cr ?? askCr;
+    const remainingCr = Math.max(5, Math.round((needCr - allocatedCr) * 10) / 10);
+    setScopeMode("ALL_DISTRICTS");
+    setSelectedProposalDists([]);
+    setAskCr(allocatedCr > 0 && remainingCr > 0 ? remainingCr : needCr);
+    setNarrative(
+      `Supplementary EV fast-charging corridor & district deployment proposal for ${summary?.name ?? code}.`,
+    );
+    setAssumptions("Standard PM E-DRIVE 30kW/60kW DC & feeder readiness within 500m.");
+    setCreatingNewProposal(true);
+  };
+
+  const statusPillCls = (st?: string) => {
+    if (st === "ALLOCATED" || st === "PLAN_CONFIRMED" || st === "COMPLETED" || st === "IN_EXECUTION") {
+      return "bg-emerald-500/20 border-emerald-400/40 text-emerald-300";
+    }
+    if (st === "SUBMITTED") return "bg-sky-500/20 border-sky-400/40 text-sky-300";
+    if (st === "RETURNED") return "bg-rose-500/20 border-rose-400/40 text-rose-300";
+    return "bg-amber-500/20 border-amber-400/40 text-amber-300";
+  };
+
+  const askedCrDisplay = planBundle?.asked_inr_cr || proposal?.ask_inr_cr || 0;
+  const fundedPct = askedCrDisplay > 0 ? Math.min(100, Math.round((allocatedCr / askedCrDisplay) * 100)) : 0;
 
   const handleConfirmPlan = async () => {
     setConfirmingPlan(true);
@@ -596,21 +622,26 @@ export const StateWorkspace: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
-          <div className="rounded-lg bg-[#0E1217] border border-teal-400/30 px-3 py-1.5">
-            {allocatedCr > 0 ? (
-              <span className="text-teal-300 font-semibold">
-                {fmtCrore(allocatedCr)} allocated of {fmtCrore(planBundle?.asked_inr_cr ?? askCr)} asked
-              </span>
-            ) : (
-              <span className="text-[#8B98A5]">
-                Status:{" "}
-                <strong className="text-[#E6EDF3]">{proposal?.status ?? "NOT STARTED"}</strong>
-                {proposal?.reference_no ? ` · ${proposal.reference_no}` : ""}
+        <div className="flex flex-wrap items-center gap-2.5 text-xs tabular-nums">
+          <div className="flex items-center gap-2 rounded-xl bg-[#0E1217] border border-white/15 px-3 py-1.5">
+            <span className="text-[#8B98A5]">Asked:</span>
+            <strong className="text-[#F5F2EB]">
+              {askedCrDisplay > 0 ? fmtCrore(askedCrDisplay) : "Not submitted"}
+            </strong>
+          </div>
+          <div className="flex items-center gap-2 rounded-xl bg-[#0E1217] border border-teal-400/35 px-3 py-1.5">
+            <span className="text-[#8B98A5]">Sanctioned:</span>
+            <strong className="text-[#5EEAD4]">{fmtCrore(allocatedCr)}</strong>
+            {askedCrDisplay > 0 && (
+              <span className="rounded bg-teal-500/20 px-1.5 py-0.5 text-[10px] font-bold text-teal-200">
+                {fundedPct}%
               </span>
             )}
           </div>
-          <Link to="/help" className="text-[#8B98A5] hover:text-[#E6EDF3]">
+          <div className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-bold ${statusPillCls(proposal?.status)}`}>
+            {proposal ? `${proposal.status}${proposal.reference_no ? ` · ${proposal.reference_no}` : ""}` : "NO PROPOSAL"}
+          </div>
+          <Link to="/help" className="text-[#8B98A5] hover:text-[#E6EDF3] ml-1">
             Methodology
           </Link>
         </div>
@@ -796,54 +827,171 @@ export const StateWorkspace: React.FC = () => {
 
           {/* STEP 2: PROPOSE */}
           {step === 2 && (
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-bold">Step 2 — Build & Submit Investment Proposal</h2>
-                {proposal?.id && (
+                <div>
+                  <h2 className="text-base font-bold">Step 2 — Proposals, Funding Tracker & Submissions</h2>
+                  <p className="text-xs text-[#8B98A5]">
+                    Create new investment proposals, track historical submissions, and compare Requested vs Sanctioned ₹ Cr.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setPdfPropId(proposal.id)}
-                    className="flex items-center gap-1.5 rounded-lg border border-teal-400/40 bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:bg-teal-500/25"
+                    onClick={startFreshProposal}
+                    className="flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-3.5 py-1.5 text-xs font-bold text-[#0E1217] hover:bg-teal-300"
                   >
-                    <FileText className="h-3.5 w-3.5" />
-                    <span>Preview & Download A4 PDF</span>
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Create New Proposal</span>
                   </button>
-                )}
-              </div>
-
-              {proposal && !["DRAFT", "RETURNED"].includes(proposal.status) ? (
-                <div className="rounded-xl bg-[#0E1217] border border-emerald-400/30 p-4 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-emerald-300 flex items-center gap-1.5">
-                      <CheckCircle2 className="h-4 w-4" />
-                      Proposal Submitted & Locked — {proposal.reference_no}
-                    </span>
-                    <span className="text-[#8B98A5] tabular-nums">Ask: {fmtCrore(proposal.ask_inr_cr)}</span>
-                  </div>
-                  <p className="text-[#8B98A5]">{proposal.narrative_summary}</p>
-                  {proposal.status === "SUBMITTED" && (
+                  {proposal?.id && (
                     <button
                       type="button"
-                      onClick={async () => {
-                        await uxApi.withdrawProposal(proposal.id);
-                        await loadWorkspace();
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-[#E6EDF3] hover:bg-white/5"
+                      onClick={() => setPdfPropId(proposal.id)}
+                      className="flex items-center gap-1.5 rounded-lg border border-teal-400/40 bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:bg-teal-500/25"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Withdraw to Revise</span>
+                      <FileText className="h-3.5 w-3.5" />
+                      <span>Latest A4 PDF</span>
                     </button>
                   )}
                 </div>
-              ) : (
-                <div className="space-y-3.5 text-xs">
+              </div>
+
+              {/* Asked vs Sanctioned Funding Overview */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
+                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
+                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Model Full Gap Cost</div>
+                  <div className="text-lg font-extrabold text-[#F5F2EB] mt-1">
+                    {fmtCrore(summary?.cost_to_close.total_inr_cr ?? 0)}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
+                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Latest Proposal Asked</div>
+                  <div className="text-lg font-extrabold text-amber-300 mt-1">
+                    {askedCrDisplay > 0 ? fmtCrore(askedCrDisplay) : "₹0.0 Cr"}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3">
+                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Central Grant Got</div>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-lg font-extrabold text-[#5EEAD4]">{fmtCrore(allocatedCr)}</span>
+                    {askedCrDisplay > 0 && (
+                      <span className="text-[11px] text-[#B8B1BE]">({fundedPct}% of ask)</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* All Proposals History & Statuses */}
+              {proposals.length > 0 && (
+                <div className="rounded-xl border border-white/10 bg-[#0E1217]/75 overflow-hidden">
+                  <div className="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#F5F2EB]">
+                      Proposal History & Live Status ({proposals.length})
+                    </span>
+                    <span className="text-[11px] text-[#8B98A5]">Newest first</span>
+                  </div>
+                  <div className="divide-y divide-white/5 max-h-64 overflow-y-auto">
+                    {proposals.map((p) => (
+                      <div
+                        key={p.id}
+                        className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-[#F5F2EB]">
+                              {p.reference_no || `Draft Proposal #${p.id}`}
+                            </span>
+                            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-[#B8B1BE]">
+                              v{p.version}
+                            </span>
+                            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusPillCls(p.status)}`}>
+                              {p.status}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-[#8B98A5] tabular-nums">
+                            Asked: <strong className="text-[#F5F2EB]">{fmtCrore(p.ask_inr_cr)}</strong> ·
+                            Sanctioned: <strong className="text-[#5EEAD4]">{fmtCrore(p.allocated_inr_cr)}</strong> ·
+                            Scope: {p.scope_mode === "ALL_DISTRICTS" ? "All Districts" : `${p.selected_districts.length} Districts`}
+                          </div>
+                          {p.review_comment && (
+                            <div className="text-[11px] text-amber-200">
+                              Central Note: {p.review_comment}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setPdfPropId(p.id)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-[11px] font-medium text-[#E6EDF3] hover:bg-white/10"
+                          >
+                            <FileText className="h-3 w-3 text-[#2DD4BF]" />
+                            <span>A4 PDF</span>
+                          </button>
+                          {p.status === "SUBMITTED" && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await uxApi.withdrawProposal(p.id);
+                                await loadWorkspace();
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-200 hover:bg-amber-500/20"
+                            >
+                              <RotateCcw className="h-3 w-3" />
+                              <span>Withdraw</span>
+                            </button>
+                          )}
+                          {["DRAFT", "RETURNED"].includes(p.status) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setScopeMode(p.scope_mode);
+                                setSelectedProposalDists(p.selected_districts);
+                                setAskCr(p.ask_inr_cr);
+                                setNarrative(p.narrative_summary);
+                                setAssumptions(p.narrative_assumptions);
+                                setCreatingNewProposal(true);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg bg-teal-500/20 border border-teal-400/40 px-2.5 py-1 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/30"
+                            >
+                              <span>Resume Edit</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Create New / Edit Active Draft Composer */}
+              {(creatingNewProposal || !proposal || ["DRAFT", "RETURNED"].includes(proposal.status)) && (
+                <div className="rounded-xl border border-teal-400/30 bg-[#0E1217]/90 p-4 space-y-3.5 text-xs">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span className="font-bold text-[#5EEAD4]">
+                      {proposal && ["DRAFT", "RETURNED"].includes(proposal.status) && !creatingNewProposal
+                        ? `Editing Active ${proposal.status} (${proposal.reference_no || `v${proposal.version}`})`
+                        : "New Investment Proposal"}
+                    </span>
+                    {creatingNewProposal && proposals.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setCreatingNewProposal(false)}
+                        className="text-[11px] text-[#8B98A5] hover:text-white"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="block">
                       <span className="text-[#8B98A5]">Scope Coverage</span>
                       <select
                         value={scopeMode}
                         onChange={(e) => setScopeMode(e.target.value as "ALL_DISTRICTS" | "SELECTED_DISTRICTS")}
-                        className="mt-1 w-full rounded-lg bg-[#0E1217] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                        className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
                       >
                         <option value="ALL_DISTRICTS">All Districts ({distList.length})</option>
                         <option value="SELECTED_DISTRICTS">Selected High-Deficit Districts</option>
@@ -859,13 +1007,13 @@ export const StateWorkspace: React.FC = () => {
                         min={1}
                         value={askCr}
                         onChange={(e) => setAskCr(Math.max(1, Number(e.target.value) || 1))}
-                        className="mt-1 w-full rounded-lg bg-[#0E1217] border border-white/15 px-3 py-2 font-semibold text-[#2DD4BF] tabular-nums"
+                        className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 font-semibold text-[#2DD4BF] tabular-nums"
                       />
                     </label>
                   </div>
 
                   {scopeMode === "SELECTED_DISTRICTS" && (
-                    <div className="rounded-lg bg-[#0E1217] border border-white/10 p-3 max-h-36 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                    <div className="rounded-lg bg-[#151B22] border border-white/10 p-3 max-h-36 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                       {distList.map((d) => (
                         <label key={d.code} className="flex items-center gap-1.5 cursor-pointer">
                           <input
@@ -890,7 +1038,7 @@ export const StateWorkspace: React.FC = () => {
                       rows={3}
                       value={narrative}
                       onChange={(e) => setNarrative(e.target.value)}
-                      className="mt-1 w-full rounded-lg bg-[#0E1217] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                      className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
                     />
                   </label>
 
@@ -900,7 +1048,7 @@ export const StateWorkspace: React.FC = () => {
                       type="text"
                       value={assumptions}
                       onChange={(e) => setAssumptions(e.target.value)}
-                      className="mt-1 w-full rounded-lg bg-[#0E1217] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                      className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
                     />
                   </label>
 
@@ -912,7 +1060,7 @@ export const StateWorkspace: React.FC = () => {
                       className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 font-semibold hover:bg-white/10"
                     >
                       <Save className="h-3.5 w-3.5" />
-                      <span>Save Draft & Generate Preview</span>
+                      <span>Save Draft</span>
                     </button>
                     <button
                       type="button"

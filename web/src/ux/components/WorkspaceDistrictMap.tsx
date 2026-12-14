@@ -3,6 +3,7 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Layers, Maximize2, Move } from "lucide-react";
 import type { RankedSiteOption, TrackedSite } from "../types";
+import { DISPARITY_COLOR_STOPS } from "../utils";
 
 export interface WorkspaceSitePoint {
   site_id: string;
@@ -124,7 +125,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
 
   const [mapReady, setMapReady] = useState(false);
   const [showChargers, setShowChargers] = useState(true);
-  const [showHighways, setShowHighways] = useState(true);
+  const [showHighways, setShowHighways] = useState(Boolean(replaceMode));
   const [showReserveCandidates, setShowReserveCandidates] = useState(true);
 
   const onSelectSiteRef = useRef(onSelectSite);
@@ -296,18 +297,35 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "fill",
         source: "ws-districts",
         paint: {
+          "fill-antialias": false,
           "fill-color": [
-            "case",
-            ["==", ["get", "is_focused"], 1],
-            "#1E3538",
-            "#1E1B28",
+            "interpolate",
+            ["linear"],
+            ["coalesce", ["get", "g_eff"], 0.45],
+            ...DISPARITY_COLOR_STOPS.flat(),
           ],
           "fill-opacity": [
             "case",
             ["==", ["get", "is_focused"], 1],
-            0.88,
-            focusedNorm ? 0.45 : 0.78,
+            0.94,
+            focusedNorm ? 0.24 : 0.88,
           ],
+        },
+      });
+      map.addLayer({
+        id: "ws-districts-casing",
+        type: "line",
+        source: "ws-districts",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": "#16141A",
+          "line-width": [
+            "case",
+            ["==", ["get", "is_focused"], 1],
+            3.0,
+            1.2,
+          ],
+          "line-opacity": 0.85,
         },
       });
       map.addLayer({
@@ -320,18 +338,18 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
             "case",
             ["==", ["get", "is_focused"], 1],
             "#5EEAD4",
-            "rgba(255, 248, 240, 0.34)",
+            "rgba(255, 249, 240, 0.36)",
           ],
           "line-width": [
             "case",
             ["==", ["get", "is_focused"], 1],
-            2.4,
-            0.9,
+            2.2,
+            0.7,
           ],
         },
       });
 
-      // National Highways overlay
+      // National Highways overlay (subtle warm amber)
       map.addSource("ws-highways", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -343,12 +361,12 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#F59E0B",
-          "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.0, 10, 2.2, 13, 3.4],
-          "line-opacity": 0.55,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 1.4, 13, 2.2],
+          "line-opacity": 0.38,
         },
       });
 
-      // Existing EV Chargers in state
+      // Existing EV Chargers in state (sharp pinpoint dots matching main dashboard)
       map.addSource("ws-chargers", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -358,9 +376,9 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "circle",
         source: "ws-chargers",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3.2, 10, 5.5, 13, 8],
-          "circle-color": "#38BDF8",
-          "circle-opacity": 0.22,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.2, 10, 3.8, 13, 5.5],
+          "circle-color": "#FDE68A",
+          "circle-opacity": 0.24,
         },
       });
       map.addLayer({
@@ -368,11 +386,11 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "circle",
         source: "ws-chargers",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 3.4, 13, 5],
-          "circle-color": "#7DD3FC",
-          "circle-stroke-color": "#0C1520",
-          "circle-stroke-width": 0.9,
-          "circle-opacity": 0.92,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 10, 2.6, 13, 3.8],
+          "circle-color": "#7CE8FF",
+          "circle-stroke-color": "#16141A",
+          "circle-stroke-width": 0.7,
+          "circle-opacity": 0.94,
         },
       });
 
@@ -393,10 +411,26 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         },
       });
 
-      // Candidate & Recommended Site pins
+      // Candidate & Recommended Site pins (crisp un-smeared pins with luminous rings)
       map.addSource("ws-sites", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
+      });
+      map.addLayer({
+        id: "ws-sites-rec-halo",
+        type: "circle",
+        source: "ws-sites",
+        filter: ["==", ["get", "is_open"], 1],
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 6.5, 10, 9.5, 13, 12],
+          "circle-color": "rgba(16, 185, 129, 0.22)",
+          "circle-opacity": [
+            "case",
+            ["==", ["get", "is_focused_dist"], 1],
+            0.9,
+            0.25,
+          ],
+        },
       });
       map.addLayer({
         id: "ws-sites-ring",
@@ -404,9 +438,9 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-sites",
         filter: ["==", ["get", "is_selected"], 1],
         paint: {
-          "circle-radius": 15,
-          "circle-color": "rgba(45, 212, 191, 0.22)",
-          "circle-stroke-color": "#5EEAD4",
+          "circle-radius": 13,
+          "circle-color": "rgba(253, 224, 71, 0.22)",
+          "circle-stroke-color": "#FDE047",
           "circle-stroke-width": 2.2,
         },
       });
@@ -418,38 +452,38 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "circle-radius": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            8.5,
+            ["interpolate", ["linear"], ["zoom"], 5, 5.5, 10, 7.2, 13, 8.8],
             ["==", ["get", "is_open"], 1],
-            6.5,
-            4.3,
+            ["interpolate", ["linear"], ["zoom"], 5, 3.8, 10, 5.0, 13, 6.4],
+            ["interpolate", ["linear"], ["zoom"], 5, 2.2, 10, 3.0, 13, 3.8],
           ],
           "circle-color": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            "#5EEAD4",
+            "#FDE047",
             ["==", ["get", "is_open"], 1],
             "#10B981",
-            "#94A3B8",
+            "#CBD5E1",
           ],
           "circle-stroke-color": [
             "case",
             ["==", ["get", "is_open"], 1],
-            "#ECFEFF",
-            "#1E293B",
+            "#FFFFFF",
+            "#16141A",
           ],
           "circle-stroke-width": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            2.4,
+            2.2,
             ["==", ["get", "is_open"], 1],
             1.6,
-            1.2,
+            0.9,
           ],
           "circle-opacity": [
             "case",
             ["==", ["get", "is_focused_dist"], 1],
-            0.96,
-            0.35,
+            0.98,
+            0.30,
           ],
         },
       });
@@ -558,8 +592,8 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     map.setPaintProperty("ws-districts-fill", "fill-opacity", [
       "case",
       ["==", ["get", "is_focused"], 1],
-      0.88,
-      focusedNorm ? 0.45 : 0.78,
+      0.94,
+      focusedNorm ? 0.24 : 0.88,
     ]);
     fitFocusBounds();
   }, [enrichedDistricts, focusedNorm, mapReady]);
@@ -685,10 +719,21 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         <span>Fit District</span>
       </button>
 
-      {/* Bottom-Left Compact Legend + Layer Toggles */}
+      {/* Bottom-Left Compact Legend + Disparity Bar + Layer Toggles */}
       <div className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-2.5 rounded-xl bg-[#1B1824]/92 border border-white/15 px-3 py-2 text-[10.5px] text-[#D8D3DE] backdrop-blur-md shadow-xl">
+        <span className="flex items-center gap-1.5 pr-1 border-r border-white/15">
+          <span className="text-[#5EEAD4]">Supplied</span>
+          <span
+            className="h-2 w-14 rounded-full"
+            style={{
+              background:
+                "linear-gradient(90deg, #0D7377 0%, #4B4E7D 45%, #D95338 80%, #C82D4C 100%)",
+            }}
+          />
+          <span className="text-[#FDA4AF]">Deficit</span>
+        </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#10B981] border border-[#ECFEFF]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#10B981] border border-white" />
           <span>Recommended</span>
         </span>
         <button
@@ -696,7 +741,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           onClick={() => setShowReserveCandidates((v) => !v)}
           className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-45"}`}
         >
-          <span className="h-2 w-2 rounded-full bg-[#94A3B8]" />
+          <span className="h-2 w-2 rounded-full bg-[#CBD5E1]" />
           <span>Candidates</span>
         </button>
         <button
@@ -704,7 +749,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           onClick={() => setShowChargers((v) => !v)}
           className={`flex items-center gap-1.5 border-l border-white/15 pl-2.5 transition-opacity ${showChargers ? "opacity-100" : "opacity-45"}`}
         >
-          <span className="h-2 w-2 rounded-full bg-[#7DD3FC]" />
+          <span className="h-2 w-2 rounded-full bg-[#7CE8FF]" />
           <span>Existing Chargers</span>
         </button>
         <button
