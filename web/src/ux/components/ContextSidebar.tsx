@@ -51,7 +51,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
     (summary.is_forecast || summary.forecast.p10_evs !== summary.forecast.p90_evs);
 
   return (
-    <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-2xl p-4 flex flex-col gap-3 max-h-[calc(100vh-116px)] overflow-y-auto">
+    <aside className="pointer-events-auto ux-slide-right w-80 sm:w-88 ux-panel rounded-2xl p-4 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
       {loading && !summary ? (
         <div className="space-y-3 animate-pulse">
           <div className="h-6 w-48 rounded bg-white/10" />
@@ -104,8 +104,8 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
 
           {/* Key Snapshot Row */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-2.5">
-              <div className="flex items-center justify-between text-[10px] text-[#8B98A5]">
+            <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-2.5">
+              <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#A69FA8]">
                 <span>Active EVs</span>
                 <MetricInfoButton
                   align="left"
@@ -118,13 +118,13 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                   }}
                 />
               </div>
-              <div className="text-base font-semibold text-[#E6EDF3] tabular-nums mt-0.5">
+              <div className="text-lg font-bold text-[#F5F2EB] tabular-nums mt-1">
                 {fmtCompact(summary.evs)}
               </div>
             </div>
-            <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-2.5">
-              <div className="flex items-center justify-between text-[10px] text-[#8B98A5]">
-                <span>Disparity Index</span>
+            <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-2.5">
+              <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#A69FA8]">
+                <span>Disparity</span>
                 <MetricInfoButton
                   align="left"
                   spec={{
@@ -136,12 +136,12 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                 />
               </div>
               <div
-                className={`text-base font-bold tabular-nums mt-0.5 ${
+                className={`text-lg font-bold tabular-nums mt-1 ${
                   summary.gap_pct >= 65
-                    ? "text-rose-400"
+                    ? "text-[#F43F5E]"
                     : summary.gap_pct >= 40
-                      ? "text-amber-300"
-                      : "text-teal-300"
+                      ? "text-[#F59E0B]"
+                      : "text-[#5EEAD4]"
                 }`}
               >
                 {summary.gap_pct.toFixed(1)}%
@@ -150,8 +150,8 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Supply vs Demand Bar */}
-          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#8B98A5] mb-1.5">
+          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3">
+            <div className="flex items-center justify-between text-[11px] text-[#A69FA8] mb-1.5">
               <span>Effective Supply vs Demand</span>
               <MetricInfoButton
                 align="left"
@@ -171,14 +171,14 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               />
             </div>
             <div className="mt-1.5 flex items-center justify-between text-[11px] tabular-nums">
-              <span className="text-teal-300">{fmtEnergy(summary.effective_supply_kwh_day)}</span>
-              <span className="text-[#8B98A5]">of {fmtEnergy(summary.demand_kwh_day)}</span>
+              <span className="text-[#5EEAD4] font-medium">{fmtEnergy(summary.effective_supply_kwh_day)}</span>
+              <span className="text-[#A69FA8]">of {fmtEnergy(summary.demand_kwh_day)}</span>
             </div>
           </div>
 
           {/* Chargers by Type */}
-          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#8B98A5] mb-2">
+          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3">
+            <div className="flex items-center justify-between text-[11px] text-[#A69FA8] mb-2">
               <span className="flex items-center gap-1">
                 <Zap className="h-3 w-3 text-[#2DD4BF]" />
                 Chargers by Type ({summary.existing_chargers.toLocaleString("en-IN")})
@@ -195,23 +195,23 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             </div>
             <div className="grid grid-cols-5 gap-1 text-center tabular-nums">
               {[
-                { label: "AC Slow", v: summary.chargers_by_type.ac_slow, cls: "text-sky-300" },
-                { label: "AC Fast", v: summary.chargers_by_type.ac_fast, cls: "text-teal-300" },
-                { label: "DC Fast", v: summary.chargers_by_type.dc_fast, cls: "text-amber-300" },
-                { label: "DC Ultra", v: summary.chargers_by_type.dc_ultra, cls: "text-rose-300" },
+                { label: "AC Slow", v: summary.chargers_by_type.ac_slow, cls: "text-[#7CE8FF]" },
+                { label: "AC Fast", v: summary.chargers_by_type.ac_fast, cls: "text-[#5EEAD4]" },
+                { label: "DC Fast", v: summary.chargers_by_type.dc_fast, cls: "text-[#FDE68A]" },
+                { label: "DC Ultra", v: summary.chargers_by_type.dc_ultra, cls: "text-[#FDA4AF]" },
                 { label: "Other", v: summary.chargers_by_type.other, cls: "text-slate-300" },
               ].map((c) => (
-                <div key={c.label} className="rounded bg-white/[0.03] px-1 py-1.5">
+                <div key={c.label} className="rounded-lg bg-white/[0.04] px-1 py-1.5">
                   <div className={`text-xs font-semibold ${c.cls}`}>{c.v}</div>
-                  <div className="text-[9px] text-[#8B98A5] truncate">{c.label}</div>
+                  <div className="text-[9px] text-[#A69FA8] truncate">{c.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Disparity Breakdown */}
-          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3 space-y-2.5">
-            <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
+          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] p-3 space-y-2.5">
+            <div className="flex items-center justify-between text-[11px] text-[#A69FA8]">
               <span>Disparity Breakdown</span>
               <MetricInfoButton
                 align="left"
@@ -284,8 +284,8 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
           </div>
 
           {/* Cost to Close */}
-          <div className="rounded-lg bg-gradient-to-br from-teal-500/10 to-[#0E1217] border border-teal-400/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-[#8B98A5]">
+          <div className="rounded-xl bg-gradient-to-br from-teal-500/12 to-[#16141A] border border-teal-400/25 p-3">
+            <div className="flex items-center justify-between text-[11px] text-[#A69FA8]">
               <span>Estimated Cost to Close Gap</span>
               <MetricInfoButton
                 align="left"
@@ -302,19 +302,19 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               <span className="text-lg font-bold text-[#2DD4BF] tabular-nums">
                 {fmtCrore(summary.cost_to_close.total_inr_cr)}
               </span>
-              <span className="text-[11px] text-[#8B98A5] tabular-nums">
+              <span className="text-[11px] text-[#A69FA8] tabular-nums">
                 {summary.cost_to_close.needed_ac_units.toLocaleString("en-IN")} AC ·{" "}
                 {summary.cost_to_close.needed_dc_units.toLocaleString("en-IN")} DC
               </span>
             </div>
           </div>
 
-          {/* Forecast Confidence / Range */}
-          <div className="rounded-lg bg-[#0E1217]/80 border border-white/5 p-3 text-[11px]">
-            <div className="flex items-center justify-between text-[#8B98A5]">
-              <span className="flex items-center gap-1.5">
-                <TrendingUp className="h-3.5 w-3.5 text-sky-300" />
-                <span>{hasForecastRange ? "Forecast Envelope (P10–P90)" : "Forecast Model Accuracy"}</span>
+          {/* Clean Single-Line Model Backtest Confidence / Forecast Envelope */}
+          <div className="rounded-xl bg-[#16141A]/80 border border-white/[0.08] px-3 py-2.5 text-[11px]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-[#A69FA8] whitespace-nowrap">
+                <TrendingUp className="h-3.5 w-3.5 text-sky-300 shrink-0" />
+                <span>{hasForecastRange ? "Forecast Range" : "Backtest Error"}</span>
                 <MetricInfoButton
                   align="left"
                   spec={{
@@ -326,19 +326,15 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
                   }}
                 />
               </span>
-              <span className="rounded bg-sky-500/15 border border-sky-400/30 px-1.5 py-0.5 text-[10px] text-sky-200 tabular-nums">
+              <span className="whitespace-nowrap rounded-md bg-sky-500/15 border border-sky-400/25 px-2 py-0.5 text-[10.5px] font-semibold text-sky-200 tabular-nums">
                 ±{summary.forecast.backtest_wmape_pct.toFixed(1)}% wMAPE
               </span>
             </div>
-            {hasForecastRange ? (
-              <div className="mt-1.5 flex items-center justify-between text-[#E6EDF3] tabular-nums">
+            {hasForecastRange && (
+              <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[#F5F2EB] tabular-nums">
                 <span>Low {fmtCompact(summary.forecast.p10_evs)}</span>
-                <span className="font-semibold text-teal-300">Base {fmtCompact(summary.forecast.p50_evs)}</span>
+                <span className="font-semibold text-[#5EEAD4]">Base {fmtCompact(summary.forecast.p50_evs)}</span>
                 <span>High {fmtCompact(summary.forecast.p90_evs)}</span>
-              </div>
-            ) : (
-              <div className="mt-1 text-[10px] text-[#8B98A5]">
-                Select 2027–2035 in the top bar to view P10–P90 projections.
               </div>
             )}
           </div>
@@ -348,7 +344,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             <button
               type="button"
               onClick={handleOpenWorkspace}
-              className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2DD4BF] px-3 py-2 text-xs font-semibold text-[#0E1217] hover:bg-teal-300 transition-colors shadow-lg shadow-teal-500/15"
+              className="mt-0.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-3 py-2.5 text-xs font-bold text-[#16141A] hover:bg-teal-300 transition-colors shadow-lg shadow-teal-500/15"
             >
               <span>Open planning workspace</span>
               <ArrowRight className="h-3.5 w-3.5" />

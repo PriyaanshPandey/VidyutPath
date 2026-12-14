@@ -44,7 +44,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
   const dcPct = summary && summary.existing_chargers > 0 ? (dcCount / summary.existing_chargers) * 100 : 0;
 
   return (
-    <aside className="pointer-events-auto w-72 ux-panel rounded-2xl p-3.5 flex flex-col gap-3 max-h-[calc(100vh-116px)] overflow-y-auto">
+    <aside className="pointer-events-auto w-72 ux-panel rounded-2xl p-3.5 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
       {/* Clear Location Header & Breadcrumb */}
       <div className="pb-2.5 border-b border-white/10">
         <div className="flex items-center justify-between gap-2">
