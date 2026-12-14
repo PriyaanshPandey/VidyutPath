@@ -57,8 +57,10 @@ export const ControlRoom: React.FC = () => {
   const [sidebarSummary, setSidebarSummary] = useState<UxSummary | null>(null);
   const [sidebarLoading, setSidebarLoading] = useState<boolean>(false);
 
-  // Drawers & sync toast
+  // Drawers, sidebar collapse & sync toast
   const [strategyOpen, setStrategyOpen] = useState(false);
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncStage, setSyncStage] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -185,11 +187,13 @@ export const ControlRoom: React.FC = () => {
     setSelectedStateCode(sc);
     setSelectedDistrictCode(null);
     setPinnedTarget({ level: "state", id: sc });
+    setRightCollapsed(false);
   }, []);
 
   const handleSelectDistrict = useCallback((dc: string) => {
     setSelectedDistrictCode(dc);
     setPinnedTarget({ level: "district", id: dc });
+    setRightCollapsed(false);
   }, []);
 
   const handleResetNational = useCallback(() => {
@@ -197,6 +201,7 @@ export const ControlRoom: React.FC = () => {
     setSelectedStateCode(null);
     setPinnedTarget(null);
     setHoverTarget(null);
+    setRightCollapsed(false);
   }, []);
 
   const handleSync = async () => {
@@ -219,6 +224,12 @@ export const ControlRoom: React.FC = () => {
 
   const activeLevel = selectedDistrictCode ? "district" : selectedStateCode ? "state" : "national";
   const activeId = selectedDistrictCode ?? selectedStateCode ?? null;
+
+  const leftInsetPx = leftCollapsed ? 0 : 288;
+  const centralConsoleActive = user?.role === "CENTRAL_OFFICER" && consoleOpen;
+  const contextRightVisible =
+    !centralConsoleActive && !rightCollapsed && Boolean(sidebarSummary || sidebarLoading);
+  const rightInsetPx = centralConsoleActive ? 384 : contextRightVisible ? 350 : 0;
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#16141A] select-none">
@@ -249,15 +260,21 @@ export const ControlRoom: React.FC = () => {
         monitorProgress={monitorProgress}
         compareMode={compareMode && year > 2026}
         year={year}
+        leftInsetPx={leftInsetPx}
+        rightInsetPx={rightInsetPx}
         onHoverRegion={(h) => setHoverTarget(h)}
         onSelectState={handleSelectState}
         onSelectDistrict={handleSelectDistrict}
         onResetNational={handleResetNational}
       />
 
-      {/* Floating UI Layer */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-4">
-        <div className="space-y-2">
+      {/* Flush Boundary-Docked Sidebars + Compact Floating Center TopBar */}
+      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {/* Compact Center Command Pill */}
+        <div
+          className="pointer-events-none absolute top-3 z-30 flex flex-col items-center gap-2 px-3 transition-[left,right] duration-200"
+          style={{ left: `${leftInsetPx}px`, right: `${rightInsetPx}px` }}
+        >
           <TopBar
             onSync={handleSync}
             syncing={syncing}
@@ -287,61 +304,70 @@ export const ControlRoom: React.FC = () => {
           )}
         </div>
 
-        {/* Middle Floating Left KPI Rail + Right Sidebar / Console Drawer */}
-        <div className="flex flex-1 items-start justify-between pt-3 pb-12 overflow-hidden">
-          <KpiRail
-            summary={railSummary}
-            loading={railLoading}
-            year={year}
-            years={meta?.years ?? [2026, 2027, 2028, 2029, 2030, 2035]}
-            scenario={scenario}
-            compareMode={compareMode}
-            onYearChange={(y) => {
-              setYear(y);
-              if (y === 2026) setCompareMode(false);
-            }}
-            onScenarioChange={setScenario}
-            onToggleCompare={() => setCompareMode((c) => !c)}
-            onBreadcrumbIndia={handleResetNational}
-            onBreadcrumbState={(sc) => handleSelectState(sc)}
-          />
+        {/* Flush Left Sidebar (touches top, left & bottom borders) */}
+        <KpiRail
+          summary={railSummary}
+          loading={railLoading}
+          year={year}
+          years={meta?.years ?? [2026, 2027, 2028, 2029, 2030, 2035]}
+          scenario={scenario}
+          compareMode={compareMode}
+          collapsed={leftCollapsed}
+          onToggleCollapse={() => setLeftCollapsed((c) => !c)}
+          onYearChange={(y) => {
+            setYear(y);
+            if (y === 2026) setCompareMode(false);
+          }}
+          onScenarioChange={setScenario}
+          onToggleCompare={() => setCompareMode((c) => !c)}
+          onBreadcrumbIndia={handleResetNational}
+          onBreadcrumbState={(sc) => handleSelectState(sc)}
+        />
 
-          {/* Central Officer Console Drawer replaces Hover Sidebar while open */}
-          {user?.role === "CENTRAL_OFFICER" && consoleOpen ? (
-            <CentralConsoleDrawer
-              open={consoleOpen}
-              tab={consoleTab}
-              onTabChange={(t) => {
-                setConsoleTab(t);
-                setSearchParams({ console: t });
-              }}
-              onClose={() => {
-                setConsoleOpen(false);
-                setSearchParams({});
-                setLens("disparity");
-              }}
-              year={year}
-              scenario={scenario}
-              onHighlightState={(sc) => setHighlightedStateCode(sc)}
-              onLensChange={(l) => setLens(l)}
-              onAllocationPreview={setAllocationPreview}
-              onProposalsLoaded={setProposals}
-              onProgressLoaded={setMonitorProgress}
-            />
-          ) : (
-            <ContextSidebar
-              summary={sidebarSummary}
-              pinned={Boolean(pinnedTarget && !hoverTarget)}
-              loading={sidebarLoading}
-              user={user}
-              onUnpin={() => setPinnedTarget(null)}
-              onClose={() => {
+        {/* Flush Right Sidebar / Console Drawer (touches top, right & bottom borders) */}
+        {centralConsoleActive ? (
+          <CentralConsoleDrawer
+            open={consoleOpen}
+            tab={consoleTab}
+            onTabChange={(t) => {
+              setConsoleTab(t);
+              setSearchParams({ console: t });
+            }}
+            onClose={() => {
+              setConsoleOpen(false);
+              setSearchParams({});
+              setLens("disparity");
+            }}
+            year={year}
+            scenario={scenario}
+            onHighlightState={(sc) => setHighlightedStateCode(sc)}
+            onLensChange={(l) => setLens(l)}
+            onAllocationPreview={setAllocationPreview}
+            onProposalsLoaded={setProposals}
+            onProgressLoaded={setMonitorProgress}
+          />
+        ) : (
+          <ContextSidebar
+            summary={sidebarSummary}
+            pinned={Boolean(pinnedTarget && !hoverTarget)}
+            collapsed={rightCollapsed}
+            loading={sidebarLoading}
+            user={user}
+            onUnpin={() => {
+              setPinnedTarget(null);
+              setRightCollapsed(false);
+            }}
+            onClose={() => {
+              if (pinnedTarget) {
+                setRightCollapsed(true);
                 setHoverTarget(null);
-                setPinnedTarget(null);
-              }}
-            />
-          )}
-        </div>
+              } else {
+                setHoverTarget(null);
+              }
+            }}
+            onExpand={() => setRightCollapsed(false)}
+          />
+        )}
       </div>
 
       {/* Auto-sync Stub Toast */}

@@ -27,6 +27,8 @@ interface ControlRoomMapProps {
   monitorProgress: MonitorProgress | null;
   compareMode: boolean;
   year: number;
+  leftInsetPx?: number;
+  rightInsetPx?: number;
   onHoverRegion: (info: { level: "state" | "district"; id: string } | null) => void;
   onSelectState: (stateCode: string, bounds?: [[number, number], [number, number]]) => void;
   onSelectDistrict: (districtCode: string) => void;
@@ -95,6 +97,8 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   monitorProgress,
   compareMode,
   year,
+  leftInsetPx = 0,
+  rightInsetPx = 0,
   onHoverRegion,
   onSelectState,
   onSelectDistrict,
@@ -783,10 +787,13 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   return (
     <div
       className="relative h-full w-full overflow-hidden bg-[#16141A]"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle at 52% 48%, rgba(255, 198, 130, 0.05) 0%, rgba(22, 20, 26, 0) 68%)",
-      }}
+      style={
+        {
+          backgroundImage:
+            "radial-gradient(circle at 52% 48%, rgba(255, 198, 130, 0.05) 0%, rgba(22, 20, 26, 0) 68%)",
+          "--map-right-inset": `${rightInsetPx + 12}px`,
+        } as React.CSSProperties
+      }
     >
       {/* Primary Interactive Official India Map */}
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
@@ -826,7 +833,13 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       )}
 
       {/* Bottom Floating Legend + Layer Switcher */}
-      <div className="pointer-events-none absolute bottom-4 left-4 right-14 z-20 flex flex-wrap items-end justify-between gap-3">
+      <div
+        className="pointer-events-none absolute bottom-3 z-20 flex flex-wrap items-end justify-between gap-3 transition-[left,right] duration-200"
+        style={{
+          left: `${leftInsetPx + 14}px`,
+          right: `${rightInsetPx + 58}px`,
+        }}
+      >
         <div className="pointer-events-auto ux-panel rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-4 text-[11px]">
           {lens === "disparity" && (
             <div className="flex items-center gap-2.5">

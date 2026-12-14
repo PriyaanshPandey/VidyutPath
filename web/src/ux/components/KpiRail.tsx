@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { Calendar, ChevronDown, ChevronLeft, ChevronRight, Columns2, MapPin } from "lucide-react";
+import {
+  Calendar,
+  ChevronDown,
+  ChevronRight,
+  Columns2,
+  MapPin,
+  PanelLeftClose,
+} from "lucide-react";
 import type { ScenarioId, UxSummary } from "../types";
 import { fmtCompact, fmtEnergy, useAnimatedNumber } from "../utils";
 import { MetricInfoButton } from "./MetricInfoButton";
@@ -11,6 +18,8 @@ interface KpiRailProps {
   years: number[];
   scenario: ScenarioId;
   compareMode: boolean;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
   onYearChange: (y: number) => void;
   onScenarioChange: (s: ScenarioId) => void;
   onToggleCompare: () => void;
@@ -25,13 +34,17 @@ export const KpiRail: React.FC<KpiRailProps> = ({
   years,
   scenario,
   compareMode,
+  collapsed: controlledCollapsed,
+  onToggleCollapse,
   onYearChange,
   onScenarioChange,
   onToggleCompare,
   onBreadcrumbIndia,
   onBreadcrumbState,
 }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const collapsed = controlledCollapsed ?? internalCollapsed;
+  const toggleCollapse = onToggleCollapse ?? (() => setInternalCollapsed((c) => !c));
 
   const animEvs = useAnimatedNumber(summary?.evs ?? 0, 700);
   const animChargers = useAnimatedNumber(summary?.existing_chargers ?? 0, 700);
@@ -43,8 +56,9 @@ export const KpiRail: React.FC<KpiRailProps> = ({
     return (
       <button
         type="button"
-        onClick={() => setCollapsed(false)}
-        className="pointer-events-auto ux-panel flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#F5F2EB] hover:border-teal-400/40 transition-colors"
+        onClick={toggleCollapse}
+        title="Open metrics sidebar"
+        className="pointer-events-auto absolute top-3 left-0 z-20 ux-panel flex items-center gap-1.5 rounded-l-none rounded-r-xl border-l-0 px-3 py-2 text-xs font-semibold text-[#F5F2EB] hover:border-teal-400/50 transition-colors"
       >
         <ChevronRight className="h-4 w-4 text-[#2DD4BF]" />
         <span>Metrics</span>
@@ -59,7 +73,7 @@ export const KpiRail: React.FC<KpiRailProps> = ({
   const isForecast = year > 2026;
 
   return (
-    <aside className="pointer-events-auto w-72 ux-panel rounded-2xl p-3.5 flex flex-col gap-3 max-h-[calc(100vh-144px)] overflow-y-auto">
+    <aside className="pointer-events-auto absolute top-0 left-0 bottom-0 z-20 w-[288px] max-w-[85vw] h-full ux-panel rounded-none border-y-0 border-l-0 border-r border-white/15 p-3.5 flex flex-col gap-3 overflow-y-auto">
       {/* Location Header & Breadcrumb */}
       <div className="pb-2.5 border-b border-white/15">
         <div className="flex items-center justify-between gap-2">
@@ -94,11 +108,12 @@ export const KpiRail: React.FC<KpiRailProps> = ({
           </nav>
           <button
             type="button"
-            onClick={() => setCollapsed(true)}
-            aria-label="Collapse metrics rail"
-            className="rounded-lg p-1 text-[#B8B1BE] hover:text-[#F5F2EB] hover:bg-white/10"
+            onClick={toggleCollapse}
+            aria-label="Close left sidebar"
+            title="Close sidebar"
+            className="rounded-lg p-1 text-[#B8B1BE] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <PanelLeftClose className="h-4 w-4" />
           </button>
         </div>
 

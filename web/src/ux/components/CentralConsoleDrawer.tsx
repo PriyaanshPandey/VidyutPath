@@ -156,7 +156,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
 
   return (
     <>
-      <aside className="pointer-events-auto ux-slide-right w-96 ux-panel rounded-xl p-4 flex flex-col gap-3 max-h-[calc(100vh-120px)] overflow-y-auto">
+      <aside className="pointer-events-auto ux-slide-right absolute top-0 right-0 bottom-0 z-20 w-96 max-w-[85vw] h-full ux-panel rounded-none border-y-0 border-r-0 border-l border-white/15 p-4 flex flex-col gap-3 overflow-y-auto">
         <div className="flex items-center justify-between pb-2 border-b border-white/10">
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">

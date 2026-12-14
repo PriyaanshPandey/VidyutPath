@@ -73,6 +73,14 @@ html, body, #root {
 .maplibregl-ctrl-group button {
   filter: invert(0.9);
 }
+.maplibregl-ctrl-bottom-right {
+  right: var(--map-right-inset, 12px) !important;
+  bottom: 12px !important;
+  transition: right 200ms ease;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl {
+  margin: 0 !important;
+}
 
 @keyframes uxSlideInRight {
   from {
