@@ -49,6 +49,27 @@ function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(2)} km`;
 }
 
+function formatParcelType(raw: string | null | undefined): string {
+  const key = String(raw ?? "").trim().toLowerCase();
+  const map: Record<string, string> = {
+    fuel_pump: "Fuel Station",
+    petrol_pump: "Fuel Station",
+    highway_hub: "Highway Plaza",
+    highway_rest: "Highway Waypoint",
+    urban_hub: "City Public Hub",
+    commercial: "Commercial Complex",
+    transit_hub: "Transit Terminal",
+    parking: "Public Parking",
+    municipal: "Municipal Land",
+  };
+  if (map[key]) return map[key];
+  return key
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ") || "Public Site";
+}
+
 export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
   site,
   tracked,
@@ -60,85 +81,79 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
   if (!site) return null;
 
   const mixCounts = summarizeChargerMix(site.charger_mix);
+  const parcelLabel = formatParcelType(site.parcel_type);
+  const hasDc = mixCounts.dcFast + mixCounts.dcUltra > 0;
 
-  // Normalized factor scores [0..100] computed transparently from site physical telemetry
-  const yieldScore = Math.min(100, Math.round((site.marginal_sigma_kwh / 600) * 100));
-  const gridScore = Math.max(
-    15,
-    Math.min(100, Math.round(100 - Math.min(80, site.grid_dist_m / 45) + (site.spare_kw > 150 ? 10 : 0))),
-  );
-  const trafficScore = Math.min(100, Math.round((site.nearest_toll_daily_pcu / 18000) * 100));
-  const catchmentScore = Math.min(
-    100,
-    Math.round((Math.log10(Math.max(10, site.pop_density_km2)) / 4.2) * 65 + Math.min(35, site.ntl_radiance * 1.4)),
-  );
+  // Intuitive visual scores [15..98] aligned with realistic parcel ranges
+  const popBar = Math.max(18, Math.min(98, Math.round((Math.log10(Math.max(50, site.pop_density_km2)) / 4.4) * 95)));
+  const trafficBar = Math.max(15, Math.min(96, Math.round((site.nearest_toll_daily_pcu / 9500) * 100)));
+  const gridBar =
+    site.grid_dist_m <= 1000
+      ? 90
+      : site.grid_dist_m <= 3000
+        ? 68
+        : site.grid_dist_m <= 7000
+          ? 45
+          : 28;
+  const roiBar = Math.max(20, Math.min(96, Math.round((site.efficiency_kwh_per_lakh / 10.5) * 100)));
 
-  // Evidence-based selection drivers derived straight from site numbers
-  const drivers: string[] = [];
-  if (site.is_open) {
-    drivers.push(
-      `Ranked #${site.state_priority_rank} statewide for marginal demand impact (+${Math.round(site.marginal_sigma_kwh)} kWh/d at ${site.efficiency_kwh_per_lakh.toFixed(1)} kWh/₹L).`,
-    );
-  } else {
-    drivers.push(
-      `Reserve candidate (${site.parcel_type}) queued below current allocation cutoff for budget expansion.`,
-    );
+  // Simple rating tags that explain strength at a glance
+  const tags: { text: string; tone: string }[] = [];
+  if (site.pop_density_km2 >= 5000) {
+    tags.push({ text: "High Population Area", tone: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30" });
+  } else if (site.pop_density_km2 >= 1000) {
+    tags.push({ text: "Growing Neighborhood", tone: "bg-teal-500/15 text-[#5EEAD4] border-teal-400/30" });
   }
-  const gridLabel = site.grid_tier > 0 ? `Tier-${site.grid_tier} feeder` : "local grid feeder";
-
-  if (site.grid_dist_m <= 800) {
-    drivers.push(
-      `Strong grid feasibility: ${formatDistance(site.grid_dist_m)} to ${gridLabel} with ${Math.round(site.spare_kw)} kW headroom.`,
-    );
-  } else {
-    drivers.push(
-      `Grid hookup requires ${formatDistance(site.grid_dist_m)} extension from ${gridLabel} (${Math.round(site.spare_kw)} kW spare).`,
-    );
+  if (site.nearest_toll_daily_pcu >= 3500) {
+    tags.push({ text: "Busy Highway Route", tone: "bg-sky-500/15 text-sky-300 border-sky-400/30" });
   }
-  if (site.nearest_toll_daily_pcu > 0) {
-    drivers.push(
-      `Captures ${fmtCompact(site.nearest_toll_daily_pcu)} daily PCU highway flow alongside ${fmtCompact(site.pop_density_km2)}/km² catchment.`,
-    );
+  if (site.grid_dist_m <= 1500) {
+    tags.push({ text: "Near Power Line", tone: "bg-teal-500/15 text-[#5EEAD4] border-teal-400/30" });
+  } else {
+    tags.push({
+      text: `Power Line ${formatDistance(site.grid_dist_m)} Away`,
+      tone: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+    });
   }
 
   return (
-    <aside className="ux-slide-right fixed top-0 right-0 bottom-0 z-40 w-[368px] max-w-[92vw] h-full ux-panel rounded-none border-y-0 border-r-0 border-l border-white/15 px-4 pb-5 pt-0 flex flex-col gap-3 overflow-y-auto shadow-2xl">
-      {/* Sticky High-Contrast Header matching Control Room ContextSidebar */}
+    <aside className="ux-slide-right fixed top-0 right-0 bottom-0 z-40 w-[374px] max-w-[92vw] h-full ux-panel rounded-none border-y-0 border-r-0 border-l border-white/15 px-4 pb-5 pt-0 flex flex-col gap-3 overflow-y-auto shadow-2xl">
+      {/* Sticky High-Contrast Header */}
       <div className="sticky top-0 z-10 -mx-4 px-4 pt-3.5 pb-2.5 bg-[#1B1824]/95 backdrop-blur-md flex items-start justify-between gap-2 border-b border-white/15">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-teal-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5EEAD4]">
-              Rank #{site.state_priority_rank}
+              Priority #{site.state_priority_rank}
             </span>
             <span
               className={`rounded-md px-2 py-0.5 text-[10px] font-semibold border ${
                 site.is_open
                   ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
-                  : "bg-white/[0.06] border-white/15 text-[#C4BDCA]"
+                  : "bg-amber-500/15 border-amber-400/35 text-amber-200"
               }`}
             >
-              {site.is_open ? "Recommended Site" : "Reserve Candidate"}
+              {site.is_open ? "Recommended" : "Reserve Option"}
             </span>
-            <span className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-[#D8D3DE]">
-              {site.parcel_type}
+            <span className="rounded-md bg-white/[0.08] px-2 py-0.5 text-[10px] font-medium text-[#E5E0EA]">
+              {parcelLabel}
             </span>
           </div>
 
           <div className="mt-1.5 flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-[#2DD4BF] shrink-0" />
-            <h2 className="text-base font-extrabold tracking-tight text-[#F5F2EB] leading-snug truncate">
+            <h2 className="text-lg font-extrabold tracking-tight text-[#F5F2EB] leading-snug truncate">
               {site.site_name}
             </h2>
           </div>
           <p className="text-[11px] font-medium text-[#B8B1BE] mt-0.5 pl-5 tabular-nums">
-            {site.district_name} · {site.lat.toFixed(4)}, {site.lon.toFixed(4)}
+            {site.district_name} · {site.lat.toFixed(4)}°N, {site.lon.toFixed(4)}°E
           </p>
         </div>
 
         <button
           type="button"
           onClick={onClose}
-          title="Close site explainability panel"
+          title="Close details"
           aria-label="Close site sidebar"
           className="rounded-lg p-1.5 text-[#C4BDCA] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors shrink-0"
         >
@@ -146,125 +161,156 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
         </button>
       </div>
 
-      {/* Primary Snapshot: Served Energy + Site CapEx */}
+      {/* Primary Snapshot: Plain-English Benefit & Setup Cost */}
       <div className="grid grid-cols-2 gap-2.5 pt-1">
-        <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
-            <span>Est. Yield</span>
+        <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3">
+          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+            <span>EV Demand Met</span>
             <MetricInfoButton
               align="left"
               spec={{
-                title: "Marginal Demand Served",
+                title: "Daily EV Charging Demand Served",
                 summary:
-                  "Incremental daily EV energy demand captured by deploying this site without cannibalizing adjacent stations.",
-                formula: "Δσ = Served_Demand(S ∪ {site}) − Served_Demand(S)",
-                liveBreakdown: `+${site.marginal_sigma_kwh.toFixed(1)} kWh/day`,
+                  "Estimated daily electricity delivered to local and passing EVs that currently lack nearby chargers.",
+                formula: "Δσ = Served_Demand(With Site) − Served_Demand(Without Site)",
+                liveBreakdown: `+${site.marginal_sigma_kwh.toFixed(1)} kWh/day incremental served energy`,
               }}
             />
           </div>
           <div className="text-xl font-extrabold text-[#5EEAD4] tabular-nums mt-1">
             +{Math.round(site.marginal_sigma_kwh)} kWh/d
           </div>
+          <div className="text-[10.5px] text-[#B8B1BE] mt-0.5">Unmet charging served daily</div>
         </div>
 
-        <div className="rounded-xl bg-[#16141A]/85 border border-teal-400/30 p-3">
-          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
-            <span>Site CapEx</span>
+        <div className="rounded-xl bg-[#16141A]/90 border border-teal-400/30 p-3">
+          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+            <span>Setup Cost</span>
             <MetricInfoButton
               align="left"
               spec={{
-                title: "Site Capital Expenditure",
+                title: "Estimated Site Setup Cost",
                 summary:
-                  "All-in site budget covering charger hardware units, grid transformer/feeder extension, and civil works.",
-                formula: "CapEx = Σ(Unit_k × Cost_k) × (1 + Grid_Extension_Factor)",
-                liveBreakdown: `Efficiency: ${site.efficiency_kwh_per_lakh.toFixed(1)} kWh served per ₹ Lakh`,
+                  "Total capital required for charger hardware, electrical feeder connection, and basic civil installation.",
+                formula: "CapEx = Charger Hardware + 22% Grid & Civil Hookup",
+                liveBreakdown: `Value ratio: ${site.efficiency_kwh_per_lakh.toFixed(1)} kWh served per ₹1 Lakh`,
               }}
             />
           </div>
           <div className="text-xl font-extrabold text-[#F5F2EB] tabular-nums mt-1">
             ₹{site.spend_lakh.toFixed(1)} L
           </div>
+          <div className="text-[10.5px] text-[#B8B1BE] mt-0.5">Chargers + grid hookup</div>
         </div>
       </div>
 
-      {/* Explainability Card: Why This Location Was Chosen */}
-      <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 space-y-2.5">
+      {/* Plain-English Explainability Summary */}
+      <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3.5 space-y-3">
         <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
           <span className="flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5 text-[#2DD4BF]" />
-            <span>Why This Site Was Selected</span>
+            <span>Why This Location Makes Sense</span>
           </span>
           <MetricInfoButton
             align="left"
             spec={{
-              title: "Site Selection Optimization",
+              title: "How the Siting Engine Chooses Locations",
               summary:
-                "Siting engine maximizes covered EV demand under budget & grid feeder constraints, avoiding redundant clustering within coverage radii.",
-              formula: "Score = Marginal Δσ / (CapEx × Grid_Penalty)",
+                "Evaluates candidate fuel stations and public hubs across population density, highway traffic, night-time commercial activity, and power grid access—avoiding duplicate coverage near existing stations.",
+              formula: "Priority Score = Unmet EV Demand Served ÷ Setup Cost",
             }}
           />
         </div>
 
-        <ul className="space-y-1.5 text-xs text-[#E5E0EA] leading-relaxed">
-          {drivers.map((txt, idx) => (
-            <li key={idx} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#2DD4BF] shrink-0" />
-              <span>{txt}</span>
-            </li>
+        {/* Strength Badges */}
+        <div className="flex flex-wrap gap-1.5">
+          {tags.map((tg) => (
+            <span
+              key={tg.text}
+              className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${tg.tone}`}
+            >
+              {tg.text}
+            </span>
           ))}
-        </ul>
+        </div>
 
-        {/* Factor Score Breakdown with info explainers */}
-        <div className="space-y-2 pt-2 border-t border-white/10">
+        {/* Plain Human Narrative */}
+        <p className="text-xs text-[#E5E0EA] leading-relaxed">
+          {site.is_open ? (
+            <>
+              Picked as <strong className="text-[#F5F2EB]">#{site.state_priority_rank}</strong> in the state because this{" "}
+              <strong className="text-[#F5F2EB]">{parcelLabel.toLowerCase()}</strong> sits in an active{" "}
+              <strong className="text-[#F5F2EB]">{fmtCompact(site.pop_density_km2)}/km²</strong> neighborhood
+              {site.nearest_toll_daily_pcu > 0
+                ? ` near a route with ${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} daily vehicles`
+                : ""}
+              , helping close local EV charging gaps with <strong className="text-[#5EEAD4]">+{Math.round(site.marginal_sigma_kwh)} kWh/day</strong>.
+            </>
+          ) : (
+            <>
+              Held as a <strong className="text-[#F5F2EB]">reserve candidate</strong> at this{" "}
+              <strong className="text-[#F5F2EB]">{parcelLabel.toLowerCase()}</strong>—ready to activate if state funding expands or a primary site proves infeasible.
+            </>
+          )}
+        </p>
+
+        {/* Clean 4-Factor Breakdown with Human Names + Detailed i Explainers */}
+        <div className="space-y-2.5 pt-2.5 border-t border-white/10">
           {[
             {
-              name: "Marginal Demand Yield",
-              valText: `${site.efficiency_kwh_per_lakh.toFixed(1)} kWh/₹L`,
-              pct: yieldScore,
-              col: "bg-[#2DD4BF]",
-              spec: {
-                title: "Demand Return per ₹ Lakh",
-                summary: "Measures how much unserved EV demand each ₹1 Lakh at this parcel satisfies.",
-                formula: "Efficiency = Marginal kWh/day ÷ Site CapEx (₹ Lakh)",
-                liveBreakdown: `+${site.marginal_sigma_kwh.toFixed(1)} kWh/d ÷ ₹${site.spend_lakh.toFixed(1)} L`,
-              },
-            },
-            {
-              name: "Grid & Feeder Readiness",
-              valText: `${formatDistance(site.grid_dist_m)} · ${Math.round(site.spare_kw)} kW`,
-              pct: gridScore,
-              col: "bg-[#38BDF8]",
-              spec: {
-                title: "Electrical Grid Proximity",
-                summary:
-                  "Distance to nearest mapped substation/feeder line and estimated transformer spare headroom.",
-                formula: `${site.grid_tier > 0 ? `Tier ${site.grid_tier}` : "Nearest"} Substation · ${formatDistance(site.grid_dist_m)}`,
-                liveBreakdown: `${Math.round(site.spare_kw)} kW available feeder headroom`,
-              },
-            },
-            {
-              name: "Corridor Traffic Flow",
-              valText: `${fmtCompact(site.nearest_toll_daily_pcu)} PCU/d`,
-              pct: trafficScore,
-              col: "bg-[#FBBF24]",
-              spec: {
-                title: "IHMCL FASTag Toll Corridor Traffic",
-                summary:
-                  "Daily Passenger Car Units passing the nearest matched national highway toll plaza.",
-                formula: "Observed IHMCL FASTag Daily PCU Volume",
-                liveBreakdown: `${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} PCU/day`,
-              },
-            },
-            {
-              name: "Catchment & Night-Lights",
-              valText: `${fmtCompact(site.pop_density_km2)}/km²`,
-              pct: catchmentScore,
+              name: "Local Population",
+              valText: `${site.pop_density_km2.toLocaleString("en-IN")} / km²`,
+              sub: site.pop_density_km2 >= 5000 ? "Dense urban zone" : "Moderate density",
+              pct: popBar,
               col: "bg-[#A78BFA]",
               spec: {
-                title: "Urban Density & Economic Activity",
+                title: "Neighborhood Population Density",
                 summary:
-                  "Combines WorldPop 1 km population density with NOAA VIIRS 500m night-time radiance.",
-                formula: `Pop ${Math.round(site.pop_density_km2)}/km² · VIIRS ${site.ntl_radiance.toFixed(1)} nW/cm²/sr`,
+                  "Higher local population drives everyday 2-wheeler, 3-wheeler, and neighborhood EV charging usage.",
+                formula: "WorldPop 1 km India Raster",
+                liveBreakdown: `${Math.round(site.pop_density_km2).toLocaleString("en-IN")} residents per km² · Night-lights ${site.ntl_radiance.toFixed(1)} nW`,
+              },
+            },
+            {
+              name: "Nearby Highway Traffic",
+              valText: `${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} veh/day`,
+              sub: site.nearest_toll_daily_pcu >= 4000 ? "Steady corridor flow" : "Local feeder corridor",
+              pct: trafficBar,
+              col: "bg-[#FBBF24]",
+              spec: {
+                title: "Daily Highway Corridor Vehicles",
+                summary:
+                  "Real daily vehicle volume recorded at the closest National Highway FASTag toll plaza.",
+                formula: "IHMCL FASTag Daily Vehicle Count (PCU/day)",
+                liveBreakdown: `${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} vehicles/day near this corridor`,
+              },
+            },
+            {
+              name: "Power Grid Connection",
+              valText: `${formatDistance(site.grid_dist_m)} · ${Math.round(site.spare_kw)} kW free`,
+              sub: site.grid_dist_m <= 1500 ? "Easy feeder hookup" : "Requires feeder line",
+              pct: gridBar,
+              col: "bg-[#38BDF8]",
+              spec: {
+                title: "Electrical Grid Proximity & Capacity",
+                summary:
+                  "Distance to the closest mapped substation/power node and estimated spare kW headroom without major substation upgrades.",
+                formula: `${site.grid_tier > 0 ? `Grid Tier ${site.grid_tier}` : "Local Feeder"} · ${formatDistance(site.grid_dist_m)}`,
+                liveBreakdown: `${Math.round(site.spare_kw)} kW spare feeder capacity`,
+              },
+            },
+            {
+              name: "Value for Money",
+              valText: `${site.efficiency_kwh_per_lakh.toFixed(1)} kWh / ₹1L`,
+              sub: site.efficiency_kwh_per_lakh >= 5 ? "Cost-effective return" : "Standard return",
+              pct: roiBar,
+              col: "bg-[#2DD4BF]",
+              spec: {
+                title: "Energy Served per ₹1 Lakh Spent",
+                summary:
+                  "Measures how much daily EV charging capacity each ₹1 Lakh invested here unlocks compared to other sites.",
+                formula: "Efficiency = Daily kWh Served ÷ Setup Cost (₹ Lakhs)",
+                liveBreakdown: `+${site.marginal_sigma_kwh.toFixed(1)} kWh/d ÷ ₹${site.spend_lakh.toFixed(1)} L = ${site.efficiency_kwh_per_lakh.toFixed(1)} kWh/₹L`,
               },
             },
           ].map((row) => (
@@ -279,7 +325,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
                 <div
                   className={`h-full rounded-full ${row.col} transition-all duration-500`}
-                  style={{ width: `${Math.max(6, row.pct)}%` }}
+                  style={{ width: `${row.pct}%` }}
                 />
               </div>
             </div>
@@ -287,20 +333,20 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
         </div>
       </div>
 
-      {/* Hardware Mix & Configuration Card */}
-      <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
-        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA] mb-2">
+      {/* Hardware Configuration Card */}
+      <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3.5 space-y-2.5">
+        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
           <span className="flex items-center gap-1.5">
             <Zap className="h-3.5 w-3.5 text-[#2DD4BF]" />
-            <span>Planned Chargers ({site.total_units})</span>
+            <span>Chargers to Install ({site.total_units})</span>
           </span>
           <MetricInfoButton
             align="left"
             spec={{
-              title: "Recommended Charger Configuration",
+              title: "Recommended Charger Hardware Mix",
               summary:
-                "Connector mix sized to match the parcel's feeder capacity and 2W/3W vs 4W/HD demand profile.",
-              formula: "Mixed AC 7.4 kW / AC 22 kW / DC 60 kW / DC 120+ kW bays",
+                "Selected charger types match both local EV mix (2W/3W vs cars) and available grid power at this parcel.",
+              formula: "AC Slow (≤11 kW) · AC Fast (22 kW) · DC Fast (50–60 kW) · DC Ultra (≥120 kW)",
             }}
           />
         </div>
@@ -318,11 +364,16 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
             </div>
           ))}
         </div>
+        <p className="text-[11px] text-[#B8B1BE]">
+          {hasDc
+            ? "Configured for rapid highway & commercial EV top-ups alongside local charging."
+            : "Sized for neighborhood 2W/3W & passenger EV charging within local feeder limits."}
+        </p>
       </div>
 
-      {/* Execution Status / Replacement Action Footer */}
+      {/* Execution Status / Replacement Action */}
       {tracked && (
-        <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3 space-y-2 text-xs">
+        <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <span className="text-[#B8B1BE]">Rollout Status</span>
             <span className="font-semibold text-[#5EEAD4]">{tracked.status}</span>
@@ -340,7 +391,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/15 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors"
             >
               <ShieldAlert className="h-3.5 w-3.5" />
-              <span>Mark Cannot Build & Pin Replacement</span>
+              <span>Site Infeasible — Pin Replacement</span>
             </button>
           )}
         </div>
