@@ -230,7 +230,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
             {[
               {
                 name: "Capacity Deficit",
-                weight: "55%",
+                weight: "0.55×",
                 val: summary.gap_decomposition.capacity,
                 col: "bg-[#FB7185]",
                 spec: {
@@ -242,7 +242,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
               {
                 name: "Spatial Coverage Gap",
-                weight: "25%",
+                weight: "0.25×",
                 val: summary.gap_decomposition.coverage,
                 col: "bg-[#FBBF24]",
                 spec: {
@@ -254,7 +254,7 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
               {
                 name: "Accessibility Friction",
-                weight: "20%",
+                weight: "0.20×",
                 val: summary.gap_decomposition.accessibility,
                 col: "bg-[#38BDF8]",
                 spec: {
@@ -266,15 +266,15 @@ export const ContextSidebar: React.FC<ContextSidebarProps> = ({
               },
             ].map((row) => (
               <div key={row.name}>
-                <div className="flex items-center justify-between text-xs text-[#F5F2EB] tabular-nums mb-1">
-                  <span className="flex items-center gap-1.5 font-medium text-[#E5E0EA]">
-                    <span>{row.name}</span>
+                <div className="flex items-center justify-between text-xs text-[#F5F2EB] tabular-nums mb-1 gap-2">
+                  <span className="flex items-center gap-1.5 font-medium text-[#E5E0EA] min-w-0">
+                    <span className="truncate">{row.name}</span>
+                    <span className="shrink-0 rounded bg-white/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-[#B8B1BE]">
+                      {row.weight}
+                    </span>
                     <MetricInfoButton align="left" spec={row.spec} />
                   </span>
-                  <span className="font-semibold">
-                    <span className="text-[10.5px] font-medium text-[#B8B1BE] mr-1.5">{row.weight}</span>
-                    {row.val.toFixed(1)}%
-                  </span>
+                  <span className="font-bold text-[#F5F2EB] shrink-0">{row.val.toFixed(1)}%</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
                   <div

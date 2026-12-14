@@ -6,6 +6,7 @@ import { useAuth } from "../AuthContext";
 import { CentralConsoleDrawer, type ConsoleTab } from "../components/CentralConsoleDrawer";
 import { ContextSidebar } from "../components/ContextSidebar";
 import { ControlRoomMap } from "../components/ControlRoomMap";
+import { EvBootLoader } from "../components/EvBootLoader";
 import { KpiRail } from "../components/KpiRail";
 import { StrategyDrawer } from "../components/StrategyDrawer";
 import { TopBar } from "../components/TopBar";
@@ -19,9 +20,12 @@ import type {
   UxSummary,
 } from "../types";
 
+let bootPlayedThisLoad = false;
+
 export const ControlRoom: React.FC = () => {
   const { user, logout } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [showBootSplash, setShowBootSplash] = useState<boolean>(() => !bootPlayedThisLoad);
 
   const [meta, setMeta] = useState<UxMeta | null>(null);
   const [year, setYear] = useState<number>(2026);
@@ -218,6 +222,16 @@ export const ControlRoom: React.FC = () => {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#16141A] select-none">
+      {showBootSplash && (
+        <EvBootLoader
+          ready={Boolean(statesGeo && railSummary)}
+          onComplete={() => {
+            bootPlayedThisLoad = true;
+            setShowBootSplash(false);
+          }}
+        />
+      )}
+
       {/* Full-bleed Official India Map */}
       <ControlRoomMap
         statesGeo={statesGeo}
