@@ -157,6 +157,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       fitBoundsOptions: { padding: 36 },
       minZoom: 3.4,
       maxZoom: 15,
+      antialias: true,
       attributionControl: false,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
@@ -172,13 +173,14 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         type: "fill",
         source: "states",
         paint: {
+          "fill-antialias": false,
           "fill-color": [
             "interpolate",
             ["linear"],
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.90,
+          "fill-opacity": 0.92,
         },
       });
       map.addLayer({
@@ -187,8 +189,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         source: "states",
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": "rgba(10, 9, 14, 0.80)",
-          "line-width": 2.4,
+          "line-color": "#16141A",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 8, 2.2],
+          "line-opacity": 0.94,
+          "line-blur": 0.2,
         },
       });
       map.addLayer({
@@ -200,19 +204,20 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#FFF9EE",
+            "#FFFDF7",
             ["==", ["get", "is_highlighted"], 1],
             "#FDE047",
-            "rgba(255, 249, 240, 0.56)",
+            "rgba(255, 248, 238, 0.30)",
           ],
           "line-width": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            2.4,
+            2.0,
             ["==", ["get", "is_highlighted"], 1],
-            2.6,
-            1.1,
+            2.2,
+            0.55,
           ],
+          "line-blur": 0.15,
         },
       });
       map.addLayer({
@@ -221,9 +226,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         source: "states",
         filter: ["==", ["get", "top_5_changed"], true],
         paint: {
-          "line-color": "#38BDF8",
-          "line-width": 2.4,
-          "line-opacity": 0.85,
+          "line-color": "#5EEAD4",
+          "line-width": 2.2,
+          "line-opacity": 0,
         },
       });
 
@@ -238,13 +243,14 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         type: "fill",
         source: "districts",
         paint: {
+          "fill-antialias": false,
           "fill-color": [
             "interpolate",
             ["linear"],
             ["coalesce", ["get", "g_eff"], 0.45],
             ...DISPARITY_COLOR_STOPS.flat(),
           ],
-          "fill-opacity": 0.88,
+          "fill-opacity": 0.90,
         },
       });
       map.addLayer({
@@ -253,8 +259,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         source: "districts",
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": "rgba(10, 9, 14, 0.70)",
-          "line-width": 1.6,
+          "line-color": "#16141A",
+          "line-width": 1.0,
+          "line-opacity": 0.85,
+          "line-blur": 0.15,
         },
       });
       map.addLayer({
@@ -266,10 +274,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["boolean", ["feature-state", "hover"], false],
-            "#FFF9EE",
-            "rgba(255, 249, 240, 0.55)",
+            "#FFFDF7",
+            "rgba(255, 248, 238, 0.30)",
           ],
-          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2.0, 0.85],
+          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 1.8, 0.5],
         },
       });
 
