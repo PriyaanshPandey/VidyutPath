@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import ForecastView from "./components/ForecastView";
 import IndiaMap from "./components/IndiaMap";
+import WorkflowPanel from "./components/WorkflowPanel";
 import type {
   ChargerNeedResponse,
   ExistingCharger,
@@ -64,7 +65,7 @@ export default function App() {
   const [showHighways, setShowHighways] = useState(true);
   const [mapExpanded, setMapExpanded] = useState(false);
   const [selectedExistingStation, setSelectedExistingStation] = useState<ExistingCharger | null>(null);
-  const [activeTab, setActiveTab] = useState<"map" | "forecast" | "scenarios" | "audit">("map");
+  const [activeTab, setActiveTab] = useState<"map" | "forecast" | "scenarios" | "audit" | "workflow">("map");
   const [chargerNeeds, setChargerNeeds] = useState<ChargerNeedResponse | null>(null);
   const [stateSearch, setStateSearch] = useState("");
   const [selectedNb, setSelectedNb] = useState(NB_OPTIONS[3]);
@@ -82,6 +83,8 @@ export default function App() {
   const [comparisons, setComparisons] = useState<ScenarioCompareRow[]>([]);
   const [weightsData, setWeightsData] = useState<WeightsData | null>(null);
   const [qualityData, setQualityData] = useState<Record<string, unknown> | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [dqDashboard, setDqDashboard] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState<string | null>(null);
 
@@ -148,13 +151,14 @@ export default function App() {
     void flushPlanQueue();
     const loadStatic = async () => {
       try {
-        const [hRes, gRes, mRes, cRes, wRes, qRes, nhRes, trRes] = await Promise.all([
+        const [hRes, gRes, mRes, cRes, wRes, qRes, dqdRes, nhRes, trRes] = await Promise.all([
           fetch("/v1/health"),
           fetch("/v1/gaps/states"),
           fetch("/v1/map/accessibility"),
           fetch("/v1/map/chargers?limit=27000"),
           fetch("/v1/methods/weights?setting=urban"),
           fetch("/v1/data/quality"),
+          fetch("/data/quality/dashboard"),
           fetch("/v1/map/highways"),
           fetch("/v1/map/traffic"),
         ]);
@@ -164,6 +168,7 @@ export default function App() {
         if (cRes.ok) setAllChargers((await cRes.json()).stations ?? []);
         if (wRes.ok) setWeightsData(await wRes.json());
         if (qRes.ok) setQualityData(await qRes.json());
+        if (dqdRes.ok) setDqDashboard(await dqdRes.json());
         if (nhRes.ok) setHighwaysGeojson(await nhRes.json());
         if (trRes.ok) setTrafficPlazas((await trRes.json()).plazas ?? []);
       } catch (e) {
@@ -457,6 +462,9 @@ export default function App() {
           </button>
           <button className={`tab ${activeTab === "audit" ? "active" : ""}`} onClick={() => setActiveTab("audit")}>
             <ShieldCheck size={14} /> Weights, Data Audit & Graphs
+          </button>
+          <button className={`tab ${activeTab === "workflow" ? "active" : ""}`} onClick={() => setActiveTab("workflow")}>
+            <Zap size={14} /> Nodal Officer & MHI Workflow
           </button>
         </div>
 
@@ -1069,11 +1077,89 @@ export default function App() {
               </div>
 
               <div className="card">
-                <h2>Real Data Quality & Quarantine <span className="badge obs">OBS</span></h2>
-                {qualityData && (
-                  <pre style={{ fontSize: 11, background: "#080e17", padding: 12, borderRadius: 10, overflowX: "auto", maxHeight: 300 }}>
-                    {JSON.stringify(qualityData, null, 2)}
-                  </pre>
+                <h2>Real Data Quality &amp; Reconciliation Dashboard <span className="badge obs">OBS</span></h2>
+                {dqDashboard ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 12 }}>
+                    <div className="mini-box">
+                      <strong>Stations by Status:</strong>{" "}
+                      {Object.entries(dqDashboard.station_status_and_changes?.by_status ?? {})
+                        .map(([k, v]) => `${k}: ${Number(v).toLocaleString()}`)
+                        .join(" • ")}{" "}
+                      | <strong>Dedupe Merges:</strong>{" "}
+                      {Number(dqDashboard.dedupe_merges?.total_extra_rows_merged ?? 0).toLocaleString()} extra rows across{" "}
+                      {Number(dqDashboard.dedupe_merges?.total_audit_clusters ?? 0).toLocaleString()} clusters
+                    </div>
+                    <div className="mini-box">
+                      <strong>EV Reconciliation:</strong> Mapped RTOs {dqDashboard.ev_reconciliation?.mapped_rtos ?? 0} / Unmapped{" "}
+                      {dqDashboard.ev_reconciliation?.unmapped_rtos ?? 0} | States &gt;5% gap:{" "}
+                      {(dqDashboard.ev_reconciliation?.states_over_5pct_gap ?? []).length}
+                    </div>
+                    <div style={{ maxHeight: 160, overflowY: "auto" }}>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Quarantine Reason</th>
+                            <th>Count</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(dqDashboard.quarantine?.by_reason ?? {}).map(([r, c]) => (
+                            <tr key={r}>
+                              <td>{r}</td>
+                              <td>{Number(c).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div style={{ maxHeight: 180, overflowY: "auto" }}>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Core Table / MV</th>
+                            <th>Rows</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(dqDashboard.core_row_counts ?? {}).map(([t, c]) => (
+                            <tr key={t}>
+                              <td>{t}</td>
+                              <td>{Number(c).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div style={{ maxHeight: 160, overflowY: "auto" }}>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Source</th>
+                            <th>Rows</th>
+                            <th>Age (h)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(dqDashboard.freshness_per_source ?? {}).map(([s, meta]) => {
+                            const metaObj = (meta ?? {}) as Record<string, unknown>;
+                            return (
+                              <tr key={s}>
+                                <td>{s}</td>
+                                <td>{Number(metaObj.row_count ?? 0).toLocaleString()}</td>
+                                <td>{String(metaObj.age_hours ?? "—")}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ) : (
+                  qualityData && (
+                    <pre style={{ fontSize: 11, background: "#080e17", padding: 12, borderRadius: 10, overflowX: "auto", maxHeight: 300 }}>
+                      {JSON.stringify(qualityData, null, 2)}
+                    </pre>
+                  )
                 )}
               </div>
             </div>
@@ -1106,6 +1192,8 @@ export default function App() {
             </div>
           </>
         )}
+
+        {activeTab === "workflow" && <WorkflowPanel />}
       </main>
     </div>
   );

@@ -1,98 +1,123 @@
-# VidyutPath (Urja-X) — All-India EV Charging Infrastructure & Growth Forecast Engine
+# URJA-X / VidyutPath — National EV Infrastructure Planning Platform
 
-**Flow:** `INDIA (36 States/UTs) → DISTRICTS (735 ADM2) → REAL POI SITES → OPTIMAL CHARGER MIX & EXPLANATION`
-
-VidyutPath is a full-India geospatial optimization, demand estimation, and 2026–2035 EV growth forecasting system. Built on observed VAHAN vehicle registrations (`6.40M+` active EVs), `26,703` physical EV charging stations (`39,524` valid units), `1.67M` power-grid nodes, OpenStreetMap POIs & National Highways, WorldPop population density, VIIRS night-lights, and `866` IHMCL FASTag toll plazas.
+Open-source, PostgreSQL 16 + PostGIS backed data pipeline, geospatial optimizer, and FastAPI service for state-wise EV charging infrastructure planning, MHI budget allocation, automated site shortlisting, DPR generation, and live asset tracking across all 36 States/UTs of India.
 
 ---
 
-## Quick Start (How to Run)
+## Architecture
 
-### 1. Clone with Git LFS (Required for Large Datasets)
-Large GIS, electricity grid, and precomputed planner files are tracked with **Git LFS**. Make sure Git LFS is installed before cloning:
+```mermaid
+flowchart LR
+  subgraph Sources["Local Data & Manual Drop Inbox"]
+    CSV["Chargers CSV / VAHAN CSVs / IHMCL Traffic"]
+    SAT["OSM POIs, Grid Points, Rasters & geoBoundaries (data_lake/)"]
+  end
 
-```powershell
-git lfs install
-git clone https://github.com/PriyaanshPandey/VidyutPath.git
-cd VidyutPath
-git lfs pull
-```
+  subgraph Pipeline["Idempotent Python Pipeline (pipeline/)"]
+    EX["Extract -> raw.* (immutable text + sha256 batch)"]
+    TR["Transform & Dedupe (<=50m PostGIS + rapidfuzz)"]
+    VA["Validate -> staging.quarantine (bad rows isolated)"]
+    LD["Load -> core.* & Materialized Views"]
+    WK["Worker (app.jobs SKIP LOCKED): shortlist_sites, generate_dpr, recompute_state"]
+  end
 
-### 2. Setup Python Backend Environment
-Using **Conda** (recommended, Python 3.11+):
-```powershell
-conda create -n evplan python=3.12 -y
-conda activate evplan
-pip install -e ".[dev]"
-```
+  subgraph DB["PostgreSQL 16 + PostGIS 3.4 (Docker)"]
+    LAYERS["Schemas: raw -> staging -> core -> app (with RLS)"]
+    DPR["data_lake/dprs/ (PDF DPRs) & backups/"]
+  end
 
-### 3. Setup Frontend Dashboard (`web/`)
-Requires **Node.js 18+**:
-```powershell
-cd web
-npm install
-cd ..
-```
+  subgraph App["FastAPI + React/MapLibre"]
+    API["api/app.py (/auth, /proposals, /mhi, /sites, /stations, /data/quality, /v1/*)"]
+    WEB["web/ Dashboard (MapLibre + Optimizer + Data Audit Tab)"]
+  end
 
-### 4. Run the Application
-Open **two terminals** from the project root:
-
-**Terminal 1 — FastAPI Optimization & Forecast API (`http://127.0.0.1:8000`):**
-```powershell
-conda activate evplan
-uvicorn evplan.api.app:app --host 127.0.0.1 --port 8000
-```
-
-**Terminal 2 — Interactive React + MapLibre Dashboard (`http://localhost:5173`):**
-```powershell
-cd web
-npm run dev
-```
-
-Then open **`http://localhost:5173/`** in your browser.
-
----
-
-## Key Features
-- **All-India Interactive Map & 4-Step Drill-Down:**
-  - Explore all **36 States/UTs**, drill into **735 Districts**, inspect real **National Highways & 866 FASTag Toll Plazas**, click any of **`26,703` existing chargers** (operator, sector, street address, connectors, kW rating), and rank real POI candidate sites (`fuel pumps`, `parking`, `malls`, `bus stations`) with full CapEx, HiGHS LP shadow duals, and 7-factor MCDA explanations.
-- **Live Budget & Equity Controls:**
-  - Adjust **National Budget (`₹50–₹2,000 Cr`)**, **α-Fairness Policy (`0.0` Utilitarian → `1.0` Nash Fair → `2.0+` Equity)**, **State Share Cap**, and **Planning Horizon (`2026 Present` or `2027–2035 Forecast`)** with strict mathematical invariants (`I1–I4`: Budget Conservation, Non-Negativity, Feasibility, Exact `Decimal` Ledger Roll-up).
-- **EV Growth Forecasting Engine (`2014–2035`):**
-  - Dedicated **`EV Forecast Engine (2026–2035)`** tab with historical monthly flow/stock (`2014–2026`), ETS + Prophet + Global ML ensemble projections (`80%` / `95%` prediction intervals, `Conservative` / `Base` / `Optimistic` pathways), **AC + DC Charger Need Predictor**, and `725`-district EV share allocation.
-  - Optional standalone Streamlit viewer (if `streamlit` is installed):
-    ```powershell
-    streamlit run forecast_engine/app.py
-    ```
-
----
-
-## Tests & Code Checks
-```powershell
-conda activate evplan
-ruff check evplan tests
-ruff format --check evplan tests
-mypy evplan
-pytest -q
+  CSV --> EX --> TR --> VA --> LD --> LAYERS
+  SAT --> LD
+  LAYERS <--> WK --> DPR
+  LAYERS <--> API --> WEB
 ```
 
 ---
 
-## Project Structure
-```text
-VidyutPath/
-├── evplan/               # Core Python package (data, spatial, demand, gap, placement, alloc_city/state, forecast, api)
-├── forecast_engine/      # India EV Growth Forecasting notebook, Streamlit app & 2014–2035 parquet artifacts
-├── web/                  # React + TypeScript + Vite + MapLibre GL interactive dashboard
-├── config/               # YAML configuration (policy, costs, charger types, scenarios, solver, weights, paths)
-├── data/                 # India ADM1/ADM2 GeoJSON boundaries & cached parquet/pkl snapshots (Git LFS)
-├── Electricity-Data/     # 1.67M India grid substations/poles & transmission lines (Git LFS)
-├── EV-Charger/           # 39,641 raw public EV charger records across India
-├── EV-Population/        # WorldPop 1km raster + VAHAN 2014–2026 RTO EV registrations
-├── EV-NightLights/       # NOAA/VIIRS 500m radiance GeoTIFF
-├── EV-Roads/             # India OSM highways, NH corridors & POIs (Git LFS)
-├── Trafic data/          # IHMCL FASTag national highway toll traffic
-├── notebooks/            # Executable Jupyter analysis notebooks (01–21) + companion scripts/
-├── docs/                 # Architecture, Methodology, API Design, Data Dictionary, Experiments, Audit & Demo guides
-└── tests/                # Unit, math, optimization, budget invariant, spatial, performance & E2E API tests
+## One-Command Clean-Machine Demo
+
+Prerequisites:
+- **Docker Desktop** (running Docker Engine / WSL2 on Windows)
+- **Python 3.11+** (Conda environment `evplan` or virtualenv with dependencies from `pyproject.toml`)
+- **Node.js 18+** (optional, only if launching the React UI in `web/`)
+
+Run everything from a clean clone (copies `.env.example` -> `.env`, starts PostGIS, migrates Alembic `0001`–`0014`, loads boundaries, runs the full idempotent pipeline, seeds demo users/proposals, drains jobs, and starts FastAPI on port `8000`):
+
+- **Windows (PowerShell):**
+  ```powershell
+  .\scripts\demo.ps1
+  ```
+- **Linux / macOS / WSL / Git Bash:**
+  ```bash
+  make demo
+  # or: bash scripts/demo.sh
+  ```
+
+Once running:
+- **API Swagger UI:** http://localhost:8000/docs
+- **Data Quality Dashboard (HTML):** http://localhost:8000/data/quality/dashboard?format=html
+- **Data Quality Dashboard (JSON):** http://localhost:8000/data/quality/dashboard
+- **Optional React UI:**
+  ```bash
+  cd web && npm install && npm run dev
+  # Opens on http://127.0.0.1:5173
+  ```
+
+---
+
+## Repository Layout
+
+| Directory / File | Purpose |
+|---|---|
+| `api/` | Production FastAPI app (`api.app:app`), JWT + bcrypt auth, RBAC + Postgres RLS dependencies, service layer, audit logging, `/v1/*` DB-backed endpoints |
+| `db/` | SQLAlchemy connection helper (`db/connection.py`), Alembic migrations (`0001`–`0014`), idempotent seeds (`seed_vehicle_class_map.py`, `seed_demo_users.py`) |
+| `pipeline/` | CLI (`python -m pipeline.run`), `sources.yaml` registry, extract/transform/dedupe/validate/load stages, candidate raster enrichment, DQ reporting, `worker.py`, `dpr.py`, `scheduler.py` |
+| `evplan/` | Core mathematical optimization & geospatial placement modules (called by `api/planner_engine.py` directly from DB data) |
+| `web/` | React + TypeScript + Vite + MapLibre frontend |
+| `data_lake/` | Committed reference boundaries (`reference/`) plus gitignored `inbox/`, `dprs/`, `backups/` |
+| `scripts/` | Cross-platform helper scripts (`demo.ps1`, `demo.sh`, `db.ps1`, `db.sh`, `backup_db.ps1`, `backup_db.sh`) |
+| `tests/` | Unit, math, budget, spatial, E2E API, fixture pipeline, RLS security, and workflow tests |
+| `docs/` | Detailed architecture (`SCHEMA.md`), attribution (`DATA_SOURCES.md`), limitations (`ASSUMPTIONS_AND_LIMITS.md`), reconciliation (`ev_reconciliation.md`), demo script (`DEMO_SCRIPT.md`), open questions (`OPEN_QUESTIONS.md`) |
+
+---
+
+## Common Commands
+
+```bash
+# Start/stop local PostGIS container
+docker compose up -d postgis
+docker compose down
+
+# Run Alembic migrations
+alembic -c db/alembic.ini upgrade head
+
+# Run full data pipeline (chargers, VAHAN EV, traffic, derived layers, MVs, DQ report)
+python -m pipeline.run all
+
+# Process queued background jobs (shortlist_sites, generate_dpr, recompute_state)
+python -m pipeline.worker --once
+
+# Run tests with coverage
+pytest -q tests/db tests/unit tests/math tests/budget --cov=api --cov=pipeline --cov=db --cov-report=term-missing
+
+# Rolling pg_dump backup (keeps 7 newest dumps in data_lake/backups/)
+./scripts/backup_db.ps1    # Windows
+bash scripts/backup_db.sh  # Linux/macOS
 ```
+
+---
+
+## Documentation Index
+
+- [`docs/SCHEMA.md`](docs/SCHEMA.md) — PostgreSQL `raw`, `staging`, `core`, `app` table & index specification + Mermaid ER diagram
+- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) — Licenses, OpenStreetMap ODbL v1.0 attribution, update cadence, robots/ToS policies
+- [`docs/ASSUMPTIONS_AND_LIMITS.md`](docs/ASSUMPTIONS_AND_LIMITS.md) — Unverified class codes, unmapped RTOs, reconciliation gaps, stale data rules
+- [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) — Items marked `unverified` pending stakeholder review
+- [`docs/API_FLOW.md`](docs/API_FLOW.md) — End-to-end JSON API contracts for State / MHI / Worker / Completion loop
+- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 3-minute live demo walkthrough
+- [`context.md`](context.md) / [`process.md`](process.md) — Live engineering state and phase-by-phase build log

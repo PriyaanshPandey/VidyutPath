@@ -1,0 +1,159 @@
+# URJA-X / VidyutPath Source Registry
+# Allowed types:
+#   - manual_upload : watches data_lake/inbox/<subdir>/ (falls back to fallback_local_file if inbox empty)
+#   - local_file    : reads prepared on-disk repo/data_lake files directly
+#   - url_download  : ONLY use when user has verified official API / download ToS & robots compliance
+
+version: 1
+inbox_root: data_lake/inbox
+
+sources:
+  chargers_public:
+    pipeline: chargers
+    type: manual_upload
+    location: data_lake/inbox/chargers
+    fallback_local_file: EV-Charger/india_ev_charging_raw.csv
+    url: null  # [MANUAL] Fill only if an official BEE / OCM API URL is confirmed
+    expected_schema:
+      format: csv
+      required_columns:
+        - "CPO Name"
+        - "Govt/Private"
+        - "State"
+        - "District"
+        - "City/Village"
+        - "Location"
+        - "Latitude"
+        - "Longitude"
+        - "Types of Chargers Installed/ Connector"
+        - "Charger Rating"
+        - "Connector Rating"
+        - "No. of Connector"
+    schedule: weekly
+    cron: "0 2 * * 0"  # Weekly Sunday 02:00 UTC
+    license_note: "Public EV charger registry snapshot (BEE EV-Yatra / CPO public listings). Nodal officer entries (source='nodal_officer') remain exempt from auto-inactivation until externally verified."
+    tos_robots_note: "No unattended scraping; portals require manual export/drop into data_lake/inbox/chargers/ unless an explicit API is approved."
+
+  vahan_ev_registrations:
+    pipeline: ev
+    type: manual_upload
+    location: data_lake/inbox/vahan
+    fallback_local_dir: EV-Population/vahan
+    url: null  # [MANUAL] Fill only if an official MoRTH/OGD API URL is confirmed
+    expected_schema:
+      format: csv_bundle
+      required_files:
+        - ev_rto_bov_yearly.csv
+        - ev_rto_bov_master.csv
+        - ev_state_totals.csv
+        - rto_district_mapping.csv
+    schedule: monthly
+    cron: "0 3 1 * *"  # Monthly 1st day 03:00 UTC
+    license_note: "MoRTH VAHAN4 Dashboard (ELECTRIC BOV); government public statistical dashboard."
+    tos_robots_note: "VAHAN dashboard uses JSF session/viewstate & rate limits; manual export only into data_lake/inbox/vahan/ (never scrape automatically)."
+
+  ihmcl_toll_traffic:
+    pipeline: traffic
+    type: manual_upload
+    location: data_lake/inbox/traffic
+    fallback_local_dir: "Trafic data/ihmcl_monthly"
+    url: null  # [MANUAL] Fill only if an official NHAI/IHMCL open-data feed URL is confirmed
+    expected_schema:
+      format: csv_monthly_dir
+      required_columns_any:
+        - ["plaza_id", "month", "total_pcu"]
+        - ["toll_name", "lat", "lon", "total_pcu"]
+    schedule: monthly
+    cron: "15 3 1 * *"  # Monthly 1st day 03:15 UTC
+    license_note: "IHMCL / NHAI public FASTag toll traffic monthly reports (FULL_TRAFFIC for Jan 2026; ANNUAL_PASS for other months)."
+    tos_robots_note: "Manual report upload into data_lake/inbox/traffic/ unless sanctioned NHAI API is confirmed."
+
+  candidate_sites_snapshot:
+    pipeline: derived
+    type: local_file
+    location: data/snapshots/real_india_candidates.parquet
+    url: null
+    expected_schema:
+      format: parquet
+      required_columns:
+        - site_id
+        - lat
+        - lon
+        - category
+        - grid_dist_m
+        - toll_dist_km
+        - pop_density
+        - ntl_radiance
+    schedule: monthly
+    cron: "30 3 1 * *"
+    license_note: "Derived from OpenStreetMap POIs (© OpenStreetMap contributors, ODbL v1.0) + WorldPop (CC BY 4.0) + NOAA VIIRS."
+    tos_robots_note: "Derived local artifact; new candidates enriched on-disk via pipeline/enrich_candidates.py."
+
+  electricity_grid_points:
+    pipeline: derived
+    type: local_file
+    location: Electricity-Data/Points/india_electricity_final.csv
+    url: null
+    expected_schema:
+      format: csv
+      required_columns:
+        - type
+        - longitude
+        - latitude
+        - name
+        - voltage
+    schedule: monthly
+    cron: "30 3 1 * *"
+    license_note: "OpenStreetMap power infrastructure extract (© OpenStreetMap contributors, ODbL v1.0)."
+    tos_robots_note: "Static local extract; 129 MB india_transmission_lines.geojson stays on disk."
+
+  ev_forecasts:
+    pipeline: derived
+    type: local_file
+    location: forecast_engine/artifacts/forecasts_state.parquet
+    history_location: forecast_engine/artifacts/history_state.parquet
+    url: null
+    expected_schema:
+      format: parquet
+      required_columns:
+        - state
+        - month
+        - flow_conservative
+        - flow_base
+        - flow_optimistic
+        - stock_conservative
+        - stock_base
+        - stock_optimistic
+    schedule: monthly
+    cron: "30 3 1 * *"
+    license_note: "Internal URJA-X/VidyutPath SARIMAX/ETS forecast model outputs built from public VAHAN counts."
+    tos_robots_note: "Local model output; refreshed alongside monthly VAHAN EV updates."
+
+  admin_boundaries:
+    pipeline: boundaries
+    type: local_file
+    location: data_lake/reference
+    files:
+      - india_states.geojson
+      - india_districts.geojson
+    url: null
+    expected_schema:
+      format: geojson
+      crs: "EPSG:4326"
+    schedule: static
+    license_note: "geoBoundaries ADM1/ADM2 India boundaries (CC BY 4.0)."
+    tos_robots_note: "Static reference boundaries committed in data_lake/reference/."
+
+  rasters_population_viirs:
+    pipeline: rasters
+    type: local_file
+    location:
+      population: EV-Population/data/ind_pd_2020_1km.tif
+      nightlights: EV-NightLights/data/india_viirs_ntl_500m.tif
+    url: null
+    expected_schema:
+      format: geotiff
+      crs: "EPSG:4326"
+    schedule: static
+    license_note: "WorldPop 2020 1km population density (CC BY 4.0) & NOAA VIIRS DNB 500m radiance (Public Domain)."
+    tos_robots_note: "GeoTIFF rasters remain on disk and are sampled on demand by pipeline/enrich_candidates.py."
