@@ -86,6 +86,7 @@ class AllocationPreviewRequest(BaseModel):
     target_year: int = Field(default=2026, ge=2026, le=2035)
     scenario: str = "base"
     respect_proposal_caps: bool = True
+    state_overrides_cr: dict[str, float] | None = None
     name: str = "National EVI Tranche"
 
 
@@ -120,10 +121,11 @@ class OverrideCheckRequest(BaseModel):
 
 
 class OverrideSubmitRequest(OverrideCheckRequest):
-    """Commit 'Cannot build' replacement with reason category and officer note."""
+    """Commit site relocation or 'Cannot build' replacement with reason category and officer note."""
 
-    reason_category: str
-    reason_note: str = Field(min_length=3)
+    reason_category: str = "other"
+    reason_note: str = Field(default="Relocated on state map", min_length=3)
+    mode: Literal["relocate", "cannot_build"] = "cannot_build"
 
 
 def _proposal_to_dict(prop: Proposal) -> dict[str, Any]:
@@ -296,44 +298,44 @@ def create_ux_app(
     def ux_demo_accounts() -> dict[str, Any]:
         if not cfg_ux.demo_mode:
             raise HTTPException(status_code=404, detail="Demo mode is disabled")
-        featured = [
-            {
-                "username": "central_mhi",
-                "role": ROLE_CENTRAL,
-                "state_code": None,
-                "label": "Central Officer (MHI / ICAT)",
-                "hint": "All-India Console: Inbox, Allocate, Monitor",
-            },
-            {
-                "username": "state_mh",
-                "role": ROLE_STATE,
-                "state_code": "MH",
-                "label": "State Officer — Maharashtra (MH)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_ka",
-                "role": ROLE_STATE,
-                "state_code": "KA",
-                "label": "State Officer — Karnataka (KA)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_dl",
-                "role": ROLE_STATE,
-                "state_code": "DL",
-                "label": "State Officer — NCT of Delhi (DL)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_tn",
-                "role": ROLE_STATE,
-                "state_code": "TN",
-                "label": "State Officer — Tamil Nadu (TN)",
-                "hint": "Already has a submitted proposal in Central Inbox",
-            },
-        ]
-        return {"demo_mode": True, "accounts": featured}
+        with Session(engine) as session:
+            users = session.exec(select(User).where(User.active)).all()
+
+        accounts: list[dict[str, Any]] = []
+        central = next((u for u in users if u.role == ROLE_CENTRAL), None)
+        if central is not None:
+            accounts.append(
+                {
+                    "username": central.username,
+                    "role": ROLE_CENTRAL,
+                    "state_code": None,
+                    "iso_code": "IN",
+                    "label": "Central Government Officer (MHI / ICAT)",
+                    "hint": "All-India Console: Review Proposals, Allocate Funds & Monitor Rollout",
+                }
+            )
+
+        state_users = [u for u in users if u.role == ROLE_STATE and u.state_code]
+        by_iso: dict[str, User] = {}
+        for u in state_users:
+            iso = adapter.iso_for_state(str(u.state_code))
+            preferred_uname = f"state_{iso.lower()}"
+            if iso not in by_iso or u.username == preferred_uname:
+                by_iso[iso] = u
+
+        for iso, u in sorted(by_iso.items(), key=lambda kv: str(kv[1].state_name or kv[0])):
+            sname = str(u.state_name or iso)
+            accounts.append(
+                {
+                    "username": u.username,
+                    "role": ROLE_STATE,
+                    "state_code": iso,
+                    "iso_code": iso,
+                    "label": sname,
+                    "hint": f"{sname} Nodal Officer ({iso})",
+                }
+            )
+        return {"demo_mode": True, "accounts": accounts}
 
     @router.post("/auth/login")
     def ux_auth_login(payload: LoginRequest, response: Response) -> dict[str, Any]:
@@ -702,6 +704,7 @@ def create_ux_app(
             target_year=payload.target_year,
             scenario=payload.scenario,
             proposal_asks_cr=asks if asks else None,
+            state_overrides_cr=payload.state_overrides_cr,
         )
 
     @router.post("/allocations")
@@ -727,6 +730,7 @@ def create_ux_app(
                 target_year=payload.target_year,
                 scenario=payload.scenario,
                 proposal_asks_cr=asks if asks else None,
+                state_overrides_cr=payload.state_overrides_cr,
             )
             batch = AllocationBatch(
                 name=payload.name,
@@ -801,6 +805,7 @@ def create_ux_app(
                 details={
                     "budget_inr_cr": res["total_budget_inr_cr"],
                     "funded_states": res["funded_states"],
+                    "custom_overrides": payload.state_overrides_cr or {},
                 },
             )
             session.commit()
@@ -869,13 +874,33 @@ def create_ux_app(
                 else (float(prop.allocated_inr_cr) if prop else 0.0)
             )
             asked_cr = float(sp.asked_inr_cr) if sp else (float(prop.ask_inr_cr) if prop else 0.0)
+            overrides = session.exec(
+                select(SiteOverride)
+                .where(SiteOverride.state_code == sc)
+                .order_by(col(SiteOverride.id))
+            ).all()
+            ov_map = {o.original_site_id: o for o in overrides}
 
         options = adapter.state_ranked_plan_options(
             state_code=sc,
-            allocated_inr_cr=max(allocated_cr, 25.0),
+            allocated_inr_cr=allocated_cr,
             target_year=year,
             scenario=scenario,
         )
+        for s in options.get("ranked_sites", []):
+            ov = ov_map.get(s["site_id"])
+            if ov is not None:
+                s["orig_lat"] = s["lat"]
+                s["orig_lon"] = s["lon"]
+                s["lat"] = float(ov.new_lat)
+                s["lon"] = float(ov.new_lon)
+                s["is_relocated"] = True
+                s["relocate_reason"] = ov.reason_category
+                s["relocate_note"] = ov.reason_note
+                s["delta_served_kwh"] = float(ov.delta_served_kwh)
+                s["marginal_sigma_kwh"] = max(
+                    10.0, round(float(s["marginal_sigma_kwh"]) + float(ov.delta_served_kwh), 1)
+                )
         return {
             "state_code": sc,
             "proposal": _proposal_to_dict(prop) if prop else None,
@@ -916,7 +941,7 @@ def create_ux_app(
 
             options = adapter.state_ranked_plan_options(
                 state_code=sc,
-                allocated_inr_cr=max(allocated_cr, 25.0),
+                allocated_inr_cr=allocated_cr if allocated_cr > 0 else 25.0,
                 target_year=payload.target_year,
                 scenario=payload.scenario,
             )
@@ -931,6 +956,21 @@ def create_ux_app(
                     ) and s["is_open"]:
                         chosen_ids.add(s["site_id"])
 
+            if allocated_cr > 0:
+                chosen_spend_inr = sum(
+                    float(s["spend_inr"])
+                    for s in options["ranked_sites"]
+                    if s["site_id"] in chosen_ids
+                )
+                if chosen_spend_inr > allocated_cr * 1e7 + 100000.0:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"Selected sites cost (₹{chosen_spend_inr / 1e7:.2f} Cr) exceeds "
+                            f"Central allocation (₹{allocated_cr:.2f} Cr)."
+                        ),
+                    )
+
             sp.selected_districts_json = json.dumps(payload.selected_districts)
             sp.selected_sites_json = json.dumps(sorted(chosen_ids))
             sp.confirmed = True
@@ -938,15 +978,34 @@ def create_ux_app(
             sp.confirmed_at = utc_now_iso()
             session.add(sp)
 
-            # Seed SiteTracking entries idempotently
+            overrides = session.exec(
+                select(SiteOverride)
+                .where(SiteOverride.state_code == sc)
+                .order_by(col(SiteOverride.id))
+            ).all()
+            ov_map = {o.original_site_id: o for o in overrides}
+
+            # Sync SiteTracking entries cleanly (remove deselected 'Planned' rows, add new selections)
             existing_track = {
                 t.site_id: t
                 for t in session.exec(
                     select(SiteTracking).where(SiteTracking.state_code == sc)
                 ).all()
             }
+            for sid, t in existing_track.items():
+                if sid not in chosen_ids and t.status == "Planned":
+                    session.delete(t)
+
             for s in options["ranked_sites"]:
                 if s["site_id"] in chosen_ids and s["site_id"] not in existing_track:
+                    ov = ov_map.get(s["site_id"])
+                    lat_val = float(ov.new_lat) if ov else float(s["lat"])
+                    lon_val = float(ov.new_lon) if ov else float(s["lon"])
+                    kwh_val = (
+                        max(10.0, float(s["marginal_sigma_kwh"]) + float(ov.delta_served_kwh))
+                        if ov
+                        else float(s["marginal_sigma_kwh"])
+                    )
                     session.add(
                         SiteTracking(
                             site_id=s["site_id"],
@@ -954,11 +1013,11 @@ def create_ux_app(
                             city_id=s["city_id"],
                             district_name=s["district_name"],
                             site_name=s["site_name"],
-                            lat=float(s["lat"]),
-                            lon=float(s["lon"]),
+                            lat=lat_val,
+                            lon=lon_val,
                             charger_mix_json=json.dumps(s["charger_mix"]),
                             cost_inr=float(s["spend_inr"]),
-                            marginal_kwh=float(s["marginal_sigma_kwh"]),
+                            marginal_kwh=kwh_val,
                             status="Planned",
                             updated_by=principal.username,
                         )
@@ -1122,7 +1181,11 @@ def create_ux_app(
                 select(SiteTracking).where(SiteTracking.site_id == site_id)
             ).first()
             if track is not None:
-                track.status = "Cannot build"
+                track.lat = float(check["new_lat"])
+                track.lon = float(check["new_lon"])
+                track.marginal_kwh = float(check["estimated_served_kwh"])
+                if payload.mode == "cannot_build":
+                    track.status = "Cannot build"
                 track.notes = f"[{payload.reason_category}] {payload.reason_note}"
                 track.updated_by = principal.username
                 track.updated_at = utc_now_iso()
@@ -1145,12 +1208,14 @@ def create_ux_app(
                 flagged_central=True,
             )
             session.add(ov)
+            action_label = "RELOCATE_SITE_PIN" if payload.mode == "relocate" else "CANNOT_BUILD_REPLACEMENT"
+            title_prefix = "Site Location Adjusted" if payload.mode == "relocate" else "Site Replacement Flagged"
             session.add(
                 Notification(
                     recipient_role=ROLE_CENTRAL,
                     recipient_state=None,
-                    title=f"Site Replacement Flagged ({payload.state_code.upper()})",
-                    message=f"{site_id} marked Cannot Build ({payload.reason_category}); Δ {check['delta_served_kwh']} kWh/d",
+                    title=f"{title_prefix} ({payload.state_code.upper()})",
+                    message=f"{site_id} moved ({payload.reason_category}); Δ {check['delta_served_kwh']} kWh/d",
                     entity_type="override",
                     entity_id=site_id,
                 )
@@ -1159,20 +1224,55 @@ def create_ux_app(
                 session,
                 entity_type="site_override",
                 entity_id=site_id,
-                action="CANNOT_BUILD_REPLACEMENT",
+                action=action_label,
                 actor_username=principal.username,
                 actor_role=principal.role,
                 state_code=payload.state_code.upper(),
-                details={**check, "reason_category": payload.reason_category},
+                details={**check, "reason_category": payload.reason_category, "mode": payload.mode},
             )
             session.commit()
             return {"ok": True, "check": check, "flagged_central": True}
+
+    @router.delete("/sites/{site_id:path}/override")
+    def reset_site_override(site_id: str, request: Request) -> dict[str, Any]:
+        principal = require_authenticated(request, cfg_ux, forbidden_on_anon=True)
+        with Session(engine) as session:
+            overrides = session.exec(
+                select(SiteOverride).where(SiteOverride.original_site_id == site_id)
+            ).all()
+            if not overrides:
+                return {"ok": True, "removed": 0}
+            sc = overrides[0].state_code
+            if principal.role != ROLE_CENTRAL and (principal.state_code or "").upper() != sc:
+                raise HTTPException(status_code=403, detail="Access denied to other state's site")
+            for ov in overrides:
+                session.delete(ov)
+            track = session.exec(
+                select(SiteTracking).where(SiteTracking.site_id == site_id)
+            ).first()
+            if track is not None:
+                cands = adapter._get_real_candidates_df()
+                m = cands[cands["site_id"].astype(str) == site_id] if not cands.empty else cands
+                if not m.empty:
+                    track.lat = float(m.iloc[0]["lat"])
+                    track.lon = float(m.iloc[0]["lon"])
+                if track.status == "Cannot build":
+                    track.status = "Planned"
+                track.notes = ""
+                track.updated_by = principal.username
+                track.updated_at = utc_now_iso()
+                session.add(track)
+            session.commit()
+            return {"ok": True, "removed": len(overrides)}
 
     @router.get("/monitor/progress")
     def monitor_progress(request: Request) -> dict[str, Any]:
         require_central_officer(request, cfg_ux)
         with Session(engine) as session:
-            props = session.exec(select(Proposal)).all()
+            props = session.exec(
+                select(Proposal).order_by(col(Proposal.state_code), col(Proposal.version))
+            ).all()
+            plans = session.exec(select(StatePlan)).all()
             tracks = session.exec(select(SiteTracking)).all()
             overrides = session.exec(
                 select(SiteOverride).order_by(desc(col(SiteOverride.id)))
@@ -1181,23 +1281,39 @@ def create_ux_app(
             committed_cr = 0.0
             completed_cr = 0.0
             by_state: dict[str, dict[str, Any]] = {}
-            for p in props:
-                committed_cr += float(p.allocated_inr_cr or 0.0)
-                by_state.setdefault(
-                    p.state_code,
-                    {
-                        "state_code": p.state_code,
-                        "state_name": p.state_name,
-                        "status": p.status,
-                        "allocated_inr_cr": p.allocated_inr_cr,
+            latest_prop_by_state = {p.state_code: p for p in props}
+            plan_by_state = {sp.state_code: sp for sp in plans}
+
+            for sc, p in latest_prop_by_state.items():
+                sp = plan_by_state.get(sc)
+                alloc_val = float(sp.allocated_inr_cr) if sp else float(p.allocated_inr_cr or 0.0)
+                by_state[sc] = {
+                    "state_code": sc,
+                    "state_name": p.state_name,
+                    "status": p.status,
+                    "allocated_inr_cr": alloc_val,
+                    "planned": 0,
+                    "verified": 0,
+                    "installing": 0,
+                    "completed": 0,
+                    "replaced": 0,
+                    "completion_pct": 0.0,
+                }
+            for sc, sp in plan_by_state.items():
+                if sc not in by_state and float(sp.allocated_inr_cr or 0.0) > 0:
+                    by_state[sc] = {
+                        "state_code": sc,
+                        "state_name": sc,
+                        "status": "PLAN_CONFIRMED" if sp.confirmed else "ALLOCATED",
+                        "allocated_inr_cr": float(sp.allocated_inr_cr),
                         "planned": 0,
                         "verified": 0,
                         "installing": 0,
                         "completed": 0,
                         "replaced": 0,
                         "completion_pct": 0.0,
-                    },
-                )
+                    }
+            committed_cr = sum(float(rec["allocated_inr_cr"] or 0.0) for rec in by_state.values())
             for t in tracks:
                 counts[t.status] = counts.get(t.status, 0) + 1
                 st_rec = by_state.setdefault(
@@ -1321,11 +1437,11 @@ def _build_proposal_document(adapter: UXAnalyticsAdapter, prop: Proposal) -> dic
             "evs": d["evs"],
             "existing_chargers": d["existing_chargers"],
             "gap_pct": d["gap_pct"],
-            "ac_units": max(1, int(math.ceil(d["needed_ac_units"] * scale))),
-            "dc_units": max(1, int(math.ceil(d["needed_dc_units"] * scale))),
+            "ac_units": int(math.ceil(d["needed_ac_units"] * scale)) if d["needed_ac_units"] > 0 else 0,
+            "dc_units": int(math.ceil(d["needed_dc_units"] * scale)) if d["needed_dc_units"] > 0 else 0,
             "cost_inr_cr": round(float(d["cost_to_close_inr_cr"]) * scale, 2),
         }
-        for d in scoped_districts[:40]
+        for d in scoped_districts
     ]
     return {
         "header": {

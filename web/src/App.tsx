@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import ClassicAuditApp from "./components/ClassicAuditApp";
 import { AuthProvider } from "./ux/AuthContext";
 import { ThemeProvider } from "./ux/ThemeContext";
 import { ControlRoom } from "./ux/pages/ControlRoom";
@@ -17,6 +18,8 @@ export function App(): React.ReactElement {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/state/:code" element={<StateWorkspace />} />
             <Route path="/help" element={<HelpPage />} />
+            <Route path="/audit" element={<ClassicAuditApp />} />
+            <Route path="/workflow" element={<ClassicAuditApp />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

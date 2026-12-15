@@ -115,6 +115,7 @@ export interface DemoAccount {
   username: string;
   role: UserRole;
   state_code: string | null;
+  iso_code?: string | null;
   label: string;
   hint: string;
 }
@@ -198,6 +199,8 @@ export interface StateAllocationRow {
   demand_kwh_day: number;
   added_served_kwh_day: number;
   new_sites_est: number;
+  share_pct?: number;
+  is_custom?: boolean;
 }
 
 export interface AllocationPreview {
@@ -227,6 +230,9 @@ export interface RankedDistrictOption {
   new_units: number;
   added_kwh_day: number;
   existing_stations: number;
+  needed_ac_units?: number;
+  needed_dc_units?: number;
+  full_need_cr?: number;
 }
 
 export interface RankedSiteOption {
@@ -254,6 +260,12 @@ export interface RankedSiteOption {
   efficiency_kwh_per_lakh: number;
   priority_rank: number;
   state_priority_rank: number;
+  orig_lat?: number;
+  orig_lon?: number;
+  is_relocated?: boolean;
+  relocate_reason?: string;
+  relocate_note?: string;
+  delta_served_kwh?: number;
 }
 
 export interface StatePlanBundle {
@@ -268,6 +280,12 @@ export interface StatePlanBundle {
     plan_id: string;
     state_code: string;
     allocated_inr_cr: number;
+    has_allocation?: boolean;
+    full_need_ac_units?: number;
+    full_need_dc_units?: number;
+    full_need_inr_cr?: number;
+    funded_sites_count?: number;
+    funded_spend_inr_cr?: number;
     ranked_districts: RankedDistrictOption[];
     ranked_sites: RankedSiteOption[];
   };

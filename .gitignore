@@ -25,3 +25,23 @@ notebooks/data/
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Generated data quality run history dumps (keep latest summary only)
+data/quality/dq_report_*.json
+
+# Data lake raw files, inbox drops, and DB backups stay on disk (never committed)
+data_lake/raw/*
+!data_lake/raw/.gitkeep
+data_lake/inbox/**/*
+!data_lake/inbox/**/.gitkeep
+data_lake/inbox/*
+!data_lake/inbox/.gitkeep
+data_lake/backups/*
+!data_lake/backups/.gitkeep
+data_lake/dprs/*
+!data_lake/dprs/.gitkeep

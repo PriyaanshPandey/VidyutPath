@@ -186,6 +186,7 @@ export const uxApi = {
     target_year: number;
     scenario: string;
     respect_proposal_caps: boolean;
+    state_overrides_cr?: Record<string, number>;
     name?: string;
   }): Promise<AllocationPreview> {
     return apiFetch("/ux/allocations/preview", { method: "POST", body: JSON.stringify(payload) });
@@ -197,6 +198,7 @@ export const uxApi = {
     target_year: number;
     scenario: string;
     respect_proposal_caps: boolean;
+    state_overrides_cr?: Record<string, number>;
     name?: string;
   }): Promise<AllocationPreview> {
     return apiFetch("/ux/allocations", { method: "POST", body: JSON.stringify(payload) });
@@ -265,11 +267,18 @@ export const uxApi = {
       orig_marginal_kwh: number;
       reason_category: string;
       reason_note: string;
+      mode?: "relocate" | "cannot_build";
     },
   ): Promise<{ ok: boolean; check: OverrideCheckResult; flagged_central: boolean }> {
     return apiFetch(`/ux/sites/${encodeURIComponent(siteId)}/override`, {
       method: "POST",
       body: JSON.stringify(payload),
+    });
+  },
+
+  resetSiteOverride(siteId: string): Promise<{ ok: boolean; removed: number }> {
+    return apiFetch(`/ux/sites/${encodeURIComponent(siteId)}/override`, {
+      method: "DELETE",
     });
   },
 

@@ -13,6 +13,7 @@ Electricity-Data/**/*.csv filter=lfs diff=lfs merge=lfs -text
 Electricity-Data/**/*.geojson filter=lfs diff=lfs merge=lfs -text
 Electricity-Data/**/*.js filter=lfs diff=lfs merge=lfs -text
 data/boundaries/*.geojson filter=lfs diff=lfs merge=lfs -text
+data_lake/reference/*.geojson filter=lfs diff=lfs merge=lfs -text
 data/snapshots/**/*.geojson filter=lfs diff=lfs merge=lfs -text
 EV-Charger/*.csv filter=lfs diff=lfs merge=lfs -text
 EV-Charger/*.js filter=lfs diff=lfs merge=lfs -text

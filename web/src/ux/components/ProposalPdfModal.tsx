@@ -115,8 +115,8 @@ const ProposalA4Document: React.FC<{
             <Text style={pdfStyles.cellBold}>DC Units</Text>
             <Text style={pdfStyles.cellBold}>Est. Cost</Text>
           </View>
-          {doc.district_table.slice(0, 18).map((d) => (
-            <View key={d.district_code} style={pdfStyles.row}>
+          {doc.district_table.map((d) => (
+            <View key={d.district_code} style={pdfStyles.row} wrap={false}>
               <Text style={pdfStyles.cell}>{d.district_name}</Text>
               <Text style={pdfStyles.cell}>{fmtCompact(d.evs)}</Text>
               <Text style={pdfStyles.cell}>{d.existing_chargers}</Text>

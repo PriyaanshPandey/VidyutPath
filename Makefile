@@ -1,7 +1,7 @@
 PYTHON ?= python
 PYTEST ?= pytest
 
-.PHONY: setup lint type test nb synth api web
+.PHONY: setup lint type test nb synth api web up down psql migrate db-test demo
 
 setup:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -23,7 +23,25 @@ synth:
 	$(PYTHON) -m evplan.synth
 
 api:
-	uvicorn evplan.api.app:app --host 0.0.0.0 --port 8000 --reload
+	uvicorn api.app:app --host 0.0.0.0 --port 8000 --reload
+
+demo:
+	bash scripts/demo.sh
 
 web:
 	cd web && npm run dev
+
+up:
+	docker compose up -d
+
+down:
+	docker compose down
+
+psql:
+	docker compose exec postgis psql -U $${POSTGRES_USER:-urjax} -d $${POSTGRES_DB:-urjax}
+
+migrate:
+	alembic -c db/alembic.ini upgrade head
+
+db-test:
+	$(PYTEST) -q tests/db

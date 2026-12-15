@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
+from api.routers import router as phase7_router
 from evplan import __version__
 from evplan.alloc_state import NationalPlanResult
 from evplan.api.schemas import (
@@ -48,6 +49,7 @@ def create_app(*, root_dir: Path | None = None, tier: str = "REAL") -> FastAPI:
         allow_headers=["*"],
     )
     app.state.service = service
+    app.include_router(phase7_router)
 
     @app.exception_handler(EvplanError)
     async def _evplan_err_handler(_: Request, exc: EvplanError) -> JSONResponse:
@@ -58,36 +60,28 @@ def create_app(*, root_dir: Path | None = None, tier: str = "REAL") -> FastAPI:
 
     @app.get("/v1/health", response_model=HealthResponse)
     def health() -> HealthResponse:
-        gaps = service.state_gaps()
-        b = service.bundle
+        h = service.health_summary()
         return HealthResponse(
             status="ok",
             version=__version__,
-            snapshot_id=b.snapshot_id,
-            snapshot_date=b.snapshot_date,
-            n_states=len(gaps),
-            n_existing_stations=len(b.charging_stations),
-            n_valid_charger_units=len(b.charger_units),
+            snapshot_id=str(h["snapshot_id"]),
+            snapshot_date=str(h["snapshot_date"]),
+            n_states=int(h["n_states"]),
+            n_existing_stations=int(h["n_existing_stations"]),
+            n_valid_charger_units=int(h["n_valid_charger_units"]),
         )
 
     @app.get("/v1/data/quality")
     def data_quality() -> dict[str, Any]:
-        b = service.bundle
-        return {
-            "tier": b.tier,
-            "snapshot_id": b.snapshot_id,
-            "snapshot_date": b.snapshot_date,
-            "quality_report": b.quality_report,
-            "quarantine_counts": {k: len(df) for k, df in b.quarantine.items()},
-            "dedup_conflicts": len(b.dedup_conflicts),
-        }
+        return service.data_quality_summary()
 
     @app.get("/v1/map/chargers")
     def map_chargers(
         state_code: str | None = Query(default=None),
+        bbox: str | None = Query(default=None),
         limit: int = Query(default=27 * 1000, ge=1, le=30 * 1000),
     ) -> dict[str, Any]:
-        rows = service.chargers(state_code=state_code, limit=limit)
+        rows = service.chargers(state_code=state_code, bbox=bbox, limit=limit)
         return {"count": len(rows), "stations": rows}
 
     @app.get("/v1/map/districts")

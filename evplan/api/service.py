@@ -76,11 +76,61 @@ class PlannerService:
         self._state_gaps_df: pd.DataFrame | None = None
         self._state_geojson: dict[str, Any] | None = None
         self._stations_df: pd.DataFrame | None = None
+        self._db_units_df: pd.DataFrame | None = None
+        self._db_admin_states_gdf: gpd.GeoDataFrame | None = None
         self._plans: dict[str, NationalPlanResult] = {}
         self._prepared: dict[tuple[str, str, int, int, str], PreparedNationalContext] = {}
         self._district_geojson_base: dict[str, dict[str, Any]] = {}
         self._lock = threading.RLock()
         self._plan_lock = threading.Lock()
+        self._db_ok: bool | None = None
+
+    def _use_db(self) -> bool:
+        if self.tier != "REAL":
+            return False
+        if self._db_ok is not None:
+            return self._db_ok
+        try:
+            from sqlalchemy import text
+
+            from db.connection import get_engine
+
+            with get_engine().connect() as conn:
+                n = int(conn.execute(text("SELECT COUNT(*) FROM core.states;")).scalar_one())
+            self._db_ok = n >= 36
+        except Exception:
+            self._db_ok = False
+        return self._db_ok
+
+    def health_summary(self) -> dict[str, Any]:
+        if self._use_db():
+            from api.v1_db import load_health_counts_from_db
+
+            return load_health_counts_from_db()
+        gaps = self.state_gaps()
+        b = self.bundle
+        return {
+            "snapshot_id": b.snapshot_id,
+            "snapshot_date": b.snapshot_date,
+            "n_states": len(gaps),
+            "n_existing_stations": len(b.charging_stations),
+            "n_valid_charger_units": len(b.charger_units),
+        }
+
+    def data_quality_summary(self) -> dict[str, Any]:
+        if self._use_db():
+            from api.v1_db import load_v1_quality_payload_from_db
+
+            return load_v1_quality_payload_from_db(tier=self.tier)
+        b = self.bundle
+        return {
+            "tier": b.tier,
+            "snapshot_id": b.snapshot_id,
+            "snapshot_date": b.snapshot_date,
+            "quality_report": b.quality_report,
+            "quarantine_counts": {k: len(df) for k, df in b.quarantine.items()},
+            "dedup_conflicts": len(b.dedup_conflicts),
+        }
 
     def warm_up(self) -> None:
         """Pre-load real 36-state baseline, forecast artifacts, 15 districts/state curves, and default plan."""
@@ -102,7 +152,14 @@ class PlannerService:
     def forecast_bundle(self) -> ForecastBundle:
         with self._lock:
             if self._forecast_bundle is None:
-                self._forecast_bundle = load_forecast_bundle(self.cfg, root_dir=self.root_dir)
+                if self._use_db():
+                    from api.v1_db import load_forecast_bundle_from_db
+
+                    self._forecast_bundle = load_forecast_bundle_from_db(
+                        self.cfg, root_dir=self.root_dir
+                    )
+                else:
+                    self._forecast_bundle = load_forecast_bundle(self.cfg, root_dir=self.root_dir)
             return self._forecast_bundle
 
     @property
@@ -123,14 +180,54 @@ class PlannerService:
         if self._state_gaps_df is not None:
             return self._state_gaps_df
 
-        b = self.bundle
-        dem = public_energy_demand(b.ev_registrations, self.cfg)
+        if self._use_db():
+            from api.v1_db import (
+                load_ev_registrations_from_db,
+                load_states_admin_from_db,
+                load_stations_and_units_from_db,
+            )
+
+            ev_reg_df = load_ev_registrations_from_db()
+            st_df, cu_df = load_stations_and_units_from_db()
+            adm_df = load_states_admin_from_db()
+            self._db_admin_states_gdf = adm_df
+        else:
+            b = self.bundle
+            ev_reg_df = b.ev_registrations
+            st_df = b.charging_stations
+            cu_df = b.charger_units
+            adm_df = b.admin_boundaries
+
+        dem = public_energy_demand(ev_reg_df, self.cfg)
         dem_st = dem.groupby("state_code", as_index=False).agg(
             active_evs=("active_evs", "sum"),
             demand_kwh_day=("public_demand_kwh_day", "sum"),
         )
         dem_grp = aggregate_demand_by_group(dem, region_col="state_code")
-        sup = station_effective_supply(b.charging_stations, b.charger_units, self.cfg)
+        sup = station_effective_supply(st_df, cu_df, self.cfg)
+        meta_cols = [
+            c
+            for c in [
+                "station_id",
+                "station_name",
+                "operator",
+                "govt_private",
+                "district_raw",
+                "city_village",
+                "charger_summary",
+                "total_connectors",
+                "total_power_kw",
+                "access",
+                "status",
+            ]
+            if c in st_df.columns
+        ]
+        if len(meta_cols) > 1 and not sup.empty:
+            missing_meta = ["station_id"] + [
+                c for c in meta_cols if c != "station_id" and c not in sup.columns
+            ]
+            if len(missing_meta) > 1:
+                sup = sup.merge(st_df[missing_meta], on="station_id", how="left")
         sup_st = (
             sup.groupby("state_code", as_index=False).agg(
                 existing_stations=("station_id", "count"),
@@ -154,7 +251,7 @@ class PlannerService:
         self._stations_df = sup
 
         # Ensure EVERY ADM1 state (36 States/UTs in REAL) is represented
-        adm = b.admin_boundaries
+        adm = adm_df
         if (
             not adm.empty
             and "level" in adm.columns
@@ -227,8 +324,13 @@ class PlannerService:
 
     def city_gaps_for_state(self, state_code: str) -> list[dict[str, Any]]:
         """Return RTO / district-level present EV demand breakdown within `state_code`."""
-        b = self.bundle
-        sub = b.ev_registrations[b.ev_registrations["state_code"].astype(str) == state_code]
+        if self._use_db():
+            from api.v1_db import load_ev_registrations_from_db
+
+            ev_all = load_ev_registrations_from_db()
+        else:
+            ev_all = self.bundle.ev_registrations
+        sub = ev_all[ev_all["state_code"].astype(str) == state_code]
         if sub.empty:
             raise DataValidationError(
                 f"No EV registrations found for state '{state_code}'",
@@ -274,11 +376,14 @@ class PlannerService:
             if self._state_geojson is not None:
                 return self._state_geojson
             gaps = self.state_gaps()
-            cache_gj = (
-                self.root_dir / self.cfg.data_sources.snapshots_dir / "india_states_map.geojson"
-            )
-            if self.tier == "REAL" and cache_gj.exists():
-                gdf = gpd.read_file(cache_gj)
+            if self._use_db():
+                from api.v1_db import load_states_admin_from_db
+
+                gdf = (
+                    self._db_admin_states_gdf.copy()
+                    if self._db_admin_states_gdf is not None
+                    else load_states_admin_from_db()
+                )
             else:
                 gdf = self.bundle.admin_boundaries.copy()
                 if (
@@ -292,6 +397,11 @@ class PlannerService:
                         gdf["state_code"] = gdf["code"].astype(str)
                     gdf["geometry"] = _simplify_coverage(gdf["geometry"], 0.0025)
                     if self.tier == "REAL":
+                        cache_gj = (
+                            self.root_dir
+                            / self.cfg.data_sources.snapshots_dir
+                            / "india_states_map.geojson"
+                        )
                         cache_gj.parent.mkdir(parents=True, exist_ok=True)
                         gdf[["state_code", "geometry"]].to_file(cache_gj, driver="GeoJSON")
             if not gdf.empty:
@@ -314,21 +424,28 @@ class PlannerService:
         """Return crisp district polygons inside `state_code` enriched with district plan metrics."""
         with self._lock:
             if state_code not in self._district_geojson_base:
-                adm = self.bundle.admin_boundaries
-                sub = adm[
-                    (adm.get("level", "") == "district")
-                    & (adm.get("parent_code", "").astype(str) == state_code)
-                ].copy()
-                if not sub.empty:
-                    sub["district_name"] = sub["name"].astype(str)
-                    sub["district_code"] = sub["code"].astype(str)
-                    sub["geometry"] = _simplify_coverage(sub["geometry"], 0.0008)
-                    self._district_geojson_base[state_code] = json.loads(sub.to_json())
+                if self._use_db():
+                    from api.v1_db import load_districts_geojson_from_db
+
+                    self._district_geojson_base[state_code] = load_districts_geojson_from_db(
+                        state_code
+                    )
                 else:
-                    self._district_geojson_base[state_code] = {
-                        "type": "FeatureCollection",
-                        "features": [],
-                    }
+                    adm = self.bundle.admin_boundaries
+                    sub = adm[
+                        (adm.get("level", "") == "district")
+                        & (adm.get("parent_code", "").astype(str) == state_code)
+                    ].copy()
+                    if not sub.empty:
+                        sub["district_name"] = sub["name"].astype(str)
+                        sub["district_code"] = sub["code"].astype(str)
+                        sub["geometry"] = _simplify_coverage(sub["geometry"], 0.0008)
+                        self._district_geojson_base[state_code] = json.loads(sub.to_json())
+                    else:
+                        self._district_geojson_base[state_code] = {
+                            "type": "FeatureCollection",
+                            "features": [],
+                        }
         base_gj = self._district_geojson_base[state_code]
         if not plan_id or plan_id not in self._plans:
             return base_gj
@@ -366,39 +483,46 @@ class PlannerService:
         self,
         *,
         state_code: str | None = None,
+        bbox: str | None = None,
         limit: int = 2000,
     ) -> list[dict[str, Any]]:
         """Return existing physical charging stations across India with full CPO/connector detail."""
         if self._stations_df is None:
             _ = self.state_gaps()
         df = self._stations_df if self._stations_df is not None else self.bundle.charging_stations
-        meta_cols = [
-            c
-            for c in [
-                "station_id",
-                "station_name",
-                "operator",
-                "govt_private",
-                "district_raw",
-                "city_village",
-                "charger_summary",
-                "total_connectors",
-                "total_power_kw",
-                "access",
-                "status",
+        if not self._use_db():
+            meta_cols = [
+                c
+                for c in [
+                    "station_id",
+                    "station_name",
+                    "operator",
+                    "govt_private",
+                    "district_raw",
+                    "city_village",
+                    "charger_summary",
+                    "total_connectors",
+                    "total_power_kw",
+                    "access",
+                    "status",
+                ]
+                if c in self.bundle.charging_stations.columns
             ]
-            if c in self.bundle.charging_stations.columns
-        ]
-        if meta_cols and "station_id" in meta_cols:
-            missing_cols = ["station_id"] + [
-                c for c in meta_cols if c != "station_id" and c not in df.columns
-            ]
-            if len(missing_cols) > 1:
-                df = df.merge(
-                    self.bundle.charging_stations[missing_cols], on="station_id", how="left"
-                )
+            if meta_cols and "station_id" in meta_cols:
+                missing_cols = ["station_id"] + [
+                    c for c in meta_cols if c != "station_id" and c not in df.columns
+                ]
+                if len(missing_cols) > 1:
+                    df = df.merge(
+                        self.bundle.charging_stations[missing_cols], on="station_id", how="left"
+                    )
         if state_code:
             df = df[df["state_code"].astype(str) == state_code]
+        if bbox:
+            parts = [p.strip() for p in bbox.split(",")]
+            if len(parts) == 4:
+                min_lon, min_lat, max_lon, max_lat = (float(x) for x in parts)
+                df = df[df["lon"].between(min_lon, max_lon) & df["lat"].between(min_lat, max_lat)]
         keep_cols = [
             c
             for c in [
@@ -458,6 +582,10 @@ class PlannerService:
 
     def traffic_plazas(self) -> list[dict[str, Any]]:
         """Return observed IHMCL FASTag national highway toll plazas (AADT / daily PCU)."""
+        if self._use_db():
+            from api.v1_db import load_traffic_plazas_from_db
+
+            return load_traffic_plazas_from_db()
         df = self.bundle.traffic_aadt
         if df.empty:
             return []
@@ -567,7 +695,15 @@ class PlannerService:
                         )
                         mults = state_growth_multipliers(
                             self.forecast_bundle,
-                            self.bundle.admin_boundaries,
+                            self._db_admin_states_gdf
+                            if self._db_admin_states_gdf is not None
+                            else (
+                                __import__(
+                                    "api.v1_db", fromlist=["load_states_admin_from_db"]
+                                ).load_states_admin_from_db()
+                                if self._use_db()
+                                else self.bundle.admin_boundaries
+                            ),
                             target_year=yr,
                             pathway=forecast_pathway,
                             present_evs_by_state=pres_map,
@@ -906,8 +1042,35 @@ class PlannerService:
         pathway: ForecastPathway = "base",
     ) -> dict[str, Any]:
         """Return predicted EV stock, energy deficit & AC/DC chargers required across 36 states."""
+        if self._use_db():
+            from dataclasses import dataclass
+
+            from api.v1_db import (
+                load_ev_registrations_from_db,
+                load_states_admin_from_db,
+                load_stations_and_units_from_db,
+            )
+
+            @dataclass
+            class _DbNeedsBundle:
+                ev_registrations: pd.DataFrame
+                charging_stations: pd.DataFrame
+                charger_units: pd.DataFrame
+                admin_boundaries: gpd.GeoDataFrame
+
+            ev_reg = load_ev_registrations_from_db()
+            st_df, cu_df = load_stations_and_units_from_db()
+            adm_df = (
+                self._db_admin_states_gdf
+                if self._db_admin_states_gdf is not None
+                else load_states_admin_from_db()
+            )
+            bnd: Any = _DbNeedsBundle(ev_reg, st_df, cu_df, adm_df)
+        else:
+            bnd = self.bundle
+
         df = predict_charger_needs(
-            self.bundle,
+            bnd,
             self.forecast_bundle,
             self.cfg,
             target_year=target_year,

@@ -1,0 +1,83 @@
+name: URJA-X Data Pipeline Refresh
+
+# NOTE ON LIMITATIONS:
+# 1. GitHub-hosted runners cannot reach a private local Docker PostGIS instance
+#    (localhost:5432). This workflow only executes against PostgreSQL if DATABASE_URL
+#    points to a network-reachable DB or if executed on a self-hosted runner
+#    colocated with the Docker Compose stack.
+# 2. Sources configured as `type: manual_upload` in pipeline/sources.yaml read files
+#    dropped in local `data_lake/inbox/` (gitignored), so GitHub-hosted runs only see
+#    files present in the repository unless synced to runner storage.
+
+on:
+  schedule:
+    # Weekly chargers refresh (Sundays 02:00 UTC)
+    - cron: "0 2 * * 0"
+    # Monthly VAHAN / traffic / derived refresh (1st of month 03:00 UTC)
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Pipeline command to run"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - chargers
+          - ev
+          - traffic
+          - derived
+          - dq-report
+      dry_run:
+        description: "Validate inputs without modifying core tables"
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  refresh-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PYTHONPATH: .
+
+    steps:
+      - name: Check DATABASE_URL secret
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "DATABASE_URL secret is not configured; local Docker DBs are not reachable from GitHub-hosted runners unless exposed or using a self-hosted runner."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Apply Alembic migrations
+        run: alembic -c db/alembic.ini upgrade head
+
+      - name: Run URJA-X pipeline
+        run: |
+          CMD="${{ github.event.inputs.command || 'all' }}"
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          python -m pipeline.run "$CMD" $FLAGS
+
+      - name: Upload latest Data Quality Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latest-data-quality-report
+          path: data/quality/latest_data_quality_report.json
+          if-no-files-found: ignore
