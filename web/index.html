@@ -10,8 +10,20 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("vidyutpath_theme");
+          if (t === "light") {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.classList.add("light");
+            document.documentElement.dataset.theme = "light";
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#16141A] text-[#F5F2EB] antialiased selection:bg-teal-500/30">
+  <body class="bg-graphite text-ivory antialiased selection:bg-champagne/30 selection:text-ivory">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

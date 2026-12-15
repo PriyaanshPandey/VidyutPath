@@ -13,7 +13,7 @@ const pdfStyles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     borderBottomWidth: 1.5,
-    borderBottomColor: "#0F766E",
+    borderBottomColor: "#292B2D",
     paddingBottom: 10,
     marginBottom: 12,
   },
@@ -26,9 +26,9 @@ const pdfStyles = StyleSheet.create({
     alignItems: "center",
   },
   titleBlock: { flex: 1, paddingHorizontal: 10, textAlign: "center" },
-  title: { fontSize: 12, fontWeight: "bold", color: "#0F172A" },
-  subtitle: { fontSize: 8.5, color: "#475569", marginTop: 3 },
-  sectionTitle: { fontSize: 10.5, fontWeight: "bold", color: "#0F766E", marginTop: 10, marginBottom: 4 },
+  title: { fontSize: 12, fontWeight: "bold", color: "#191A1C" },
+  subtitle: { fontSize: 8.5, color: "#45494A", marginTop: 3 },
+  sectionTitle: { fontSize: 10.5, fontWeight: "bold", color: "#292B2D", marginTop: 10, marginBottom: 4 },
   box: { backgroundColor: "#F8FAFC", padding: 8, borderRadius: 4, borderWidth: 0.7, borderColor: "#CBD5E1" },
   row: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: "#E2E8F0", paddingVertical: 3 },
   cell: { flex: 1, fontSize: 8 },
@@ -115,8 +115,8 @@ const ProposalA4Document: React.FC<{
             <Text style={pdfStyles.cellBold}>DC Units</Text>
             <Text style={pdfStyles.cellBold}>Est. Cost</Text>
           </View>
-          {doc.district_table.slice(0, 18).map((d) => (
-            <View key={d.district_code} style={pdfStyles.row}>
+          {doc.district_table.map((d) => (
+            <View key={d.district_code} style={pdfStyles.row} wrap={false}>
               <Text style={pdfStyles.cell}>{d.district_name}</Text>
               <Text style={pdfStyles.cell}>{fmtCompact(d.evs)}</Text>
               <Text style={pdfStyles.cell}>{d.existing_chargers}</Text>
@@ -181,16 +181,16 @@ export const ProposalPdfModal: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="ux-fade-up w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#151B22] border border-white/15 p-6 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+      <div className="ux-fade-up w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-md bg-rail border border-ash p-6 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ash">
           <div className="flex items-center gap-2.5">
-            <FileText className="h-5 w-5 text-[#2DD4BF]" />
+            <FileText className="h-5 w-5 text-gold-text" />
             <div>
-              <h2 className="text-base font-bold text-[#E6EDF3]">
+              <h2 className="text-base font-bold text-ivory">
                 Proposal Document Preview & Official A4 Export
               </h2>
-              <p className="text-xs text-[#8B98A5]">
+              <p className="text-xs text-stone">
                 {payload?.document.header.reference_no ?? "Loading..."} · Upload official agency logos optionally before export
               </p>
             </div>
@@ -207,7 +207,7 @@ export const ProposalPdfModal: React.FC<{
                   />
                 }
                 fileName={`${payload.document.header.state_name.replace(/\s+/g, "_")}_EVCI_Proposal.pdf`}
-                className="flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-3.5 py-2 text-xs font-bold text-[#0E1217] hover:bg-teal-300"
+                className="flex items-center gap-1.5 rounded bg-champagne px-3.5 py-2 text-xs font-bold text-[#0E1418] hover:bg-ivory hover:text-graphite transition-colors"
               >
                 {({ loading }) => (
                   <>
@@ -221,7 +221,7 @@ export const ProposalPdfModal: React.FC<{
               type="button"
               onClick={onClose}
               aria-label="Close document preview"
-              className="rounded-lg p-2 text-[#8B98A5] hover:text-[#E6EDF3] hover:bg-white/10"
+              className="rounded p-2 text-stone hover:text-ivory hover:bg-soft-charcoal"
             >
               <X className="h-4 w-4" />
             </button>
@@ -230,17 +230,17 @@ export const ProposalPdfModal: React.FC<{
 
         {/* Uploadable Agency Logo Slots (Legal compliance: zero restricted emblems embedded) */}
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label className="flex items-center justify-between rounded-lg bg-[#0E1217] border border-white/10 px-3 py-2 text-xs cursor-pointer hover:border-teal-400/40">
-            <span className="text-[#8B98A5]">State Govt / DISCOM Logo slot</span>
-            <span className="inline-flex items-center gap-1 text-[#2DD4BF]">
+          <label className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs cursor-pointer hover:bg-charcoal">
+            <span className="text-stone">State Govt / DISCOM Logo slot</span>
+            <span className="inline-flex items-center gap-1 text-gold-text">
               <Upload className="h-3.5 w-3.5" />
               {stateLogo ? "Logo uploaded" : "Upload PNG/JPG"}
             </span>
             <input type="file" accept="image/*" onChange={handleUpload(setStateLogo)} className="hidden" />
           </label>
-          <label className="flex items-center justify-between rounded-lg bg-[#0E1217] border border-white/10 px-3 py-2 text-xs cursor-pointer hover:border-teal-400/40">
-            <span className="text-[#8B98A5]">MHI / Scheme Agency Logo slot</span>
-            <span className="inline-flex items-center gap-1 text-[#2DD4BF]">
+          <label className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs cursor-pointer hover:bg-charcoal">
+            <span className="text-stone">MHI / Scheme Agency Logo slot</span>
+            <span className="inline-flex items-center gap-1 text-gold-text">
               <Upload className="h-3.5 w-3.5" />
               {mhiLogo ? "Logo uploaded" : "Upload PNG/JPG"}
             </span>
@@ -249,8 +249,8 @@ export const ProposalPdfModal: React.FC<{
         </div>
 
         {payload ? (
-          <div className="mt-4 rounded-xl bg-white text-slate-900 p-6 space-y-4 shadow-inner">
-            <div className="flex items-center justify-between border-b-2 border-teal-700 pb-3">
+          <div className="mt-4 rounded border border-ash bg-white text-slate-900 p-6 space-y-4 shadow-inner">
+            <div className="flex items-center justify-between border-b-2 border-[#292B2D] pb-3">
               <div className="h-12 w-24 border border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-500">
                 {stateLogo ? <img src={stateLogo} alt="State logo" className="max-h-10" /> : "State Govt Logo"}
               </div>
@@ -267,11 +267,11 @@ export const ProposalPdfModal: React.FC<{
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase text-teal-800 mb-1">1. Executive Summary</h3>
+              <h3 className="text-xs font-bold uppercase text-[#292B2D] mb-1">1. Executive Summary</h3>
               <p className="text-xs text-slate-700 leading-relaxed">{payload.document.executive_summary}</p>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs tabular-nums">
+            <div className="grid grid-cols-4 gap-2 rounded bg-slate-50 border border-slate-200 p-3 text-xs tabular-nums">
               <div>
                 <div className="text-slate-500 text-[10px]">Active EVs</div>
                 <div className="font-bold">{fmtCompact(payload.document.state_profile.evs)}</div>
@@ -289,15 +289,15 @@ export const ProposalPdfModal: React.FC<{
               </div>
               <div>
                 <div className="text-slate-500 text-[10px]">Proposal Ask</div>
-                <div className="font-bold text-teal-800">{fmtCrore(payload.document.state_profile.ask_inr_cr)}</div>
+                <div className="font-bold text-[#292B2D]">{fmtCrore(payload.document.state_profile.ask_inr_cr)}</div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-xs font-bold uppercase text-teal-800 mb-1">
+              <h3 className="text-xs font-bold uppercase text-[#292B2D] mb-1">
                 4. District-Wise Investment Schedule ({payload.document.district_table.length} Districts)
               </h3>
-              <div className="max-h-56 overflow-y-auto border border-slate-200 rounded-lg">
+              <div className="max-h-56 overflow-y-auto border border-slate-200 rounded">
                 <table className="w-full text-left text-xs tabular-nums">
                   <thead className="bg-slate-100 text-slate-700 sticky top-0">
                     <tr>
@@ -340,7 +340,7 @@ export const ProposalPdfModal: React.FC<{
             </div>
           </div>
         ) : (
-          <div className="py-12 text-center text-xs text-[#8B98A5]">Loading proposal document...</div>
+          <div className="py-12 text-center text-xs text-stone">Loading proposal document...</div>
         )}
       </div>
     </div>

@@ -77,12 +77,12 @@ export function fmtCrore(cr: number): string {
   return `₹${cr.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr`;
 }
 
-/** Harmonious complementary Teal -> Slate-Indigo -> Terracotta-Ruby cartographic scale. */
+/** High-contrast cartographic scale: Supply (#78B99A) -> Balanced -> Warning (#E5AD55) -> Deficit (#E47768). */
 export const DISPARITY_COLOR_STOPS: [number, string][] = [
-  [0.0, "#0D7377"],  // deep emerald-teal (well supplied)
-  [0.25, "#14919B"], // aegean teal
-  [0.45, "#4B4E7D"], // balanced slate plum-indigo
-  [0.62, "#C87D2F"], // warm terracotta ochre
-  [0.80, "#D95338"], // burnt vermilion
-  [1.0, "#C82D4C"],  // rich ruby crimson (critical deficit)
+  [0.0, "#3A7A63"],  // deep supply emerald-teal
+  [0.25, "#78B99A"], // supply sage-mint
+  [0.45, "#A8BC88"], // neutral sage-gold transition
+  [0.62, "#E5AD55"], // warning amber
+  [0.80, "#E5905E"], // elevated amber-coral
+  [1.0, "#E47768"],  // deficit coral
 ];

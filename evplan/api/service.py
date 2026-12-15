@@ -14,6 +14,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pyogrio
+import shapely
 
 from evplan.alloc_state import (
     NationalPlanResult,
@@ -51,6 +52,16 @@ from evplan.forecast import (
 
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
+
+
+def _simplify_coverage(geom: gpd.GeoSeries, tolerance: float) -> gpd.GeoSeries:
+    """Simplify polygon boundaries across shared edges so adjacent districts/states never crack."""
+    arr = geom.values
+    if len(arr) > 1 and shapely.coverage_is_valid(arr):
+        return gpd.GeoSeries(
+            shapely.coverage_simplify(arr, tolerance), index=geom.index, crs=geom.crs
+        )
+    return geom.simplify(tolerance, preserve_topology=True)
 
 
 class PlannerService:
@@ -374,26 +385,25 @@ class PlannerService:
                     else load_states_admin_from_db()
                 )
             else:
-                cache_gj = (
-                    self.root_dir / self.cfg.data_sources.snapshots_dir / "india_states_map.geojson"
-                )
-                if self.tier == "REAL" and cache_gj.exists():
-                    gdf = gpd.read_file(cache_gj)
-                else:
-                    gdf = self.bundle.admin_boundaries.copy()
-                    if (
-                        not gdf.empty
-                        and "level" in gdf.columns
-                        and bool(gdf["level"].isin(["state", "ADM1"]).any())
-                    ):
-                        gdf = gdf[gdf["level"].isin(["state", "ADM1"])].copy()
-                    if not gdf.empty:
-                        if "code" in gdf.columns and "state_code" not in gdf.columns:
-                            gdf["state_code"] = gdf["code"].astype(str)
-                        gdf["geometry"] = gdf["geometry"].simplify(0.006, preserve_topology=True)
-                        if self.tier == "REAL":
-                            cache_gj.parent.mkdir(parents=True, exist_ok=True)
-                            gdf[["state_code", "geometry"]].to_file(cache_gj, driver="GeoJSON")
+                gdf = self.bundle.admin_boundaries.copy()
+                if (
+                    not gdf.empty
+                    and "level" in gdf.columns
+                    and bool(gdf["level"].isin(["state", "ADM1"]).any())
+                ):
+                    gdf = gdf[gdf["level"].isin(["state", "ADM1"])].copy()
+                if not gdf.empty:
+                    if "code" in gdf.columns and "state_code" not in gdf.columns:
+                        gdf["state_code"] = gdf["code"].astype(str)
+                    gdf["geometry"] = _simplify_coverage(gdf["geometry"], 0.0025)
+                    if self.tier == "REAL":
+                        cache_gj = (
+                            self.root_dir
+                            / self.cfg.data_sources.snapshots_dir
+                            / "india_states_map.geojson"
+                        )
+                        cache_gj.parent.mkdir(parents=True, exist_ok=True)
+                        gdf[["state_code", "geometry"]].to_file(cache_gj, driver="GeoJSON")
             if not gdf.empty:
                 if "code" in gdf.columns and "state_code" not in gdf.columns:
                     gdf["state_code"] = gdf["code"].astype(str)
@@ -429,7 +439,7 @@ class PlannerService:
                     if not sub.empty:
                         sub["district_name"] = sub["name"].astype(str)
                         sub["district_code"] = sub["code"].astype(str)
-                        sub["geometry"] = sub["geometry"].simplify(0.003, preserve_topology=True)
+                        sub["geometry"] = _simplify_coverage(sub["geometry"], 0.0008)
                         self._district_geojson_base[state_code] = json.loads(sub.to_json())
                     else:
                         self._district_geojson_base[state_code] = {

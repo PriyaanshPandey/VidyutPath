@@ -2,14 +2,85 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --ux-surface: #16141A;
-  --ux-panel: #1C1924;
-  --ux-panel-elevated: rgba(27, 24, 34, 0.94);
-  --ux-border: rgba(255, 248, 240, 0.14);
-  --ux-text: #F5F2EB;
-  --ux-muted: #B8B1BE;
-  --ux-accent: #2DD4BF;
+:root,
+html.dark {
+  color-scheme: dark;
+  --ux-surface-rgb: 16 21 25;       /* #101519 deep graphite ocean canvas */
+  --ux-bg-rgb: 21 27 32;            /* #151B20 Graphite primary */
+  --ux-panel-rgb: 27 34 40;         /* #1B2228 Graphite panel */
+  --ux-subpanel-rgb: 31 39 46;      /* #1F272E */
+  --ux-elevated-rgb: 35 44 52;      /* #232C34 */
+  --ux-hover-rgb: 43 54 64;         /* #2B3640 */
+  --ux-slate-rgb: 51 64 76;         /* #33404C */
+  --ux-border-rgb: 61 76 89;        /* #3D4C59 cool slate divider */
+  --ux-text-rgb: 238 242 246;       /* #EEF2F6 */
+  --ux-text-soft-rgb: 220 228 236;  /* #DCE4EC */
+  --ux-muted-rgb: 154 169 184;      /* #9AA9B8 */
+  --ux-accent-rgb: 163 201 165;     /* #A3C9A5 Sage Mint Accent */
+  --ux-accent-text-rgb: 163 201 165;/* #A3C9A5 Sage Mint text on graphite */
+  --ux-success-rgb: 120 185 154;    /* #78B99A Supply */
+  --ux-warning-rgb: 229 173 85;     /* #E5AD55 Warning */
+  --ux-error-rgb: 228 119 104;      /* #E47768 Deficit */
+  --ux-tint-gold-rgb: 29 44 32;     /* #1D2C20 subtle sage mint tint */
+  --ux-tint-sage-rgb: 22 38 34;     /* #162622 */
+  --ux-tint-amber-rgb: 41 35 25;    /* #292319 */
+  --ux-tint-coral-rgb: 42 27 29;    /* #2A1B1D */
+
+  --ux-surface: #101519;
+  --ux-panel: #1B2228;
+  --ux-panel-elevated: rgba(27, 34, 40, 0.55);
+  --ux-card: #151B20;
+  --ux-elevated: #232C34;
+  --ux-hover: #2B3640;
+  --ux-border: #3D4C59;
+  --ux-text: #EEF2F6;
+  --ux-muted: #9AA9B8;
+  --ux-accent: #A3C9A5;
+  --ux-accent-text: #A3C9A5;
+  --ux-success: #78B99A;
+  --ux-warning: #E5AD55;
+  --ux-error: #E47768;
+  --ux-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
+html.light {
+  color-scheme: light;
+  --ux-surface-rgb: 243 245 247;    /* #F3F5F7 crisp cool-white canvas */
+  --ux-bg-rgb: 248 250 251;         /* #F8FAFB white base */
+  --ux-panel-rgb: 255 255 255;      /* #FFFFFF pure white panel */
+  --ux-subpanel-rgb: 255 255 255;   /* #FFFFFF */
+  --ux-elevated-rgb: 238 242 245;   /* #EEF2F5 soft cool well */
+  --ux-hover-rgb: 228 234 239;      /* #E4EAEF hover state */
+  --ux-slate-rgb: 216 223 230;      /* #D8DFE6 */
+  --ux-border-rgb: 203 213 222;     /* #CBD5DE clean slate border */
+  --ux-text-rgb: 21 27 32;          /* #151B20 Graphite ink on white */
+  --ux-text-soft-rgb: 38 48 56;     /* #263038 */
+  --ux-muted-rgb: 85 99 112;        /* #556370 muted slate text */
+  --ux-accent-rgb: 163 201 165;     /* #A3C9A5 Sage Mint Accent */
+  --ux-accent-text-rgb: 47 107 62;  /* #2F6B3E high-contrast forest mint on white */
+  --ux-success-rgb: 38 110 79;      /* #266E4F accessible Supply green on white */
+  --ux-warning-rgb: 163 106 20;     /* #A36A14 accessible Warning amber on white */
+  --ux-error-rgb: 184 62 48;        /* #B83E30 accessible Deficit coral on white */
+  --ux-tint-gold-rgb: 238 246 238;  /* #EEF6EE */
+  --ux-tint-sage-rgb: 235 246 241;  /* #EBF6F1 */
+  --ux-tint-amber-rgb: 253 244 229; /* #FDF4E5 */
+  --ux-tint-coral-rgb: 252 238 234; /* #FCEEEA */
+
+  --ux-surface: #F3F5F7;
+  --ux-panel: #FFFFFF;
+  --ux-panel-elevated: rgba(255, 255, 255, 0.50);
+  --ux-card: #F8FAFB;
+  --ux-elevated: #EEF2F5;
+  --ux-hover: #E4EAEF;
+  --ux-border: #CBD5DE;
+  --ux-text: #151B20;
+  --ux-muted: #556370;
+  --ux-accent: #A3C9A5;
+  --ux-accent-text: #2F6B3E;
+  --ux-success: #266E4F;
+  --ux-warning: #A36A14;
+  --ux-error: #B83E30;
+  --ux-shadow: 0 12px 32px rgba(21, 27, 32, 0.10);
 }
 
 html, body, #root {
@@ -26,16 +97,16 @@ html, body, #root {
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm elevated glass panels */
+/* Architectural panels adapting cleanly between Graphite Dark and White Light themes */
 .ux-panel {
   background: var(--ux-panel-elevated);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--ux-border);
-  box-shadow: 0 20px 48px rgba(8, 6, 12, 0.55), inset 0 1px 0 rgba(255, 250, 240, 0.06);
+  box-shadow: var(--ux-shadow);
 }
 
-/* Custom thin dark scrollbars */
+/* Custom thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -44,34 +115,36 @@ html, body, #root {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(166, 159, 168, 0.28);
+  background: rgba(140, 136, 128, 0.35);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.55);
+  background: rgba(185, 164, 124, 0.75);
 }
 
-/* MapLibre popup override matching warm obsidian UI */
+/* MapLibre popup & controls theme integration */
 .maplibregl-popup-content {
-  background: rgba(24, 21, 30, 0.96) !important;
-  color: #F5F2EB !important;
-  border: 1px solid rgba(45, 212, 191, 0.4) !important;
-  border-radius: 12px !important;
+  background: var(--ux-panel) !important;
+  color: var(--ux-text) !important;
+  border: 1px solid var(--ux-accent) !important;
+  border-radius: 4px !important;
   padding: 10px 13px !important;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65) !important;
-  backdrop-filter: blur(12px);
+  box-shadow: var(--ux-shadow) !important;
 }
 .maplibregl-popup-tip {
-  border-top-color: rgba(24, 21, 30, 0.96) !important;
-  border-bottom-color: rgba(24, 21, 30, 0.96) !important;
+  border-top-color: var(--ux-panel) !important;
+  border-bottom-color: var(--ux-panel) !important;
 }
 .maplibregl-ctrl-group {
-  background: rgba(31, 28, 38, 0.92) !important;
-  border: 1px solid rgba(255, 245, 235, 0.14) !important;
-  border-radius: 10px !important;
+  background: var(--ux-panel) !important;
+  border: 1px solid var(--ux-border) !important;
+  border-radius: 4px !important;
 }
-.maplibregl-ctrl-group button {
-  filter: invert(0.9);
+html.dark .maplibregl-ctrl-group button {
+  filter: invert(0.92) sepia(0.08);
+}
+html.light .maplibregl-ctrl-group button {
+  filter: none;
 }
 .maplibregl-ctrl-bottom-right {
   right: var(--map-right-inset, 12px) !important;

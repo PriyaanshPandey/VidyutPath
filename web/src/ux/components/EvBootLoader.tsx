@@ -26,19 +26,19 @@ function easeInCubic(x: number): number {
 function chargeColor(soc: number): { fill: string; glow: string } {
   if (soc < 0.3) {
     return {
-      fill: "#FB7185",
-      glow: "rgba(251, 113, 133, 0.55)",
+      fill: "#E47768",
+      glow: "rgba(228, 119, 104, 0.25)",
     };
   }
   if (soc < 0.62) {
     return {
-      fill: "#FBBF24",
-      glow: "rgba(251, 191, 36, 0.50)",
+      fill: "#E5AD55",
+      glow: "rgba(229, 173, 85, 0.25)",
     };
   }
   return {
-    fill: "#2DD4BF",
-    glow: "rgba(45, 212, 191, 0.65)",
+    fill: "#78B99A",
+    glow: "rgba(120, 185, 154, 0.25)",
   };
 }
 
@@ -185,33 +185,10 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
     <div
       role="status"
       aria-label="Loading EV Infrastructure Control Room"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#16141A] px-4 transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-graphite px-4 transition-opacity duration-500 ${
         exiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      {/* Ambient radial energy field */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: isCharging
-            ? "radial-gradient(circle at 50% 45%, rgba(45, 212, 191, 0.16), rgba(56, 189, 248, 0.05) 40%, transparent 70%)"
-            : isLaunching
-              ? "radial-gradient(circle at 55% 45%, rgba(52, 211, 153, 0.18), rgba(45, 212, 191, 0.06) 42%, transparent 72%)"
-              : "radial-gradient(circle at 48% 45%, rgba(251, 113, 133, 0.11), rgba(251, 191, 36, 0.05) 40%, transparent 70%)",
-          transition: "background 280ms ease",
-        }}
-      />
-
-      {/* Subtle blueprint dot grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255, 248, 240, 0.18) 1px, transparent 1px)",
-          backgroundSize: "26px 26px",
-        }}
-      />
-
       {/* Pure Visual Stage: Zero text, zero buttons, full focus on Charger + EV animation */}
       <div className="relative z-10 w-full max-w-3xl flex flex-col items-center gap-7">
         {/* Centered Segmented Battery Charger */}
@@ -220,9 +197,6 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
           height="146"
           viewBox="0 0 76 124"
           className="relative"
-          style={{
-            filter: `drop-shadow(0 0 ${isLaunching ? 26 : isCharging ? 20 : 12}px ${palette.glow})`,
-          }}
           aria-hidden="true"
         >
           {/* Terminal cap */}
@@ -232,8 +206,8 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
             width="24"
             height="9"
             rx="3.5"
-            fill="#272432"
-            stroke="rgba(255,248,240,0.34)"
+            fill="#2B3640"
+            stroke="#3D4C59"
             strokeWidth="1.5"
           />
           {/* Outer battery shell */}
@@ -243,12 +217,12 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
             width="60"
             height="104"
             rx="13"
-            fill="#1B1823"
-            stroke={isCharging || isLaunching ? palette.fill : "rgba(255,248,240,0.34)"}
-            strokeWidth="2.5"
+            fill="#1B2228"
+            stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
+            strokeWidth="2.2"
           />
           {/* Inner recessed bay */}
-          <rect x="14" y="19" width="48" height="92" rx="8" fill="#100E15" />
+          <rect x="14" y="19" width="48" height="92" rx="8" fill="#151B20" />
 
           {/* 8 Segmented Energy Bars (bottom to top) */}
           {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => {
@@ -263,8 +237,8 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 width="40"
                 height="7.6"
                 rx="2.6"
-                fill={isLit ? palette.fill : "rgba(255,255,255,0.06)"}
-                opacity={isTopActiveBar ? 0.85 + Math.sin(p * 70) * 0.15 : isLit ? 0.96 : 0.45}
+                fill={isLit ? palette.fill : "#1B2228"}
+                opacity={isTopActiveBar ? 0.85 + Math.sin(p * 70) * 0.15 : isLit ? 0.95 : 0.65}
               />
             );
           })}
@@ -273,8 +247,8 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
           {isCharging && (
             <path
               d="M42 42 L29 63 H38 L34 81 L48 58 H39 Z"
-              fill="#F5F2EB"
-              stroke="#100E15"
+              fill="#EEF2F6"
+              stroke="#151B20"
               strokeWidth="1.4"
               opacity="0.94"
             />
@@ -282,41 +256,25 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
         </svg>
 
         {/* Centered EV Driving -> Stopping -> Charging -> Launching Diorama */}
-        <div className="w-full rounded-2xl border border-white/10 bg-[#1B1824]/75 p-4 shadow-2xl backdrop-blur-md">
+        <div className="w-full rounded-md border border-ash bg-charcoal p-4 shadow-xl">
           <svg viewBox="0 0 640 176" className="w-full h-auto overflow-hidden" aria-hidden="true">
             <defs>
               <linearGradient id="headlightCone" x1="0%" y1="50%" x2="100%" y2="50%">
                 <stop
                   offset="0%"
-                  stopColor={isLaunching ? "#5EEAD4" : "#FDE68A"}
-                  stopOpacity="0.55"
+                  stopColor={isLaunching ? "#EEF2F6" : "#A3C9A5"}
+                  stopOpacity="0.35"
                 />
                 <stop
                   offset="100%"
-                  stopColor={isLaunching ? "#2DD4BF" : "#FDE68A"}
+                  stopColor={isLaunching ? "#EEF2F6" : "#A3C9A5"}
                   stopOpacity="0"
                 />
               </linearGradient>
-              <linearGradient id="evBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#2A3142" />
-                <stop offset="55%" stopColor="#1D2230" />
-                <stop offset="100%" stopColor="#131620" />
-              </linearGradient>
-              <linearGradient id="pylonBody" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#282536" />
-                <stop offset="100%" stopColor="#181622" />
-              </linearGradient>
-              <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="3.2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
 
             {/* Distant skyline */}
-            <g opacity="0.16" fill="#B8B1BE">
+            <g opacity="0.22" fill="#2B3640">
               <rect x="40" y="72" width="22" height="72" rx="2" />
               <rect x="68" y="88" width="18" height="56" rx="2" />
               <rect x="130" y="64" width="26" height="80" rx="2" />
@@ -332,17 +290,17 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
               cy="148"
               rx="105"
               ry="9"
-              fill={isCharging ? "rgba(45, 212, 191, 0.22)" : "rgba(255, 248, 240, 0.04)"}
+              fill={isCharging ? "rgba(163, 201, 165, 0.22)" : "rgba(61, 76, 89, 0.14)"}
             />
 
             {/* Highway */}
-            <rect x="0" y="144" width="640" height="32" fill="#100E15" />
+            <rect x="0" y="144" width="640" height="32" fill="#151B20" />
             <line
               x1="0"
               y1="144"
               x2="640"
               y2="144"
-              stroke="rgba(255,248,240,0.16)"
+              stroke="#3D4C59"
               strokeWidth="1.5"
             />
 
@@ -356,33 +314,33 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                   width={isLaunching ? 42 : 30}
                   height="3.5"
                   rx="1.75"
-                  fill={isLaunching ? "rgba(45, 212, 191, 0.55)" : "rgba(255, 248, 240, 0.24)"}
+                  fill={isLaunching ? "#A3C9A5" : "#3D4C59"}
                 />
               ))}
             </g>
 
             {/* DC Fast Charging Station Pylon */}
             <g transform="translate(396, 48)">
-              <rect x="4" y="90" width="44" height="6" rx="2" fill="#322E40" />
+              <rect x="4" y="90" width="44" height="6" rx="2" fill="#2B3640" />
               <rect
                 x="9"
                 y="12"
                 width="34"
                 height="80"
                 rx="7"
-                fill="url(#pylonBody)"
-                stroke={isCharging || isLaunching ? "#2DD4BF" : "rgba(255,248,240,0.22)"}
+                fill="#232C34"
+                stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
                 strokeWidth="1.6"
               />
-              <path d="M 3 14 L 49 14 L 45 5 L 7 5 Z" fill="#363247" />
+              <path d="M 3 14 L 49 14 L 45 5 L 7 5 Z" fill="#2B3640" />
               <rect
                 x="15"
                 y="21"
                 width="22"
                 height="24"
                 rx="4"
-                fill="#0D0B12"
-                stroke="rgba(255,248,240,0.12)"
+                fill="#151B20"
+                stroke="#3D4C59"
               />
               <rect
                 x="18"
@@ -391,7 +349,6 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 height={Math.max(2, 18 * soc)}
                 rx="2"
                 fill={palette.fill}
-                filter="url(#neonGlow)"
               />
               <rect
                 x="38"
@@ -399,10 +356,10 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 width="2.5"
                 height="66"
                 rx="1.2"
-                fill={isCharging || isLaunching ? "#2DD4BF" : "#FBBF24"}
-                opacity={isCharging ? 0.95 : 0.45}
+                fill={isCharging || isLaunching ? "#78B99A" : "#E5AD55"}
+                opacity={isCharging ? 0.9 : 0.55}
               />
-              <circle cx="6" cy="60" r="4" fill="#14121B" stroke="#5EEAD4" strokeWidth="1.5" />
+              <circle cx="6" cy="60" r="4" fill="#151B20" stroke="#A3C9A5" strokeWidth="1.5" />
             </g>
 
             {/* Articulated Charging Cable + Flowing Energy Pulses */}
@@ -411,17 +368,16 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 <path
                   d={cablePath}
                   fill="none"
-                  stroke="#0C0B10"
+                  stroke="#151B20"
                   strokeWidth="6"
                   strokeLinecap="round"
                 />
                 <path
                   d={cablePath}
                   fill="none"
-                  stroke="#2DD4BF"
-                  strokeWidth="2.8"
+                  stroke="#A3C9A5"
+                  strokeWidth="2.4"
                   strokeLinecap="round"
-                  filter="url(#neonGlow)"
                 />
                 {cableExtend > 0.85 &&
                   [0, 0.33, 0.66].map((offset) => {
@@ -438,9 +394,8 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                         key={offset}
                         cx={ox}
                         cy={oy}
-                        r="4.2"
-                        fill="#ECFEFF"
-                        filter="url(#neonGlow)"
+                        r="3.8"
+                        fill="#EEF2F6"
                       />
                     );
                   })}
@@ -449,17 +404,6 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
 
             {/* Aerodynamic EV Car */}
             <g transform={`translate(${carX}, ${92 + bounceY})`}>
-              {(isCharging || isLaunching) && (
-                <ellipse
-                  cx="66"
-                  cy="51"
-                  rx={isLaunching ? 68 : 54}
-                  ry="6"
-                  fill={isCharging ? "rgba(45, 212, 191, 0.36)" : "rgba(52, 211, 153, 0.42)"}
-                  filter="url(#neonGlow)"
-                />
-              )}
-
               {/* Headlight beam cone */}
               <polygon
                 points={`126,28 ${126 + (isLaunching ? 145 : 85)},14 ${126 + (isLaunching ? 145 : 85)},44 126,34`}
@@ -470,8 +414,8 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
               {/* Speed wind lines trailing rear */}
               {carSpeed > 0.25 && (
                 <g
-                  opacity={Math.min(0.85, carSpeed * 0.45)}
-                  stroke={isLaunching ? "#5EEAD4" : "#94A3B8"}
+                  opacity={Math.min(0.75, carSpeed * 0.45)}
+                  stroke={isLaunching ? "#A3C9A5" : "#9AA9B8"}
                   strokeLinecap="round"
                 >
                   <line x1="-18" y1="18" x2="-52" y2="18" strokeWidth="2.2" />
@@ -483,16 +427,16 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
               {/* EV body */}
               <path
                 d="M 8 34 L 12 22 C 18 14, 34 6, 56 6 L 82 6 C 98 6, 112 16, 124 22 L 130 29 C 132 33, 130 41, 124 42 L 12 42 C 6 42, 5 38, 8 34 Z"
-                fill="url(#evBodyGrad)"
-                stroke={isCharging || isLaunching ? "#2DD4BF" : "rgba(255,248,240,0.28)"}
+                fill="#2B3640"
+                stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
                 strokeWidth="1.6"
               />
 
               {/* Cabin */}
               <path
                 d="M 33 21 C 40 12, 52 9, 64 9 L 80 9 C 92 9, 102 15, 109 21 Z"
-                fill="#0F172A"
-                stroke="rgba(148, 163, 184, 0.35)"
+                fill="#151B20"
+                stroke="#3D4C59"
                 strokeWidth="1"
               />
               <line
@@ -500,13 +444,14 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 y1="11"
                 x2="72"
                 y2="11"
-                stroke="rgba(255,255,255,0.22)"
+                stroke="#9AA9B8"
+                strokeOpacity="0.35"
                 strokeWidth="1.2"
                 strokeLinecap="round"
               />
 
               {/* Integrated door SoC strip */}
-              <rect x="44" y="30" width="44" height="4" rx="2" fill="#0B0E14" />
+              <rect x="44" y="30" width="44" height="4" rx="2" fill="#151B20" />
               <rect
                 x="44"
                 y="30"
@@ -514,7 +459,6 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 height="4"
                 rx="2"
                 fill={palette.fill}
-                filter="url(#neonGlow)"
               />
 
               {/* Charge port */}
@@ -522,16 +466,15 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 cx="106"
                 cy="34"
                 r="3.2"
-                fill={isCharging ? "#5EEAD4" : "#1E293B"}
-                stroke={isCharging ? "#ECFEFF" : "rgba(255,255,255,0.25)"}
+                fill={isCharging ? "#A3C9A5" : "#1B2228"}
+                stroke={isCharging ? "#EEF2F6" : "#3D4C59"}
                 strokeWidth="1"
               />
 
               {/* Headlight & brake light */}
               <path
                 d="M 122 25 L 129 28 L 124 31 Z"
-                fill={isLaunching ? "#ECFEFF" : "#FEF08A"}
-                filter="url(#neonGlow)"
+                fill={isLaunching ? "#EEF2F6" : "#A3C9A5"}
               />
               <rect
                 x="6"
@@ -539,26 +482,25 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
                 width="5"
                 height="5"
                 rx="1.5"
-                fill="#FB7185"
-                opacity={brakeGlowOpacity > 0.2 ? brakeGlowOpacity : 0.3}
-                filter={brakeGlowOpacity > 0.5 ? "url(#neonGlow)" : undefined}
+                fill="#E47768"
+                opacity={brakeGlowOpacity > 0.2 ? brakeGlowOpacity : 0.35}
               />
 
               {/* Alloy wheels */}
               {[30, 102].map((wx) => (
                 <g key={wx} transform={`translate(${wx}, 42)`}>
-                  <circle r="11.5" fill="#0D0C12" stroke="#334155" strokeWidth="2.2" />
+                  <circle r="11.5" fill="#151B20" stroke="#3D4C59" strokeWidth="2.2" />
                   <circle
                     r="6.5"
-                    fill="#1E293B"
-                    stroke={isLaunching ? "#2DD4BF" : "#64748B"}
+                    fill="#1B2228"
+                    stroke={isLaunching ? "#A3C9A5" : "#9AA9B8"}
                     strokeWidth="1.2"
                   />
                   <g transform={`rotate(${wheelSpinDeg})`}>
-                    <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#94A3B8" strokeWidth="1.3" />
-                    <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#94A3B8" strokeWidth="1.3" />
+                    <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#9AA9B8" strokeWidth="1.3" />
+                    <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#9AA9B8" strokeWidth="1.3" />
                   </g>
-                  <circle r="2" fill="#E2E8F0" />
+                  <circle r="2" fill="#EEF2F6" />
                 </g>
               ))}
             </g>

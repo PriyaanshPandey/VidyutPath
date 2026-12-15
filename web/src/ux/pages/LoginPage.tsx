@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, KeyRound, Search, ShieldCheck, Zap } from "lucide-react";
 import { useAuth } from "../AuthContext";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 const LOOP_MS = 3800;
 const SEGMENTS = 8;
@@ -67,13 +68,13 @@ const EvLoginShowcaseVisual: React.FC = () => {
   }
 
   const litBars = Math.max(1, Math.min(SEGMENTS, Math.round(soc * SEGMENTS)));
-  const accent = soc < 0.32 ? "#FB7185" : soc < 0.65 ? "#FBBF24" : "#2DD4BF";
+  const accent = soc < 0.32 ? "#E47768" : soc < 0.65 ? "#E5AD55" : "#A3C9A5";
   const glow =
     soc < 0.32
-      ? "rgba(251,113,133,0.45)"
+      ? "rgba(228,119,104,0.35)"
       : soc < 0.65
-        ? "rgba(251,191,36,0.45)"
-        : "rgba(45,212,191,0.55)";
+        ? "rgba(229,173,85,0.35)"
+        : "rgba(163,201,165,0.42)";
 
   let cableOut = 0;
   if (isCharging) {
@@ -96,31 +97,31 @@ const EvLoginShowcaseVisual: React.FC = () => {
       : 420;
 
   return (
-    <div className="relative rounded-2xl border border-white/12 bg-[#16141A]/90 p-4 overflow-hidden">
+    <div className="relative rounded-md border border-ash bg-[#151B20] p-4 overflow-hidden">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at 65% 42%, ${glow.replace("0.55", "0.14")}, transparent 65%)`,
+          background: `radial-gradient(circle at 65% 42%, ${glow.replace("0.42", "0.14")}, transparent 65%)`,
         }}
       />
 
       <svg viewBox="0 0 380 198" className="relative w-full h-auto" aria-hidden="true">
         <defs>
           <filter id="loginGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="2.8" result="b" />
+            <feGaussianBlur stdDeviation="2.4" result="b" />
             <feMerge>
               <feMergeNode in="b" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
           <linearGradient id="loginBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor={isLeaving ? "#5EEAD4" : "#FDE68A"} stopOpacity="0.5" />
-            <stop offset="100%" stopColor={isLeaving ? "#2DD4BF" : "#FDE68A"} stopOpacity="0" />
+            <stop offset="0%" stopColor={isLeaving ? "#EEF2F6" : "#A3C9A5"} stopOpacity="0.4" />
+            <stop offset="100%" stopColor={isLeaving ? "#EEF2F6" : "#A3C9A5"} stopOpacity="0" />
           </linearGradient>
         </defs>
 
         {/* Subtle city silhouette */}
-        <g opacity="0.16" fill="#B8B1BE">
+        <g opacity="0.2" fill="#2B3640">
           <rect x="20" y="96" width="18" height="62" rx="2" />
           <rect x="44" y="82" width="22" height="76" rx="2" />
           <rect x="74" y="104" width="16" height="54" rx="2" />
@@ -128,19 +129,19 @@ const EvLoginShowcaseVisual: React.FC = () => {
         </g>
 
         {/* Elevated Segmented Battery Tower (top left of scene) */}
-        <g transform="translate(26, 18)" style={{ filter: `drop-shadow(0 0 10px ${glow})` }}>
-          <rect x="14" y="0" width="16" height="6" rx="2" fill="#2A2636" stroke="rgba(255,248,240,0.3)" />
+        <g transform="translate(26, 18)" style={{ filter: `drop-shadow(0 0 8px ${glow})` }}>
+          <rect x="14" y="0" width="16" height="6" rx="2" fill="#2B3640" stroke="#3D4C59" />
           <rect
             x="2"
             y="6"
             width="40"
             height="68"
             rx="8"
-            fill="#1B1824"
-            stroke={isCharging || isLeaving ? accent : "rgba(255,248,240,0.3)"}
+            fill="#1B2228"
+            stroke={isCharging || isLeaving ? accent : "#3D4C59"}
             strokeWidth="2"
           />
-          <rect x="6" y="10" width="32" height="60" rx="5" fill="#0F0D14" />
+          <rect x="6" y="10" width="32" height="60" rx="5" fill="#101519" />
           {Array.from({ length: SEGMENTS }).map((_, i) => {
             const lit = i < litBars;
             const by = 62 - i * 6.9;
@@ -152,23 +153,23 @@ const EvLoginShowcaseVisual: React.FC = () => {
                 width="26"
                 height="4.8"
                 rx="1.6"
-                fill={lit ? accent : "rgba(255,255,255,0.07)"}
+                fill={lit ? accent : "#1B2228"}
               />
             );
           })}
           {isCharging && (
             <path
               d="M25 25 L16 40 H22 L19 52 L29 36 H23 Z"
-              fill="#F5F2EB"
-              stroke="#0F0D14"
+              fill="#EEF2F6"
+              stroke="#101519"
               strokeWidth="1.2"
             />
           )}
         </g>
 
         {/* Highway asphalt */}
-        <rect x="0" y="158" width="380" height="40" fill="#0F0D14" />
-        <line x1="0" y1="158" x2="380" y2="158" stroke="rgba(255,248,240,0.16)" strokeWidth="1.2" />
+        <rect x="0" y="158" width="380" height="40" fill="#101519" />
+        <line x1="0" y1="158" x2="380" y2="158" stroke="#3D4C59" strokeWidth="1.2" />
         {[24, 88, 152, 216, 280, 344].map((rx) => (
           <rect
             key={rx}
@@ -177,7 +178,7 @@ const EvLoginShowcaseVisual: React.FC = () => {
             width="28"
             height="3"
             rx="1.5"
-            fill={isLeaving ? "rgba(45,212,191,0.5)" : "rgba(255,248,240,0.2)"}
+            fill={isLeaving ? "#A3C9A5" : "#3D4C59"}
           />
         ))}
 
@@ -187,24 +188,24 @@ const EvLoginShowcaseVisual: React.FC = () => {
           cy="161"
           rx="74"
           ry="7"
-          fill={isCharging ? "rgba(45,212,191,0.2)" : "rgba(255,255,255,0.03)"}
+          fill={isCharging ? "rgba(163,201,165,0.2)" : "rgba(61,76,89,0.14)"}
         />
 
         {/* DC Fast Charger Pylon */}
         <g transform="translate(288, 60)">
-          <rect x="3" y="92" width="40" height="6" rx="2" fill="#2D293B" />
+          <rect x="3" y="92" width="40" height="6" rx="2" fill="#2B3640" />
           <rect
             x="8"
             y="10"
             width="30"
             height="82"
             rx="6"
-            fill="#211D2D"
-            stroke={isCharging || isLeaving ? "#2DD4BF" : "rgba(255,248,240,0.24)"}
+            fill="#232C34"
+            stroke={isCharging || isLeaving ? "#A3C9A5" : "#3D4C59"}
             strokeWidth="1.5"
           />
-          <path d="M2 12 L44 12 L40 4 L6 4 Z" fill="#322D42" />
-          <rect x="13" y="20" width="20" height="22" rx="3" fill="#0F0D14" />
+          <path d="M2 12 L44 12 L40 4 L6 4 Z" fill="#2B3640" />
+          <rect x="13" y="20" width="20" height="22" rx="3" fill="#151B20" />
           <rect
             x="16"
             y={23 + 16 * (1 - soc)}
@@ -214,17 +215,17 @@ const EvLoginShowcaseVisual: React.FC = () => {
             fill={accent}
             filter="url(#loginGlow)"
           />
-          <circle cx="4" cy="58" r="3.5" fill="#14121B" stroke="#5EEAD4" strokeWidth="1.4" />
+          <circle cx="4" cy="58" r="3.5" fill="#151B20" stroke="#A3C9A5" strokeWidth="1.4" />
         </g>
 
-        {/* Charging Cable + Plasma Orbs */}
+        {/* Charging Cable + Energy Orbs */}
         {cableOut > 0.05 && (
           <g>
-            <path d={cablePath} fill="none" stroke="#0C0B10" strokeWidth="5.2" strokeLinecap="round" />
+            <path d={cablePath} fill="none" stroke="#101519" strokeWidth="5.2" strokeLinecap="round" />
             <path
               d={cablePath}
               fill="none"
-              stroke="#2DD4BF"
+              stroke="#A3C9A5"
               strokeWidth="2.4"
               strokeLinecap="round"
               filter="url(#loginGlow)"
@@ -233,7 +234,7 @@ const EvLoginShowcaseVisual: React.FC = () => {
               [0, 0.33, 0.66].map((off) => {
                 const ot = (((phase - 0.18) * 5.8 + off) % 1 + 1) % 1;
                 const [ox, oy] = cubicPoint(ot, cStart, c1, c2, cEnd);
-                return <circle key={off} cx={ox} cy={oy} r="3.6" fill="#ECFEFF" filter="url(#loginGlow)" />;
+                return <circle key={off} cx={ox} cy={oy} r="3.6" fill="#EEF2F6" filter="url(#loginGlow)" />;
               })}
           </g>
         )}
@@ -246,7 +247,7 @@ const EvLoginShowcaseVisual: React.FC = () => {
               cy="50"
               rx={isLeaving ? 62 : 48}
               ry="5"
-              fill={isCharging ? "rgba(45,212,191,0.34)" : "rgba(52,211,153,0.4)"}
+              fill={isCharging ? "rgba(163,201,165,0.28)" : "rgba(120,185,154,0.34)"}
               filter="url(#loginGlow)"
             />
           )}
@@ -257,17 +258,17 @@ const EvLoginShowcaseVisual: React.FC = () => {
           />
           <path
             d="M 8 33 L 12 21 C 18 13, 32 6, 52 6 L 76 6 C 92 6, 106 15, 116 21 L 122 28 C 124 32, 122 40, 116 41 L 12 41 C 6 41, 5 37, 8 33 Z"
-            fill="#232838"
-            stroke={isCharging || isLeaving ? "#2DD4BF" : "rgba(255,248,240,0.28)"}
+            fill="#2B3640"
+            stroke={isCharging || isLeaving ? "#A3C9A5" : "#3D4C59"}
             strokeWidth="1.5"
           />
           <path
             d="M 31 20 C 37 12, 48 9, 60 9 L 74 9 C 86 9, 95 14, 102 20 Z"
-            fill="#0F172A"
-            stroke="rgba(148,163,184,0.3)"
+            fill="#151B20"
+            stroke="#3D4C59"
             strokeWidth="1"
           />
-          <rect x="42" y="29" width="40" height="3.5" rx="1.75" fill="#0B0E14" />
+          <rect x="42" y="29" width="40" height="3.5" rx="1.75" fill="#151B20" />
           <rect
             x="42"
             y="29"
@@ -281,17 +282,17 @@ const EvLoginShowcaseVisual: React.FC = () => {
             cx="104"
             cy="32"
             r="3"
-            fill={isCharging ? "#5EEAD4" : "#1E293B"}
-            stroke="#ECFEFF"
+            fill={isCharging ? "#A3C9A5" : "#1B2228"}
+            stroke="#EEF2F6"
             strokeWidth="0.9"
           />
           {[28, 96].map((wx) => (
             <g key={wx} transform={`translate(${wx}, 41)`}>
-              <circle r="10.5" fill="#0D0C12" stroke="#334155" strokeWidth="2" />
-              <circle r="6" fill="#1E293B" stroke={isLeaving ? "#2DD4BF" : "#64748B"} strokeWidth="1.1" />
+              <circle r="10.5" fill="#151B20" stroke="#3D4C59" strokeWidth="2" />
+              <circle r="6" fill="#1B2228" stroke={isLeaving ? "#A3C9A5" : "#9AA9B8"} strokeWidth="1.1" />
               <g transform={`rotate(${wheelDeg})`}>
-                <line x1="-4.8" y1="0" x2="4.8" y2="0" stroke="#94A3B8" strokeWidth="1.2" />
-                <line x1="0" y1="-4.8" x2="0" y2="4.8" stroke="#94A3B8" strokeWidth="1.2" />
+                <line x1="-4.8" y1="0" x2="4.8" y2="0" stroke="#9AA9B8" strokeWidth="1.2" />
+                <line x1="0" y1="-4.8" x2="0" y2="4.8" stroke="#9AA9B8" strokeWidth="1.2" />
               </g>
             </g>
           ))}
@@ -375,37 +376,38 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#16141A] text-[#F5F2EB] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-graphite text-ivory flex items-center justify-center p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-6xl space-y-5">
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1C1924] px-3.5 py-1.5 text-xs font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded border border-ash bg-rail px-3.5 py-1.5 text-xs font-medium text-ivory hover:text-gold-text hover:bg-charcoal transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Control Room</span>
           </Link>
+          <ThemeToggle />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Panel: Animated EV Fast-Charging Station Showcase */}
-          <section className="lg:col-span-5 ux-panel rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <section className="lg:col-span-5 bg-rail border border-ash rounded-md p-6 flex flex-col justify-between gap-6 shadow-2xl">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/15 border border-teal-400/35 text-[#2DD4BF]">
+                <span className="flex h-10 w-10 items-center justify-center rounded bg-tint-gold border border-champagne/50 text-gold-text shrink-0">
                   <Zap className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#5EEAD4]">
+                  <div className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-text">
                     VidyutPath Planning Portal
                   </div>
-                  <h1 className="text-xl font-extrabold tracking-tight text-[#F5F2EB]">
+                  <h1 className="text-xl font-extrabold tracking-tight text-ivory">
                     Officer Access Gateway
                   </h1>
                 </div>
               </div>
 
-              <p className="text-xs text-[#C4BDCA] leading-relaxed">
+              <p className="text-xs text-stone leading-relaxed">
                 Sign in as the Central Ministry officer to review proposals and release national funds,
                 or enter any State / UT workspace to build district-level EV charging plans.
               </p>
@@ -413,32 +415,32 @@ export const LoginPage: React.FC = () => {
               <EvLoginShowcaseVisual />
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
-                <div className="text-[10px] uppercase tracking-wider text-[#B8B1BE]">Central Portal</div>
-                <div className="font-bold text-[#5EEAD4] mt-0.5">MHI / ICAT</div>
-                <div className="text-[11px] text-[#B8B1BE] mt-0.5">Review · Allocate · Monitor</div>
+            <div className="grid grid-cols-2 divide-x divide-ash border border-ash rounded bg-graphite text-xs overflow-hidden">
+              <div className="p-3">
+                <div className="text-[10px] uppercase tracking-wider text-stone">Central Portal</div>
+                <div className="font-bold text-gold-text mt-0.5">MHI / ICAT</div>
+                <div className="text-[11px] text-stone mt-0.5">Review · Allocate · Monitor</div>
               </div>
-              <div className="rounded-xl bg-[#16141A]/85 border border-white/10 p-3">
-                <div className="text-[10px] uppercase tracking-wider text-[#B8B1BE]">State Coverage</div>
-                <div className="font-bold text-[#F5F2EB] mt-0.5">36 States & UTs</div>
-                <div className="text-[11px] text-[#B8B1BE] mt-0.5">Assess · Propose · Rollout</div>
+              <div className="p-3">
+                <div className="text-[10px] uppercase tracking-wider text-stone">State Coverage</div>
+                <div className="font-bold text-ivory mt-0.5">36 States & UTs</div>
+                <div className="text-[11px] text-stone mt-0.5">Assess · Propose · Rollout</div>
               </div>
             </div>
           </section>
 
           {/* Right Panel: Direct Central + All 36 States Login Grid OR Manual Credentials */}
-          <section className="lg:col-span-7 ux-panel rounded-2xl p-6 flex flex-col gap-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3.5">
-              <div className="inline-flex rounded-full bg-[#16141A] p-1 border border-white/12">
+          <section className="lg:col-span-7 bg-rail border border-ash rounded-md p-6 flex flex-col gap-5 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ash/70 pb-3.5">
+              <div className="inline-flex rounded bg-graphite p-1 border border-ash">
                 {demoMode && demoAccounts.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setTab("portal")}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    className={`rounded px-3.5 py-1.5 text-xs font-semibold transition-all ${
                       tab === "portal"
-                        ? "bg-[#2DD4BF] text-[#16141A]"
-                        : "text-[#B8B1BE] hover:text-[#F5F2EB]"
+                        ? "bg-champagne text-[#0E1418]"
+                        : "text-stone hover:text-ivory"
                     }`}
                   >
                     Officer Quick Sign-In
@@ -447,20 +449,20 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTab("credentials")}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     tab === "credentials"
-                      ? "bg-[#2DD4BF] text-[#16141A]"
-                      : "text-[#B8B1BE] hover:text-[#F5F2EB]"
+                      ? "bg-champagne text-[#0E1418]"
+                      : "text-stone hover:text-ivory"
                   }`}
                 >
                   Username & Password
                 </button>
               </div>
-              <span className="text-[11px] text-[#B8B1BE]">Seeded Officer Roles</span>
+              <span className="text-[11px] text-stone">Seeded Officer Roles</span>
             </div>
 
             {error && (
-              <div className="rounded-xl bg-rose-500/15 border border-rose-400/40 px-3.5 py-2.5 text-xs text-rose-200">
+              <div className="border-l-[3px] border-l-dusty-coral bg-tint-coral px-3.5 py-2.5 text-xs text-dusty-coral">
                 {error}
               </div>
             )}
@@ -473,27 +475,27 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     disabled={submitting !== null}
                     onClick={() => void handleQuickSignIn(centralAccount.username, centralAccount.role)}
-                    className="group w-full rounded-2xl bg-gradient-to-r from-teal-500/20 via-[#16141A] to-[#16141A] border border-teal-400/45 p-4 flex items-center justify-between gap-3 text-left hover:border-[#5EEAD4] hover:from-teal-500/30 transition-all disabled:opacity-50"
+                    className="group w-full rounded bg-graphite border border-champagne/50 p-4 flex items-center justify-between gap-3 text-left hover:border-champagne hover:bg-tint-gold transition-all disabled:opacity-50"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2DD4BF] text-[#16141A]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-champagne text-[#0E1418]">
                         <ShieldCheck className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-extrabold text-[#F5F2EB]">
+                          <span className="text-sm font-extrabold text-ivory">
                             Central Officer Login (MHI / ICAT)
                           </span>
-                          <span className="rounded-full bg-teal-500/20 px-2 py-0.5 text-[10px] font-bold text-[#5EEAD4]">
+                          <span className="rounded bg-tint-gold border border-champagne/40 px-2 py-0.5 text-[10px] font-bold text-gold-text">
                             ALL INDIA
                           </span>
                         </div>
-                        <div className="text-xs text-[#C4BDCA] truncate mt-0.5">
+                        <div className="text-xs text-stone truncate mt-0.5">
                           {centralAccount.hint}
                         </div>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#2DD4BF] px-3.5 py-1.5 text-xs font-bold text-[#16141A] shrink-0 group-hover:bg-teal-300">
+                    <span className="inline-flex items-center gap-1 rounded bg-champagne px-3.5 py-1.5 text-xs font-bold text-[#0E1418] shrink-0 group-hover:opacity-90">
                       <span>{submitting === centralAccount.username ? "Entering..." : "Enter"}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
@@ -504,18 +506,18 @@ export const LoginPage: React.FC = () => {
                 <div className="space-y-3 flex-1 flex flex-col min-h-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-[#C4BDCA]">
+                      <h2 className="text-xs font-bold uppercase tracking-wider text-stone">
                         State & UT Nodal Officer Logins ({stateAccounts.length})
                       </h2>
                     </div>
                     <div className="relative w-full sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8B98A5]" />
+                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone" />
                       <input
                         type="text"
                         value={stateFilter}
                         onChange={(e) => setStateFilter(e.target.value)}
                         placeholder="Search any State or UT..."
-                        className="w-full rounded-full bg-[#16141A] border border-white/15 pl-8 pr-3 py-1.5 text-xs text-[#F5F2EB] placeholder:text-[#8B98A5] focus:border-[#2DD4BF] focus:outline-none"
+                        className="w-full rounded bg-graphite border border-ash pl-8 pr-3 py-1.5 text-xs text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
                       />
                     </div>
                   </div>
@@ -530,19 +532,19 @@ export const LoginPage: React.FC = () => {
                           type="button"
                           disabled={submitting !== null}
                           onClick={() => void handleQuickSignIn(acc.username, acc.role)}
-                          className="group flex items-center gap-2 rounded-xl border border-white/10 bg-[#16141A]/85 px-2.5 py-2 text-left hover:border-teal-400/55 hover:bg-teal-500/10 transition-all disabled:opacity-50"
+                          className="group flex items-center gap-2 rounded border border-ash bg-graphite px-2.5 py-2 text-left hover:border-champagne/60 hover:bg-tint-gold transition-all disabled:opacity-50"
                         >
-                          <span className="shrink-0 flex h-7 w-8 items-center justify-center rounded-lg bg-white/[0.07] text-[10.5px] font-extrabold text-[#5EEAD4] group-hover:bg-[#2DD4BF] group-hover:text-[#16141A] transition-colors">
+                          <span className="shrink-0 flex h-7 w-8 items-center justify-center rounded-sm bg-charcoal text-[10.5px] font-extrabold text-gold-text group-hover:bg-champagne group-hover:text-[#0E1418] transition-colors">
                             {iso}
                           </span>
-                          <span className="min-w-0 flex-1 text-xs font-semibold text-[#E5E0EA] group-hover:text-[#F5F2EB] truncate">
+                          <span className="min-w-0 flex-1 text-xs font-semibold text-ivory truncate">
                             {isBusy ? "Signing in..." : acc.label}
                           </span>
                         </button>
                       );
                     })}
                     {stateAccounts.length === 0 && (
-                      <div className="col-span-full py-6 text-center text-xs text-[#B8B1BE]">
+                      <div className="col-span-full py-6 text-center text-xs text-stone">
                         No state matches "{stateFilter}".
                       </div>
                     )}
@@ -552,33 +554,33 @@ export const LoginPage: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 max-w-md my-auto">
                 <div>
-                  <label className="block text-xs font-semibold text-[#C4BDCA] mb-1.5">Username</label>
+                  <label className="block text-xs font-semibold text-stone mb-1.5">Username</label>
                   <input
                     type="text"
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. state_mh, state_up, or central_mhi"
-                    className="w-full rounded-xl bg-[#16141A] border border-white/15 px-3.5 py-2.5 text-sm text-[#F5F2EB] focus:border-[#2DD4BF] focus:outline-none"
+                    className="w-full rounded bg-graphite border border-ash px-3.5 py-2.5 text-sm text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#C4BDCA] mb-1.5">Password</label>
+                  <label className="block text-xs font-semibold text-stone mb-1.5">Password</label>
                   <input
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter officer password"
-                    className="w-full rounded-xl bg-[#16141A] border border-white/15 px-3.5 py-2.5 text-sm text-[#F5F2EB] focus:border-[#2DD4BF] focus:outline-none"
+                    className="w-full rounded bg-graphite border border-ash px-3.5 py-2.5 text-sm text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting !== null}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] py-2.5 text-sm font-bold text-[#16141A] hover:bg-teal-300 transition-colors disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 rounded bg-champagne py-2.5 text-sm font-bold text-[#0E1418] hover:bg-ivory hover:text-graphite transition-colors disabled:opacity-50"
                 >
                   <KeyRound className="h-4 w-4" />
                   <span>{submitting === "credentials" ? "Verifying session..." : "Sign In"}</span>
