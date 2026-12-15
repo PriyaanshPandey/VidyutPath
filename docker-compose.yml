@@ -1,0 +1,59 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: urjax-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-urjax}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-urjax_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-urjax}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-urjax} -d ${POSTGRES_DB:-urjax}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    container_name: urjax-pipeline
+    depends_on:
+      postgis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-urjax}:${POSTGRES_PASSWORD:-urjax_dev_change_me}@postgis:5432/${POSTGRES_DB:-urjax}
+      PYTHONPATH: /app
+    volumes:
+      - .:/app
+    working_dir: /app
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    container_name: urjax-scheduler
+    restart: unless-stopped
+    depends_on:
+      postgis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-urjax}:${POSTGRES_PASSWORD:-urjax_dev_change_me}@postgis:5432/${POSTGRES_DB:-urjax}
+      PYTHONPATH: /app
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["python", "-m", "pipeline.scheduler"]
+
+volumes:
+  postgis_data:
+    name: urjax_postgis_data

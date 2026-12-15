@@ -1,0 +1,6 @@
+CPO Name,Govt/Private,State,District,City/Village,Location,Latitude,Longitude,Types of Chargers Installed/ Connector,Charger Rating,Connector Rating,No. of Connector
+Tata Power,Private,Maharashtra,Mumbai Suburban,Mumbai,Fixture Bandra Kurla Hub,19.06500,72.86800,CCS-II,60 kW,60 kW,2
+Tata Power Pvt Ltd,Private,Maharashtra,Mumbai Suburban,Mumbai,Fixture Bandra Kurla Hub Bay B,19.06510,72.86805,Type-II AC,7.4 kW,7.4 kW,1
+Ather Grid,Private,Maharashtra,Mumbai Suburban,Mumbai,Fixture Bandra Kurla Next Door,19.06500,72.86800,Type-II AC,7.4 kW,7.4 kW,1
+BESCOM,Govt,Karnataka,Bengaluru Urban,Bengaluru,Fixture Indiranagar Swapped,77.64080,12.97840,CCS-II,50 kW,50 kW,1
+Unknown CPO,Private,Maharashtra,Pune,Pune,Fixture Invalid Coords,0.0,0.0,CCS-II,30,30,1

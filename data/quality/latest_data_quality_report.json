@@ -1,0 +1,363 @@
+{
+  "run_id": "ce4ba38e-7c6a-4f6b-a313-d739d38fb120",
+  "generated_at": "2026-12-15T17:34:18.254935+00:00",
+  "report_path": "data/quality/latest_data_quality_report.json",
+  "archive_path": "data/quality/dq_report_20261215T173418Z.json",
+  "null_rates": {
+    "core.stations": {
+      "total_rows": 26529,
+      "operator_id_pct": 0.0,
+      "address_text_empty_pct": 0.0,
+      "city_village_empty_pct": 0.0,
+      "district_id_pct": 4.97,
+      "state_id_pct": 0.0
+    },
+    "core.charger_units": {
+      "total_rows": 28485,
+      "connector_type_missing_or_unknown_pct": 0.0,
+      "charger_rating_kw_pct": 0.0,
+      "connector_rating_kw_pct": 0.64
+    },
+    "core.rto": {
+      "total_rows": 1372,
+      "district_id_null_pct": 9.18
+    },
+    "core.candidate_sites": {
+      "total_rows": 7278,
+      "district_id_pct": 0.0,
+      "grid_dist_m_pct": 0.0,
+      "traffic_proxy_pct": 0.0,
+      "pop_density_km2_pct": 0.0,
+      "ntl_radiance_pct": 0.0
+    }
+  },
+  "quarantine": {
+    "total": 2606,
+    "by_reason": {
+      "COORDS_MISSING": 2382,
+      "COORDS_LAT_EQUALS_LON": 104,
+      "STATE_POLYGON_MISMATCH": 93,
+      "COORDS_OUTSIDE_INDIA_POLYGON": 14,
+      "COORDS_OUTSIDE_INDIA_BBOX": 12,
+      "COORDS_NON_NUMERIC": 1
+    }
+  },
+  "dedupe_merges": {
+    "total_audit_clusters": 4659,
+    "total_extra_rows_merged": 12888,
+    "latest_charger_run": {
+      "run_id": "0ea9eadf-9772-487b-9b81-b408e25b4e83",
+      "status": "skipped",
+      "raw_rows_in": 39641,
+      "stations_before_dedupe": 0,
+      "stations_after_dedupe": 0,
+      "merges_count": 0,
+      "charger_units_total": 0,
+      "quarantined_rows": 0
+    }
+  },
+  "station_status_and_changes": {
+    "total_stations": 26529,
+    "by_status": {
+      "active": 26529
+    },
+    "potentially_inactive_count": 0,
+    "inactive_count": 0,
+    "stations_with_missed_refreshes": 0,
+    "nodal_officer_exempt_count": 0,
+    "new_stations_24h": 0,
+    "updated_stations_24h": 0
+  },
+  "freshness_per_source": {
+    "chargers_csv": {
+      "file_name": "india_ev_charging_raw.csv",
+      "row_count": 39641,
+      "last_completed_at": "2026-12-14T07:46:19.583691+00:00",
+      "age_hours": 33.8
+    },
+    "electricity_points_derived": {
+      "file_name": "india_electricity_final.csv",
+      "row_count": 6038,
+      "last_completed_at": "2026-12-14T09:19:22.415830+00:00",
+      "age_hours": 32.25
+    },
+    "forecast_state_parquet": {
+      "file_name": "forecasts_state.parquet+history_state.parquet",
+      "row_count": 4255,
+      "last_completed_at": "2026-12-14T09:23:13.272861+00:00",
+      "age_hours": 32.18
+    },
+    "ihmcl_traffic:ihmcl_apr_2026_matched_traffic": {
+      "file_name": "ihmcl_apr_2026_matched_traffic.csv",
+      "row_count": 1113,
+      "last_completed_at": "2026-12-14T08:54:37.707923+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_aug_2025_matched_traffic": {
+      "file_name": "ihmcl_aug_2025_matched_traffic.csv",
+      "row_count": 692,
+      "last_completed_at": "2026-12-14T08:54:37.957646+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_dec_2025_matched_traffic": {
+      "file_name": "ihmcl_dec_2025_matched_traffic.csv",
+      "row_count": 788,
+      "last_completed_at": "2026-12-14T08:54:38.110556+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_feb_2026_matched_traffic": {
+      "file_name": "ihmcl_feb_2026_matched_traffic.csv",
+      "row_count": 990,
+      "last_completed_at": "2026-12-14T08:54:38.231783+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_jan_2026_matched_traffic": {
+      "file_name": "ihmcl_jan_2026_matched_traffic.csv",
+      "row_count": 866,
+      "last_completed_at": "2026-12-14T08:54:38.413254+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_jul_2026_matched_traffic": {
+      "file_name": "ihmcl_jul_2026_matched_traffic.csv",
+      "row_count": 1080,
+      "last_completed_at": "2026-12-14T08:54:38.589048+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_jun_2026_matched_traffic": {
+      "file_name": "ihmcl_jun_2026_matched_traffic.csv",
+      "row_count": 1056,
+      "last_completed_at": "2026-12-14T08:54:38.782084+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_mar_2026_matched_traffic": {
+      "file_name": "ihmcl_mar_2026_matched_traffic.csv",
+      "row_count": 1108,
+      "last_completed_at": "2026-12-14T08:54:38.970947+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_may_2026_matched_traffic": {
+      "file_name": "ihmcl_may_2026_matched_traffic.csv",
+      "row_count": 1037,
+      "last_completed_at": "2026-12-14T08:54:39.219839+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_nov_2025_matched_traffic": {
+      "file_name": "ihmcl_nov_2025_matched_traffic.csv",
+      "row_count": 873,
+      "last_completed_at": "2026-12-14T08:54:39.404758+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_oct_2025_matched_traffic": {
+      "file_name": "ihmcl_oct_2025_matched_traffic.csv",
+      "row_count": 823,
+      "last_completed_at": "2026-12-14T08:54:39.568755+00:00",
+      "age_hours": 32.66
+    },
+    "ihmcl_traffic:ihmcl_sep_2025_matched_traffic": {
+      "file_name": "ihmcl_sep_2025_matched_traffic.csv",
+      "row_count": 719,
+      "last_completed_at": "2026-12-14T08:54:39.728451+00:00",
+      "age_hours": 32.66
+    },
+    "vahan_rto_district_map": {
+      "file_name": "rto_district_mapping.csv",
+      "row_count": 1372,
+      "last_completed_at": "2026-12-14T08:04:46.736847+00:00",
+      "age_hours": 33.49
+    },
+    "vahan_rto_master": {
+      "file_name": "ev_rto_bov_master.csv",
+      "row_count": 1372,
+      "last_completed_at": "2026-12-14T08:04:46.561467+00:00",
+      "age_hours": 33.49
+    },
+    "vahan_rto_yearly": {
+      "file_name": "ev_rto_bov_yearly.csv",
+      "row_count": 1372,
+      "last_completed_at": "2026-12-14T08:04:46.406095+00:00",
+      "age_hours": 33.49
+    },
+    "vahan_state_class": {
+      "file_name": "ev_state_totals.csv",
+      "row_count": 36,
+      "last_completed_at": "2026-12-14T08:04:46.671686+00:00",
+      "age_hours": 33.49
+    }
+  },
+  "core_row_counts": {
+    "core.states": 36,
+    "core.districts": 735,
+    "core.operators": 77,
+    "core.stations": 26529,
+    "core.charger_units": 28485,
+    "core.rto": 1372,
+    "core.ev_registrations_by_category": 6860,
+    "core.candidate_sites": 7278,
+    "core.grid_assets": 6036,
+    "core.toll_plazas": 879,
+    "core.toll_traffic_monthly": 8761,
+    "core.forecast_state": 1080,
+    "core.forecast_state_monthly": 12765,
+    "core.forecast_history": 4936,
+    "core.mv_station_capacity_by_district": 681,
+    "core.mv_ev_per_charger_by_district": 3435
+  },
+  "ev_reconciliation": {
+    "total_rtos": 1372,
+    "mapped_rtos": 1246,
+    "unmapped_rtos": 126,
+    "states_over_5pct_gap": [],
+    "worst_10_gaps": [
+      {
+        "state_id": "93758946B52547011069700",
+        "state_name": "Karnataka",
+        "pre2014_gap": 9972,
+        "f2_rto_total": 521627,
+        "f3_class_sum": 521627,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 521627,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 1.9117,
+        "f1_rto_2014_2026": 511655,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 521627
+      },
+      {
+        "state_id": "93758946B87104714057868",
+        "state_name": "Tamil Nadu",
+        "pre2014_gap": 8331,
+        "f2_rto_total": 356966,
+        "f3_class_sum": 356966,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 356966,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 2.3338,
+        "f1_rto_2014_2026": 348635,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 356966
+      },
+      {
+        "state_id": "93758946B23411113809708",
+        "state_name": "Maharashtra",
+        "pre2014_gap": 5802,
+        "f2_rto_total": 593437,
+        "f3_class_sum": 593437,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 593437,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 0.9777,
+        "f1_rto_2014_2026": 587635,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 593437
+      },
+      {
+        "state_id": "93758946B16513982757055",
+        "state_name": "West Bengal",
+        "pre2014_gap": 3616,
+        "f2_rto_total": 230715,
+        "f3_class_sum": 230715,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 230715,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 1.5673,
+        "f1_rto_2014_2026": 227099,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 230715
+      },
+      {
+        "state_id": "93758946B35941677275786",
+        "state_name": "Andhra Pradesh",
+        "pre2014_gap": 3247,
+        "f2_rto_total": 141568,
+        "f3_class_sum": 141568,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 141568,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 2.2936,
+        "f1_rto_2014_2026": 138321,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 141568
+      },
+      {
+        "state_id": "93758946B88576103969103",
+        "state_name": "Delhi",
+        "pre2014_gap": 3239,
+        "f2_rto_total": 386256,
+        "f3_class_sum": 386256,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 386256,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 0.8386,
+        "f1_rto_2014_2026": 383017,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 386256
+      },
+      {
+        "state_id": "93758946B77761753697200",
+        "state_name": "Madhya Pradesh",
+        "pre2014_gap": 2839,
+        "f2_rto_total": 238478,
+        "f3_class_sum": 238478,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 238478,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 1.1905,
+        "f1_rto_2014_2026": 235639,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 238478
+      },
+      {
+        "state_id": "93758946B83217388995449",
+        "state_name": "Uttar Pradesh",
+        "pre2014_gap": 2770,
+        "f2_rto_total": 1313546,
+        "f3_class_sum": 1313546,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 1313546,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 0.2109,
+        "f1_rto_2014_2026": 1310776,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 1313546
+      },
+      {
+        "state_id": "93758946B88954790955280",
+        "state_name": "Gujarat",
+        "pre2014_gap": 2623,
+        "f2_rto_total": 236355,
+        "f3_class_sum": 236355,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 236355,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 1.1098,
+        "f1_rto_2014_2026": 233732,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 236355
+      },
+      {
+        "state_id": "93758946B20052211258991",
+        "state_name": "Kerala",
+        "pre2014_gap": 2535,
+        "f2_rto_total": 221826,
+        "f3_class_sum": 221826,
+        "gap_f1_vs_f3": 0,
+        "gap_f2_vs_f3": 0,
+        "f3_state_total": 221826,
+        "flagged_gt_5pct": false,
+        "pre2014_gap_pct": 1.1428,
+        "f1_rto_2014_2026": 219291,
+        "gap_f2_vs_f3_pct": 0.0,
+        "f1_rto_cumulative": 221826
+      }
+    ]
+  }
+}

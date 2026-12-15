@@ -1,0 +1,19 @@
+.git
+.env
+web/node_modules
+web/dist
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data_lake/raw
+EV-Roads
+Electricity-Data
+EV-NightLights
+EV-Population
+EV-Charger
+Trafic data
+data
+notebooks
+experiments
