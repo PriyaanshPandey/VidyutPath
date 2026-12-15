@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -62,10 +62,40 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
   const [preview, setPreview] = useState<AllocationPreview | null>(null);
   const [savedOptions, setSavedOptions] = useState<AllocationPreview[]>([]);
   const [allocLoading, setAllocLoading] = useState(false);
+  const [allocError, setAllocError] = useState<string | null>(null);
   const [confirmMsg, setConfirmMsg] = useState<string | null>(null);
 
   // Monitor state
   const [progress, setProgress] = useState<MonitorProgress | null>(null);
+  const lastAllocSigRef = useRef<string>("");
+
+  const normalizePreview = (raw: unknown): AllocationPreview => {
+    const obj = (raw ?? {}) as Record<string, unknown>;
+    const metrics = (obj.metrics ?? {}) as Record<string, unknown>;
+    const inv = (obj.invariants ?? {}) as Record<string, unknown>;
+    return {
+      allocation_id: Number(obj.allocation_id ?? obj.id ?? 0) || undefined,
+      total_budget_inr_cr: Number(obj.total_budget_inr_cr ?? 0),
+      allocated_total_inr_cr: Number(
+        obj.allocated_total_inr_cr ?? metrics.allocated_total_inr_cr ?? 0,
+      ),
+      alpha: Number(obj.alpha ?? 1.0),
+      target_year: Number(obj.target_year ?? year),
+      scenario: String(obj.scenario ?? scenario),
+      funded_states: Number(obj.funded_states ?? metrics.funded_states ?? 0),
+      total_added_kwh_day: Number(obj.total_added_kwh_day ?? metrics.total_added_kwh_day ?? 0),
+      gini_service_ratio: Number(obj.gini_service_ratio ?? metrics.gini_service_ratio ?? 0),
+      atkinson_service_ratio: Number(
+        obj.atkinson_service_ratio ?? metrics.atkinson_service_ratio ?? 0,
+      ),
+      invariants: {
+        sum_le_budget: Boolean(inv.sum_le_budget ?? true),
+        each_le_ask: Boolean(inv.each_le_ask ?? true),
+        all_nonnegative: Boolean(inv.all_nonnegative ?? true),
+      },
+      state_allocations: Array.isArray(obj.state_allocations) ? obj.state_allocations : [],
+    };
+  };
 
   const loadInbox = async () => {
     const res = await uxApi.listProposals();
@@ -79,29 +109,9 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
     onProgressLoaded(res);
   };
 
-  useEffect(() => {
-    if (!open) return;
-    if (tab === "inbox") {
-      onLensChange("proposals");
-      void loadInbox();
-    } else if (tab === "allocate") {
-      onLensChange("allocation");
-      void uxApi.getLatestAllocation().then((r) => {
-        if (r.allocation && !preview) {
-          setPreview(r.allocation);
-          onAllocationPreview(r.allocation);
-        }
-      });
-    } else if (tab === "monitor") {
-      onLensChange("progress");
-      void loadMonitor();
-    }
-  }, [open, tab]);
-
-  if (!open) return null;
-
   const runPreview = async (b = budgetCr, a = alpha, rc = respectCaps) => {
     setAllocLoading(true);
+    setAllocError(null);
     setConfirmMsg(null);
     try {
       const res = await uxApi.previewAllocation({
@@ -111,12 +121,62 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
         scenario,
         respect_proposal_caps: rc,
       });
-      setPreview(res);
-      onAllocationPreview(res);
+      const norm = normalizePreview(res);
+      setPreview(norm);
+      onAllocationPreview(norm);
+    } catch (err) {
+      setAllocError(err instanceof Error ? err.message : "Failed to compute allocation split");
     } finally {
       setAllocLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!open) return;
+    if (tab === "inbox") {
+      onLensChange("proposals");
+      void loadInbox();
+    } else if (tab === "allocate") {
+      onLensChange("allocation");
+      if (!preview) {
+        void uxApi
+          .getLatestAllocation()
+          .then((r) => {
+            if (r.allocation) {
+              const norm = normalizePreview(r.allocation);
+              setPreview(norm);
+              onAllocationPreview(norm);
+            } else {
+              void runPreview();
+            }
+          })
+          .catch(() => {
+            void runPreview();
+          });
+      }
+    } else if (tab === "monitor") {
+      onLensChange("progress");
+      void loadMonitor();
+    }
+  }, [open, tab]);
+
+  // Live-update preview smoothly whenever Budget / alpha / proposal caps change while Allocate tab is active
+  useEffect(() => {
+    if (!open || tab !== "allocate") return;
+    const sig = `${budgetCr}|${alpha}|${respectCaps}|${year}|${scenario}`;
+    if (!lastAllocSigRef.current) {
+      lastAllocSigRef.current = sig;
+      return;
+    }
+    if (sig === lastAllocSigRef.current) return;
+    const timer = window.setTimeout(() => {
+      lastAllocSigRef.current = sig;
+      void runPreview(budgetCr, alpha, respectCaps);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [open, tab, budgetCr, alpha, respectCaps, year, scenario]);
+
+  if (!open) return null;
 
   const handleSaveOption = () => {
     if (!preview) return;
@@ -125,6 +185,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
 
   const handleConfirmAllocation = async () => {
     setAllocLoading(true);
+    setAllocError(null);
     try {
       const res = await uxApi.confirmAllocation({
         budget_inr_cr: budgetCr,
@@ -133,12 +194,16 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
         scenario,
         respect_proposal_caps: respectCaps,
       });
-      setPreview(res);
-      onAllocationPreview(res);
+      const norm = normalizePreview(res);
+      setPreview(norm);
+      onAllocationPreview(norm);
       setConfirmMsg(
-        `Confirmed ${fmtCrore(res.allocated_total_inr_cr)} across ${res.funded_states} states.`,
+        `Confirmed ${fmtCrore(norm.allocated_total_inr_cr)} across ${norm.funded_states} states.`,
       );
       void loadInbox();
+      void loadMonitor();
+    } catch (err) {
+      setAllocError(err instanceof Error ? err.message : "Failed to confirm allocation");
     } finally {
       setAllocLoading(false);
     }
@@ -408,56 +473,74 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
               </div>
             )}
 
+            {allocError && (
+              <div className="rounded-lg bg-rose-500/15 border border-rose-400/40 px-3 py-2 text-xs text-rose-200">
+                {allocError}
+              </div>
+            )}
+
             {preview && (
               <div className="rounded-lg bg-[#0E1217]/80 border border-teal-400/25 p-3 space-y-2.5">
                 <div className="flex items-center justify-between text-xs tabular-nums">
                   <span className="text-[#8B98A5]">Allocated / Envelope</span>
                   <strong className="text-[#2DD4BF]">
-                    {fmtCrore(preview.allocated_total_inr_cr)} / {fmtCrore(preview.total_budget_inr_cr)}
+                    {fmtCrore(preview.allocated_total_inr_cr ?? 0)} / {fmtCrore(preview.total_budget_inr_cr ?? 0)}
                   </strong>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px] tabular-nums">
                   <div className="rounded bg-[#151B22] p-2">
                     <div className="text-[#8B98A5]">Added Served</div>
-                    <div className="font-semibold text-[#E6EDF3]">+{fmtEnergy(preview.total_added_kwh_day)}</div>
+                    <div className="font-semibold text-[#E6EDF3]">
+                      +{fmtEnergy(preview.total_added_kwh_day ?? 0)}
+                    </div>
                   </div>
                   <div className="rounded bg-[#151B22] p-2">
                     <div className="text-[#8B98A5]">Gini Service Ratio</div>
-                    <div className="font-semibold text-teal-300">{preview.gini_service_ratio.toFixed(3)}</div>
+                    <div className="font-semibold text-teal-300">
+                      {Number(preview.gini_service_ratio ?? 0).toFixed(3)}
+                    </div>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5 text-[10px]">
                   <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
                     <ShieldCheck className="h-3 w-3" />
-                    Σ≤Budget: {String(preview.invariants.sum_le_budget)}
+                    Σ≤Budget: {String(preview.invariants?.sum_le_budget ?? true)}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
-                    Each≤Ask: {String(preview.invariants.each_le_ask)}
+                    Each≤Ask: {String(preview.invariants?.each_le_ask ?? true)}
                   </span>
                 </div>
 
                 {/* Top State Bars */}
-                <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-                  {preview.state_allocations
+                <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1">
+                  {(preview.state_allocations ?? [])
                     .filter((s) => s.allocated_inr_cr > 0)
-                    .slice(0, 12)
+                    .slice(0, 15)
                     .map((row) => (
-                      <div key={row.state_code} className="text-[11px] tabular-nums">
-                        <div className="flex justify-between">
+                      <button
+                        key={row.state_code}
+                        type="button"
+                        onClick={() => onHighlightState(row.state_code)}
+                        className="w-full text-left text-[11px] tabular-nums hover:bg-white/[0.04] rounded px-1 py-0.5 transition-colors"
+                      >
+                        <div className="flex justify-between gap-2">
                           <span className="text-[#E6EDF3] truncate">{row.state_name}</span>
-                          <span className="text-[#2DD4BF] font-semibold">
+                          <span className="text-[#2DD4BF] font-semibold shrink-0">
                             {fmtCrore(row.allocated_inr_cr)}
+                            {row.ask_inr_cr != null && (
+                              <span className="text-[#8B98A5] font-normal"> / {fmtCrore(row.ask_inr_cr)}</span>
+                            )}
                           </span>
                         </div>
                         <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-0.5">
                           <div
                             className="h-full rounded-full bg-[#2DD4BF]"
                             style={{
-                              width: `${Math.min(100, (row.allocated_inr_cr / Math.max(1, preview.allocated_total_inr_cr)) * 280)}%`,
+                              width: `${Math.min(100, (row.allocated_inr_cr / Math.max(1, preview.allocated_total_inr_cr || 1)) * 280)}%`,
                             }}
                           />
                         </div>
-                      </div>
+                      </button>
                     ))}
                 </div>
 

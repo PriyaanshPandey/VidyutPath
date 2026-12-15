@@ -627,22 +627,12 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     map.setLayoutProperty("ws-chargers-dots", "visibility", vis);
   }, [chargersGeo, showChargers, mapReady]);
 
-  // Push candidate & recommended sites + pan gently if user clicked a list item
+  // Push candidate & recommended sites without fighting district fitBounds
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
     (map.getSource("ws-sites") as maplibregl.GeoJSONSource | undefined)?.setData(sitesGeo);
-    if (selectedSiteId && !replaceMode) {
-      const target = sites.find((s) => s.site_id === selectedSiteId);
-      if (target) {
-        map.easeTo({
-          center: [target.lon, target.lat],
-          zoom: Math.max(map.getZoom(), 10.6),
-          duration: 500,
-        });
-      }
-    }
-  }, [sitesGeo, selectedSiteId, mapReady]);
+  }, [sitesGeo, mapReady]);
 
   // Replacement pins + connector line sync
   useEffect(() => {

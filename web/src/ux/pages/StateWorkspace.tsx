@@ -607,7 +607,11 @@ export const StateWorkspace: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1217] text-[#E6EDF3] flex flex-col">
+    <div
+      className={`min-h-screen bg-[#0E1217] text-[#E6EDF3] flex flex-col transition-[padding] duration-200 ${
+        selectedRankedSite ? "lg:pr-[374px]" : ""
+      }`}
+    >
       {/* Top Strip with Allocation Status */}
       <header className="border-b border-white/10 bg-[#151B22] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -700,7 +704,7 @@ export const StateWorkspace: React.FC = () => {
         </aside>
 
         {/* Main Workspace Panel */}
-        <main className="lg:col-span-10 ux-panel rounded-2xl p-5 space-y-5">
+        <main className="lg:col-span-10 min-w-0 ux-panel rounded-2xl p-5 space-y-5">
           {/* STEP 1: ASSESS */}
           {step === 1 && summary && (
             <div className="space-y-4">

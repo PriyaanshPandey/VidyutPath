@@ -818,17 +818,24 @@ def create_ux_app(
             ).first()
             if batch is None:
                 return {"exists": False, "allocation": None}
+            metrics = json.loads(batch.metrics_json) if batch.metrics_json else {}
             return {
                 "exists": True,
                 "allocation": {
                     "id": batch.id,
+                    "allocation_id": batch.id,
                     "name": batch.name,
                     "total_budget_inr_cr": batch.total_budget_inr_cr,
                     "alpha": batch.alpha,
                     "target_year": batch.target_year,
                     "scenario": batch.scenario,
+                    "allocated_total_inr_cr": float(metrics.get("allocated_total_inr_cr", 0.0)),
+                    "funded_states": int(metrics.get("funded_states", 0)),
+                    "total_added_kwh_day": float(metrics.get("total_added_kwh_day", 0.0)),
+                    "gini_service_ratio": float(metrics.get("gini_service_ratio", 0.0)),
+                    "atkinson_service_ratio": float(metrics.get("atkinson_service_ratio", 0.0)),
                     "state_allocations": json.loads(batch.allocations_json),
-                    "metrics": json.loads(batch.metrics_json),
+                    "metrics": metrics,
                     "invariants": json.loads(batch.invariants_json),
                     "created_at": batch.created_at,
                 },
