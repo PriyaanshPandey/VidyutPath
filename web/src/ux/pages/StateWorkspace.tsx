@@ -1231,8 +1231,12 @@ export const StateWorkspace: React.FC = () => {
                               <td className="px-2.5 py-2">
                                 <div className="font-medium text-[#F5F2EB] flex items-center gap-1.5">
                                   <span
-                                    className={`h-2 w-2 rounded-full shrink-0 ${
-                                      s.is_open ? "bg-[#10B981]" : "bg-[#FBBF24]"
+                                    className={`shrink-0 ${
+                                      isSel
+                                        ? "h-2.5 w-2.5 rounded-full bg-[#FACC15] border border-[#16141A] ring-1 ring-[#FACC15]"
+                                        : s.is_open
+                                          ? "h-2.5 w-2.5 rounded-full bg-[#10B981] border border-white"
+                                          : "h-2 w-2 rotate-45 bg-[#4338CA] border border-[#E0E7FF]"
                                     }`}
                                   />
                                   <span className="truncate max-w-[240px]">{s.site_name}</span>
