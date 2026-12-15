@@ -458,10 +458,34 @@ export const StateWorkspace: React.FC = () => {
         evs: Number(f.properties?.evs ?? 0),
         chargers: Number(f.properties?.existing_chargers ?? 0),
         gap_pct: Number(f.properties?.gap_pct ?? 0),
+        needed_ac: Number(f.properties?.needed_ac_units ?? 0),
+        needed_dc: Number(f.properties?.needed_dc_units ?? 0),
         cost_cr: Number(f.properties?.cost_to_close_inr_cr ?? 0),
       }))
       .sort((a, b) => b.gap_pct - a.gap_pct);
   }, [districtsGeo]);
+
+  const focusedDistrictRow = useMemo(() => {
+    if (!focusedDistrict) return null;
+    const norm = focusedDistrict.trim().toLowerCase();
+    return distList.find((d) => d.name.trim().toLowerCase() === norm) ?? null;
+  }, [distList, focusedDistrict]);
+
+  const scopeNeedStats = useMemo(() => {
+    const targetRows =
+      scopeMode === "SELECTED_DISTRICTS" && selectedProposalDists.length > 0
+        ? distList.filter((d) => selectedProposalDists.includes(d.name))
+        : distList;
+    const ac = targetRows.reduce((acc, r) => acc + r.needed_ac, 0);
+    const dc = targetRows.reduce((acc, r) => acc + r.needed_dc, 0);
+    const cost = targetRows.reduce((acc, r) => acc + r.cost_cr, 0);
+    return {
+      ac: ac || (planBundle?.options.full_need_ac_units ?? summary?.cost_to_close.needed_ac_units ?? 0),
+      dc: dc || (planBundle?.options.full_need_dc_units ?? summary?.cost_to_close.needed_dc_units ?? 0),
+      cost: cost > 0 ? cost : (summary?.cost_to_close.total_inr_cr ?? 0),
+      count: targetRows.length || distList.length,
+    };
+  }, [distList, scopeMode, selectedProposalDists, planBundle, summary]);
 
   const workspaceSites = useMemo<WorkspaceSitePoint[]>(
     () => toWorkspacePoints(planBundle?.options.ranked_sites ?? [], trackedSites),
@@ -708,8 +732,24 @@ export const StateWorkspace: React.FC = () => {
           {/* STEP 1: ASSESS */}
           {step === 1 && summary && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold">Step 1 — State & District Disparity Assessment</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h2 className="text-base font-bold">
+                    Step 1 —{" "}
+                    {focusedDistrictRow
+                      ? `${focusedDistrictRow.name} District Assessment`
+                      : "State & District Disparity Assessment"}
+                  </h2>
+                  {focusedDistrictRow && (
+                    <button
+                      type="button"
+                      onClick={() => setFocusedDistrict(null)}
+                      className="rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-0.5 text-[11px] font-semibold text-[#5EEAD4] hover:bg-teal-500/25"
+                    >
+                      Viewing {focusedDistrictRow.name} · Reset to Full State
+                    </button>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
@@ -722,7 +762,7 @@ export const StateWorkspace: React.FC = () => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
-                    <span>Active EVs</span>
+                    <span>{focusedDistrictRow ? `${focusedDistrictRow.name} EVs` : "Active EVs"}</span>
                     <MetricInfoButton
                       spec={{
                         title: "Active EV Fleet",
@@ -731,7 +771,9 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold mt-1">{fmtCompact(summary.evs)}</div>
+                  <div className="text-lg font-bold mt-1">
+                    {fmtCompact(focusedDistrictRow ? focusedDistrictRow.evs : summary.evs)}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
@@ -739,12 +781,14 @@ export const StateWorkspace: React.FC = () => {
                     <MetricInfoButton
                       spec={{
                         title: "Existing Chargers",
-                        summary: "Operational public stations in state registry.",
+                        summary: "Operational public stations in registry.",
                         formula: "AC Slow + AC Fast + DC Fast + DC Ultra",
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold mt-1">{summary.existing_chargers}</div>
+                  <div className="text-lg font-bold mt-1">
+                    {focusedDistrictRow ? focusedDistrictRow.chargers : summary.existing_chargers}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
@@ -757,21 +801,38 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold text-amber-300 mt-1">{summary.gap_pct}%</div>
+                  <div className="text-lg font-bold text-amber-300 mt-1">
+                    {(focusedDistrictRow ? focusedDistrictRow.gap_pct : summary.gap_pct).toFixed(1)}%
+                  </div>
                 </div>
                 <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3">
                   <div className="flex justify-between text-[11px] text-[#8B98A5]">
-                    <span>Cost to Close</span>
+                    <span>Cost to Close (0% Gap)</span>
                     <MetricInfoButton
                       spec={{
-                        title: "Estimated Cost to Close Gap",
-                        summary: "Hardware CapEx + 22% DISCOM feeder/civil works.",
+                        title: "Full Zero-Disparity Need",
+                        summary: "Chargers and CapEx needed to eliminate 100% capacity deficit in this scope.",
                         formula: "(AC × Unit Cost + DC × Unit Cost) × 1.22",
                       }}
                     />
                   </div>
                   <div className="text-lg font-bold text-[#2DD4BF] mt-1">
-                    {fmtCrore(summary.cost_to_close.total_inr_cr)}
+                    {fmtCrore(
+                      focusedDistrictRow ? focusedDistrictRow.cost_cr : summary.cost_to_close.total_inr_cr,
+                    )}
+                  </div>
+                  <div className="text-[10.5px] text-[#B8B1BE] mt-0.5">
+                    Need:{" "}
+                    {(focusedDistrictRow
+                      ? focusedDistrictRow.needed_ac
+                      : (planBundle?.options.full_need_ac_units ?? summary.cost_to_close.needed_ac_units)
+                    ).toLocaleString("en-IN")}{" "}
+                    AC ·{" "}
+                    {(focusedDistrictRow
+                      ? focusedDistrictRow.needed_dc
+                      : (planBundle?.options.full_need_dc_units ?? summary.cost_to_close.needed_dc_units)
+                    ).toLocaleString("en-IN")}{" "}
+                    DC
                   </div>
                 </div>
               </div>
@@ -795,9 +856,10 @@ export const StateWorkspace: React.FC = () => {
                         <tr>
                           <th className="px-3 py-2">District</th>
                           <th className="px-3 py-2">Active EVs</th>
-                          <th className="px-3 py-2">Chargers</th>
+                          <th className="px-3 py-2">Existing</th>
+                          <th className="px-3 py-2">Chargers Needed</th>
                           <th className="px-3 py-2">Gap %</th>
-                          <th className="px-3 py-2 text-right">Est. Cost</th>
+                          <th className="px-3 py-2 text-right">Full Cost</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -814,6 +876,9 @@ export const StateWorkspace: React.FC = () => {
                               <td className="px-3 py-2 font-medium text-[#F5F2EB]">{d.name}</td>
                               <td className="px-3 py-2">{fmtCompact(d.evs)}</td>
                               <td className="px-3 py-2">{d.chargers}</td>
+                              <td className="px-3 py-2 text-[#C4BDCA]">
+                                {d.needed_ac.toLocaleString("en-IN")} AC · {d.needed_dc.toLocaleString("en-IN")} DC
+                              </td>
                               <td className="px-3 py-2 text-amber-300">{d.gap_pct.toFixed(1)}%</td>
                               <td className="px-3 py-2 text-right text-[#2DD4BF]">{fmtCrore(d.cost_cr)}</td>
                             </tr>
@@ -987,6 +1052,16 @@ export const StateWorkspace: React.FC = () => {
                       </button>
                     )}
                   </div>
+                  <div className="rounded-lg bg-[#151B22] border border-teal-400/25 px-3 py-2 text-xs tabular-nums flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[#C4BDCA]">
+                      Zero-Disparity Scope ({scopeNeedStats.count} districts):{" "}
+                      <strong className="text-[#5EEAD4]">
+                        {scopeNeedStats.ac.toLocaleString("en-IN")} AC + {scopeNeedStats.dc.toLocaleString("en-IN")} DC chargers
+                      </strong>
+                    </span>
+                    <span className="font-bold text-[#F5F2EB]">Est. Full Cost: {fmtCrore(scopeNeedStats.cost)}</span>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="block">
                       <span className="text-[#8B98A5]">Scope Coverage</span>
@@ -1084,9 +1159,19 @@ export const StateWorkspace: React.FC = () => {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold">Step 3 — Ranked Districts & Candidate Sites</h2>
+                  <h2 className="text-base font-bold">Step 3 — Grant-Filtered Districts & Priority Sites</h2>
                   <p className="text-xs text-[#8B98A5]">
-                    Select a district to inspect recommended sites alongside existing chargers, then click any site pin or row for detailed factor explainability.
+                    {planBundle.options.has_allocation ? (
+                      <>
+                        Central Grant <strong className="text-[#5EEAD4]">{fmtCrore(allocatedCr)}</strong> → auto-selected top{" "}
+                        <strong className="text-[#F5F2EB]">{planBundle.options.funded_sites_count ?? checkedSites.size}</strong> highest-yield sites (
+                        <strong className="text-[#5EEAD4]">{fmtCrore(planBundle.options.funded_spend_inr_cr ?? 0)}</strong> used across districts).
+                      </>
+                    ) : (
+                      <>
+                        Tick districts and candidate sites to fund within {fmtCrore(allocatedCr)} allocation.
+                      </>
+                    )}
                   </p>
                 </div>
                 <button

@@ -228,6 +228,9 @@ export interface RankedDistrictOption {
   new_units: number;
   added_kwh_day: number;
   existing_stations: number;
+  needed_ac_units?: number;
+  needed_dc_units?: number;
+  full_need_cr?: number;
 }
 
 export interface RankedSiteOption {
@@ -269,6 +272,12 @@ export interface StatePlanBundle {
     plan_id: string;
     state_code: string;
     allocated_inr_cr: number;
+    has_allocation?: boolean;
+    full_need_ac_units?: number;
+    full_need_dc_units?: number;
+    full_need_inr_cr?: number;
+    funded_sites_count?: number;
+    funded_spend_inr_cr?: number;
     ranked_districts: RankedDistrictOption[];
     ranked_sites: RankedSiteOption[];
   };

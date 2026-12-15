@@ -872,7 +872,7 @@ def create_ux_app(
 
         options = adapter.state_ranked_plan_options(
             state_code=sc,
-            allocated_inr_cr=max(allocated_cr, 25.0),
+            allocated_inr_cr=allocated_cr,
             target_year=year,
             scenario=scenario,
         )

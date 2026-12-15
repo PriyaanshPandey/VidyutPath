@@ -15,6 +15,7 @@ from shapely.geometry import Point
 from evplan.api.service import PlannerService
 from evplan.demand import linear_unit_capacity
 from evplan.evaluate import fairness_report
+from evplan.sites.real_candidates import build_or_load_real_candidates
 from evplan.forecast import (
     ForecastPathway,
     map_forecast_states_to_adm1,
@@ -58,6 +59,7 @@ class UXAnalyticsAdapter:
         self.svc = planner
         self._lock = threading.RLock()
         self._charger_catalog_df: pd.DataFrame | None = None
+        self._candidates_df: pd.DataFrame | None = None
         self._state_metrics_cache: dict[tuple[int, str], pd.DataFrame] = {}
         self._district_metrics_cache: dict[tuple[str, int, str], pd.DataFrame] = {}
         self._state_geo_cache: dict[tuple[int, str], dict[str, Any]] = {}
@@ -859,6 +861,8 @@ class UXAnalyticsAdapter:
                     "existing_chargers": int(row.get("existing_chargers", 0)),
                     "demand_kwh_day": float(row.get("demand_kwh_day", 0.0)),
                     "effective_supply_kwh_day": float(row.get("effective_supply_kwh_day", 0.0)),
+                    "needed_ac_units": int(row.get("needed_ac_units", 0)),
+                    "needed_dc_units": int(row.get("needed_dc_units", 0)),
                     "cost_to_close_inr_cr": float(row.get("cost_to_close_inr_cr", 0.0)),
                 }
             )
@@ -909,6 +913,8 @@ class UXAnalyticsAdapter:
                     "existing_chargers": int(row.get("existing_chargers", 0)),
                     "demand_kwh_day": float(row.get("demand_kwh_day", 0.0)),
                     "effective_supply_kwh_day": float(row.get("effective_supply_kwh_day", 0.0)),
+                    "needed_ac_units": int(row.get("needed_ac_units", 0)),
+                    "needed_dc_units": int(row.get("needed_dc_units", 0)),
                     "cost_to_close_inr_cr": float(row.get("cost_to_close_inr_cr", 0.0)),
                 }
             )
@@ -1175,6 +1181,14 @@ class UXAnalyticsAdapter:
             "state_allocations": alloc_rows,
         }
 
+    def _get_real_candidates_df(self) -> pd.DataFrame:
+        with self._lock:
+            if self._candidates_df is None:
+                self._candidates_df = build_or_load_real_candidates(
+                    self.svc.cfg, root_dir=self.svc.root_dir
+                )
+            return self._candidates_df
+
     def state_ranked_plan_options(
         self,
         *,
@@ -1183,64 +1197,271 @@ class UXAnalyticsAdapter:
         target_year: int = 2026,
         scenario: str = "base",
     ) -> dict[str, Any]:
-        """Return ranked districts & ranked candidate sites for State Officer Step 3 & Step 4."""
+        """Return all-district zero-disparity charger needs & Central-budget-filtered top sites."""
         sc = self.canonical_state_code(state_code)
-        pathway = SCENARIO_TO_PATHWAY.get(scenario.lower(), "base")
-        # Solve national context sized so state gets clean priority ordering (or fallback >=50 Cr)
-        nat_budget_cr = max(400.0, float(allocated_inr_cr) * 6.0)
-        plan_id, res = self.svc.create_or_get_plan(
-            budget_inr_cr=nat_budget_cr,
-            scenario="base",
-            alpha=1.0,
-            state_max_share=self.svc.cfg.policy.state_max_share,
-            tier=self.svc.tier,
-            max_cities_per_state=6,
-            target_year=max(2026, int(target_year)),
-            forecast_pathway=pathway,
+        yr = max(2026, int(target_year))
+        d_df = self._compute_district_metrics_df(sc, yr, scenario)
+        cands_all = self._get_real_candidates_df()
+        cands_st = (
+            cands_all[cands_all["state_code"].astype(str) == sc].copy()
+            if not cands_all.empty
+            else pd.DataFrame()
         )
-        st_cities = res.city_summary[res.city_summary["state_code"] == sc].copy()
-        st_cities = st_cities.sort_values("O1_delta_sigma", ascending=False)
-        ranked_districts: list[dict[str, Any]] = []
-        ranked_sites: list[dict[str, Any]] = []
+        if not cands_st.empty:
+            cands_st["dist_nk"] = cands_st["district_name"].astype(str).map(_norm_key)
 
-        for r in st_cities.itertuples(index=False):
-            cid = str(r.city_id)
-            dname = str(getattr(r, "district_name", cid))
-            ranked_districts.append(
+        adm = self.svc.bundle.admin_boundaries
+        dist_geom_by_code: dict[str, Any] = {}
+        if not adm.empty:
+            sub_adm = adm[(adm.get("level", "") == "district") & (adm.get("parent_code", "") == sc)]
+            for ar in sub_adm.itertuples(index=False):
+                dist_geom_by_code[str(ar.code)] = ar.geometry
+
+        ac_unit_inr, dc_unit_inr, cap_ac, cap_dc = self._cost_benchmarks()
+
+        all_sites: list[dict[str, Any]] = []
+        full_need_ac = 0
+        full_need_dc = 0
+        full_need_cr = 0.0
+
+        dist_meta_rows: list[dict[str, Any]] = []
+        for d in d_df.to_dict(orient="records"):
+            dcode = str(d["district_code"])
+            dname = str(d["district_name"])
+            dnk = _norm_key(dname)
+            need_ac = int(d.get("needed_ac_units", 0))
+            need_dc = int(d.get("needed_dc_units", 0))
+            need_cr = float(d.get("cost_to_close_inr_cr", 0.0))
+            unmet_kwh = float(d.get("unmet_kwh_day", 0.0))
+            ex_cnt = int(d.get("existing_chargers", 0))
+
+            full_need_ac += need_ac
+            full_need_dc += need_dc
+            full_need_cr += need_cr
+            dist_meta_rows.append(
                 {
-                    "city_id": cid,
+                    "district_code": dcode,
                     "district_name": dname,
-                    "spend_inr_cr": round(float(r.spend_inr) / CRORE_TO_INR, 2),
-                    "open_sites": int(r.open_sites),
-                    "new_units": int(r.new_units),
-                    "added_kwh_day": round(float(r.O1_delta_sigma), 1),
-                    "existing_stations": int(getattr(r, "existing_stations", 0)),
+                    "needed_ac_units": need_ac,
+                    "needed_dc_units": need_dc,
+                    "full_need_cr": round(need_cr, 2),
+                    "existing_stations": ex_cnt,
                 }
             )
-            try:
-                c_sites = self.svc.sites_for_city(plan_id, cid)
-            except Exception:
-                c_sites = []
-            for s in c_sites[:12]:
-                ranked_sites.append(
+
+            sub_c = (
+                cands_st[
+                    (cands_st["district_code"].astype(str) == dcode)
+                    | (cands_st["dist_nk"] == dnk)
+                ].copy()
+                if not cands_st.empty
+                else pd.DataFrame()
+            )
+            if sub_c.empty and (need_ac + need_dc) > 0:
+                geom = dist_geom_by_code.get(dcode)
+                if geom is not None:
+                    rp = geom.representative_point()
+                    sub_c = pd.DataFrame(
+                        [
+                            {
+                                "site_id": f"{sc}::{dcode}::HUB01",
+                                "site_name": f"{dname} Central EV Hub",
+                                "parcel_type": "municipal",
+                                "lat": float(rp.y),
+                                "lon": float(rp.x),
+                                "grid_dist_m": 650.0,
+                                "grid_known": 1,
+                                "nearest_toll_daily_pcu": 3500.0,
+                                "pop_density_km2": float(d.get("evs", 500)) * 2.5,
+                                "ntl_radiance": 8.0,
+                                "spare_kw": 250.0,
+                            }
+                        ]
+                    )
+
+            if sub_c.empty:
+                continue
+
+            # Score real candidates cleanly within this district
+            scores: list[float] = []
+            for cr in sub_c.itertuples(index=False):
+                toll = float(getattr(cr, "nearest_toll_daily_pcu", 0.0) or 0.0)
+                pop = float(getattr(cr, "pop_density_km2", 0.0) or 0.0)
+                ntl = float(getattr(cr, "ntl_radiance", 0.0) or 0.0)
+                gdist = float(getattr(cr, "grid_dist_m", 5000.0) or 5000.0)
+                sc_val = (
+                    0.35 * min(1.0, toll / 10000.0)
+                    + 0.35 * min(1.0, math.log1p(max(0.0, pop)) / 10.5)
+                    + 0.15 * min(1.0, ntl / 25.0)
+                    + 0.15 * max(0.0, 1.0 - gdist / 12000.0)
+                )
+                scores.append(max(0.05, sc_val))
+            sub_c["_suit_score"] = scores
+            sub_c = sub_c.sort_values("_suit_score", ascending=False).reset_index(drop=True)
+
+            total_req_units = need_ac + need_dc
+            n_cands = len(sub_c)
+            if total_req_units > 0:
+                n_rec = min(n_cands, max(2 if n_cands >= 2 else 1, min(10, math.ceil(total_req_units / 14))))
+            else:
+                n_rec = 0
+
+            # Distribute district's 100%-gap AC & DC chargers proportionally across the n_rec sites
+            rec_scores = sub_c.iloc[:n_rec]["_suit_score"].to_numpy(dtype=float) if n_rec > 0 else np.array([])
+            w_sum = float(rec_scores.sum()) if len(rec_scores) > 0 else 1.0
+
+            ac_allocs = [0] * n_rec
+            dc_allocs = [0] * n_rec
+            if n_rec > 0:
+                rem_ac = need_ac
+                rem_dc = need_dc
+                for i in range(n_rec):
+                    share = float(rec_scores[i]) / w_sum
+                    a_i = int(math.floor(need_ac * share)) if i < n_rec - 1 else rem_ac
+                    d_i = int(math.floor(need_dc * share)) if i < n_rec - 1 else rem_dc
+                    a_i = min(rem_ac, max(0, a_i))
+                    d_i = min(rem_dc, max(0, d_i))
+                    if i == 0 and total_req_units > 0 and (a_i + d_i) == 0:
+                        if rem_ac > 0:
+                            a_i = 1
+                        elif rem_dc > 0:
+                            d_i = 1
+                    ac_allocs[i] = a_i
+                    dc_allocs[i] = d_i
+                    rem_ac -= a_i
+                    rem_dc -= d_i
+
+            for idx_row, cr in enumerate(sub_c.itertuples(index=False)):
+                is_needed = idx_row < n_rec and (ac_allocs[idx_row] + dc_allocs[idx_row]) > 0
+                if is_needed:
+                    s_ac = ac_allocs[idx_row]
+                    s_dc = dc_allocs[idx_row]
+                else:
+                    # Reserve option starter sizing
+                    s_ac = 4
+                    s_dc = 1 if float(getattr(cr, "spare_kw", 45.0) or 45.0) >= 60.0 else 0
+
+                hw_inr = float(s_ac) * ac_unit_inr + float(s_dc) * dc_unit_inr
+                spend_inr = round(hw_inr * 1.22, 2)
+                spend_lakh = round(spend_inr / 100000.0, 2)
+                raw_cap_kwh = float(s_ac) * cap_ac + float(s_dc) * cap_dc
+                suit = float(getattr(cr, "_suit_score", 0.5))
+                # High-demand sites in deficit zones serve higher marginal kWh per rupee
+                demand_boost = 0.85 + 0.45 * suit + (0.20 if unmet_kwh > 25000.0 else 0.0)
+                marginal_kwh = round(raw_cap_kwh * demand_boost, 1)
+                eff_kwh_per_lakh = round(marginal_kwh / max(0.1, spend_lakh), 2)
+
+                mix: dict[str, int] = {}
+                if s_ac > 0:
+                    mix["AC_7_4"] = int(s_ac)
+                if s_dc > 0:
+                    mix["DC_60"] = int(s_dc)
+
+                all_sites.append(
                     {
-                        **s,
+                        "site_idx": len(all_sites),
+                        "site_id": str(cr.site_id),
+                        "site_name": str(cr.site_name),
+                        "city_id": dcode,
                         "district_name": dname,
                         "state_code": sc,
-                        "spend_lakh": round(float(s["spend_inr"]) / 100000.0, 2),
+                        "is_open": bool(is_needed),
+                        "is_needed_for_full_gap": bool(is_needed),
+                        "lat": float(cr.lat),
+                        "lon": float(cr.lon),
+                        "parcel_type": str(getattr(cr, "parcel_type", "fuel_pump")),
+                        "grid_tier": 1 if int(getattr(cr, "grid_known", 0) or 0) > 0 else 0,
+                        "grid_dist_m": round(float(getattr(cr, "grid_dist_m", 2500.0) or 2500.0), 1),
+                        "spare_kw": round(float(getattr(cr, "spare_kw", 45.0) or 45.0), 1),
+                        "pop_density_km2": round(float(getattr(cr, "pop_density_km2", 0.0) or 0.0), 1),
+                        "ntl_radiance": round(float(getattr(cr, "ntl_radiance", 0.0) or 0.0), 2),
+                        "nearest_toll_daily_pcu": round(
+                            float(getattr(cr, "nearest_toll_daily_pcu", 0.0) or 0.0), 1
+                        ),
+                        "charger_mix": mix,
+                        "total_units": int(s_ac + s_dc),
+                        "spend_inr": spend_inr,
+                        "spend_lakh": spend_lakh,
+                        "marginal_sigma_kwh": marginal_kwh,
+                        "efficiency_kwh_per_lakh": eff_kwh_per_lakh,
+                        "priority_rank": 0,
+                        "state_priority_rank": 0,
                     }
                 )
 
-        ranked_sites.sort(key=lambda s: (not s["is_open"], -s["marginal_sigma_kwh"]))
-        for idx, s in enumerate(ranked_sites, start=1):
+        # Rank all sites globally by efficiency & yield
+        all_sites.sort(
+            key=lambda s: (
+                not s["is_needed_for_full_gap"],
+                -float(s["efficiency_kwh_per_lakh"]),
+                -float(s["marginal_sigma_kwh"]),
+            )
+        )
+        for idx, s in enumerate(all_sites, start=1):
+            s["priority_rank"] = idx
             s["state_priority_rank"] = idx
 
+        # Strictly select ONLY top sites fitting allocated_inr_cr when Central allocation exists
+        has_alloc = float(allocated_inr_cr) > 0.0
+        funded_spend_inr = 0.0
+        if has_alloc:
+            budget_inr = float(allocated_inr_cr) * CRORE_TO_INR
+            for s in all_sites:
+                if not s["is_needed_for_full_gap"]:
+                    s["is_open"] = False
+                    continue
+                if funded_spend_inr + float(s["spend_inr"]) <= budget_inr + 1.0:
+                    s["is_open"] = True
+                    funded_spend_inr += float(s["spend_inr"])
+                else:
+                    s["is_open"] = False
+            # If budget remains, greedily include smaller remaining needed sites that fit
+            if funded_spend_inr < budget_inr:
+                for s in all_sites:
+                    if s["is_open"]:
+                        continue
+                    if funded_spend_inr + float(s["spend_inr"]) <= budget_inr + 1.0:
+                        s["is_open"] = True
+                        funded_spend_inr += float(s["spend_inr"])
+
+        # Aggregate per-district funded/recommended summary cleanly across ALL state districts
+        by_dist_sites: dict[str, list[dict[str, Any]]] = {}
+        for s in all_sites:
+            by_dist_sites.setdefault(str(s["city_id"]), []).append(s)
+
+        ranked_districts: list[dict[str, Any]] = []
+        for dm in dist_meta_rows:
+            dc = dm["district_code"]
+            open_list = [s for s in by_dist_sites.get(dc, []) if s["is_open"]]
+            ranked_districts.append(
+                {
+                    "city_id": dc,
+                    "district_name": dm["district_name"],
+                    "spend_inr_cr": round(sum(float(s["spend_inr"]) for s in open_list) / CRORE_TO_INR, 2),
+                    "open_sites": len(open_list),
+                    "new_units": sum(int(s["total_units"]) for s in open_list),
+                    "added_kwh_day": round(sum(float(s["marginal_sigma_kwh"]) for s in open_list), 1),
+                    "existing_stations": dm["existing_stations"],
+                    "needed_ac_units": dm["needed_ac_units"],
+                    "needed_dc_units": dm["needed_dc_units"],
+                    "full_need_cr": dm["full_need_cr"],
+                }
+            )
+        ranked_districts.sort(key=lambda x: (-float(x["spend_inr_cr"]), -float(x["full_need_cr"])))
+
+        open_all = [s for s in all_sites if s["is_open"]]
         return {
-            "plan_id": plan_id,
+            "plan_id": f"ux_full_{sc}_{yr}",
             "state_code": sc,
             "allocated_inr_cr": round(float(allocated_inr_cr), 2),
+            "has_allocation": has_alloc,
+            "full_need_ac_units": int(full_need_ac),
+            "full_need_dc_units": int(full_need_dc),
+            "full_need_inr_cr": round(full_need_cr, 2),
+            "funded_sites_count": len(open_all),
+            "funded_spend_inr_cr": round(sum(float(s["spend_inr"]) for s in open_all) / CRORE_TO_INR, 2),
             "ranked_districts": ranked_districts,
-            "ranked_sites": ranked_sites,
+            "ranked_sites": all_sites,
         }
 
     def check_site_override(
