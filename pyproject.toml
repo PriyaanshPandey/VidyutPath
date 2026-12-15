@@ -53,6 +53,7 @@ dependencies = [
     "bcrypt>=4.1",
     "PyJWT>=2.8",
     "reportlab>=4.2",
+    "sqlmodel>=0.0.21",
 ]
 
 [project.optional-dependencies]
@@ -69,7 +70,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["evplan*", "db*", "pipeline*", "api*"]
+include = ["evplan*", "db*", "pipeline*", "api*", "ux_service*"]
 
 [tool.ruff]
 line-length = 100
