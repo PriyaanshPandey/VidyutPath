@@ -201,3 +201,120 @@ def test_end_to_end_proposal_allocation_plan_and_override_workflow(ux_client: Te
     )
     assert ov_sub.status_code == 200
     assert ov_sub.json()["flagged_central"] is True
+
+
+def test_relocate_mode_budget_guard_and_reset(ux_client: TestClient) -> None:
+    # Login as KA State Officer, submit small ask, Central allocates ₹20 Cr
+    assert (
+        ux_client.post(
+            "/ux/auth/login",
+            json={"username": "state_ka", "password": "VidyutState@2026"},
+        ).status_code
+        == 200
+    )
+    p_res = ux_client.post(
+        "/ux/proposals",
+        json={
+            "state_code": "KA",
+            "scope_mode": "ALL_DISTRICTS",
+            "ask_inr_cr": 150.0,
+            "narrative_summary": "Karnataka zero-disparity EV charging plan.",
+        },
+    )
+    assert p_res.status_code == 201
+    prop_id = p_res.json()["proposal"]["id"]
+    assert ux_client.post(f"/ux/proposals/{prop_id}/submit").status_code == 200
+
+    ux_client.post("/ux/auth/logout")
+    assert (
+        ux_client.post(
+            "/ux/auth/login",
+            json={"username": "central_mhi", "password": "VidyutCentral@2026"},
+        ).status_code
+        == 200
+    )
+    assert (
+        ux_client.post(
+            "/ux/allocations",
+            json={
+                "budget_inr_cr": 200.0,
+                "alpha": 1.0,
+                "respect_proposal_caps": True,
+                "state_overrides_cr": {"KA": 5.0},
+            },
+        ).status_code
+        == 200
+    )
+
+    ux_client.post("/ux/auth/logout")
+    assert (
+        ux_client.post(
+            "/ux/auth/login",
+            json={"username": "state_ka", "password": "VidyutState@2026"},
+        ).status_code
+        == 200
+    )
+    sp = ux_client.get("/ux/state-plans/KA").json()
+    assert sp["allocated_inr_cr"] == pytest.approx(5.0, abs=0.05)
+    sites = sp["options"]["ranked_sites"]
+    assert len(sites) >= 2
+
+    # Trying to confirm all sites exceeding ₹5 Cr allocation should return 400
+    all_ids = [s["site_id"] for s in sites]
+    total_spend_cr = sum(s["spend_inr"] for s in sites) / 1e7
+    if total_spend_cr > 5.05:
+        over = ux_client.post(
+            "/ux/state-plans/KA/confirm",
+            json={"selected_districts": [], "selected_site_ids": all_ids},
+        )
+        assert over.status_code == 400
+
+    # Confirm top open sites within budget
+    open_ids = [s["site_id"] for s in sites if s["is_open"]]
+    assert len(open_ids) >= 1
+    ok_conf = ux_client.post(
+        "/ux/state-plans/KA/confirm",
+        json={"selected_districts": [], "selected_site_ids": open_ids[:1]},
+    )
+    assert ok_conf.status_code == 200
+
+    # Relocate mode keeps status "Planned" and persists coordinates into state-plans
+    target = next(s for s in sites if s["site_id"] == open_ids[0])
+    new_lat = round(target["lat"] + 0.005, 5)
+    new_lon = round(target["lon"] + 0.005, 5)
+    reloc = ux_client.post(
+        f"/ux/sites/{target['site_id']}/override",
+        json={
+            "state_code": "KA",
+            "city_id": target["city_id"],
+            "district_name": target["district_name"],
+            "original_site_id": target["site_id"],
+            "new_lat": new_lat,
+            "new_lon": new_lon,
+            "orig_lat": target["lat"],
+            "orig_lon": target["lon"],
+            "orig_marginal_kwh": target["marginal_sigma_kwh"],
+            "reason_category": "land",
+            "reason_note": "Moved to municipal parking parcel",
+            "mode": "relocate",
+        },
+    )
+    assert reloc.status_code == 200
+
+    tracked = ux_client.get("/ux/sites/KA").json()["sites"]
+    t_row = next(t for t in tracked if t["site_id"] == target["site_id"])
+    assert t_row["status"] == "Planned"
+    assert t_row["lat"] == pytest.approx(new_lat, abs=1e-4)
+
+    sp_after = ux_client.get("/ux/state-plans/KA").json()
+    s_after = next(s for s in sp_after["options"]["ranked_sites"] if s["site_id"] == target["site_id"])
+    assert s_after["is_relocated"] is True
+    assert s_after["lat"] == pytest.approx(new_lat, abs=1e-4)
+
+    # Reset restores original location
+    rst = ux_client.delete(f"/ux/sites/{target['site_id']}/override")
+    assert rst.status_code == 200
+    sp_reset = ux_client.get("/ux/state-plans/KA").json()
+    s_reset = next(s for s in sp_reset["options"]["ranked_sites"] if s["site_id"] == target["site_id"])
+    assert not s_reset.get("is_relocated")
+    assert s_reset["lat"] == pytest.approx(target["lat"], abs=1e-4)

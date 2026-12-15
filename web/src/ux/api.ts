@@ -267,11 +267,18 @@ export const uxApi = {
       orig_marginal_kwh: number;
       reason_category: string;
       reason_note: string;
+      mode?: "relocate" | "cannot_build";
     },
   ): Promise<{ ok: boolean; check: OverrideCheckResult; flagged_central: boolean }> {
     return apiFetch(`/ux/sites/${encodeURIComponent(siteId)}/override`, {
       method: "POST",
       body: JSON.stringify(payload),
+    });
+  },
+
+  resetSiteOverride(siteId: string): Promise<{ ok: boolean; removed: number }> {
+    return apiFetch(`/ux/sites/${encodeURIComponent(siteId)}/override`, {
+      method: "DELETE",
     });
   },
 

@@ -1140,21 +1140,37 @@ class UXAnalyticsAdapter:
 
         remaining_budget = max(0.0, target_budget - locked_sum)
         unlocked_codes = [sc for sc in base_weights if sc not in overrides]
-        unlocked_weight_sum = sum(base_weights[sc] for sc in unlocked_codes)
-        if remaining_budget > 0.0 and unlocked_codes:
-            if unlocked_weight_sum > 0.0:
-                for sc in unlocked_codes:
-                    share_val = remaining_budget * (base_weights[sc] / unlocked_weight_sum)
-                    cap_cr = float(asks[sc]) if sc in asks else float("inf")
-                    raw_allocs[sc] = min(share_val, cap_cr)
-            else:
-                eq = remaining_budget / len(unlocked_codes)
-                for sc in unlocked_codes:
-                    cap_cr = float(asks[sc]) if sc in asks else float("inf")
-                    raw_allocs[sc] = min(eq, cap_cr)
-        else:
-            for sc in unlocked_codes:
-                raw_allocs[sc] = 0.0
+        for sc in unlocked_codes:
+            raw_allocs[sc] = 0.0
+
+        # Water-filling redistribution so proposal caps on some states pass unused headroom to others
+        active_codes = list(unlocked_codes)
+        budget_pool = remaining_budget
+        for _ in range(8):
+            if budget_pool <= 1e-4 or not active_codes:
+                break
+            active_weight_sum = sum(base_weights[sc] for sc in active_codes)
+            next_active: list[str] = []
+            used_this_pass = 0.0
+            for sc in active_codes:
+                share_val = (
+                    budget_pool * (base_weights[sc] / active_weight_sum)
+                    if active_weight_sum > 0.0
+                    else budget_pool / len(active_codes)
+                )
+                cap_cr = float(asks[sc]) if sc in asks else float("inf")
+                headroom = max(0.0, cap_cr - raw_allocs[sc])
+                if share_val >= headroom - 1e-6:
+                    raw_allocs[sc] += headroom
+                    used_this_pass += headroom
+                else:
+                    raw_allocs[sc] += share_val
+                    used_this_pass += share_val
+                    next_active.append(sc)
+            budget_pool = max(0.0, budget_pool - used_this_pass)
+            if len(next_active) == len(active_codes):
+                break
+            active_codes = next_active
 
         # Strictly ensure total <= target_budget if custom locks or rounding overshoot
         tot_cr = sum(raw_allocs.values())

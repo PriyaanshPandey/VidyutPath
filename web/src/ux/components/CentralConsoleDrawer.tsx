@@ -200,6 +200,12 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
           .then((r) => {
             if (r.allocation) {
               const norm = normalizePreview(r.allocation);
+              const ovSig = JSON.stringify(
+                Object.entries(customOverrides).sort(([a], [b]) => a.localeCompare(b)),
+              );
+              lastAllocSigRef.current = `${norm.total_budget_inr_cr}|${norm.alpha}|${respectCaps}|${year}|${scenario}|${ovSig}`;
+              setBudgetCr(norm.total_budget_inr_cr || 600);
+              setAlpha(norm.alpha ?? 1.0);
               setPreview(norm);
               onAllocationPreview(norm);
             } else {
@@ -329,11 +335,39 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
         {/* TAB 1: INBOX */}
         {tab === "inbox" && (
           <div className="space-y-2.5">
+            {proposals.length > 0 && (
+              <div className="flex items-center justify-between rounded-lg bg-[#0E1217]/80 border border-white/10 px-3 py-2 text-[11px] tabular-nums">
+                <span className="text-[#8B98A5]">
+                  <strong className="text-[#F5F2EB]">
+                    {proposals.filter((p) => p.status === "SUBMITTED").length}
+                  </strong>{" "}
+                  pending ·{" "}
+                  <strong className="text-[#5EEAD4]">
+                    {fmtCrore(proposals.reduce((s, p) => s + p.ask_inr_cr, 0))}
+                  </strong>{" "}
+                  total ask
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onTabChange("allocate")}
+                  className="font-bold text-[#2DD4BF] hover:underline"
+                >
+                  Allocate →
+                </button>
+              </div>
+            )}
             {proposals.length === 0 ? (
               <p className="text-xs text-[#8B98A5] py-4 text-center">No state proposals found yet.</p>
             ) : (
-              proposals.map((p) => {
+              [...proposals]
+                .sort((a, b) => {
+                  const rank = (st: string) => (st === "SUBMITTED" ? 0 : st === "RETURNED" ? 1 : 2);
+                  return rank(a.status) - rank(b.status);
+                })
+                .map((p) => {
                 const selected = p.id === selectedPropId;
+                const isAccepted =
+                  p.status === "SUBMITTED" && p.review_comment.toLowerCase().includes("accepted");
                 return (
                   <div
                     key={p.id}
@@ -359,7 +393,9 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                       </div>
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                          p.status === "SUBMITTED"
+                          isAccepted
+                            ? "bg-teal-500/20 text-[#5EEAD4]"
+                            : p.status === "SUBMITTED"
                             ? "bg-sky-500/20 text-sky-300"
                             : p.status === "ALLOCATED" || p.status === "PLAN_CONFIRMED"
                               ? "bg-emerald-500/20 text-emerald-300"
@@ -368,7 +404,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                                 : "bg-white/10 text-[#8B98A5]"
                         }`}
                       >
-                        {p.status}
+                        {isAccepted ? "ACCEPTED" : p.status}
                       </span>
                     </div>
 

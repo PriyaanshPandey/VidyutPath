@@ -260,6 +260,12 @@ export interface RankedSiteOption {
   efficiency_kwh_per_lakh: number;
   priority_rank: number;
   state_priority_rank: number;
+  orig_lat?: number;
+  orig_lon?: number;
+  is_relocated?: boolean;
+  relocate_reason?: string;
+  relocate_note?: string;
+  delta_served_kwh?: number;
 }
 
 export interface StatePlanBundle {
