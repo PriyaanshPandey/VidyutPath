@@ -296,44 +296,44 @@ def create_ux_app(
     def ux_demo_accounts() -> dict[str, Any]:
         if not cfg_ux.demo_mode:
             raise HTTPException(status_code=404, detail="Demo mode is disabled")
-        featured = [
-            {
-                "username": "central_mhi",
-                "role": ROLE_CENTRAL,
-                "state_code": None,
-                "label": "Central Officer (MHI / ICAT)",
-                "hint": "All-India Console: Inbox, Allocate, Monitor",
-            },
-            {
-                "username": "state_mh",
-                "role": ROLE_STATE,
-                "state_code": "MH",
-                "label": "State Officer — Maharashtra (MH)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_ka",
-                "role": ROLE_STATE,
-                "state_code": "KA",
-                "label": "State Officer — Karnataka (KA)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_dl",
-                "role": ROLE_STATE,
-                "state_code": "DL",
-                "label": "State Officer — NCT of Delhi (DL)",
-                "hint": "Assess, Build Proposal, Plan & Execute sites",
-            },
-            {
-                "username": "state_tn",
-                "role": ROLE_STATE,
-                "state_code": "TN",
-                "label": "State Officer — Tamil Nadu (TN)",
-                "hint": "Already has a submitted proposal in Central Inbox",
-            },
-        ]
-        return {"demo_mode": True, "accounts": featured}
+        with Session(engine) as session:
+            users = session.exec(select(User).where(User.active)).all()
+
+        accounts: list[dict[str, Any]] = []
+        central = next((u for u in users if u.role == ROLE_CENTRAL), None)
+        if central is not None:
+            accounts.append(
+                {
+                    "username": central.username,
+                    "role": ROLE_CENTRAL,
+                    "state_code": None,
+                    "iso_code": "IN",
+                    "label": "Central Government Officer (MHI / ICAT)",
+                    "hint": "All-India Console: Review Proposals, Allocate Funds & Monitor Rollout",
+                }
+            )
+
+        state_users = [u for u in users if u.role == ROLE_STATE and u.state_code]
+        by_iso: dict[str, User] = {}
+        for u in state_users:
+            iso = adapter.iso_for_state(str(u.state_code))
+            preferred_uname = f"state_{iso.lower()}"
+            if iso not in by_iso or u.username == preferred_uname:
+                by_iso[iso] = u
+
+        for iso, u in sorted(by_iso.items(), key=lambda kv: str(kv[1].state_name or kv[0])):
+            sname = str(u.state_name or iso)
+            accounts.append(
+                {
+                    "username": u.username,
+                    "role": ROLE_STATE,
+                    "state_code": iso,
+                    "iso_code": iso,
+                    "label": sname,
+                    "hint": f"{sname} Nodal Officer ({iso})",
+                }
+            )
+        return {"demo_mode": True, "accounts": accounts}
 
     @router.post("/auth/login")
     def ux_auth_login(payload: LoginRequest, response: Response) -> dict[str, Any]:

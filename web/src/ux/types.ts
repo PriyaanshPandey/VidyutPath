@@ -115,6 +115,7 @@ export interface DemoAccount {
   username: string;
   role: UserRole;
   state_code: string | null;
+  iso_code?: string | null;
   label: string;
   hint: string;
 }
