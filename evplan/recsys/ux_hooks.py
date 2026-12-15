@@ -87,7 +87,7 @@ def dispatch_v2_runs_for_allocations(
     scenario: str = "base",
 ) -> None:
     """Trigger background RecSys v2 runs for MHI-allocated states so UI response stays fast."""
-    if not os.getenv("DATABASE_URL"):
+    if not os.getenv("DATABASE_URL") or os.getenv("PYTEST_CURRENT_TEST"):
         return
     funded = [r for r in state_allocations if float(r.get("allocated_inr_cr", 0.0)) > 0.0]
     if not funded:
