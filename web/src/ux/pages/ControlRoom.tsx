@@ -50,6 +50,10 @@ export const ControlRoom: React.FC = () => {
   const [chargersGeo, setChargersGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [highwaysGeo, setHighwaysGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [tollPlazas, setTollPlazas] = useState<Record<string, unknown>[]>([]);
+  const [demandHexesGeo, setDemandHexesGeo] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [gapHexesGeo, setGapHexesGeo] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [policyGapsGeo, setPolicyGapsGeo] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [recommendedSitesGeo, setRecommendedSitesGeo] = useState<GeoJSON.FeatureCollection | null>(null);
 
   // Summaries (KPI rail shows selected level; right sidebar shows hovered or pinned)
   const [railSummary, setRailSummary] = useState<UxSummary | null>(null);
@@ -153,12 +157,43 @@ export const ControlRoom: React.FC = () => {
     }
     const activeSc = year > 2026 ? scenario : "base";
     setSidebarLoading(true);
-    uxApi
-      .getSummary(effectiveRightTarget.level, effectiveRightTarget.id, year, activeSc)
-      .then(setSidebarSummary)
-      .catch(() => {})
-      .finally(() => setSidebarLoading(false));
+      uxApi
+        .getSummary(effectiveRightTarget.level, effectiveRightTarget.id, year, activeSc)
+        .then(setSidebarSummary)
+        .catch(() => {})
+        .finally(() => setSidebarLoading(false));
   }, [effectiveRightTarget?.level, effectiveRightTarget?.id, year, scenario]);
+
+  // Fetch RecSys v2 map layers (demand hexes, gap hexes, red policy gaps, latest recommended sites) for active state
+  useEffect(() => {
+    if (!selectedStateCode) {
+      setDemandHexesGeo(null);
+      setGapHexesGeo(null);
+      setPolicyGapsGeo(null);
+      setRecommendedSitesGeo(null);
+      return;
+    }
+    const v2Year = year >= 2030 ? 2030 : 2027;
+    void uxApi
+      .getStateGaps(selectedStateCode, v2Year, 1200)
+      .then((res) => {
+        setDemandHexesGeo(res.demand_hexes);
+        setGapHexesGeo(res.gap_hexes);
+        setPolicyGapsGeo(res.policy_gaps);
+      })
+      .catch(() => {});
+    void uxApi
+      .getStateCompliance(selectedStateCode)
+      .then((comp) => {
+        const rid = comp.latest_recommendation_run?.run_id;
+        if (rid) {
+          return uxApi.getRecommendGeoJson(rid).then(setRecommendedSitesGeo);
+        }
+        setRecommendedSitesGeo(null);
+        return undefined;
+      })
+      .catch(() => {});
+  }, [selectedStateCode, year]);
 
   // Esc key goes up one geographic level
   useEffect(() => {
@@ -251,6 +286,10 @@ export const ControlRoom: React.FC = () => {
         chargersGeo={chargersGeo}
         highwaysGeo={highwaysGeo}
         tollPlazas={tollPlazas}
+        demandHexesGeo={demandHexesGeo}
+        gapHexesGeo={gapHexesGeo}
+        policyGapsGeo={policyGapsGeo}
+        recommendedSitesGeo={recommendedSitesGeo}
         selectedStateCode={selectedStateCode}
         selectedDistrictCode={selectedDistrictCode}
         highlightedStateCode={highlightedStateCode}

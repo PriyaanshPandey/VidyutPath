@@ -1,0 +1,13 @@
+state,code,heldout_stations,method,n_recommended,hit_rate_500m_pct,hit_rate_1km_pct,mean_nearest_heldout_m,heldout_recall_1km_pct
+Maharashtra,MH,475,v2,475.0,2.947,5.474,23490.9,8.421
+Maharashtra,MH,475,ux_service,475.0,1.053,1.053,19810.02,2.316
+Maharashtra,MH,475,population_only,475.0,0.0,0.0,15215.65,0.0
+Maharashtra,MH,475,random,475.0,6.61,8.737,20345.367,14.474
+Karnataka,KA,3089,v2,994.0,60.765,72.636,5585.24,74.522
+Karnataka,KA,3089,ux_service,3089.0,78.31,87.31,2879.77,74.458
+Karnataka,KA,3089,population_only,3089.0,77.145,85.724,3206.58,74.296
+Karnataka,KA,3089,random,3089.0,75.902,85.083,3286.701,75.207
+Uttar Pradesh,UP,541,v2,541.0,4.067,6.839,33135.95,6.285
+Uttar Pradesh,UP,541,ux_service,541.0,5.176,11.091,25936.05,1.479
+Uttar Pradesh,UP,541,population_only,541.0,4.806,9.982,29899.89,2.218
+Uttar Pradesh,UP,541,random,541.0,2.837,5.721,31835.891,3.327

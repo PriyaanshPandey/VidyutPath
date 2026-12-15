@@ -1,0 +1,4 @@
+state_id,state,urban_gaps_total,highway_non_compliant_km_total,v2_sites,v1_sites,v2_spend_cr,v2_urban_closed,v2_urban_pct,v2_urban_pct_per_cr,v2_corridor_km_closed,v2_corridor_pct,v2_corridor_pct_per_cr,v1_spend_cr,v1_urban_closed,v1_urban_pct,v1_urban_pct_per_cr,v1_corridor_km_closed,v1_corridor_pct,v1_corridor_pct_per_cr
+93758946B23411113809708,Maharashtra,1248,28872.6,115,118,24.556,56.0,4.487,0.1827,2019.7,6.995,0.2849,24.547,4.0,0.321,0.0131,1325.66,4.591,0.187
+93758946B52547011069700,Karnataka,722,11843.04,98,118,24.714,29.0,4.017,0.1625,2121.41,17.913,0.7248,24.925,13.0,1.801,0.0722,1693.53,14.3,0.5737
+93758946B83217388995449,Uttar Pradesh,2659,27429.97,156,130,24.125,89.0,3.347,0.1387,5282.65,19.259,0.7983,24.955,23.0,0.865,0.0347,2210.62,8.059,0.323

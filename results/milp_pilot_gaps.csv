@@ -1,0 +1,4 @@
+state,district_id,district_name,candidate_count,cell_count,budget_inr,greedy_o1_sigma,milp_o1_sigma,milp_status,optimality_gap_pct,greedy_spend_inr,milp_spend_inr
+Maharashtra,76128533B67326016655833,Mumbai Suburban,14,30,33966000.0,3742.6225,3865.4139,OPTIMAL,3.1767,33940574.0,33945555.0
+Karnataka,76128533B48075109668277,Bangalore Rural,14,30,39642000.0,3419.4213,3652.8403,OPTIMAL,6.3901,39134246.0,39036565.0
+Uttar Pradesh,76128533B60862799554879,Aligarh,14,30,16968000.0,376.2001,415.9728,OPTIMAL,9.5614,5453922.0,16447212.0

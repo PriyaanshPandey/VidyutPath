@@ -62,20 +62,22 @@ def generate_dprs_for_allocation(
                         s.reasoning_scores,
                         a.approved_amount,
                         bp.fiscal_year,
-                        cs.poi_type,
-                        cs.grid_dist_m,
-                        cs.spare_kw,
-                        cs.pop_density_km2,
-                        cs.ntl_radiance,
-                        cs.nearest_toll_km,
-                        cs.traffic_proxy,
-                        cs.bays_max
+                        COALESCE(cs.poi_type, c2.poi_type) AS poi_type,
+                        COALESCE(cs.grid_dist_m, c2.grid_dist_m) AS grid_dist_m,
+                        COALESCE(cs.spare_kw, c2.spare_kw) AS spare_kw,
+                        COALESCE(cs.pop_density_km2, c2.pop_density) AS pop_density_km2,
+                        COALESCE(cs.ntl_radiance, c2.nightlights) AS ntl_radiance,
+                        COALESCE(cs.nearest_toll_km, c2.nearest_toll_km) AS nearest_toll_km,
+                        COALESCE(cs.traffic_proxy, c2.traffic_proxy) AS traffic_proxy,
+                        COALESCE(cs.bays_max, 10) AS bays_max
                     FROM app.sites s
                     JOIN app.allocations a ON a.allocation_id = s.allocation_id
                     JOIN app.budget_pools bp ON bp.pool_id = a.pool_id
                     JOIN core.states st ON st.state_id = s.state_id
                     LEFT JOIN core.districts d ON d.district_id = s.district_id
                     LEFT JOIN core.candidate_sites cs ON cs.candidate_id = s.candidate_id
+                    LEFT JOIN core.candidate_sites_v2 c2
+                      ON c2.candidate_id = COALESCE(s.candidate_id, s.planned_config->>'v2_candidate_id')
                     WHERE s.allocation_id = CAST(:aid AS uuid)
                     ORDER BY s.created_at, s.site_id;
                     """
@@ -133,6 +135,17 @@ def generate_dprs_for_allocation(
         units = list(planned.get("units", []))
         reasons = list(scores.get("recommendation_reasons", []))
         factors = _as_dict(scores.get("factor_scores"))
+        offline_address = (
+            f"{row['site_name']} ({row['poi_type'] or 'ev_site'}), "
+            f"{row['district_name'] or 'District'} District, {row['state_name']}, India"
+        )
+        exp_demand = planned.get("expected_demand_served_kwh_day")
+        exp_demand_str = f"{float(exp_demand):.1f} kWh/day" if exp_demand is not None else "Derived at district planner"
+        policy_gap_cl = float(scores.get("policy_gap_closed", 0.0) or 0.0)
+        pol_just_line = (
+            f"Closes policy coverage gap ({policy_gap_cl:.0%}) in {row['district_name'] or row['state_name']}: "
+            + ("; ".join(str(r) for r in reasons[:3]) if reasons else "Multi-criteria priority score.")
+        )
 
         doc = SimpleDocTemplate(
             str(pdf_path),
@@ -172,6 +185,12 @@ def generate_dprs_for_allocation(
                 str(row["candidate_id"] or "Custom"),
                 "POI Type",
                 str(row["poi_type"] or "N/A"),
+            ],
+            [
+                "Offline Address",
+                offline_address[:65],
+                "Expected Demand",
+                exp_demand_str,
             ],
             [
                 "Workflow Status",
@@ -287,6 +306,8 @@ def generate_dprs_for_allocation(
         story.extend([u_tbl, Spacer(1, 10)])
 
         story.append(Paragraph("4. Site Justification & MCDA Scores", h2_style))
+        story.append(Paragraph(f"<b>Policy Justification:</b> {pol_just_line}", body_style))
+        story.append(Spacer(1, 4))
         if reasons:
             for rtxt in reasons:
                 story.append(Paragraph(f"- {rtxt}", body_style))

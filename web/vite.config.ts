@@ -16,6 +16,9 @@ export default defineConfig({
       "/ev": { target: "http://127.0.0.1:8000", changeOrigin: true },
       "/data": { target: "http://127.0.0.1:8000", changeOrigin: true },
       "/admin": { target: "http://127.0.0.1:8000", changeOrigin: true },
+      "/recommend": { target: "http://127.0.0.1:8000", changeOrigin: true },
+      "/gaps": { target: "http://127.0.0.1:8000", changeOrigin: true },
+      "/compliance": { target: "http://127.0.0.1:8000", changeOrigin: true },
     },
   },
 });

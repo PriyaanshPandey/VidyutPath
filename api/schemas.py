@@ -243,3 +243,57 @@ class DataQualityResponse(BaseModel):
     run_at: datetime | None = None
     report_path: str | None = None
     report: dict[str, Any]
+
+
+class RecommendRunRequest(BaseModel):
+    state: str = Field(min_length=1, description="State ID, ISO code (MH), or state name")
+    budget: float = Field(gt=0.0, description="Budget in INR")
+    horizon: int = Field(default=2030, ge=2026, le=2050)
+    scenario: Literal["low", "conservative", "base", "high", "optimistic"] = "base"
+    seed: int = Field(default=42, ge=0)
+    persist: bool = True
+
+
+class RecommendRunResponse(BaseModel):
+    run_id: str
+    state_id: str
+    state: str
+    horizon_year: int
+    scenario: str
+    budget_inr: float
+    total_spend_inr: float
+    stage_a_sites: int
+    stage_b_sites: int
+    total_sites: int
+    uncovered_urban_gaps: int
+    uncovered_highway_km: float
+    uncovered_hdv_km: float
+    pilot_milp_gap: dict[str, Any] | None = None
+    runtime_seconds: float
+
+
+class DprSiteExportOut(BaseModel):
+    run_id: str
+    rank: int
+    site_id: str
+    poi_name: str
+    poi_type: str
+    lat: float
+    lon: float
+    address_text: str
+    state: str
+    district: str
+    horizon_year: int
+    charger_mix: dict[str, int]
+    kw_total: float
+    grid_connection_tier: str
+    grid_upgrade_cost_inr: float
+    estimated_capex_inr: float
+    expected_demand_served_kwh_day: float
+    score: float
+    policy_gap_closed: float
+    nearest_existing_m: float
+    confidence: Literal["A", "B", "C"]
+    needs_manual_check: bool
+    policy_justification: str
+

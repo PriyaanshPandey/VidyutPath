@@ -1,0 +1,13 @@
+state,variant,hit_rate_500m_pct,hit_rate_1km_pct,mean_nearest_heldout_m,urban_gaps_closed,true_spend_cr
+Maharashtra,full_v2,2.947,5.474,23490.9,126,84.15
+Maharashtra,no_ml_prior,2.947,5.474,23490.9,126,84.15
+Maharashtra,no_compliance_stage,2.947,5.474,23115.72,121,84.26
+Maharashtra,no_grid_cost,2.737,5.474,23120.44,126,83.81
+Karnataka,full_v2,60.765,72.636,5585.24,186,173.91
+Karnataka,no_ml_prior,60.765,72.636,5585.24,186,173.91
+Karnataka,no_compliance_stage,61.235,72.773,5573.98,183,173.06
+Karnataka,no_grid_cost,61.196,71.935,5651.05,186,172.93
+Uttar Pradesh,full_v2,4.067,6.839,33135.95,276,93.66
+Uttar Pradesh,no_ml_prior,4.067,6.839,33135.95,276,93.66
+Uttar Pradesh,no_compliance_stage,4.806,8.133,31960.01,234,95.56
+Uttar Pradesh,no_grid_cost,4.621,7.763,32904.38,277,93.49

@@ -8,3 +8,231 @@ state_max_share: 0.35 # ASSUM placeholder: max fraction of national budget to an
 city_min_budget_inr: 0.0 # ASSUM placeholder
 objective_policy: "lexicographic" # DECISION D-020: lexicographic | weighted_sum | augmecon
 atkinson_epsilon: 0.5 # ASSUM placeholder: Atkinson inequality aversion parameter
+
+# --- v2 Charger Site Recommendation Engine Policy & Benchmarks (M1 + M2) ---
+policy_references:
+  mop_evci_guidelines:
+    ref: "No. 12/2/2018-EV (Comp No. 241852)"
+    date: "2024-09-17" # VERIFIED M1 (issued 17 Sep 2024)
+  pm_edrive_evpcs:
+    gazette: "S.O. 4259(E)"
+    scheme_notification_date: "2024-09-29" # VERIFIED M1
+    evpcs_operational_guidelines_date: "2025-09-26" # VERIFIED M1
+
+spacing_rules:
+  urban_grid_km: 3.0 # UNVERIFIED near-term default (MoP FY 2030 target = 1.0 km under review)
+  urban_grid_km_2030: 1.0 # VERIFIED M1 (MoP 2024-09-17: >= 1 PCS per 1 km x 1 km grid by FY 2030)
+  highway_spacing_km: 25.0 # UNVERIFIED baseline (earlier draft; 20.0 km target under M1)
+  highway_spacing_km_target: 20.0 # VERIFIED M1 (every 20 km on both sides of highways/expressways)
+  heavy_duty_spacing_km: 100.0 # VERIFIED M1 (every 100 km each side for e-buses/e-trucks >= 2x240 kW)
+  min_gap_to_existing_m: 300.0 # UNVERIFIED minimum separation from existing stations to avoid cannibalisation
+  hex_resolution: 8 # UNVERIFIED for v2 recsys (H3 res 8 ~0.46 km edge, DECISION_LOG D-009)
+
+pm_edrive_charger_specs:
+  total_charger_target: 72300 # VERIFIED M1 (PM E-DRIVE national EVPCS target)
+  min_power_kw:
+    e2w_e3w: 12.0 # VERIFIED M1
+    e4w: 50.0 # VERIFIED M1 (>= 50 kW CCS-II in final EVPCS guidelines; 60 kW in draft)
+    heavy_duty: 240.0 # VERIFIED M1 (250-500 kW station rating, >= 120 kW per gun)
+
+decay_by_charger_type:
+  LEV_AC_3_3:
+    family: "linear" # UNVERIFIED
+    tau0_km: 0.8 # UNVERIFIED: full accessibility credit radius (km)
+    tau1_km: 2.5 # UNVERIFIED: zero credit cutoff (km)
+  AC_7_4:
+    family: "linear" # UNVERIFIED
+    tau0_km: 1.2 # UNVERIFIED
+    tau1_km: 4.0 # UNVERIFIED
+  DC_30:
+    family: "exponential" # UNVERIFIED
+    tau0_km: 2.0 # UNVERIFIED
+    tau1_km: 8.0 # UNVERIFIED
+  DC_60:
+    family: "exponential" # UNVERIFIED
+    tau0_km: 3.0 # UNVERIFIED
+    tau1_km: 12.0 # UNVERIFIED
+  DC_120:
+    family: "exponential" # UNVERIFIED
+    tau0_km: 5.0 # UNVERIFIED
+    tau1_km: 20.0 # UNVERIFIED
+  HD_DC_240:
+    family: "exponential" # UNVERIFIED
+    tau0_km: 10.0 # UNVERIFIED
+    tau1_km: 50.0 # UNVERIFIED
+
+cost_benchmarks:
+  # VERIFIED M2: BEE / MHI PM E-DRIVE EVSE hardware cap (incl. GST where noted)
+  bee_evse_cost_inr:
+    kw_12: 160000.0 # VERIFIED M2 (BEE Oct 2025 / MHI FAQ: ₹1.60L -> ₹13,333/kW)
+    kw_50: 725000.0 # VERIFIED M2 (BEE Aug 2022 / MHI Sept 2025: ₹7.25L -> ₹14,500/kW)
+    kw_60: 340000.0 # VERIFIED M2 (BEE Oct 2025: ₹3.40L -> ₹5,667/kW)
+    kw_100: 1168000.0 # VERIFIED M2 (BEE Aug 2022: ₹11.68L -> ₹11,680/kW)
+    kw_120: 500000.0 # VERIFIED M2 (BEE Oct 2025: ₹5.00L -> ₹4,167/kW)
+    kw_240: 800000.0 # VERIFIED M2 (BEE Oct 2025: ₹8.00L -> ₹3,333/kW)
+  turnkey_hw_inr_per_kw_range: [8000.0, 15000.0] # VERIFIED M2 commercial market range (30-120 kW DC)
+  # VERIFIED M2: BEE / PM E-DRIVE upstream station capacity infrastructure caps
+  upstream_station_upgrade_inr:
+    up_to_50_kw: 604000.0 # VERIFIED M2 (₹6.04 lakh)
+    up_to_100_kw: 1480000.0 # VERIFIED M2 (₹14.80 lakh)
+    up_to_150_kw: 1900000.0 # VERIFIED M2 (₹19.00 lakh)
+    above_150_kw: 2400000.0 # VERIFIED M2 (₹24.00 lakh)
+  # VERIFIED M2 range + UNVERIFIED default mode selection
+  line_extension_11kv_inr_per_km:
+    overhead_min: 350000.0 # VERIFIED M2 SERC/DISCOM range min (₹3.5 lakh/km)
+    overhead_max: 650000.0 # VERIFIED M2 SERC/DISCOM range max (₹6.5 lakh/km)
+    underground_xlpe_min: 1500000.0 # VERIFIED M2 urban cable min (₹15 lakh/km)
+    underground_xlpe_max: 3000000.0 # VERIFIED M2 urban cable max (₹30+ lakh/km)
+    default_overhead_inr_per_km: 500000.0 # UNVERIFIED midpoint of ₹3.5L-₹6.5L overhead range
+    default_underground_inr_per_km: 2250000.0 # UNVERIFIED midpoint of ₹15L-₹30L urban XLPE range
+
+candidate_v2:
+  cluster_dedupe_radius_m: 75.0 # UNVERIFIED: cluster points within 75 m across sources
+  poi_type_priority:
+    fuel_pump: 1 # UNVERIFIED: highest priority (fuel pumps / retail outlets)
+    parking: 2 # UNVERIFIED
+    mall: 3 # UNVERIFIED (malls & supermarkets)
+    bus_depot: 4 # UNVERIFIED
+    transit_station: 5 # UNVERIFIED (railway / metro / public transport stations)
+    rest_area_food: 6 # UNVERIFIED (highway rest areas / food plazas)
+    hospital: 7 # UNVERIFIED
+    urban_fill_poi: 8 # UNVERIFIED (fallback POI for unserved high-demand urban H3 res-8 hexes)
+    corridor_virtual: 9 # UNVERIFIED (raw corridor point with no nearby POI; needs_manual_check=true)
+  corridor_step_km: 5.0 # UNVERIFIED: spacing along highway corridors for corridor candidates
+  corridor_snap_poi_m: 500.0 # UNVERIFIED: snap radius to eligible POI along corridor
+  corridor_adjacency_m: 300.0 # UNVERIFIED: distance threshold for road_side & chainage_km assignment
+  near_road_max_m: 300.0 # UNVERIFIED: is_near_road hard filter threshold (m)
+  grid_reachable_max_m: 5000.0 # UNVERIFIED: max grid distance (m) for grid_reachable hard filter
+  urban_fill_min_pop_km2: 1500.0 # UNVERIFIED: WorldPop density threshold identifying high-demand H3 res-8 hexes
+  corridor_highway_classes: ["motorway", "trunk", "primary", "secondary"] # UNVERIFIED
+  restricted_land_keywords: ["cemetery", "graveyard", "crematorium", "military", "landfill", "wetland", "quarry", "marsh", "glacier"] # UNVERIFIED
+
+demand_surface:
+  horizon_years: [2026, 2027, 2030] # Default planning horizon years materialized in core.demand_*
+  segment_length_km: 5.0 # UNVERIFIED: highway corridor segment length in km
+  toll_interpolation_max_km: 80.0 # UNVERIFIED: max influence distance for IDW toll PCU interpolation
+  fallback_corridor_daily_pcu_by_class:
+    motorway: 12000.0 # UNVERIFIED fallback daily PCU when no toll plaza within 80 km
+    trunk: 7500.0 # UNVERIFIED fallback daily PCU
+    primary: 4000.0 # UNVERIFIED fallback daily PCU
+    secondary: 1800.0 # UNVERIFIED fallback daily PCU
+  public_charging_need_factor: 0.45 # UNVERIFIED: fraction of corridor EV trips requiring en-route public fast charge
+  avg_kwh_per_corridor_charge: 18.0 # UNVERIFIED: average energy dispensed per corridor fast-charge event (kWh)
+  total_vehicle_annual_growth: 0.04 # Matches forecast_engine/README.md 4%/yr total vehicle growth base
+  max_ev_traffic_share_cap: 0.85 # Matches forecast_engine/README.md 85% saturation ceiling
+  include_other_in_bus_truck: true # UNVERIFIED: conserves VAHAN district totals by grouping OTHER with BUS/heavy
+  other_vehicle_energy:
+    daily_km: 75.0 # UNVERIFIED: placeholder for VAHAN OTHER category when computing demand_kwh_day
+    kwh_per_km: 0.25 # UNVERIFIED
+    charge_eff: 0.90 # UNVERIFIED
+    public_share: 0.35 # UNVERIFIED
+
+supply_conventions:
+  dual_gun_cap_to_cabinet: true # UNVERIFIED: cap unit kW = LEAST(charger_rating_kw, connector_rating_kw * connector_count)
+  kwh_per_kw_day_factor: 8.28 # UNVERIFIED: derived from evplan eta=0.92, rho*=0.90, phi_pk=0.10 -> 0.92*0.90/0.10
+  station_uptime_default: 0.90 # UNVERIFIED (ASSUM A-09)
+  fast_4w_min_kw: 22.0 # UNVERIFIED: minimum unit power (kW) contributing to urban_4w fast catchment
+  highway_min_kw: 50.0 # VERIFIED M1 (PM E-DRIVE >= 50 kW CCS-II corridor threshold)
+  hdv_station_min_kw: 240.0 # VERIFIED M1 (PM E-DRIVE >= 240 kW heavy-duty threshold)
+  hdv_gun_min_kw: 120.0 # VERIFIED M1 (PM E-DRIVE >= 120 kW/gun heavy-duty threshold)
+
+e2sfca:
+  circuity_factor: 1.3 # UNVERIFIED: documented haversine-to-road distance circuity multiplier
+  catchments:
+    urban_2w_3w:
+      radius_km: 3.0 # UNVERIFIED (2-3 km urban 2W/3W catchment)
+      tau0_km: 1.0 # UNVERIFIED: full-credit core radius
+      family: "exponential" # UNVERIFIED
+    urban_4w:
+      radius_km: 5.0 # UNVERIFIED (~5 km urban 4W catchment)
+      tau0_km: 1.5 # UNVERIFIED
+      family: "exponential" # UNVERIFIED
+    highway:
+      radius_km: 25.0 # UNVERIFIED (~25 km highway corridor catchment)
+      tau0_km: 5.0 # UNVERIFIED
+      family: "exponential" # UNVERIFIED
+  urban_cluster_min_pop_km2: 1500.0 # UNVERIFIED: WorldPop density threshold defining city/urban grid clusters
+  compliance_corridor_classes: ["motorway", "trunk"] # UNVERIFIED scope: major highways/expressways/NH trunks
+  gap_score_demand_ref_kwh_day: 2500.0 # UNVERIFIED saturation reference for [0, 1] log-normalised gap_score
+
+scoring_v2:
+  default_horizon_year: 2030
+  region_classification:
+    metro_min_pop_km2: 5000.0 # UNVERIFIED: dense metro core threshold
+    urban_min_pop_km2: 1500.0 # UNVERIFIED: urban threshold matching demand_hex
+    highway_road_classes: ["motorway", "trunk"] # UNVERIFIED
+  catchment_radius_km:
+    urban_demand_km: 5.0 # UNVERIFIED catchment radius on core.demand_hex / core.gap_hex
+    highway_demand_km: 15.0 # UNVERIFIED corridor catchment radius
+    policy_gap_snap_m: 350.0 # UNVERIFIED distance from candidate to corridor policy_gap LineString
+  robust_scaling:
+    lower_quantile: 0.02 # UNVERIFIED p2 percentile clip
+    upper_quantile: 0.98 # UNVERIFIED p98 percentile clip
+  dwell_suitability_by_poi:
+    mall: 0.95 # UNVERIFIED: highest natural 30-90 min shopping dwell
+    rest_area_food: 0.90 # UNVERIFIED: highway food plaza / rest stop dwell
+    fuel_pump: 0.85 # UNVERIFIED: high traffic forecourt readiness
+    parking: 0.85 # UNVERIFIED: dedicated parking dwell
+    transit_station: 0.80 # UNVERIFIED: metro/rail kiss-and-ride dwell
+    bus_depot: 0.75 # UNVERIFIED: fleet/transit hub dwell
+    hospital: 0.70 # UNVERIFIED: long visitor/staff dwell
+    urban_fill_poi: 0.60 # UNVERIFIED
+    corridor_virtual: 0.40 # UNVERIFIED: unverified raw road shoulder point
+  road_class_scores:
+    motorway: 1.00 # UNVERIFIED
+    trunk: 0.95 # UNVERIFIED
+    primary: 0.85 # UNVERIFIED
+    secondary: 0.75 # UNVERIFIED
+    tertiary: 0.60 # UNVERIFIED
+    unclassified: 0.45 # UNVERIFIED
+    residential: 0.40 # UNVERIFIED
+    service: 0.35 # UNVERIFIED
+    default: 0.50 # UNVERIFIED
+  default_station_kw_for_grid_cost: 60.0 # UNVERIFIED reference station rating (uses BEE <=100 kW ₹14.80L upstream tier)
+  operator_prior:
+    enabled: true
+    spatial_block_h3_res: 4 # Unseen spatial block CV resolution (no leakage)
+    max_weight: 0.10 # Hard-capped <= 0.10 (prompt limit <= 0.10-0.15); revealed operator preference only
+    n_background_per_positive: 2
+    random_seed: 42
+
+optimizer_v2:
+  # Phase 5 Compliance-First + Efficiency Optimizer settings (all unverified priors in ASSUMPTIONS.md)
+  stage_a_budget_share_cap: 1.0 # Compliance-first: allocate up to 100% of district budget before Stage B efficiency
+  corridor_candidate_match_radius_m: 1500.0 # UNVERIFIED distance from corridor gap geometry to candidate site
+  min_district_separation_m: 500.0 # UNVERIFIED diversity spacing between any two selected sites in same district
+  urban_compliance_mix:
+    AC_7_4: 2
+    DC_30: 1 # 44.8 kW <= 50 kW BEE Tier (covers 2W/3W + 4W in urban 3x3 km grid) — UNVERIFIED
+  highway_compliance_mix:
+    DC_60: 1 # 60 kW CCS-II >= 50 kW PM E-DRIVE M1 e-4W threshold — UNVERIFIED
+  hdv_compliance_mix:
+    HD_DC_240: 2 # 480 kW >= 2x240 kW PM E-DRIVE M1 heavy-duty e-bus/e-truck station spec
+  stage_b:
+    charger_mix_types: ["AC_7_4", "DC_30", "DC_60", "HD_DC_240"] # Segment-aligned hardware options
+    max_candidates_per_district: 40 # UNVERIFIED top-N eligible candidates evaluated per district in LazyGreedyPlacer
+    max_cells_per_district: 120 # UNVERIFIED demand hexes aggregated/sampled per district while conserving total kWh/day
+    high_kw_threshold_hdv: 200.0 # UNVERIFIED threshold above which bus/truck share shifts mix toward DC_120/HD_DC_240
+    bus_share_hdv_trigger: 0.18 # UNVERIFIED HD demand share threshold for adding HD_DC_240 at urban/transit sites
+  milp_pilot:
+    max_candidates: 14 # UNVERIFIED pilot district subset cap for tractable exact HiGHS MILP optimality check
+    max_cells: 30 # UNVERIFIED demand cells in pilot district MILP validation check
+    time_limit_s: 15.0 # UNVERIFIED HiGHS solver wall-clock cap for pilot district optimality gap hook
+  confidence:
+    tier_a_min_score: 0.65 # UNVERIFIED composite score threshold for Confidence A
+    tier_b_min_score: 0.40 # UNVERIFIED composite score threshold for Confidence B
+
+backtest:
+  # Phase 6 Spatial-Block Backtest, Baselines, Sensitivity & Ablation settings
+  default_horizon_year: 2030
+  h3_block_resolution: 4 # H3 res-4 (~22 km) non-overlapping spatial holdout blocks
+  held_out_fraction: 0.20 # 20% H3 res-4 blocks held out per state
+  hit_radii_m: [500.0, 1000.0] # 500 m and 1 km evaluation hit thresholds
+  random_baseline_trials: 20 # UNVERIFIED Monte Carlo trials for random eligible site baseline
+  policy_benchmark_budget_inr: 250000000.0 # UNVERIFIED INR 25 Cr benchmark per state for v2 vs v1 compliance comparison
+  monte_carlo_draws: 200 # Weight perturbation draws per state
+  weight_perturbation_frac: 0.20 # +/-20% uniform multiplicative perturbation per criterion
+  top_k_stability: 20 # Top-K rank stability set size
+  random_seed: 42
+
+

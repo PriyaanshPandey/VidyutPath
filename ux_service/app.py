@@ -805,6 +805,17 @@ def create_ux_app(
             )
             session.commit()
             session.refresh(batch)
+            try:
+                from evplan.recsys.ux_hooks import dispatch_v2_runs_for_allocations
+
+                dispatch_v2_runs_for_allocations(
+                    ux_engine=engine,
+                    state_allocations=res["state_allocations"],
+                    horizon_year=int(payload.target_year),
+                    scenario=str(payload.scenario),
+                )
+            except Exception:
+                pass
             return {"allocation_id": batch.id, **res}
 
     @router.get("/allocations/latest")
@@ -1078,6 +1089,18 @@ def create_ux_app(
                 details={"status": payload.status},
             )
             session.commit()
+            if track.status == "Completed":
+                try:
+                    from evplan.recsys.ux_hooks import sync_completed_ux_site_to_core_stations
+
+                    sync_completed_ux_site_to_core_stations(
+                        state_code=track.state_code,
+                        site_name=track.site_name,
+                        lat=float(track.lat),
+                        lon=float(track.lon),
+                    )
+                except Exception:
+                    pass
             return {"ok": True, "status": track.status}
 
     @router.post("/overrides/check")

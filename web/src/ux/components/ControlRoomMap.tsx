@@ -18,6 +18,10 @@ interface ControlRoomMapProps {
   chargersGeo: GeoJSON.FeatureCollection | null;
   highwaysGeo: GeoJSON.FeatureCollection | null;
   tollPlazas: Record<string, unknown>[];
+  demandHexesGeo?: GeoJSON.FeatureCollection | null;
+  gapHexesGeo?: GeoJSON.FeatureCollection | null;
+  policyGapsGeo?: GeoJSON.FeatureCollection | null;
+  recommendedSitesGeo?: GeoJSON.FeatureCollection | null;
   selectedStateCode: string | null;
   selectedDistrictCode: string | null;
   highlightedStateCode: string | null;
@@ -88,6 +92,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   chargersGeo,
   highwaysGeo,
   tollPlazas,
+  demandHexesGeo = null,
+  gapHexesGeo = null,
+  policyGapsGeo = null,
+  recommendedSitesGeo = null,
   selectedStateCode,
   selectedDistrictCode,
   highlightedStateCode,
@@ -117,6 +125,10 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
   const [showChargers, setShowChargers] = useState(true);
   const [showHighways, setShowHighways] = useState(false);
   const [showTolls, setShowTolls] = useState(false);
+  const [showDemandHexes, setShowDemandHexes] = useState(false);
+  const [showGapHexes, setShowGapHexes] = useState(false);
+  const [showPolicyGaps, setShowPolicyGaps] = useState(true);
+  const [showRecommendedSites, setShowRecommendedSites] = useState(true);
   const [curtainPct, setCurtainPct] = useState(50);
   const [draggingCurtain, setDraggingCurtain] = useState(false);
 
@@ -383,6 +395,87 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         },
       });
 
+      // RecSys v2 Layer 1: Demand Hexes (H3 res-8 centroids scaled by kWh/day)
+      map.addSource("demand-hexes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "demand-hexes-circle",
+        type: "circle",
+        source: "demand-hexes",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.0, 9, 5.0, 12, 8.0],
+          "circle-color": "#F59E0B",
+          "circle-opacity": 0.48,
+        },
+      });
+
+      // RecSys v2 Layer 2: Gap Hexes (E2SFCA gap_score in [0,1])
+      map.addSource("gap-hexes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "gap-hexes-circle",
+        type: "circle",
+        source: "gap-hexes",
+        layout: { visibility: "none" },
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.5, 9, 5.5, 12, 8.5],
+          "circle-color": [
+            "interpolate",
+            ["linear"],
+            ["coalesce", ["get", "gap_score"], 0.5],
+            0.0,
+            "#38BDF8",
+            0.5,
+            "#A855F7",
+            1.0,
+            "#F43F5E",
+          ],
+          "circle-opacity": 0.58,
+        },
+      });
+
+      // RecSys v2 Layer 3: Policy Gaps (RED uncovered urban grids & highway/HDV spacing)
+      map.addSource("policy-gaps", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "policy-gaps-fill",
+        type: "fill",
+        source: "policy-gaps",
+        filter: ["==", ["geometry-type"], "Polygon"],
+        paint: {
+          "fill-color": "#EF4444",
+          "fill-opacity": 0.34,
+        },
+      });
+      map.addLayer({
+        id: "policy-gaps-line",
+        type: "line",
+        source: "policy-gaps",
+        paint: {
+          "line-color": "#EF4444",
+          "line-width": 2.4,
+          "line-opacity": 0.9,
+        },
+      });
+
+      // RecSys v2 Layer 4: Recommended Sites with popup
+      map.addSource("recommended-sites", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "recommended-sites-circle",
+        type: "circle",
+        source: "recommended-sites",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 4.0, 8, 6.5, 12, 9.5],
+          "circle-color": "#10B981",
+          "circle-stroke-color": [
+            "case",
+            ["==", ["get", "needs_manual_check"], true],
+            "#F59E0B",
+            "#FFFFFF",
+          ],
+          "circle-stroke-width": 2.0,
+          "circle-opacity": 0.95,
+        },
+      });
+
       // Interactions
       let hoveredStateId: string | number | null = null;
       let hoveredDistId: string | number | null = null;
@@ -417,8 +510,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
 
       map.on("click", "states-fill", (e) => {
         if (
-          map.queryRenderedFeatures(e.point, { layers: ["districts-fill", "charger-points"] })
-            .length > 0
+          map.queryRenderedFeatures(e.point, {
+            layers: ["districts-fill", "charger-points", "recommended-sites-circle"],
+          }).length > 0
         ) {
           return;
         }
@@ -458,7 +552,11 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       });
 
       map.on("click", "districts-fill", (e) => {
-        if (map.queryRenderedFeatures(e.point, { layers: ["charger-points"] }).length > 0) {
+        if (
+          map.queryRenderedFeatures(e.point, {
+            layers: ["charger-points", "recommended-sites-circle"],
+          }).length > 0
+        ) {
           return;
         }
         const feat = e.features?.[0];
@@ -472,6 +570,65 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
 
       map.on("mouseenter", "charger-points", () => {
         map.getCanvas().style.cursor = "pointer";
+      });
+
+      map.on("mouseenter", "recommended-sites-circle", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", "recommended-sites-circle", () => {
+        map.getCanvas().style.cursor = "";
+      });
+      map.on("click", "recommended-sites-circle", (e) => {
+        const p = e.features?.[0]?.properties;
+        const coords = (e.features?.[0]?.geometry as GeoJSON.Point | undefined)?.coordinates as
+          | [number, number]
+          | undefined;
+        if (!p || !coords) return;
+        let reasons: string[] = [];
+        try {
+          reasons =
+            typeof p.reason_codes === "string"
+              ? (JSON.parse(p.reason_codes) as string[])
+              : ((p.reason_codes as string[]) ?? []);
+        } catch {
+          reasons = [];
+        }
+        let mixObj: Record<string, number> = {};
+        try {
+          mixObj =
+            typeof p.charger_mix === "string"
+              ? (JSON.parse(p.charger_mix) as Record<string, number>)
+              : ((p.charger_mix as Record<string, number>) ?? {});
+        } catch {
+          mixObj = {};
+        }
+        const mixTxt = Object.entries(mixObj)
+          .map(([k, v]) => `${v}×${k}`)
+          .join(", ");
+        const needsCheck = p.needs_manual_check === true || p.needs_manual_check === "true";
+        const badge = needsCheck
+          ? `<span style="background:#78350F;color:#FDE68A;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700">NEEDS MANUAL CHECK</span>`
+          : `<span style="background:#064E3B;color:#6EE7B7;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700">VERIFIED READY</span>`;
+        const costLakh = (Number(p.total_cost_inr ?? p.estimated_capex_inr ?? 0) / 100000).toFixed(2);
+        const reasonsHtml = reasons.slice(0, 3).map((r) => `<li>${r}</li>`).join("");
+
+        new maplibregl.Popup({ closeButton: true, maxWidth: "300px" })
+          .setLngLat(coords)
+          .setHTML(
+            `<div style="font-size:12px;color:#E2E8F0;line-height:1.4">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong style="color:#34D399">#${Number(p.rank ?? 1)} · ${String(p.poi_name || "Recommended Site")}</strong>
+              </div>
+              <div style="margin-top:4px">${badge}</div>
+              <div style="margin-top:6px;font-size:11px">
+                <div><strong>Score:</strong> ${(Number(p.score ?? 0) * 100).toFixed(1)}% · <strong>Confidence:</strong> ${String(p.confidence || "B")}</div>
+                <div><strong>Charger Mix:</strong> ${mixTxt || "N/A"} (${Number(p.kw_total ?? 0).toFixed(1)} kW)</div>
+                <div><strong>Est. Cost:</strong> ₹${costLakh} L · <strong>Grid Tier:</strong> ${String(p.grid_tier || "N/A")}</div>
+              </div>
+              <ul style="margin:6px 0 0 14px;padding:0;font-size:10.5px;color:#CBD5E1">${reasonsHtml}</ul>
+            </div>`,
+          )
+          .addTo(map);
       });
 
       map.on("click", "charger-points", (e) => {
@@ -694,6 +851,59 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
       map.setLayoutProperty("tolls-circle", "visibility", showTolls ? "visible" : "none");
     }
   }, [tollPlazas, showTolls, mapReady]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const emptyFc: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+    (map.getSource("demand-hexes") as maplibregl.GeoJSONSource | undefined)?.setData(
+      demandHexesGeo ?? emptyFc,
+    );
+    if (map.getLayer("demand-hexes-circle")) {
+      map.setLayoutProperty(
+        "demand-hexes-circle",
+        "visibility",
+        showDemandHexes && demandHexesGeo ? "visible" : "none",
+      );
+    }
+    (map.getSource("gap-hexes") as maplibregl.GeoJSONSource | undefined)?.setData(
+      gapHexesGeo ?? emptyFc,
+    );
+    if (map.getLayer("gap-hexes-circle")) {
+      map.setLayoutProperty(
+        "gap-hexes-circle",
+        "visibility",
+        showGapHexes && gapHexesGeo ? "visible" : "none",
+      );
+    }
+    (map.getSource("policy-gaps") as maplibregl.GeoJSONSource | undefined)?.setData(
+      policyGapsGeo ?? emptyFc,
+    );
+    const pgVis = showPolicyGaps && policyGapsGeo ? "visible" : "none";
+    if (map.getLayer("policy-gaps-fill")) map.setLayoutProperty("policy-gaps-fill", "visibility", pgVis);
+    if (map.getLayer("policy-gaps-line")) map.setLayoutProperty("policy-gaps-line", "visibility", pgVis);
+
+    (map.getSource("recommended-sites") as maplibregl.GeoJSONSource | undefined)?.setData(
+      recommendedSitesGeo ?? emptyFc,
+    );
+    if (map.getLayer("recommended-sites-circle")) {
+      map.setLayoutProperty(
+        "recommended-sites-circle",
+        "visibility",
+        showRecommendedSites && recommendedSitesGeo ? "visible" : "none",
+      );
+    }
+  }, [
+    demandHexesGeo,
+    gapHexesGeo,
+    policyGapsGeo,
+    recommendedSitesGeo,
+    showDemandHexes,
+    showGapHexes,
+    showPolicyGaps,
+    showRecommendedSites,
+    mapReady,
+  ]);
 
   // Compare Curtain Overlay Map
   useEffect(() => {
@@ -938,6 +1148,45 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                     checked={showTolls}
                     onChange={(e) => setShowTolls(e.target.checked)}
                     className="accent-[#2DD4BF]"
+                  />
+                </label>
+                <div className="border-t border-white/10 pt-1.5 mt-1.5 text-[10px] uppercase tracking-wide text-[#A69FA8]">
+                  RecSys v2 Layers
+                </div>
+                <label className="flex items-center justify-between text-xs text-amber-300 cursor-pointer">
+                  <span>Demand Hexes (H3-8)</span>
+                  <input
+                    type="checkbox"
+                    checked={showDemandHexes}
+                    onChange={(e) => setShowDemandHexes(e.target.checked)}
+                    className="accent-[#F59E0B]"
+                  />
+                </label>
+                <label className="flex items-center justify-between text-xs text-purple-300 cursor-pointer">
+                  <span>Gap Hexes (E2SFCA)</span>
+                  <input
+                    type="checkbox"
+                    checked={showGapHexes}
+                    onChange={(e) => setShowGapHexes(e.target.checked)}
+                    className="accent-[#A855F7]"
+                  />
+                </label>
+                <label className="flex items-center justify-between text-xs text-rose-400 cursor-pointer">
+                  <span>Policy Gaps (Red)</span>
+                  <input
+                    type="checkbox"
+                    checked={showPolicyGaps}
+                    onChange={(e) => setShowPolicyGaps(e.target.checked)}
+                    className="accent-[#EF4444]"
+                  />
+                </label>
+                <label className="flex items-center justify-between text-xs text-emerald-300 cursor-pointer">
+                  <span>Recommended Sites v2</span>
+                  <input
+                    type="checkbox"
+                    checked={showRecommendedSites}
+                    onChange={(e) => setShowRecommendedSites(e.target.checked)}
+                    className="accent-[#10B981]"
                   />
                 </label>
               </div>
