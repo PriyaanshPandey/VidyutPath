@@ -186,6 +186,7 @@ export const uxApi = {
     target_year: number;
     scenario: string;
     respect_proposal_caps: boolean;
+    state_overrides_cr?: Record<string, number>;
     name?: string;
   }): Promise<AllocationPreview> {
     return apiFetch("/ux/allocations/preview", { method: "POST", body: JSON.stringify(payload) });
@@ -197,6 +198,7 @@ export const uxApi = {
     target_year: number;
     scenario: string;
     respect_proposal_caps: boolean;
+    state_overrides_cr?: Record<string, number>;
     name?: string;
   }): Promise<AllocationPreview> {
     return apiFetch("/ux/allocations", { method: "POST", body: JSON.stringify(payload) });

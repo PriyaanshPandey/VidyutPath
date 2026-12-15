@@ -86,6 +86,7 @@ class AllocationPreviewRequest(BaseModel):
     target_year: int = Field(default=2026, ge=2026, le=2035)
     scenario: str = "base"
     respect_proposal_caps: bool = True
+    state_overrides_cr: dict[str, float] | None = None
     name: str = "National EVI Tranche"
 
 
@@ -702,6 +703,7 @@ def create_ux_app(
             target_year=payload.target_year,
             scenario=payload.scenario,
             proposal_asks_cr=asks if asks else None,
+            state_overrides_cr=payload.state_overrides_cr,
         )
 
     @router.post("/allocations")
@@ -727,6 +729,7 @@ def create_ux_app(
                 target_year=payload.target_year,
                 scenario=payload.scenario,
                 proposal_asks_cr=asks if asks else None,
+                state_overrides_cr=payload.state_overrides_cr,
             )
             batch = AllocationBatch(
                 name=payload.name,
@@ -801,6 +804,7 @@ def create_ux_app(
                 details={
                     "budget_inr_cr": res["total_budget_inr_cr"],
                     "funded_states": res["funded_states"],
+                    "custom_overrides": payload.state_overrides_cr or {},
                 },
             )
             session.commit()

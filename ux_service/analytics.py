@@ -1097,50 +1097,90 @@ class UXAnalyticsAdapter:
         target_year: int = 2026,
         scenario: str = "base",
         proposal_asks_cr: dict[str, float] | None = None,
+        state_overrides_cr: dict[str, float] | None = None,
     ) -> dict[str, Any]:
-        """Run existing national allocator read-only, enforcing per-state ask caps if provided."""
+        """Run existing national allocator read-only, with optional custom state share overrides."""
         pathway = SCENARIO_TO_PATHWAY.get(scenario.lower(), "base")
+        target_budget = max(1.0, float(budget_inr_cr))
+        solve_budget = min(2000.0, target_budget)
         _, res = self.svc.create_or_get_plan(
-            budget_inr_cr=float(budget_inr_cr),
+            budget_inr_cr=solve_budget,
             scenario="base",
             alpha=float(alpha),
             state_max_share=self.svc.cfg.policy.state_max_share,
             tier=self.svc.tier,
-            max_cities_per_state=2,
+            max_cities_per_state=15,
             target_year=max(2026, int(target_year)),
             forecast_pathway=pathway,
         )
         st_df = res.state_summary.copy()
         asks = proposal_asks_cr or {}
+        overrides = {
+            self.canonical_state_code(k): max(0.0, float(v))
+            for k, v in (state_overrides_cr or {}).items()
+        }
 
-        alloc_rows: list[dict[str, Any]] = []
-        raw_allocs: dict[str, float] = {}
+        # Scale baseline weights smoothly when target_budget > solve_budget
+        scale_up = target_budget / max(1.0, solve_budget) if target_budget > solve_budget else 1.0
+        base_weights: dict[str, float] = {}
         for r in st_df.itertuples(index=False):
             sc = str(r.state_code)
-            raw_cr = float(r.actual_spend_inr) / CRORE_TO_INR
-            cap_cr = float(asks[sc]) if sc in asks else float("inf")
-            raw_allocs[sc] = min(raw_cr, cap_cr)
+            raw_cr = (float(r.actual_spend_inr) / CRORE_TO_INR) * scale_up
+            if raw_cr <= 0.0 and float(r.demand_kwh_day) > 0.0:
+                raw_cr = 0.25
+            base_weights[sc] = max(0.0, raw_cr)
 
-        # Ensure sum <= budget_inr_cr strictly
+        raw_allocs: dict[str, float] = {}
+        locked_sum = 0.0
+        for sc in base_weights:
+            if sc in overrides:
+                val = overrides[sc]
+                raw_allocs[sc] = val
+                locked_sum += val
+
+        remaining_budget = max(0.0, target_budget - locked_sum)
+        unlocked_codes = [sc for sc in base_weights if sc not in overrides]
+        unlocked_weight_sum = sum(base_weights[sc] for sc in unlocked_codes)
+        if remaining_budget > 0.0 and unlocked_codes:
+            if unlocked_weight_sum > 0.0:
+                for sc in unlocked_codes:
+                    share_val = remaining_budget * (base_weights[sc] / unlocked_weight_sum)
+                    cap_cr = float(asks[sc]) if sc in asks else float("inf")
+                    raw_allocs[sc] = min(share_val, cap_cr)
+            else:
+                eq = remaining_budget / len(unlocked_codes)
+                for sc in unlocked_codes:
+                    cap_cr = float(asks[sc]) if sc in asks else float("inf")
+                    raw_allocs[sc] = min(eq, cap_cr)
+        else:
+            for sc in unlocked_codes:
+                raw_allocs[sc] = 0.0
+
+        # Strictly ensure total <= target_budget if custom locks or rounding overshoot
         tot_cr = sum(raw_allocs.values())
-        if tot_cr > budget_inr_cr and tot_cr > 0:
-            scale = float(budget_inr_cr) / tot_cr
+        if tot_cr > target_budget and tot_cr > 0.0:
+            scale = target_budget / tot_cr
             raw_allocs = {k: v * scale for k, v in raw_allocs.items()}
 
         names = dict(
             zip(st_df["state_code"].astype(str), st_df["state_name"].astype(str), strict=False)
         )
+        sum_alloc = round(sum(round(raw_allocs[str(r.state_code)], 2) for r in st_df.itertuples(index=False)), 2)
+
+        alloc_rows: list[dict[str, Any]] = []
         for r in st_df.itertuples(index=False):
             sc = str(r.state_code)
             alloc_cr = round(raw_allocs[sc], 2)
             raw_cr = max(1e-6, float(r.actual_spend_inr) / CRORE_TO_INR)
-            ratio = min(1.0, alloc_cr / raw_cr) if raw_cr > 0 else 0.0
+            ratio = min(2.5, alloc_cr / raw_cr) if raw_cr > 0 else 0.0
             added_kwh = round(float(r.added_served_kwh_day) * ratio, 1)
             alloc_rows.append(
                 {
                     "state_code": sc,
                     "state_name": names.get(sc, sc),
                     "allocated_inr_cr": alloc_cr,
+                    "share_pct": round((alloc_cr / max(1e-6, sum_alloc)) * 100.0, 1) if sum_alloc > 0 else 0.0,
+                    "is_custom": sc in overrides,
                     "ask_inr_cr": round(asks[sc], 2) if sc in asks else None,
                     "demand_kwh_day": round(float(r.demand_kwh_day), 1),
                     "added_served_kwh_day": added_kwh,
@@ -1158,13 +1198,12 @@ class UXAnalyticsAdapter:
             weights=st_df["demand_kwh_day"].to_numpy(dtype=float),
             epsilon=self.svc.cfg.policy.atkinson_epsilon,
         )
-        sum_alloc = round(sum(r["allocated_inr_cr"] for r in alloc_rows), 2)
         caps_ok = all(
-            r["ask_inr_cr"] is None or r["allocated_inr_cr"] <= float(r["ask_inr_cr"]) + 0.02
+            r["is_custom"] or r["ask_inr_cr"] is None or r["allocated_inr_cr"] <= float(r["ask_inr_cr"]) + 0.05
             for r in alloc_rows
         )
         return {
-            "total_budget_inr_cr": round(float(budget_inr_cr), 2),
+            "total_budget_inr_cr": round(target_budget, 2),
             "allocated_total_inr_cr": sum_alloc,
             "alpha": float(alpha),
             "target_year": max(2026, int(target_year)),
@@ -1174,7 +1213,7 @@ class UXAnalyticsAdapter:
             "gini_service_ratio": round(float(f_rep["gini"]), 4),
             "atkinson_service_ratio": round(float(f_rep["atkinson"]), 4),
             "invariants": {
-                "sum_le_budget": sum_alloc <= float(budget_inr_cr) + 0.05,
+                "sum_le_budget": sum_alloc <= target_budget + 0.05,
                 "each_le_ask": caps_ok,
                 "all_nonnegative": all(r["allocated_inr_cr"] >= 0.0 for r in alloc_rows),
             },

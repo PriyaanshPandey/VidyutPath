@@ -199,6 +199,8 @@ export interface StateAllocationRow {
   demand_kwh_day: number;
   added_served_kwh_day: number;
   new_sites_est: number;
+  share_pct?: number;
+  is_custom?: boolean;
 }
 
 export interface AllocationPreview {

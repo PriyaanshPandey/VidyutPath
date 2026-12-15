@@ -5,9 +5,13 @@ import {
   FileText,
   Inbox,
   IndianRupee,
+  Lock,
   RotateCcw,
   ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
   TrendingUp,
+  Unlock,
   X,
 } from "lucide-react";
 import { uxApi } from "../api";
@@ -59,15 +63,51 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
   const [budgetCr, setBudgetCr] = useState<number>(600);
   const [alpha, setAlpha] = useState<number>(1.0);
   const [respectCaps, setRespectCaps] = useState(true);
+  const [customOverrides, setCustomOverrides] = useState<Record<string, number>>({});
+  const [editingCustom, setEditingCustom] = useState(false);
   const [preview, setPreview] = useState<AllocationPreview | null>(null);
   const [savedOptions, setSavedOptions] = useState<AllocationPreview[]>([]);
   const [allocLoading, setAllocLoading] = useState(false);
   const [allocError, setAllocError] = useState<string | null>(null);
   const [confirmMsg, setConfirmMsg] = useState<string | null>(null);
+  const [toastBanner, setToastBanner] = useState<{
+    text: string;
+    tone: "teal" | "emerald" | "amber";
+  } | null>(null);
 
   // Monitor state
   const [progress, setProgress] = useState<MonitorProgress | null>(null);
   const lastAllocSigRef = useRef<string>("");
+  const toastTimerRef = useRef<number | null>(null);
+
+  const pushToast = (text: string, tone: "teal" | "emerald" | "amber" = "teal") => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToastBanner({ text, tone });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastBanner(null);
+      toastTimerRef.current = null;
+    }, 3200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const cleanOverrides = (ov: Record<string, number>): Record<string, number> | undefined => {
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(ov)) {
+      if (Number.isFinite(v) && v >= 0) {
+        out[k] = Number(v);
+      }
+    }
+    return Object.keys(out).length > 0 ? out : undefined;
+  };
 
   const normalizePreview = (raw: unknown): AllocationPreview => {
     const obj = (raw ?? {}) as Record<string, unknown>;
@@ -109,7 +149,13 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
     onProgressLoaded(res);
   };
 
-  const runPreview = async (b = budgetCr, a = alpha, rc = respectCaps) => {
+  const runPreview = async (
+    b = budgetCr,
+    a = alpha,
+    rc = respectCaps,
+    ov = customOverrides,
+    announceToast = false,
+  ) => {
     setAllocLoading(true);
     setAllocError(null);
     setConfirmMsg(null);
@@ -120,10 +166,20 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
         target_year: year,
         scenario,
         respect_proposal_caps: rc,
+        state_overrides_cr: cleanOverrides(ov),
       });
       const norm = normalizePreview(res);
       setPreview(norm);
       onAllocationPreview(norm);
+      if (announceToast) {
+        const customCount = Object.keys(cleanOverrides(ov) ?? {}).length;
+        pushToast(
+          customCount > 0
+            ? `Split updated (${customCount} custom locked): ${fmtCrore(norm.allocated_total_inr_cr)}`
+            : `Split updated: ${fmtCrore(norm.allocated_total_inr_cr)} across ${norm.funded_states} states`,
+          "teal",
+        );
+      }
     } catch (err) {
       setAllocError(err instanceof Error ? err.message : "Failed to compute allocation split");
     } finally {
@@ -160,10 +216,13 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
     }
   }, [open, tab]);
 
-  // Live-update preview smoothly whenever Budget / alpha / proposal caps change while Allocate tab is active
+  // Live-update preview smoothly whenever Budget / alpha / proposal caps / custom overrides change while Allocate tab is active
   useEffect(() => {
     if (!open || tab !== "allocate") return;
-    const sig = `${budgetCr}|${alpha}|${respectCaps}|${year}|${scenario}`;
+    const ovSig = JSON.stringify(
+      Object.entries(customOverrides).sort(([a], [b]) => a.localeCompare(b)),
+    );
+    const sig = `${budgetCr}|${alpha}|${respectCaps}|${year}|${scenario}|${ovSig}`;
     if (!lastAllocSigRef.current) {
       lastAllocSigRef.current = sig;
       return;
@@ -171,16 +230,18 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
     if (sig === lastAllocSigRef.current) return;
     const timer = window.setTimeout(() => {
       lastAllocSigRef.current = sig;
-      void runPreview(budgetCr, alpha, respectCaps);
-    }, 350);
+      void runPreview(budgetCr, alpha, respectCaps, customOverrides, false);
+    }, 280);
     return () => window.clearTimeout(timer);
-  }, [open, tab, budgetCr, alpha, respectCaps, year, scenario]);
+  }, [open, tab, budgetCr, alpha, respectCaps, customOverrides, year, scenario]);
 
   if (!open) return null;
 
   const handleSaveOption = () => {
     if (!preview) return;
+    const nextCount = Math.min(3, savedOptions.length + 1);
     setSavedOptions((prev) => [preview, ...prev].slice(0, 3));
+    pushToast(`Saved Option #${nextCount} (${fmtCrore(preview.allocated_total_inr_cr)}) for comparison`, "teal");
   };
 
   const handleConfirmAllocation = async () => {
@@ -193,13 +254,14 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
         target_year: year,
         scenario,
         respect_proposal_caps: respectCaps,
+        state_overrides_cr: cleanOverrides(customOverrides),
       });
       const norm = normalizePreview(res);
       setPreview(norm);
       onAllocationPreview(norm);
-      setConfirmMsg(
-        `Confirmed ${fmtCrore(norm.allocated_total_inr_cr)} across ${norm.funded_states} states.`,
-      );
+      const msg = `Released ${fmtCrore(norm.allocated_total_inr_cr)} across ${norm.funded_states} states.`;
+      setConfirmMsg(msg);
+      pushToast(msg, "emerald");
       void loadInbox();
       void loadMonitor();
     } catch (err) {
@@ -381,14 +443,73 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
           </div>
         )}
 
+        {/* Floating Toast Pill */}
+        {toastBanner && (
+          <div
+            className={`pointer-events-none sticky top-2 z-30 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium shadow-lg backdrop-blur-md transition-all duration-300 ${
+              toastBanner.tone === "emerald"
+                ? "border-emerald-400/50 bg-emerald-950/90 text-emerald-200"
+                : toastBanner.tone === "amber"
+                  ? "border-amber-400/50 bg-amber-950/90 text-amber-200"
+                  : "border-teal-400/50 bg-slate-900/95 text-teal-200"
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{toastBanner.text}</span>
+          </div>
+        )}
+
         {/* TAB 2: ALLOCATE */}
-        {tab === "allocate" && (
+        {tab === "allocate" && (() => {
+          const overrideKeys = Object.keys(customOverrides);
+          const overrideSum = overrideKeys.reduce(
+            (acc, k) => acc + Math.max(0, Number(customOverrides[k] ?? 0)),
+            0,
+          );
+          const overBudget = overrideSum > budgetCr + 0.05;
+          const presetBudgets = [500, 1000, 2000, 3500];
+          const displayRows = (preview?.state_allocations ?? []).filter(
+            (s) => editingCustom || s.allocated_inr_cr > 0 || customOverrides[s.state_code] != null,
+          );
+
+          return (
           <div className="space-y-3">
             <div className="rounded-lg bg-[#0E1217]/80 border border-white/10 p-3 space-y-2.5">
               <div>
-                <div className="flex justify-between text-xs mb-1">
+                <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-[#8B98A5]">National Investment Envelope</span>
                   <span className="font-bold text-[#2DD4BF] tabular-nums">{fmtCrore(budgetCr)}</span>
+                </div>
+                <input
+                  type="range"
+                  min={50}
+                  max={5000}
+                  step={50}
+                  value={Math.min(5000, budgetCr)}
+                  onChange={(e) => setBudgetCr(Math.max(25, Number(e.target.value) || 25))}
+                  className="w-full accent-[#2DD4BF] mb-2 cursor-pointer"
+                />
+                <div className="grid grid-cols-4 gap-1.5 mb-2">
+                  {presetBudgets.map((preset) => {
+                    const active = Math.abs(budgetCr - preset) < 0.5;
+                    return (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => {
+                          setBudgetCr(preset);
+                          pushToast(`Envelope set to ${fmtCrore(preset)}`, "teal");
+                        }}
+                        className={`rounded-md py-1 text-[11px] font-semibold tabular-nums transition-all duration-150 active:scale-95 border ${
+                          active
+                            ? "border-[#2DD4BF]/60 bg-[#2DD4BF]/20 text-[#2DD4BF]"
+                            : "border-white/10 bg-[#151B22] text-[#8B98A5] hover:text-[#E6EDF3] hover:border-white/25"
+                        }`}
+                      >
+                        ₹{preset >= 1000 ? `${(preset / 1000).toFixed(preset % 1000 === 0 ? 0 : 1)}k` : preset} Cr
+                      </button>
+                    );
+                  })}
                 </div>
                 <input
                   type="number"
@@ -397,7 +518,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                   step={25}
                   value={budgetCr}
                   onChange={(e) => setBudgetCr(Math.max(25, Number(e.target.value) || 25))}
-                  className="w-full rounded-md bg-[#151B22] border border-white/15 px-2.5 py-1.5 text-sm font-semibold text-[#E6EDF3] tabular-nums"
+                  className="w-full rounded-md bg-[#151B22] border border-white/15 px-2.5 py-1.5 text-sm font-semibold text-[#E6EDF3] tabular-nums focus:outline-none focus:border-[#2DD4BF]/60"
                 />
               </div>
 
@@ -415,7 +536,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                   step={0.5}
                   value={alpha}
                   onChange={(e) => setAlpha(Number(e.target.value))}
-                  className="w-full accent-[#2DD4BF]"
+                  className="w-full accent-[#2DD4BF] cursor-pointer"
                 />
               </div>
 
@@ -433,8 +554,8 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                 <button
                   type="button"
                   disabled={allocLoading}
-                  onClick={() => void runPreview()}
-                  className="rounded-lg border border-teal-400/50 bg-teal-500/15 py-2 text-xs font-semibold text-teal-200 hover:bg-teal-500/25 disabled:opacity-50"
+                  onClick={() => void runPreview(budgetCr, alpha, respectCaps, customOverrides, true)}
+                  className="rounded-lg border border-teal-400/50 bg-teal-500/15 py-2 text-xs font-semibold text-teal-200 hover:bg-teal-500/25 active:scale-[0.97] transition-all duration-150 disabled:opacity-50"
                 >
                   {allocLoading ? "Solving..." : "Live Preview Split"}
                 </button>
@@ -442,7 +563,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                   type="button"
                   disabled={allocLoading || !preview}
                   onClick={handleSaveOption}
-                  className="rounded-lg border border-white/15 bg-white/5 py-2 text-xs font-medium text-[#E6EDF3] hover:bg-white/10 disabled:opacity-40"
+                  className="rounded-lg border border-white/15 bg-white/5 py-2 text-xs font-medium text-[#E6EDF3] hover:bg-white/10 active:scale-[0.97] transition-all duration-150 disabled:opacity-40"
                 >
                   Save Option ({savedOptions.length}/3)
                 </button>
@@ -461,8 +582,9 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                     onClick={() => {
                       setPreview(opt);
                       onAllocationPreview(opt);
+                      pushToast(`Loaded saved Option #${idx + 1}`, "teal");
                     }}
-                    className="flex w-full items-center justify-between rounded bg-[#151B22] px-2.5 py-1.5 text-[11px] hover:border-teal-400/40 border border-white/5 tabular-nums"
+                    className="flex w-full items-center justify-between rounded bg-[#151B22] px-2.5 py-1.5 text-[11px] hover:border-teal-400/40 active:scale-[0.98] transition-all border border-white/5 tabular-nums"
                   >
                     <span className="text-[#E6EDF3]">
                       Opt {idx + 1}: {fmtCrore(opt.allocated_total_inr_cr)} (α={opt.alpha})
@@ -470,6 +592,15 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                     <span className="text-[#2DD4BF]">+{fmtEnergy(opt.total_added_kwh_day)}</span>
                   </button>
                 ))}
+              </div>
+            )}
+
+            {overBudget && (
+              <div className="rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-xs text-amber-200 flex items-start gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-300" />
+                <span>
+                  Custom locked shares ({fmtCrore(overrideSum)}) exceed envelope ({fmtCrore(budgetCr)}). Raise budget or reduce locked shares.
+                </span>
               </div>
             )}
 
@@ -501,56 +632,155 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5 text-[10px]">
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
-                    <ShieldCheck className="h-3 w-3" />
-                    Σ≤Budget: {String(preview.invariants?.sum_le_budget ?? true)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
-                    Each≤Ask: {String(preview.invariants?.each_le_ask ?? true)}
-                  </span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5 text-[10px]">
+                    <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
+                      <ShieldCheck className="h-3 w-3" />
+                      Σ≤Budget: {String(preview.invariants?.sum_le_budget ?? true)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-300">
+                      Each≤Ask: {String(preview.invariants?.each_le_ask ?? true)}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {overrideKeys.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCustomOverrides({});
+                          pushToast("Cleared all custom state shares", "amber");
+                        }}
+                        className="inline-flex items-center gap-1 rounded border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200 hover:bg-amber-500/20 active:scale-95 transition-all"
+                      >
+                        <RotateCcw className="h-2.5 w-2.5" />
+                        Reset ({overrideKeys.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setEditingCustom((v) => !v)}
+                      className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10px] font-medium transition-all active:scale-95 ${
+                        editingCustom
+                          ? "border-teal-400/60 bg-teal-500/20 text-teal-200"
+                          : "border-white/15 bg-white/5 text-[#8B98A5] hover:text-[#E6EDF3]"
+                      }`}
+                    >
+                      <SlidersHorizontal className="h-2.5 w-2.5" />
+                      {editingCustom ? "Done Editing" : "Customize Shares"}
+                    </button>
+                  </div>
                 </div>
 
-                {/* Top State Bars */}
-                <div className="max-h-52 overflow-y-auto space-y-1.5 pr-1">
-                  {(preview.state_allocations ?? [])
-                    .filter((s) => s.allocated_inr_cr > 0)
-                    .slice(0, 15)
-                    .map((row) => (
-                      <button
+                {/* State Allocation Bars (with optional per-state custom share lock) */}
+                <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
+                  {displayRows.map((row) => {
+                    const isLocked = customOverrides[row.state_code] != null || Boolean(row.is_custom);
+                    const totalAlloc = Math.max(1, preview.allocated_total_inr_cr || 1);
+                    const pct = row.share_pct ?? (row.allocated_inr_cr / totalAlloc) * 100;
+                    const inputVal =
+                      customOverrides[row.state_code] != null
+                        ? customOverrides[row.state_code]
+                        : Math.round(row.allocated_inr_cr * 10) / 10;
+
+                    return (
+                      <div
                         key={row.state_code}
-                        type="button"
-                        onClick={() => onHighlightState(row.state_code)}
-                        className="w-full text-left text-[11px] tabular-nums hover:bg-white/[0.04] rounded px-1 py-0.5 transition-colors"
+                        className={`rounded px-1.5 py-1 text-[11px] tabular-nums transition-colors ${
+                          isLocked
+                            ? "bg-amber-500/10 border border-amber-400/25"
+                            : "hover:bg-white/[0.04] border border-transparent"
+                        }`}
                       >
-                        <div className="flex justify-between gap-2">
-                          <span className="text-[#E6EDF3] truncate">{row.state_name}</span>
-                          <span className="text-[#2DD4BF] font-semibold shrink-0">
-                            {fmtCrore(row.allocated_inr_cr)}
-                            {row.ask_inr_cr != null && (
-                              <span className="text-[#8B98A5] font-normal"> / {fmtCrore(row.ask_inr_cr)}</span>
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onHighlightState(row.state_code)}
+                            className="flex items-center gap-1.5 text-left min-w-0 flex-1"
+                          >
+                            <span className="text-[#E6EDF3] truncate">{row.state_name}</span>
+                            {isLocked && (
+                              <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1 py-0.2 text-[9px] font-semibold text-amber-200 shrink-0">
+                                <Lock className="h-2.5 w-2.5" />
+                                Locked
+                              </span>
                             )}
-                          </span>
+                          </button>
+
+                          {editingCustom ? (
+                            <div className="flex items-center gap-1 shrink-0">
+                              <input
+                                type="number"
+                                min={0}
+                                max={budgetCr}
+                                step={5}
+                                value={inputVal}
+                                onChange={(e) => {
+                                  const val = Math.max(0, Number(e.target.value) || 0);
+                                  setCustomOverrides((prev) => ({ ...prev, [row.state_code]: val }));
+                                }}
+                                className="w-16 rounded bg-[#151B22] border border-white/15 px-1.5 py-0.5 text-right text-[11px] font-semibold text-[#E6EDF3] focus:outline-none focus:border-amber-400/60"
+                              />
+                              <span className="text-[10px] text-[#8B98A5]">Cr</span>
+                              <button
+                                type="button"
+                                title={isLocked ? "Unlock to model split" : "Lock current share"}
+                                onClick={() => {
+                                  setCustomOverrides((prev) => {
+                                    const next = { ...prev };
+                                    if (next[row.state_code] != null) {
+                                      delete next[row.state_code];
+                                      pushToast(`Unlocked ${row.state_name} to model split`, "teal");
+                                    } else {
+                                      next[row.state_code] = Math.round(row.allocated_inr_cr * 10) / 10;
+                                      pushToast(`Locked ${row.state_name} at ${fmtCrore(next[row.state_code])}`, "amber");
+                                    }
+                                    return next;
+                                  });
+                                }}
+                                className={`rounded p-1 transition-all active:scale-90 ${
+                                  isLocked
+                                    ? "bg-amber-500/25 text-amber-200 hover:bg-amber-500/35"
+                                    : "bg-white/5 text-[#8B98A5] hover:text-[#E6EDF3]"
+                                }`}
+                              >
+                                {isLocked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                              </button>
+                            </div>
+                          ) : (
+                            <span
+                              className={`font-semibold shrink-0 ${
+                                isLocked ? "text-amber-300" : "text-[#2DD4BF]"
+                              }`}
+                            >
+                              {fmtCrore(row.allocated_inr_cr)}
+                              <span className="text-[10px] text-[#8B98A5] font-normal ml-1">
+                                ({pct.toFixed(1)}%)
+                              </span>
+                            </span>
+                          )}
                         </div>
-                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-0.5">
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
                           <div
-                            className="h-full rounded-full bg-[#2DD4BF]"
+                            className={`h-full rounded-full transition-all duration-500 ease-out ${
+                              isLocked ? "bg-amber-400" : "bg-[#2DD4BF]"
+                            }`}
                             style={{
-                              width: `${Math.min(100, (row.allocated_inr_cr / Math.max(1, preview.allocated_total_inr_cr || 1)) * 280)}%`,
+                              width: `${Math.min(100, (row.allocated_inr_cr / totalAlloc) * 260)}%`,
                             }}
                           />
                         </div>
-                      </button>
-                    ))}
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <button
                   type="button"
-                  disabled={allocLoading}
+                  disabled={allocLoading || overBudget}
                   onClick={() => void handleConfirmAllocation()}
-                  className="w-full rounded-lg bg-[#2DD4BF] py-2 text-xs font-bold text-[#0E1217] hover:bg-teal-300 transition-colors"
+                  className="w-full rounded-lg bg-[#2DD4BF] py-2 text-xs font-bold text-[#0E1217] hover:bg-teal-300 active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
                 >
-                  Confirm & Release State Allocations
+                  {allocLoading ? "Releasing Allocation..." : "Confirm & Release State Allocations"}
                 </button>
                 {confirmMsg && (
                   <p className="text-xs text-emerald-300 font-medium text-center">{confirmMsg}</p>
@@ -558,7 +788,8 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
               </div>
             )}
           </div>
-        )}
+          );
+        })()}
 
         {/* TAB 3: MONITOR */}
         {tab === "monitor" && progress && (
