@@ -100,52 +100,52 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
   // Simple rating tags that explain strength at a glance
   const tags: { text: string; tone: string }[] = [];
   if (site.pop_density_km2 >= 5000) {
-    tags.push({ text: "High Population Area", tone: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30" });
+    tags.push({ text: "High Population Area", tone: "bg-tint-sage text-sage border-sage/55" });
   } else if (site.pop_density_km2 >= 1000) {
-    tags.push({ text: "Growing Neighborhood", tone: "bg-teal-500/15 text-[#5EEAD4] border-teal-400/30" });
+    tags.push({ text: "Growing Neighborhood", tone: "bg-tint-gold text-gold-text border-champagne/55" });
   }
   if (site.nearest_toll_daily_pcu >= 3500) {
-    tags.push({ text: "Busy Highway Route", tone: "bg-sky-500/15 text-sky-300 border-sky-400/30" });
+    tags.push({ text: "Busy Highway Route", tone: "bg-graphite text-ivory border-ash" });
   }
   if (site.grid_dist_m <= 1500) {
-    tags.push({ text: "Near Power Line", tone: "bg-teal-500/15 text-[#5EEAD4] border-teal-400/30" });
+    tags.push({ text: "Near Power Line", tone: "bg-tint-sage text-sage border-sage/55" });
   } else {
     tags.push({
       text: `Power Line ${formatDistance(site.grid_dist_m)} Away`,
-      tone: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+      tone: "bg-tint-amber text-muted-amber border-muted-amber/55",
     });
   }
 
   return (
-    <aside className="ux-slide-right fixed top-0 right-0 bottom-0 z-40 w-[374px] max-w-[92vw] h-full ux-panel rounded-none border-y-0 border-r-0 border-l border-white/15 px-4 pb-5 pt-0 flex flex-col gap-3 overflow-y-auto shadow-2xl">
+    <aside className="ux-slide-right fixed top-0 right-0 bottom-0 z-40 w-[374px] max-w-[92vw] h-full bg-rail/50 backdrop-blur-lg rounded-none border-y-0 border-r-0 border-l border-ash flex flex-col divide-y divide-ash/70 overflow-y-auto shadow-2xl">
       {/* Sticky High-Contrast Header */}
-      <div className="sticky top-0 z-10 -mx-4 px-4 pt-3.5 pb-2.5 bg-[#1B1824]/95 backdrop-blur-md flex items-start justify-between gap-2 border-b border-white/15">
+      <div className="sticky top-0 z-10 px-4 pt-3.5 pb-3 bg-rail/50 backdrop-blur-lg flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-md bg-teal-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5EEAD4]">
+            <span className="rounded bg-tint-gold border border-champagne/55 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-text">
               Priority #{site.state_priority_rank}
             </span>
             <span
-              className={`rounded-md px-2 py-0.5 text-[10px] font-semibold border ${
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold border ${
                 site.is_open
-                  ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
-                  : "bg-amber-500/15 border-amber-400/35 text-amber-200"
+                  ? "bg-tint-sage border-sage/55 text-sage"
+                  : "bg-tint-amber border-muted-amber/55 text-muted-amber"
               }`}
             >
               {site.is_open ? "Recommended" : "Reserve Option"}
             </span>
-            <span className="rounded-md bg-white/[0.08] px-2 py-0.5 text-[10px] font-medium text-[#E5E0EA]">
+            <span className="rounded bg-graphite border border-ash px-1.5 py-0.5 text-[10px] font-medium text-ivory-soft">
               {parcelLabel}
             </span>
           </div>
 
           <div className="mt-1.5 flex items-center gap-1.5">
-            <MapPin className="h-4 w-4 text-[#2DD4BF] shrink-0" />
-            <h2 className="text-lg font-extrabold tracking-tight text-[#F5F2EB] leading-snug truncate">
+            <MapPin className="h-4 w-4 text-gold-text shrink-0" />
+            <h2 className="text-lg font-extrabold tracking-tight text-ivory leading-snug truncate">
               {site.site_name}
             </h2>
           </div>
-          <p className="text-[11px] font-medium text-[#B8B1BE] mt-0.5 pl-5 tabular-nums">
+          <p className="text-[11px] font-medium text-stone mt-0.5 pl-5 tabular-nums">
             {site.district_name} · {site.lat.toFixed(4)}°N, {site.lon.toFixed(4)}°E
           </p>
         </div>
@@ -155,16 +155,16 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
           onClick={onClose}
           title="Close details"
           aria-label="Close site sidebar"
-          className="rounded-lg p-1.5 text-[#C4BDCA] hover:text-[#F5F2EB] hover:bg-white/10 transition-colors shrink-0"
+          className="rounded p-1.5 text-stone hover:text-ivory hover:bg-soft-charcoal transition-colors shrink-0"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Primary Snapshot: Plain-English Benefit & Setup Cost */}
-      <div className="grid grid-cols-2 gap-2.5 pt-1">
-        <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3">
-          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+      {/* Section 1: Primary Snapshot (EV Demand Met | Setup Cost) */}
+      <div className="grid grid-cols-2 divide-x divide-ash/70">
+        <div className="px-4 py-3.5">
+          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-stone">
             <span>EV Demand Met</span>
             <MetricInfoButton
               align="left"
@@ -177,14 +177,14 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               }}
             />
           </div>
-          <div className="text-xl font-extrabold text-[#5EEAD4] tabular-nums mt-1">
+          <div className="text-xl font-extrabold text-sage tabular-nums mt-1">
             +{Math.round(site.marginal_sigma_kwh)} kWh/d
           </div>
-          <div className="text-[10.5px] text-[#B8B1BE] mt-0.5">Unmet charging served daily</div>
+          <div className="text-[10.5px] text-stone mt-0.5">Unmet charging served daily</div>
         </div>
 
-        <div className="rounded-xl bg-[#16141A]/90 border border-teal-400/30 p-3">
-          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+        <div className="px-4 py-3.5">
+          <div className="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-stone">
             <span>Setup Cost</span>
             <MetricInfoButton
               align="left"
@@ -197,18 +197,18 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               }}
             />
           </div>
-          <div className="text-xl font-extrabold text-[#F5F2EB] tabular-nums mt-1">
+          <div className="text-xl font-extrabold text-gold-text tabular-nums mt-1">
             ₹{site.spend_lakh.toFixed(1)} L
           </div>
-          <div className="text-[10.5px] text-[#B8B1BE] mt-0.5">Chargers + grid hookup</div>
+          <div className="text-[10.5px] text-stone mt-0.5">Chargers + grid hookup</div>
         </div>
       </div>
 
-      {/* Plain-English Explainability Summary */}
-      <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3.5 space-y-3">
-        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+      {/* Section 2: Plain-English Explainability Summary */}
+      <div className="px-4 py-3.5 space-y-3">
+        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-stone">
           <span className="flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            <Sparkles className="h-3.5 w-3.5 text-gold-text" />
             <span>Why This Location Makes Sense</span>
           </span>
           <MetricInfoButton
@@ -227,7 +227,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
           {tags.map((tg) => (
             <span
               key={tg.text}
-              className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${tg.tone}`}
+              className={`rounded border px-2.5 py-0.5 text-[10.5px] font-semibold ${tg.tone}`}
             >
               {tg.text}
             </span>
@@ -235,34 +235,34 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
         </div>
 
         {/* Plain Human Narrative */}
-        <p className="text-xs text-[#E5E0EA] leading-relaxed">
+        <p className="text-xs text-ivory-soft leading-relaxed">
           {site.is_open ? (
             <>
-              Picked as <strong className="text-[#F5F2EB]">#{site.state_priority_rank}</strong> in the state because this{" "}
-              <strong className="text-[#F5F2EB]">{parcelLabel.toLowerCase()}</strong> sits in an active{" "}
-              <strong className="text-[#F5F2EB]">{fmtCompact(site.pop_density_km2)}/km²</strong> neighborhood
+              Picked as <strong className="text-ivory">#{site.state_priority_rank}</strong> in the state because this{" "}
+              <strong className="text-ivory">{parcelLabel.toLowerCase()}</strong> sits in an active{" "}
+              <strong className="text-ivory">{fmtCompact(site.pop_density_km2)}/km²</strong> neighborhood
               {site.nearest_toll_daily_pcu > 0
                 ? ` near a route with ${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} daily vehicles`
                 : ""}
-              , helping close local EV charging gaps with <strong className="text-[#5EEAD4]">+{Math.round(site.marginal_sigma_kwh)} kWh/day</strong>.
+              , helping close local EV charging gaps with <strong className="text-sage">+{Math.round(site.marginal_sigma_kwh)} kWh/day</strong>.
             </>
           ) : (
             <>
-              Held as a <strong className="text-[#F5F2EB]">reserve candidate</strong> at this{" "}
-              <strong className="text-[#F5F2EB]">{parcelLabel.toLowerCase()}</strong>—ready to activate if state funding expands or a primary site proves infeasible.
+              Held as a <strong className="text-ivory">reserve candidate</strong> at this{" "}
+              <strong className="text-ivory">{parcelLabel.toLowerCase()}</strong>—ready to activate if state funding expands or a primary site proves infeasible.
             </>
           )}
         </p>
 
         {/* Clean 4-Factor Breakdown with Human Names + Detailed i Explainers */}
-        <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+        <div className="space-y-2.5 pt-2.5 border-t border-ash/60">
           {[
             {
               name: "Local Population",
               valText: `${site.pop_density_km2.toLocaleString("en-IN")} / km²`,
               sub: site.pop_density_km2 >= 5000 ? "Dense urban zone" : "Moderate density",
               pct: popBar,
-              col: "bg-[#A78BFA]",
+              col: "bg-ivory-soft",
               spec: {
                 title: "Neighborhood Population Density",
                 summary:
@@ -276,7 +276,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               valText: `${site.nearest_toll_daily_pcu.toLocaleString("en-IN")} veh/day`,
               sub: site.nearest_toll_daily_pcu >= 4000 ? "Steady corridor flow" : "Local feeder corridor",
               pct: trafficBar,
-              col: "bg-[#FBBF24]",
+              col: "bg-muted-amber",
               spec: {
                 title: "Daily Highway Corridor Vehicles",
                 summary:
@@ -290,7 +290,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               valText: `${formatDistance(site.grid_dist_m)} · ${Math.round(site.spare_kw)} kW free`,
               sub: site.grid_dist_m <= 1500 ? "Easy feeder hookup" : "Requires feeder line",
               pct: gridBar,
-              col: "bg-[#38BDF8]",
+              col: "bg-champagne",
               spec: {
                 title: "Electrical Grid Proximity & Capacity",
                 summary:
@@ -304,7 +304,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
               valText: `${site.efficiency_kwh_per_lakh.toFixed(1)} kWh / ₹1L`,
               sub: site.efficiency_kwh_per_lakh >= 5 ? "Cost-effective return" : "Standard return",
               pct: roiBar,
-              col: "bg-[#2DD4BF]",
+              col: "bg-sage",
               spec: {
                 title: "Energy Served per ₹1 Lakh Spent",
                 summary:
@@ -315,14 +315,14 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
             },
           ].map((row) => (
             <div key={row.name}>
-              <div className="flex items-center justify-between text-xs text-[#F5F2EB] tabular-nums mb-1 gap-2">
-                <span className="flex items-center gap-1.5 font-medium text-[#E5E0EA] min-w-0">
+              <div className="flex items-center justify-between text-xs text-ivory tabular-nums mb-1 gap-2">
+                <span className="flex items-center gap-1.5 font-medium text-ivory-soft min-w-0">
                   <span className="truncate">{row.name}</span>
                   <MetricInfoButton align="left" spec={row.spec} />
                 </span>
-                <span className="font-semibold text-[#F5F2EB] shrink-0 text-[11px]">{row.valText}</span>
+                <span className="font-semibold text-ivory shrink-0 text-[11px]">{row.valText}</span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-charcoal overflow-hidden">
                 <div
                   className={`h-full rounded-full ${row.col} transition-all duration-500`}
                   style={{ width: `${row.pct}%` }}
@@ -333,11 +333,11 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
         </div>
       </div>
 
-      {/* Hardware Configuration Card */}
-      <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA]">
+      {/* Section 3: Hardware Configuration */}
+      <div className="px-4 py-3.5 space-y-2.5">
+        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-stone">
           <span className="flex items-center gap-1.5">
-            <Zap className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            <Zap className="h-3.5 w-3.5 text-gold-text" />
             <span>Chargers to Install ({site.total_units})</span>
           </span>
           <MetricInfoButton
@@ -350,36 +350,36 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
             }}
           />
         </div>
-        <div className="grid grid-cols-5 gap-1.5 text-center tabular-nums">
+        <div className="grid grid-cols-5 divide-x divide-ash/70 border border-ash rounded overflow-hidden bg-graphite text-center tabular-nums">
           {[
-            { label: "AC Slow", v: mixCounts.acSlow, cls: "text-[#7CE8FF]" },
-            { label: "AC Fast", v: mixCounts.acFast, cls: "text-[#5EEAD4]" },
-            { label: "DC Fast", v: mixCounts.dcFast, cls: "text-[#FDE68A]" },
-            { label: "DC Ultra", v: mixCounts.dcUltra, cls: "text-[#FDA4AF]" },
-            { label: "Other", v: mixCounts.other, cls: "text-slate-200" },
+            { label: "AC Slow", v: mixCounts.acSlow, cls: "text-ivory" },
+            { label: "AC Fast", v: mixCounts.acFast, cls: "text-sage" },
+            { label: "DC Fast", v: mixCounts.dcFast, cls: "text-muted-amber" },
+            { label: "DC Ultra", v: mixCounts.dcUltra, cls: "text-dusty-coral" },
+            { label: "Other", v: mixCounts.other, cls: "text-stone" },
           ].map((c) => (
-            <div key={c.label} className="rounded-lg bg-white/[0.06] px-1 py-1.5">
+            <div key={c.label} className="px-1 py-2">
               <div className={`text-xs font-bold ${c.cls}`}>{c.v}</div>
-              <div className="text-[9.5px] font-medium text-[#D8D3DE] truncate">{c.label}</div>
+              <div className="text-[9.5px] font-medium text-stone truncate">{c.label}</div>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-[#B8B1BE]">
+        <p className="text-[11px] text-stone">
           {hasDc
             ? "Configured for rapid highway & commercial EV top-ups alongside local charging."
             : "Sized for neighborhood 2W/3W & passenger EV charging within local feeder limits."}
         </p>
       </div>
 
-      {/* Execution Status / Replacement Action */}
+      {/* Section 4: Execution Status / Replacement Action */}
       {tracked && (
-        <div className="rounded-xl bg-[#16141A]/90 border border-white/10 p-3 space-y-2 text-xs">
+        <div className="px-4 py-3.5 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[#B8B1BE]">Rollout Status</span>
-            <span className="font-semibold text-[#5EEAD4]">{tracked.status}</span>
+            <span className="text-stone">Rollout Status</span>
+            <span className="font-bold text-gold-text">{tracked.status}</span>
           </div>
           {tracked.override && (
-            <div className="rounded-lg bg-amber-500/10 border border-amber-400/30 p-2 text-[11px] text-amber-200">
+            <div className="border-l-[3px] border-l-muted-amber bg-tint-amber px-3 py-2 text-[11px] text-muted-amber">
               Replacement logged ({tracked.override.reason_category}): Δ{tracked.override.delta_served_kwh} kWh/d at{" "}
               {tracked.override.new_lat.toFixed(4)}, {tracked.override.new_lon.toFixed(4)}
             </div>
@@ -388,7 +388,7 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
             <button
               type="button"
               onClick={() => onReplaceSite(tracked)}
-              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/15 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 rounded border border-dusty-coral/60 bg-tint-coral py-2 text-xs font-semibold text-dusty-coral hover:opacity-90 transition-opacity"
             >
               <ShieldAlert className="h-3.5 w-3.5" />
               <span>Site Infeasible — Pin Replacement</span>
@@ -398,18 +398,20 @@ export const SiteExplainSidebar: React.FC<SiteExplainSidebarProps> = ({
       )}
 
       {onToggleChecked && (
-        <button
-          type="button"
-          onClick={() => onToggleChecked(site.site_id)}
-          className={`w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-colors ${
-            isChecked
-              ? "bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/30"
-              : "bg-[#2DD4BF] text-[#16141A] hover:bg-teal-300"
-          }`}
-        >
-          <CheckCircle2 className="h-4 w-4" />
-          <span>{isChecked ? "Included in State Plan (Click to Exclude)" : "Include Site in State Plan"}</span>
-        </button>
+        <div className="px-4 py-3.5 mt-auto">
+          <button
+            type="button"
+            onClick={() => onToggleChecked(site.site_id)}
+            className={`w-full flex items-center justify-center gap-2 rounded py-2.5 text-xs font-bold transition-colors ${
+              isChecked
+                ? "bg-tint-sage border border-sage/60 text-sage hover:opacity-90"
+                : "bg-champagne text-[#0E1418] hover:bg-ivory hover:text-graphite"
+            }`}
+          >
+            <CheckCircle2 className="h-4 w-4" />
+            <span>{isChecked ? "Included in State Plan (Click to Exclude)" : "Include Site in State Plan"}</span>
+          </button>
+        </div>
       )}
     </aside>
   );

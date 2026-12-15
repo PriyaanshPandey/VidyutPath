@@ -73,8 +73,8 @@ export const MetricInfoButton: React.FC<{
         title={`Formula & definition: ${spec.title}`}
         className={`inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors ${
           open
-            ? "bg-[#2DD4BF] text-[#0E1217]"
-            : "text-[#8B98A5] hover:bg-white/10 hover:text-[#2DD4BF]"
+            ? "bg-champagne text-[#0E1418]"
+            : "text-stone hover:bg-soft-charcoal hover:text-gold-text"
         }`}
       >
         <Info className="h-3.5 w-3.5" />
@@ -85,35 +85,35 @@ export const MetricInfoButton: React.FC<{
           <div
             ref={popRef}
             style={{ top: coords.top, left: coords.left, width: 300 }}
-            className="ux-fade-up fixed z-[90] rounded-xl border border-teal-400/35 bg-[#151B22]/98 p-3.5 shadow-2xl backdrop-blur-xl text-left"
+            className="ux-fade-up fixed z-[90] rounded border border-ash bg-rail/98 p-3.5 shadow-2xl backdrop-blur-md text-left"
           >
-            <div className="flex items-start justify-between gap-2 pb-2 border-b border-white/10">
-              <div className="text-xs font-bold text-[#E6EDF3]">{spec.title}</div>
+            <div className="flex items-start justify-between gap-2 pb-2 border-b border-ash">
+              <div className="text-xs font-bold text-ivory">{spec.title}</div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close formula info"
-                className="text-[#8B98A5] hover:text-[#E6EDF3]"
+                className="text-stone hover:text-ivory"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-[#8B98A5]">{spec.summary}</p>
-            <div className="mt-2.5 rounded-lg bg-[#0E1217] border border-white/10 px-2.5 py-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF] mb-1">
+            <p className="mt-2 text-[11px] leading-relaxed text-stone">{spec.summary}</p>
+            <div className="mt-2.5 rounded bg-graphite border border-ash px-2.5 py-2">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-gold-text mb-1">
                 Formula
               </div>
-              <div className="text-[11.5px] font-medium text-[#E6EDF3] leading-snug">
+              <div className="text-[11.5px] font-medium text-ivory leading-snug">
                 {spec.formula}
               </div>
             </div>
             {spec.liveBreakdown && (
-              <div className="mt-2 rounded-lg bg-teal-500/10 border border-teal-400/25 px-2.5 py-1.5 text-[11px] text-teal-200 tabular-nums">
+              <div className="mt-2 rounded bg-tint-gold border border-champagne/40 px-2.5 py-1.5 text-[11px] text-ivory tabular-nums">
                 {spec.liveBreakdown}
               </div>
             )}
             {spec.sourceNote && (
-              <div className="mt-2 text-[10px] text-[#8B98A5]/80">{spec.sourceNote}</div>
+              <div className="mt-2 text-[10px] text-stone">{spec.sourceNote}</div>
             )}
           </div>,
           document.body,

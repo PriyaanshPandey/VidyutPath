@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { Crosshair, Layers, Maximize2, Minimize2, Move } from "lucide-react";
 import type { RankedSiteOption, TrackedSite } from "../types";
 import { DISPARITY_COLOR_STOPS } from "../utils";
+import { useTheme } from "../ThemeContext";
 
 export interface WorkspaceSitePoint {
   site_id: string;
@@ -117,6 +118,9 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   replaceMode,
   heightClass = "h-[460px]",
 }) => {
+  const { isLight } = useTheme();
+  const isLightRef = useRef(isLight);
+  isLightRef.current = isLight;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const origMarkerRef = useRef<maplibregl.Marker | null>(null);
@@ -271,7 +275,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       style: {
         version: 8,
         sources: {},
-        layers: [{ id: "bg", type: "background", paint: { "background-color": "#131118" } }],
+        layers: [{ id: "bg", type: "background", paint: { "background-color": isLightRef.current ? "#F3F5F7" : "#101519" } }],
       },
       center: initialCenter,
       zoom: replaceMode ? 11 : 6.2,
@@ -294,13 +298,15 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       map.addSource("ws-districts", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
+        tolerance: 0.06,
+        buffer: 256,
       });
       map.addLayer({
         id: "ws-districts-fill",
         type: "fill",
         source: "ws-districts",
         paint: {
-          "fill-antialias": false,
+          "fill-antialias": true,
           "fill-color": [
             "interpolate",
             ["linear"],
@@ -321,7 +327,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-districts",
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": "#16141A",
+          "line-color": "#151B20",
           "line-width": [
             "case",
             ["==", ["get", "is_focused"], 1],
@@ -340,8 +346,8 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "line-color": [
             "case",
             ["==", ["get", "is_focused"], 1],
-            "#5EEAD4",
-            "rgba(255, 249, 240, 0.36)",
+            "#A3C9A5",
+            "rgba(238, 242, 246, 0.38)",
           ],
           "line-width": [
             "case",
@@ -352,7 +358,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         },
       });
 
-      // National Highways overlay (subtle warm amber)
+      // National Highways overlay
       map.addSource("ws-highways", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -363,13 +369,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-highways",
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": "#F59E0B",
+          "line-color": "#E5AD55",
           "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 1.4, 13, 2.2],
-          "line-opacity": 0.38,
+          "line-opacity": 0.42,
         },
       });
 
-      // Existing EV Chargers in state (sharp pinpoint dots matching main dashboard)
+      // Existing EV Chargers in state
       map.addSource("ws-chargers", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -379,9 +385,11 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "circle",
         source: "ws-chargers",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2.2, 10, 3.8, 13, 5.5],
-          "circle-color": "#FDE68A",
-          "circle-opacity": 0.24,
+          "circle-radius": replaceMode
+            ? ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 3.0, 13, 4.2]
+            : ["interpolate", ["linear"], ["zoom"], 5, 1.35, 10, 2.25, 13, 3.35],
+          "circle-color": "#A3C9A5",
+          "circle-opacity": replaceMode ? 0.14 : 0.11,
         },
       });
       map.addLayer({
@@ -389,11 +397,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "circle",
         source: "ws-chargers",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 10, 2.6, 13, 3.8],
-          "circle-color": "#7CE8FF",
-          "circle-stroke-color": "#16141A",
-          "circle-stroke-width": 0.7,
-          "circle-opacity": 0.94,
+          "circle-radius": replaceMode
+            ? ["interpolate", ["linear"], ["zoom"], 5, 1.3, 10, 2.2, 13, 3.2]
+            : ["interpolate", ["linear"], ["zoom"], 5, 1.0, 10, 1.75, 13, 2.7],
+          "circle-color": "#EEF2F6",
+          "circle-stroke-color": "#151B20",
+          "circle-stroke-width": replaceMode ? 0.6 : 0.45,
+          "circle-opacity": replaceMode ? 0.92 : 0.90,
         },
       });
 
@@ -407,14 +417,14 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "line",
         source: "ws-replace-line",
         paint: {
-          "line-color": "#FDE047",
+          "line-color": "#A3C9A5",
           "line-width": 2,
           "line-dasharray": [2.5, 2.5],
           "line-opacity": 0.9,
         },
       });
 
-      // Candidate & Recommended Site pins (crisp un-smeared pins with luminous rings)
+      // Candidate & Recommended Site pins (crisp un-smeared pins)
       map.addSource("ws-sites", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -425,13 +435,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-sites",
         filter: ["==", ["get", "is_open"], 1],
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 6.5, 10, 9.5, 13, 12],
-          "circle-color": "rgba(16, 185, 129, 0.22)",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 6.0, 10, 8.8, 13, 11],
+          "circle-color": "rgba(120, 185, 154, 0.20)",
           "circle-opacity": [
             "case",
             ["==", ["get", "is_focused_dist"], 1],
-            0.9,
-            0.25,
+            0.85,
+            0.22,
           ],
         },
       });
@@ -441,10 +451,10 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-sites",
         filter: ["==", ["get", "is_selected"], 1],
         paint: {
-          "circle-radius": 13,
-          "circle-color": "rgba(253, 224, 71, 0.22)",
-          "circle-stroke-color": "#FDE047",
-          "circle-stroke-width": 2.2,
+          "circle-radius": 12,
+          "circle-color": "rgba(163, 201, 165, 0.22)",
+          "circle-stroke-color": "#A3C9A5",
+          "circle-stroke-width": 2.0,
         },
       });
       map.addLayer({
@@ -463,16 +473,16 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "circle-color": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            "#FDE047",
+            "#A3C9A5",
             ["==", ["get", "is_open"], 1],
-            "#10B981",
-            "#FBBF24",
+            "#78B99A",
+            "#E5AD55",
           ],
           "circle-stroke-color": [
             "case",
             ["==", ["get", "is_open"], 1],
-            "#FFFFFF",
-            "#16141A",
+            "#EEF2F6",
+            "#151B20",
           ],
           "circle-stroke-width": [
             "case",
@@ -509,9 +519,9 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           .setLngLat(coords)
           .setHTML(
             `<div style="font-size:11.5px;line-height:1.4">
-              <div style="font-weight:700;color:${isRec ? "#5EEAD4" : "#E5E0EA"}">#${p.priority_rank} · ${p.site_name}</div>
-              <div style="color:#B8B1BE;font-size:10.5px">${p.district_name} · ${isRec ? "Recommended" : "Reserve Candidate"}</div>
-              <div style="margin-top:3px;color:#F5F2EB;font-weight:600">+${p.marginal_kwh} kWh/d · ₹${Number(p.spend_lakh).toFixed(1)} L</div>
+              <div style="font-weight:700;color:${isRec ? "var(--ux-success)" : "var(--ux-text)"}">#${p.priority_rank} · ${p.site_name}</div>
+              <div style="color:var(--ux-muted);font-size:10.5px">${p.district_name} · ${isRec ? "Recommended" : "Reserve Candidate"}</div>
+              <div style="margin-top:3px;color:var(--ux-text);font-weight:600">+${p.marginal_kwh} kWh/d · ₹${Number(p.spend_lakh).toFixed(1)} L</div>
             </div>`,
           )
           .addTo(map);
@@ -533,8 +543,8 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           .setLngLat(coords)
           .setHTML(
             `<div style="font-size:11px;line-height:1.35">
-              <div style="font-weight:700;color:#7DD3FC">${p.cpo || "Public EV Charger"}</div>
-              <div style="color:#B8B1BE;font-size:10px">${p.city || p.district || "Existing Station"} · ${p.rating_kw ? `${p.rating_kw} kW` : "Operational"}</div>
+              <div style="font-weight:700;color:var(--ux-accent-text)">${p.cpo || "Public EV Charger"}</div>
+              <div style="color:var(--ux-muted);font-size:10px">${p.city || p.district || "Existing Station"} · ${p.rating_kw ? `${p.rating_kw} kW` : "Operational"}</div>
             </div>`,
           )
           .addTo(map);
@@ -586,6 +596,30 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       setMapReady(false);
     };
   }, []);
+
+  // Keep MapLibre canvas, outlines, charger dots, and site rings synced with Light / Dark theme
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    map.setPaintProperty("bg", "background-color", isLight ? "#F3F5F7" : "#101519");
+    map.setPaintProperty("ws-districts-casing", "line-color", isLight ? "#FFFFFF" : "#151B20");
+    map.setPaintProperty("ws-districts-line", "line-color", [
+      "case",
+      ["==", ["get", "is_focused"], 1],
+      isLight ? "#2F6B3E" : "#A3C9A5",
+      isLight ? "rgba(21, 27, 32, 0.36)" : "rgba(238, 242, 246, 0.38)",
+    ]);
+    map.setPaintProperty("ws-highways-line", "line-color", isLight ? "#A36A14" : "#E5AD55");
+    map.setPaintProperty("ws-chargers-glow", "circle-color", isLight ? "#2F6B3E" : "#A3C9A5");
+    map.setPaintProperty("ws-chargers-dots", "circle-color", isLight ? "#2B3640" : "#EEF2F6");
+    map.setPaintProperty("ws-chargers-dots", "circle-stroke-color", isLight ? "#FFFFFF" : "#151B20");
+    map.setPaintProperty("ws-sites-circles", "circle-stroke-color", [
+      "case",
+      ["==", ["get", "is_open"], 1],
+      isLight ? "#151B20" : "#EEF2F6",
+      isLight ? "#FFFFFF" : "#151B20",
+    ]);
+  }, [isLight, mapReady]);
 
   // Push district polygons & focus opacity updates
   useEffect(() => {
@@ -642,7 +676,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     if (!origMarkerRef.current) {
       const el = document.createElement("div");
       el.className = "flex flex-col items-center pointer-events-none";
-      el.innerHTML = `<span style="background:#FB7185;color:#16141A;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 6px rgba(0,0,0,0.6)">ORIGINAL</span><span style="width:12px;height:12px;border-radius:99px;background:#FB7185;border:2px solid #fff;box-shadow:0 0 10px rgba(251,113,133,0.9)"></span>`;
+      el.innerHTML = `<span style="background:#E47768;color:#0E1418;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 6px rgba(0,0,0,0.5)">ORIGINAL</span><span style="width:12px;height:12px;border-radius:99px;background:#E47768;border:2px solid #EEF2F6"></span>`;
       origMarkerRef.current = new maplibregl.Marker({ element: el, anchor: "bottom" })
         .setLngLat([replaceMode.origLon, replaceMode.origLat])
         .addTo(map);
@@ -653,7 +687,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     if (!customMarkerRef.current) {
       const el = document.createElement("div");
       el.className = "flex flex-col items-center cursor-grab active:cursor-grabbing";
-      el.innerHTML = `<span style="background:#2DD4BF;color:#16141A;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.6)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#2DD4BF;border:2.5px solid #ECFEFF;box-shadow:0 0 14px rgba(45,212,191,0.95)"></span>`;
+      el.innerHTML = `<span style="background:#A3C9A5;color:#0E1418;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.5)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#A3C9A5;border:2.5px solid #EEF2F6"></span>`;
       const m = new maplibregl.Marker({ element: el, anchor: "bottom", draggable: true })
         .setLngLat([replaceMode.customLon, replaceMode.customLat])
         .addTo(map);
@@ -694,34 +728,34 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     <div
       className={
         expanded
-          ? "fixed inset-3 z-30 rounded-2xl border border-white/20 bg-[#131118] overflow-hidden shadow-2xl"
-          : `relative w-full ${heightClass} rounded-2xl border border-white/15 bg-[#131118] overflow-hidden`
+          ? "fixed inset-3 z-30 rounded-md border border-ash bg-canvas overflow-hidden shadow-2xl"
+          : `relative w-full ${heightClass} rounded-md border border-ash bg-canvas overflow-hidden`
       }
     >
       <div ref={containerRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Top-Left District & Pin Guidance Chip */}
-      <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2">
-        <div className="rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-semibold text-[#F5F2EB] backdrop-blur-md shadow-lg">
+      {/* Top-Left District & Pin Guidance Bar */}
+      <div className="pointer-events-none absolute top-3 left-3 z-10 inline-flex items-center rounded bg-rail/50 border border-ash divide-x divide-ash overflow-hidden backdrop-blur-lg shadow-lg text-xs">
+        <div className="flex h-8 items-center px-3 font-semibold text-ivory whitespace-nowrap leading-none">
           {focusedDistrict ? `District: ${focusedDistrict}` : "Statewide District View"}
         </div>
         {replaceMode && (
-          <div className="flex items-center gap-1.5 rounded-full bg-teal-500/15 border border-teal-400/40 px-3 py-1 text-[11px] font-medium text-[#5EEAD4] backdrop-blur-md">
-            <Move className="h-3 w-3" />
-            <span>Drag teal pin or click district map</span>
+          <div className="flex h-8 items-center gap-1.5 px-3 font-medium text-gold-text whitespace-nowrap leading-none">
+            <Move className="h-3.5 w-3.5 shrink-0" />
+            <span>Drag gold pin or click district map</span>
           </div>
         )}
       </div>
 
       {/* Top-Right Fit District + Fullscreen Expand Controls */}
-      <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+      <div className="absolute top-3 right-3 z-10 inline-flex items-center rounded bg-rail/50 border border-ash divide-x divide-ash overflow-hidden backdrop-blur-lg shadow-lg text-xs">
         <button
           type="button"
           onClick={fitFocusBounds}
           title="Fit district boundaries"
-          className="flex items-center gap-1.5 rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 backdrop-blur-md transition-colors"
+          className="flex h-8 items-center gap-1.5 px-3 font-medium text-ivory hover:text-gold-text hover:bg-charcoal whitespace-nowrap leading-none transition-colors"
         >
-          <Crosshair className="h-3 w-3" />
+          <Crosshair className="h-3.5 w-3.5 shrink-0" />
           <span>Fit District</span>
         </button>
         {!replaceMode && (
@@ -729,55 +763,59 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
             type="button"
             onClick={() => setExpanded((v) => !v)}
             title={expanded ? "Exit full map" : "Expand map to full view"}
-            className="flex items-center gap-1.5 rounded-full bg-[#1B1824]/92 border border-white/15 px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:text-[#5EEAD4] hover:border-teal-400/40 backdrop-blur-md transition-colors"
+            className="flex h-8 items-center gap-1.5 px-3 font-medium text-ivory hover:text-gold-text hover:bg-charcoal whitespace-nowrap leading-none transition-colors"
           >
-            {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
+            {expanded ? <Minimize2 className="h-3.5 w-3.5 shrink-0" /> : <Maximize2 className="h-3.5 w-3.5 shrink-0" />}
             <span>{expanded ? "Collapse" : "Full Map"}</span>
           </button>
         )}
       </div>
 
       {/* Bottom-Left Compact Legend + Disparity Bar + Layer Toggles */}
-      <div className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-2.5 rounded-xl bg-[#1B1824]/92 border border-white/15 px-3 py-2 text-[10.5px] text-[#D8D3DE] backdrop-blur-md shadow-xl">
-        <span className="flex items-center gap-1.5 pr-1 border-r border-white/15">
-          <span className="text-[#5EEAD4]">Supplied</span>
+      <div className="absolute bottom-3 left-3 z-10 inline-flex flex-wrap items-center rounded bg-rail/50 border border-ash divide-x divide-ash overflow-hidden text-[11px] text-ivory backdrop-blur-lg shadow-xl">
+        <span className="flex items-center gap-1.5 px-3 py-1.5">
+          <span className="text-sage font-medium">Supplied</span>
           <span
             className="h-2 w-14 rounded-full"
             style={{
               background:
-                "linear-gradient(90deg, #0D7377 0%, #4B4E7D 45%, #D95338 80%, #C82D4C 100%)",
+                "linear-gradient(90deg, #3A7A63 0%, #78B99A 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
             }}
           />
-          <span className="text-[#FDA4AF]">Deficit</span>
+          <span className="text-dusty-coral font-medium">Deficit</span>
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#10B981] border border-white" />
-          <span>Recommended</span>
-        </span>
-        <button
-          type="button"
-          onClick={() => setShowReserveCandidates((v) => !v)}
-          className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-45"}`}
-        >
-          <span className="h-2 w-2 rounded-full bg-[#FBBF24]" />
-          <span>Candidates</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setShowChargers((v) => !v)}
-          className={`flex items-center gap-1.5 border-l border-white/15 pl-2.5 transition-opacity ${showChargers ? "opacity-100" : "opacity-45"}`}
-        >
-          <span className="h-2 w-2 rounded-full bg-[#7CE8FF]" />
-          <span>Existing Chargers</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setShowHighways((v) => !v)}
-          className={`flex items-center gap-1.5 transition-opacity ${showHighways ? "opacity-100" : "opacity-45"}`}
-        >
-          <Layers className="h-3 w-3 text-[#F59E0B]" />
-          <span>Highways</span>
-        </button>
+        <div className="flex items-center gap-3 px-3 py-1.5">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#78B99A] border border-ivory" />
+            <span>Recommended</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowReserveCandidates((v) => !v)}
+            className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-45"}`}
+          >
+            <span className="h-2 w-2 rounded-full bg-[#E5AD55]" />
+            <span>Candidates</span>
+          </button>
+        </div>
+        <div className="flex items-center gap-3 px-3 py-1.5">
+          <button
+            type="button"
+            onClick={() => setShowChargers((v) => !v)}
+            className={`flex items-center gap-1.5 transition-opacity ${showChargers ? "opacity-100" : "opacity-45"}`}
+          >
+            <span className="h-2 w-2 rounded-full bg-ivory" />
+            <span>Existing Chargers</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowHighways((v) => !v)}
+            className={`flex items-center gap-1.5 transition-opacity ${showHighways ? "opacity-100" : "opacity-45"}`}
+          >
+            <Layers className="h-3 w-3 text-muted-amber" />
+            <span>Highways</span>
+          </button>
+        </div>
       </div>
     </div>
   );

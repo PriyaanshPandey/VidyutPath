@@ -232,7 +232,7 @@ export const ControlRoom: React.FC = () => {
   const rightInsetPx = centralConsoleActive ? 384 : contextRightVisible ? 350 : 0;
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#16141A] select-none">
+    <div className="relative h-screen w-screen overflow-hidden bg-canvas select-none">
       {showBootSplash && (
         <EvBootLoader
           ready={Boolean(statesGeo && railSummary)}
@@ -294,10 +294,10 @@ export const ControlRoom: React.FC = () => {
 
           {/* Thin Forecast Banner (hidden in Now/2026 mode) */}
           {year > 2026 && (
-            <div className="pointer-events-auto ux-fade-up mx-auto w-fit rounded-full bg-sky-950/90 border border-sky-400/35 px-3.5 py-1 text-[11px] font-medium text-sky-200 shadow-lg flex items-center gap-2 tabular-nums">
-              <Info className="h-3.5 w-3.5 text-sky-300" />
+            <div className="pointer-events-auto ux-fade-up mx-auto w-fit rounded bg-rail/50 backdrop-blur-lg border border-ash px-3.5 py-1.5 text-xs font-medium text-ivory shadow-lg flex items-center gap-2 tabular-nums">
+              <Info className="h-3.5 w-3.5 text-gold-text" />
               <span>
-                FORECAST {year} · <strong className="capitalize">{scenario}</strong> · ±
+                FORECAST {year} · <strong className="capitalize text-gold-text">{scenario}</strong> · ±
                 {(railSummary?.forecast.backtest_wmape_pct ?? 5.8).toFixed(1)}% historical error margin
               </span>
             </div>
@@ -372,7 +372,7 @@ export const ControlRoom: React.FC = () => {
 
       {/* Auto-sync Stage / Stub Toast */}
       {(syncStage || toastMsg) && (
-        <div className="ux-fade-up fixed bottom-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#1B1824]/95 border border-teal-400/40 px-4 py-1.5 text-xs font-medium text-[#F5F2EB] shadow-2xl">
+        <div className="ux-fade-up fixed bottom-16 left-1/2 -translate-x-1/2 z-50 rounded bg-rail border border-ash px-4 py-2 text-xs font-medium text-ivory shadow-2xl">
           {syncStage ? `Syncing feeds · ${syncStage}...` : toastMsg}
         </div>
       )}

@@ -20,6 +20,7 @@ import { useAuth } from "../AuthContext";
 import { ProposalPdfModal } from "../components/ProposalPdfModal";
 import { MetricInfoButton } from "../components/MetricInfoButton";
 import { SiteExplainSidebar } from "../components/SiteExplainSidebar";
+import { ThemeToggle } from "../components/ThemeToggle";
 import {
   toWorkspacePoints,
   WorkspaceDistrictMap,
@@ -135,28 +136,28 @@ const PinReplaceModal: React.FC<{
   const retentionPct = Math.min(125, Math.max(10, Math.round((estKwh / origKwh) * 100)));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <form
         onSubmit={handleSubmit}
-        className="ux-fade-up w-full max-w-4xl rounded-2xl bg-[#1B1824] border border-white/15 p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="ux-fade-up w-full max-w-4xl rounded-md bg-rail border border-ash p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto"
       >
-        <div className="flex items-start justify-between border-b border-white/15 pb-3">
+        <div className="flex items-start justify-between border-b border-ash pb-3">
           <div>
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-muted-amber">
               Cannot Build — Logged Replacement Pin & Spatial Check
             </span>
-            <h3 className="text-lg font-extrabold text-[#F5F2EB] mt-0.5">
+            <h3 className="text-lg font-extrabold text-ivory mt-0.5">
               Replace Site: {site.site_name} ({site.district_name})
             </h3>
-            <p className="text-xs text-[#B8B1BE]">
-              Drag the teal pin or click anywhere on the zoomed district map to test a replacement parcel.
+            <p className="text-xs text-stone">
+              Drag the gold pin or click anywhere on the zoomed district map to test a replacement parcel.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close replacement modal"
-            className="rounded-lg p-1.5 text-[#C4BDCA] hover:text-[#F5F2EB] hover:bg-white/10"
+            className="rounded p-1.5 text-stone hover:text-ivory hover:bg-soft-charcoal"
           >
             <X className="h-4 w-4" />
           </button>
@@ -181,9 +182,9 @@ const PinReplaceModal: React.FC<{
                 onMovePin: handleMovePin,
               }}
             />
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <label className="block rounded-xl bg-[#16141A]/90 border border-white/10 px-3 py-2">
-                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#B8B1BE]">
+            <div className="grid grid-cols-2 divide-x divide-ash/70 border border-ash rounded overflow-hidden bg-graphite text-xs">
+              <label className="block px-3 py-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-stone">
                   Replacement Latitude
                 </span>
                 <input
@@ -192,11 +193,11 @@ const PinReplaceModal: React.FC<{
                   value={newLat}
                   onChange={(e) => setNewLat(Number(e.target.value))}
                   onBlur={() => void runCheck(newLat, newLon)}
-                  className="mt-1 w-full bg-transparent text-sm font-bold text-[#F5F2EB] tabular-nums focus:outline-none"
+                  className="mt-1 w-full bg-transparent text-sm font-bold text-ivory tabular-nums focus:outline-none"
                 />
               </label>
-              <label className="block rounded-xl bg-[#16141A]/90 border border-white/10 px-3 py-2">
-                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#B8B1BE]">
+              <label className="block px-3 py-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-stone">
                   Replacement Longitude
                 </span>
                 <input
@@ -205,7 +206,7 @@ const PinReplaceModal: React.FC<{
                   value={newLon}
                   onChange={(e) => setNewLon(Number(e.target.value))}
                   onBlur={() => void runCheck(newLat, newLon)}
-                  className="mt-1 w-full bg-transparent text-sm font-bold text-[#F5F2EB] tabular-nums focus:outline-none"
+                  className="mt-1 w-full bg-transparent text-sm font-bold text-ivory tabular-nums focus:outline-none"
                 />
               </label>
             </div>
@@ -214,13 +215,13 @@ const PinReplaceModal: React.FC<{
           {/* Right: Reason + Clean Telemetry Impact Verification */}
           <div className="lg:col-span-5 space-y-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1">
                 Infeasibility Reason
               </label>
               <select
                 value={reasonCategory}
                 onChange={(e) => setReasonCategory(e.target.value)}
-                className="w-full rounded-xl bg-[#16141A] border border-white/15 px-3 py-2 text-xs font-medium text-[#F5F2EB]"
+                className="w-full rounded bg-graphite border border-ash px-3 py-2 text-xs font-medium text-ivory focus:border-champagne focus:outline-none"
               >
                 <option value="land">Land / ROW unavailable</option>
                 <option value="grid">HT feeder / transformer infeasible</option>
@@ -231,7 +232,7 @@ const PinReplaceModal: React.FC<{
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#C4BDCA] mb-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone mb-1">
                 Officer Justification Note *
               </label>
               <textarea
@@ -241,14 +242,14 @@ const PinReplaceModal: React.FC<{
                 value={reasonNote}
                 onChange={(e) => setReasonNote(e.target.value)}
                 placeholder="Document site inspection finding & municipal parcel ID..."
-                className="w-full rounded-xl bg-[#16141A] border border-white/15 px-3 py-2 text-xs text-[#F5F2EB] placeholder:text-[#7E7886]"
+                className="w-full rounded bg-graphite border border-ash px-3 py-2 text-xs text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
               />
             </div>
 
             {check && (
-              <div className="rounded-xl bg-[#16141A]/90 border border-teal-400/35 p-3.5 space-y-2.5 text-xs tabular-nums">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5EEAD4]">
+              <div className="border border-ash rounded overflow-hidden bg-graphite divide-y divide-ash/70 text-xs tabular-nums">
+                <div className="px-3.5 py-2.5 flex items-center justify-between bg-charcoal">
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-text">
                     <span>Spatial & Yield Impact</span>
                     <MetricInfoButton
                       align="left"
@@ -262,13 +263,13 @@ const PinReplaceModal: React.FC<{
                     />
                   </span>
                   {checking ? (
-                    <span className="text-[10.5px] text-[#B8B1BE]">Evaluating...</span>
+                    <span className="text-[10.5px] text-stone">Evaluating...</span>
                   ) : (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      className={`rounded px-2 py-0.5 text-[10px] font-bold border ${
                         check.within_district
-                          ? "bg-emerald-500/20 text-emerald-300"
-                          : "bg-rose-500/20 text-rose-300"
+                          ? "bg-tint-sage border-sage/50 text-sage"
+                          : "bg-tint-coral border-dusty-coral/50 text-dusty-coral"
                       }`}
                     >
                       {check.within_district ? "IN DISTRICT" : "OUTSIDE DISTRICT"}
@@ -277,42 +278,42 @@ const PinReplaceModal: React.FC<{
                 </div>
 
                 {/* Retained Yield Comparison Bar */}
-                <div>
+                <div className="px-3.5 py-3">
                   <div className="flex items-center justify-between text-[11px] mb-1">
-                    <span className="text-[#C4BDCA]">Retained Served Demand</span>
+                    <span className="text-ivory-soft">Retained Served Demand</span>
                     <span
                       className={`font-bold ${
-                        check.delta_served_kwh >= 0 ? "text-[#5EEAD4]" : "text-amber-300"
+                        check.delta_served_kwh >= 0 ? "text-sage" : "text-muted-amber"
                       }`}
                     >
                       {estKwh} kWh/d ({check.delta_served_kwh >= 0 ? "+" : ""}
                       {check.delta_served_kwh} vs orig)
                     </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-charcoal overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        retentionPct >= 85 ? "bg-[#2DD4BF]" : "bg-[#FBBF24]"
+                        retentionPct >= 85 ? "bg-sage" : "bg-muted-amber"
                       }`}
                       style={{ width: `${Math.min(100, retentionPct)}%` }}
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                  <div className="rounded-lg bg-white/[0.04] p-2">
-                    <div className="text-[10px] text-[#B8B1BE]">Move Shift</div>
-                    <div className="text-xs font-bold text-[#F5F2EB] mt-0.5">{check.shift_km} km</div>
+                <div className="grid grid-cols-3 divide-x divide-ash/70 text-center">
+                  <div className="p-2.5">
+                    <div className="text-[10px] text-stone">Move Shift</div>
+                    <div className="text-xs font-bold text-ivory mt-0.5">{check.shift_km} km</div>
                   </div>
-                  <div className="rounded-lg bg-white/[0.04] p-2">
-                    <div className="text-[10px] text-[#B8B1BE]">Highway Snap</div>
-                    <div className="text-xs font-bold text-[#F5F2EB] mt-0.5">
+                  <div className="p-2.5">
+                    <div className="text-[10px] text-stone">Highway Snap</div>
+                    <div className="text-xs font-bold text-ivory mt-0.5">
                       {fmtDistM(check.snap_to_road_m)}
                     </div>
                   </div>
-                  <div className="rounded-lg bg-white/[0.04] p-2">
-                    <div className="text-[10px] text-[#B8B1BE]">Nearest Charger</div>
-                    <div className="text-xs font-bold text-[#F5F2EB] mt-0.5">
+                  <div className="p-2.5">
+                    <div className="text-[10px] text-stone">Nearest Charger</div>
+                    <div className="text-xs font-bold text-ivory mt-0.5">
                       {fmtDistM(check.min_spacing_m)}
                     </div>
                   </div>
@@ -322,18 +323,18 @@ const PinReplaceModal: React.FC<{
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-ash">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl px-4 py-2 text-xs font-medium text-[#C4BDCA] hover:text-[#F5F2EB]"
+            className="rounded px-4 py-2 text-xs font-medium text-stone hover:text-ivory hover:bg-soft-charcoal"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting || !reasonNote.trim()}
-            className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#16141A] hover:bg-amber-300 disabled:opacity-50"
+            className="rounded bg-muted-amber px-4 py-2 text-xs font-bold text-[#0E1418] hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? "Logging Replacement..." : "Log Cannot Build & Flag Central"}
           </button>
@@ -497,7 +498,7 @@ export const StateWorkspace: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0E1217] flex items-center justify-center text-sm text-[#8B98A5]">
+      <div className="min-h-screen bg-graphite flex items-center justify-center text-sm text-stone">
         Checking officer session...
       </div>
     );
@@ -505,26 +506,26 @@ export const StateWorkspace: React.FC = () => {
 
   if (!authorized) {
     return (
-      <div className="min-h-screen bg-[#0E1217] text-[#E6EDF3] flex items-center justify-center p-6">
-        <div className="ux-panel max-w-md rounded-2xl p-6 text-center space-y-4">
-          <ShieldAlert className="h-10 w-10 text-rose-400 mx-auto" />
+      <div className="min-h-screen bg-graphite text-ivory flex items-center justify-center p-6">
+        <div className="ux-panel max-w-md rounded-md p-6 text-center space-y-4">
+          <ShieldAlert className="h-10 w-10 text-dusty-coral mx-auto" />
           <h1 className="text-lg font-bold">403 — State Workspace Access Restricted</h1>
-          <p className="text-xs text-[#8B98A5]">
+          <p className="text-xs text-stone">
             Only the signed-in State Nodal Officer for <strong>{code?.toUpperCase()}</strong> may access or edit this planning workspace.
           </p>
           <div className="flex items-center justify-center gap-3 pt-2">
-            <Link to="/" className="rounded-lg border border-white/15 px-3.5 py-2 text-xs text-[#E6EDF3] hover:bg-white/5">
+            <Link to="/" className="rounded border border-ash px-3.5 py-2 text-xs text-ivory hover:bg-charcoal">
               Control Room
             </Link>
             {user?.role === "STATE_OFFICER" ? (
               <Link
                 to={`/state/${user.iso_code || user.state_code}`}
-                className="rounded-lg bg-[#2DD4BF] px-3.5 py-2 text-xs font-semibold text-[#0E1217]"
+                className="rounded bg-champagne px-3.5 py-2 text-xs font-semibold text-[#0E1418] hover:opacity-90"
               >
                 Open My State ({user.iso_code})
               </Link>
             ) : (
-              <Link to="/login" className="rounded-lg bg-[#2DD4BF] px-3.5 py-2 text-xs font-semibold text-[#0E1217]">
+              <Link to="/login" className="rounded bg-champagne px-3.5 py-2 text-xs font-semibold text-[#0E1418] hover:opacity-90">
                 Officer Sign In
               </Link>
             )}
@@ -580,11 +581,11 @@ export const StateWorkspace: React.FC = () => {
 
   const statusPillCls = (st?: string) => {
     if (st === "ALLOCATED" || st === "PLAN_CONFIRMED" || st === "COMPLETED" || st === "IN_EXECUTION") {
-      return "bg-emerald-500/20 border-emerald-400/40 text-emerald-300";
+      return "bg-tint-sage border-sage/50 text-sage";
     }
-    if (st === "SUBMITTED") return "bg-sky-500/20 border-sky-400/40 text-sky-300";
-    if (st === "RETURNED") return "bg-rose-500/20 border-rose-400/40 text-rose-300";
-    return "bg-amber-500/20 border-amber-400/40 text-amber-300";
+    if (st === "SUBMITTED") return "bg-tint-gold border-champagne/50 text-gold-text";
+    if (st === "RETURNED") return "bg-tint-coral border-dusty-coral/50 text-dusty-coral";
+    return "bg-tint-amber border-muted-amber/50 text-muted-amber";
   };
 
   const askedCrDisplay = planBundle?.asked_inr_cr || proposal?.ask_inr_cr || 0;
@@ -608,51 +609,54 @@ export const StateWorkspace: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen bg-[#0E1217] text-[#E6EDF3] flex flex-col transition-[padding] duration-200 ${
+      className={`min-h-screen bg-graphite text-ivory flex flex-col transition-[padding] duration-200 ${
         selectedRankedSite ? "lg:pr-[374px]" : ""
       }`}
     >
       {/* Top Strip with Allocation Status */}
-      <header className="border-b border-white/10 bg-[#151B22] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <header className="border-b border-ash bg-rail px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link to="/" className="rounded-lg p-1.5 border border-white/10 text-[#8B98A5] hover:text-[#2DD4BF]">
+          <Link to="/" className="rounded p-1.5 border border-ash bg-graphite text-stone hover:text-gold-text hover:bg-soft-charcoal transition-colors">
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-gold-text">
               State Planning Workspace · {summary?.iso_code ?? code}
             </div>
-            <h1 className="text-base font-bold">{summary?.name ?? code} EV Charging Mission</h1>
+            <h1 className="text-base font-bold text-ivory">{summary?.name ?? code} EV Charging Mission</h1>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 text-xs tabular-nums">
-          <div className="flex items-center gap-2 rounded-xl bg-[#0E1217] border border-white/15 px-3 py-1.5">
-            <span className="text-[#8B98A5]">Asked:</span>
-            <strong className="text-[#F5F2EB]">
-              {askedCrDisplay > 0 ? fmtCrore(askedCrDisplay) : "Not submitted"}
-            </strong>
+          <div className="flex items-center divide-x divide-ash rounded bg-graphite border border-ash overflow-hidden">
+            <div className="flex items-center gap-2 px-3 py-1.5">
+              <span className="text-stone">Asked:</span>
+              <strong className="text-ivory">
+                {askedCrDisplay > 0 ? fmtCrore(askedCrDisplay) : "Not submitted"}
+              </strong>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-tint-gold">
+              <span className="text-stone">Sanctioned:</span>
+              <strong className="text-gold-text">{fmtCrore(allocatedCr)}</strong>
+              {askedCrDisplay > 0 && (
+                <span className="rounded bg-charcoal px-1.5 py-0.5 text-[10px] font-bold text-ivory">
+                  {fundedPct}%
+                </span>
+              )}
+            </div>
           </div>
-          <div className="flex items-center gap-2 rounded-xl bg-[#0E1217] border border-teal-400/35 px-3 py-1.5">
-            <span className="text-[#8B98A5]">Sanctioned:</span>
-            <strong className="text-[#5EEAD4]">{fmtCrore(allocatedCr)}</strong>
-            {askedCrDisplay > 0 && (
-              <span className="rounded bg-teal-500/20 px-1.5 py-0.5 text-[10px] font-bold text-teal-200">
-                {fundedPct}%
-              </span>
-            )}
-          </div>
-          <div className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-bold ${statusPillCls(proposal?.status)}`}>
+          <div className={`rounded border px-2.5 py-1.5 text-[11px] font-bold ${statusPillCls(proposal?.status)}`}>
             {proposal ? `${proposal.status}${proposal.reference_no ? ` · ${proposal.reference_no}` : ""}` : "NO PROPOSAL"}
           </div>
-          <Link to="/help" className="text-[#8B98A5] hover:text-[#E6EDF3] ml-1">
+          <Link to="/help" className="text-stone hover:text-gold-text ml-1">
             Methodology
           </Link>
+          <ThemeToggle />
         </div>
       </header>
 
       {proposal?.status === "RETURNED" && proposal.review_comment && (
-        <div className="bg-rose-500/15 border-b border-rose-400/30 px-6 py-2.5 text-xs text-rose-200 flex items-center gap-2">
+        <div className="bg-tint-coral border-b border-dusty-coral/50 px-6 py-2.5 text-xs text-dusty-coral flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>
             <strong>Central Review Returned:</strong> {proposal.review_comment}
@@ -661,67 +665,69 @@ export const StateWorkspace: React.FC = () => {
       )}
 
       {error && (
-        <div className="mx-6 mt-4 rounded-xl bg-rose-500/15 border border-rose-400/40 p-3 text-xs text-rose-200">
+        <div className="mx-6 mt-4 rounded bg-tint-coral border border-dusty-coral/60 p-3 text-xs text-dusty-coral">
           {error}
         </div>
       )}
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 max-w-[1600px] w-full mx-auto">
         {/* Left Stepper */}
-        <aside className="lg:col-span-2 space-y-2">
-          {STEPS.map((st) => {
-            const locked = (st.id === 3 && !canStep3) || (st.id === 4 && !canStep4);
-            const active = step === st.id;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                disabled={locked}
-                onClick={() => setStep(st.id)}
-                title={
-                  locked
-                    ? st.id === 3
-                      ? "Unlocked once Central Officer confirms state allocation"
-                      : "Confirm district & site plan in Step 3 first"
-                    : undefined
-                }
-                className={`w-full text-left rounded-xl p-3.5 border transition-all ${
-                  active
-                    ? "bg-teal-500/15 border-[#2DD4BF]/60"
-                    : locked
-                      ? "bg-[#151B22]/40 border-white/5 opacity-50 cursor-not-allowed"
-                      : "bg-[#151B22] border-white/10 hover:border-white/25"
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className={active ? "text-[#2DD4BF]" : "text-[#E6EDF3]"}>{st.label}</span>
-                  {locked && <Lock className="h-3.5 w-3.5 text-[#8B98A5]" />}
-                </div>
-                <p className="text-[11px] text-[#8B98A5] mt-1">{st.desc}</p>
-              </button>
-            );
-          })}
+        <aside className="lg:col-span-2">
+          <div className="bg-rail border border-ash rounded overflow-hidden divide-y divide-ash/70">
+            {STEPS.map((st) => {
+              const locked = (st.id === 3 && !canStep3) || (st.id === 4 && !canStep4);
+              const active = step === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  disabled={locked}
+                  onClick={() => setStep(st.id)}
+                  title={
+                    locked
+                      ? st.id === 3
+                        ? "Unlocked once Central Officer confirms state allocation"
+                        : "Confirm district & site plan in Step 3 first"
+                      : undefined
+                  }
+                  className={`w-full text-left px-3.5 py-3.5 transition-colors ${
+                    active
+                      ? "bg-tint-gold border-l-[3px] border-l-champagne"
+                      : locked
+                        ? "bg-graphite/50 opacity-50 cursor-not-allowed"
+                        : "hover:bg-charcoal/70"
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className={active ? "text-gold-text" : "text-ivory"}>{st.label}</span>
+                    {locked && <Lock className="h-3.5 w-3.5 text-stone" />}
+                  </div>
+                  <p className={`text-[11px] mt-1 ${active ? "text-ivory-soft" : "text-stone"}`}>{st.desc}</p>
+                </button>
+              );
+            })}
+          </div>
         </aside>
 
         {/* Main Workspace Panel */}
-        <main className="lg:col-span-10 min-w-0 ux-panel rounded-2xl p-5 space-y-5">
+        <main className="lg:col-span-10 min-w-0 ux-panel rounded-md p-5 space-y-5">
           {/* STEP 1: ASSESS */}
           {step === 1 && summary && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold">Step 1 — State & District Disparity Assessment</h2>
+                <h2 className="text-base font-bold text-ivory">Step 1 — State & District Disparity Assessment</h2>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="rounded-lg bg-[#2DD4BF] px-3.5 py-1.5 text-xs font-semibold text-[#0E1217] hover:bg-teal-300"
+                  className="rounded bg-champagne px-3.5 py-1.5 text-xs font-semibold text-[#0E1418] hover:opacity-90"
                 >
                   Build Proposal →
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
-                  <div className="flex justify-between text-[11px] text-[#8B98A5]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-ash/70 border border-ash rounded overflow-hidden tabular-nums bg-graphite">
+                <div className="px-4 py-3">
+                  <div className="flex justify-between text-[11px] text-stone">
                     <span>Active EVs</span>
                     <MetricInfoButton
                       spec={{
@@ -731,10 +737,10 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold mt-1">{fmtCompact(summary.evs)}</div>
+                  <div className="text-lg font-bold text-ivory mt-1">{fmtCompact(summary.evs)}</div>
                 </div>
-                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
-                  <div className="flex justify-between text-[11px] text-[#8B98A5]">
+                <div className="px-4 py-3 bg-tint-sage">
+                  <div className="flex justify-between text-[11px] text-stone">
                     <span>Existing Chargers</span>
                     <MetricInfoButton
                       spec={{
@@ -744,10 +750,10 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold mt-1">{summary.existing_chargers}</div>
+                  <div className="text-lg font-bold text-sage mt-1">{summary.existing_chargers}</div>
                 </div>
-                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
-                  <div className="flex justify-between text-[11px] text-[#8B98A5]">
+                <div className="px-4 py-3 bg-tint-amber">
+                  <div className="flex justify-between text-[11px] text-stone">
                     <span>Disparity Index</span>
                     <MetricInfoButton
                       spec={{
@@ -757,10 +763,10 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold text-amber-300 mt-1">{summary.gap_pct}%</div>
+                  <div className="text-lg font-bold text-muted-amber mt-1">{summary.gap_pct}%</div>
                 </div>
-                <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3">
-                  <div className="flex justify-between text-[11px] text-[#8B98A5]">
+                <div className="px-4 py-3 bg-tint-gold">
+                  <div className="flex justify-between text-[11px] text-stone">
                     <span>Cost to Close</span>
                     <MetricInfoButton
                       spec={{
@@ -770,7 +776,7 @@ export const StateWorkspace: React.FC = () => {
                       }}
                     />
                   </div>
-                  <div className="text-lg font-bold text-[#2DD4BF] mt-1">
+                  <div className="text-lg font-bold text-gold-text mt-1">
                     {fmtCrore(summary.cost_to_close.total_inr_cr)}
                   </div>
                 </div>
@@ -788,10 +794,10 @@ export const StateWorkspace: React.FC = () => {
                   onSelectDistrict={(dName) => setFocusedDistrict(dName)}
                   heightClass="h-[520px]"
                 />
-                <div className="rounded-xl border border-white/10 overflow-hidden">
+                <div className="rounded border border-ash bg-graphite overflow-hidden">
                   <div className="max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs tabular-nums">
-                      <thead className="bg-[#0E1217] text-[#8B98A5] sticky top-0">
+                      <thead className="bg-charcoal text-stone sticky top-0">
                         <tr>
                           <th className="px-3 py-2">District</th>
                           <th className="px-3 py-2">Active EVs</th>
@@ -807,15 +813,15 @@ export const StateWorkspace: React.FC = () => {
                             <tr
                               key={d.code}
                               onClick={() => setFocusedDistrict(isFoc ? null : d.name)}
-                              className={`border-t border-white/5 cursor-pointer transition-colors ${
-                                isFoc ? "bg-teal-500/15" : "hover:bg-white/[0.04]"
+                              className={`border-t border-ash/60 cursor-pointer transition-colors ${
+                                isFoc ? "bg-tint-gold" : "hover:bg-soft-charcoal"
                               }`}
                             >
-                              <td className="px-3 py-2 font-medium text-[#F5F2EB]">{d.name}</td>
-                              <td className="px-3 py-2">{fmtCompact(d.evs)}</td>
-                              <td className="px-3 py-2">{d.chargers}</td>
-                              <td className="px-3 py-2 text-amber-300">{d.gap_pct.toFixed(1)}%</td>
-                              <td className="px-3 py-2 text-right text-[#2DD4BF]">{fmtCrore(d.cost_cr)}</td>
+                              <td className="px-3 py-2 font-medium text-ivory">{d.name}</td>
+                              <td className="px-3 py-2 text-stone">{fmtCompact(d.evs)}</td>
+                              <td className="px-3 py-2 text-stone">{d.chargers}</td>
+                              <td className="px-3 py-2 text-muted-amber">{d.gap_pct.toFixed(1)}%</td>
+                              <td className="px-3 py-2 text-right text-gold-text">{fmtCrore(d.cost_cr)}</td>
                             </tr>
                           );
                         })}
@@ -832,8 +838,8 @@ export const StateWorkspace: React.FC = () => {
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold">Step 2 — Proposals, Funding Tracker & Submissions</h2>
-                  <p className="text-xs text-[#8B98A5]">
+                  <h2 className="text-base font-bold text-ivory">Step 2 — Proposals, Funding Tracker & Submissions</h2>
+                  <p className="text-xs text-stone">
                     Create new investment proposals, track historical submissions, and compare Requested vs Sanctioned ₹ Cr.
                   </p>
                 </div>
@@ -841,7 +847,7 @@ export const StateWorkspace: React.FC = () => {
                   <button
                     type="button"
                     onClick={startFreshProposal}
-                    className="flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-3.5 py-1.5 text-xs font-bold text-[#0E1217] hover:bg-teal-300"
+                    className="flex items-center gap-1.5 rounded bg-champagne px-3.5 py-1.5 text-xs font-bold text-[#0E1418] hover:opacity-90"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Create New Proposal</span>
@@ -850,7 +856,7 @@ export const StateWorkspace: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPdfPropId(proposal.id)}
-                      className="flex items-center gap-1.5 rounded-lg border border-teal-400/40 bg-teal-500/15 px-3 py-1.5 text-xs font-semibold text-teal-200 hover:bg-teal-500/25"
+                      className="flex items-center gap-1.5 rounded border border-champagne/50 bg-charcoal px-3 py-1.5 text-xs font-semibold text-gold-text hover:bg-soft-charcoal"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       <span>Latest A4 PDF</span>
@@ -860,25 +866,25 @@ export const StateWorkspace: React.FC = () => {
               </div>
 
               {/* Asked vs Sanctioned Funding Overview */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
-                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Model Full Gap Cost</div>
-                  <div className="text-lg font-extrabold text-[#F5F2EB] mt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-ash/70 border border-ash rounded overflow-hidden text-xs tabular-nums bg-graphite">
+                <div className="px-4 py-3">
+                  <div className="text-[11px] uppercase tracking-wider text-stone">Model Full Gap Cost</div>
+                  <div className="text-lg font-extrabold text-ivory mt-1">
                     {fmtCrore(summary?.cost_to_close.total_inr_cr ?? 0)}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#0E1217] border border-white/10 p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Latest Proposal Asked</div>
-                  <div className="text-lg font-extrabold text-amber-300 mt-1">
+                <div className="px-4 py-3 bg-tint-amber">
+                  <div className="text-[11px] uppercase tracking-wider text-stone">Latest Proposal Asked</div>
+                  <div className="text-lg font-extrabold text-muted-amber mt-1">
                     {askedCrDisplay > 0 ? fmtCrore(askedCrDisplay) : "₹0.0 Cr"}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#0E1217] border border-teal-400/30 p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-[#8B98A5]">Central Grant Got</div>
+                <div className="px-4 py-3 bg-tint-sage">
+                  <div className="text-[11px] uppercase tracking-wider text-stone">Central Grant Got</div>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-lg font-extrabold text-[#5EEAD4]">{fmtCrore(allocatedCr)}</span>
+                    <span className="text-lg font-extrabold text-sage">{fmtCrore(allocatedCr)}</span>
                     {askedCrDisplay > 0 && (
-                      <span className="text-[11px] text-[#B8B1BE]">({fundedPct}% of ask)</span>
+                      <span className="text-[11px] text-ivory-soft">({fundedPct}% of ask)</span>
                     )}
                   </div>
                 </div>
@@ -886,38 +892,38 @@ export const StateWorkspace: React.FC = () => {
 
               {/* All Proposals History & Statuses */}
               {proposals.length > 0 && (
-                <div className="rounded-xl border border-white/10 bg-[#0E1217]/75 overflow-hidden">
-                  <div className="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#F5F2EB]">
+                <div className="rounded border border-ash bg-graphite overflow-hidden">
+                  <div className="px-3.5 py-2.5 border-b border-ash bg-charcoal flex items-center justify-between text-xs">
+                    <span className="font-bold text-ivory">
                       Proposal History & Live Status ({proposals.length})
                     </span>
-                    <span className="text-[11px] text-[#8B98A5]">Newest first</span>
+                    <span className="text-[11px] text-stone">Newest first</span>
                   </div>
-                  <div className="divide-y divide-white/5 max-h-64 overflow-y-auto">
+                  <div className="divide-y divide-ash/60 max-h-64 overflow-y-auto">
                     {proposals.map((p) => (
                       <div
                         key={p.id}
-                        className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+                        className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs hover:bg-soft-charcoal/50"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold text-[#F5F2EB]">
+                            <span className="font-bold text-ivory">
                               {p.reference_no || `Draft Proposal #${p.id}`}
                             </span>
-                            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-[#B8B1BE]">
+                            <span className="rounded bg-charcoal border border-ash px-1.5 py-0.5 text-[10px] font-mono text-ivory-soft">
                               v{p.version}
                             </span>
-                            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusPillCls(p.status)}`}>
+                            <span className={`rounded border px-2 py-0.5 text-[10px] font-bold ${statusPillCls(p.status)}`}>
                               {p.status}
                             </span>
                           </div>
-                          <div className="text-[11px] text-[#8B98A5] tabular-nums">
-                            Asked: <strong className="text-[#F5F2EB]">{fmtCrore(p.ask_inr_cr)}</strong> ·
-                            Sanctioned: <strong className="text-[#5EEAD4]">{fmtCrore(p.allocated_inr_cr)}</strong> ·
+                          <div className="text-[11px] text-stone tabular-nums">
+                            Asked: <strong className="text-ivory">{fmtCrore(p.ask_inr_cr)}</strong> ·
+                            Sanctioned: <strong className="text-sage">{fmtCrore(p.allocated_inr_cr)}</strong> ·
                             Scope: {p.scope_mode === "ALL_DISTRICTS" ? "All Districts" : `${p.selected_districts.length} Districts`}
                           </div>
                           {p.review_comment && (
-                            <div className="text-[11px] text-amber-200">
+                            <div className="text-[11px] text-muted-amber">
                               Central Note: {p.review_comment}
                             </div>
                           )}
@@ -927,9 +933,9 @@ export const StateWorkspace: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setPdfPropId(p.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 text-[11px] font-medium text-[#E6EDF3] hover:bg-white/10"
+                            className="inline-flex items-center gap-1 rounded border border-ash bg-charcoal px-2.5 py-1 text-[11px] font-medium text-ivory hover:bg-soft-charcoal"
                           >
-                            <FileText className="h-3 w-3 text-[#2DD4BF]" />
+                            <FileText className="h-3 w-3 text-gold-text" />
                             <span>A4 PDF</span>
                           </button>
                           {p.status === "SUBMITTED" && (
@@ -939,7 +945,7 @@ export const StateWorkspace: React.FC = () => {
                                 await uxApi.withdrawProposal(p.id);
                                 await loadWorkspace();
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-200 hover:bg-amber-500/20"
+                              className="inline-flex items-center gap-1 rounded border border-muted-amber/50 bg-tint-amber px-2.5 py-1 text-[11px] font-medium text-muted-amber hover:opacity-90"
                             >
                               <RotateCcw className="h-3 w-3" />
                               <span>Withdraw</span>
@@ -956,7 +962,7 @@ export const StateWorkspace: React.FC = () => {
                                 setAssumptions(p.narrative_assumptions);
                                 setCreatingNewProposal(true);
                               }}
-                              className="inline-flex items-center gap-1 rounded-lg bg-teal-500/20 border border-teal-400/40 px-2.5 py-1 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/30"
+                              className="inline-flex items-center gap-1 rounded bg-tint-gold border border-champagne/50 px-2.5 py-1 text-[11px] font-semibold text-gold-text hover:opacity-90"
                             >
                               <span>Resume Edit</span>
                             </button>
@@ -970,9 +976,9 @@ export const StateWorkspace: React.FC = () => {
 
               {/* Create New / Edit Active Draft Composer */}
               {(creatingNewProposal || !proposal || ["DRAFT", "RETURNED"].includes(proposal.status)) && (
-                <div className="rounded-xl border border-teal-400/30 bg-[#0E1217]/90 p-4 space-y-3.5 text-xs">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <span className="font-bold text-[#5EEAD4]">
+                <div className="rounded border border-champagne/45 bg-graphite p-4 space-y-3.5 text-xs">
+                  <div className="flex items-center justify-between border-b border-ash pb-2">
+                    <span className="font-bold text-gold-text">
                       {proposal && ["DRAFT", "RETURNED"].includes(proposal.status) && !creatingNewProposal
                         ? `Editing Active ${proposal.status} (${proposal.reference_no || `v${proposal.version}`})`
                         : "New Investment Proposal"}
@@ -981,7 +987,7 @@ export const StateWorkspace: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setCreatingNewProposal(false)}
-                        className="text-[11px] text-[#8B98A5] hover:text-white"
+                        className="text-[11px] text-stone hover:text-ivory"
                       >
                         Cancel
                       </button>
@@ -989,18 +995,18 @@ export const StateWorkspace: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="block">
-                      <span className="text-[#8B98A5]">Scope Coverage</span>
+                      <span className="text-stone">Scope Coverage</span>
                       <select
                         value={scopeMode}
                         onChange={(e) => setScopeMode(e.target.value as "ALL_DISTRICTS" | "SELECTED_DISTRICTS")}
-                        className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                        className="mt-1 w-full rounded bg-charcoal border border-ash px-3 py-2 text-ivory focus:border-champagne focus:outline-none"
                       >
                         <option value="ALL_DISTRICTS">All Districts ({distList.length})</option>
                         <option value="SELECTED_DISTRICTS">Selected High-Deficit Districts</option>
                       </select>
                     </label>
                     <label className="block">
-                      <span className="text-[#8B98A5]">
+                      <span className="text-stone">
                         Investment Ask (₹ Cr) — Model Need: {fmtCrore(summary?.cost_to_close.total_inr_cr ?? askCr)}
                       </span>
                       <input
@@ -1009,15 +1015,15 @@ export const StateWorkspace: React.FC = () => {
                         min={1}
                         value={askCr}
                         onChange={(e) => setAskCr(Math.max(1, Number(e.target.value) || 1))}
-                        className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 font-semibold text-[#2DD4BF] tabular-nums"
+                        className="mt-1 w-full rounded bg-charcoal border border-ash px-3 py-2 font-semibold text-gold-text tabular-nums focus:border-champagne focus:outline-none"
                       />
                     </label>
                   </div>
 
                   {scopeMode === "SELECTED_DISTRICTS" && (
-                    <div className="rounded-lg bg-[#151B22] border border-white/10 p-3 max-h-36 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                    <div className="rounded bg-charcoal border border-ash p-3 max-h-36 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                       {distList.map((d) => (
-                        <label key={d.code} className="flex items-center gap-1.5 cursor-pointer">
+                        <label key={d.code} className="flex items-center gap-1.5 cursor-pointer text-ivory">
                           <input
                             type="checkbox"
                             checked={selectedProposalDists.includes(d.name)}
@@ -1026,7 +1032,7 @@ export const StateWorkspace: React.FC = () => {
                                 e.target.checked ? [...prev, d.name] : prev.filter((x) => x !== d.name),
                               )
                             }
-                            className="accent-[#2DD4BF]"
+                            className="accent-champagne"
                           />
                           <span className="truncate">{d.name}</span>
                         </label>
@@ -1035,22 +1041,22 @@ export const StateWorkspace: React.FC = () => {
                   )}
 
                   <label className="block">
-                    <span className="text-[#8B98A5]">Executive Narrative</span>
+                    <span className="text-stone">Executive Narrative</span>
                     <textarea
                       rows={3}
                       value={narrative}
                       onChange={(e) => setNarrative(e.target.value)}
-                      className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                      className="mt-1 w-full rounded bg-charcoal border border-ash px-3 py-2 text-ivory focus:border-champagne focus:outline-none"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="text-[#8B98A5]">Assumptions & DISCOM Readiness Notes</span>
+                    <span className="text-stone">Assumptions & DISCOM Readiness Notes</span>
                     <input
                       type="text"
                       value={assumptions}
                       onChange={(e) => setAssumptions(e.target.value)}
-                      className="mt-1 w-full rounded-lg bg-[#151B22] border border-white/15 px-3 py-2 text-[#E6EDF3]"
+                      className="mt-1 w-full rounded bg-charcoal border border-ash px-3 py-2 text-ivory focus:border-champagne focus:outline-none"
                     />
                   </label>
 
@@ -1059,7 +1065,7 @@ export const StateWorkspace: React.FC = () => {
                       type="button"
                       disabled={savingProp}
                       onClick={() => void saveDraft()}
-                      className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 font-semibold hover:bg-white/10"
+                      className="flex items-center gap-1.5 rounded border border-ash bg-charcoal px-4 py-2 font-semibold text-ivory hover:bg-soft-charcoal"
                     >
                       <Save className="h-3.5 w-3.5" />
                       <span>Save Draft</span>
@@ -1068,7 +1074,7 @@ export const StateWorkspace: React.FC = () => {
                       type="button"
                       disabled={savingProp}
                       onClick={() => void handleSubmitProposal()}
-                      className="flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-4 py-2 font-bold text-[#0E1217] hover:bg-teal-300"
+                      className="flex items-center gap-1.5 rounded bg-champagne px-4 py-2 font-bold text-[#0E1418] hover:opacity-90"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>Submit Official Proposal</span>
@@ -1084,8 +1090,8 @@ export const StateWorkspace: React.FC = () => {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold">Step 3 — Ranked Districts & Candidate Sites</h2>
-                  <p className="text-xs text-[#8B98A5]">
+                  <h2 className="text-base font-bold text-ivory">Step 3 — Ranked Districts & Candidate Sites</h2>
+                  <p className="text-xs text-stone">
                     Select a district to inspect recommended sites alongside existing chargers, then click any site pin or row for detailed factor explainability.
                   </p>
                 </div>
@@ -1093,7 +1099,7 @@ export const StateWorkspace: React.FC = () => {
                   type="button"
                   disabled={confirmingPlan}
                   onClick={() => void handleConfirmPlan()}
-                  className="flex items-center gap-1.5 rounded-lg bg-[#2DD4BF] px-4 py-2 text-xs font-bold text-[#0E1217] hover:bg-teal-300"
+                  className="flex items-center gap-1.5 rounded bg-champagne px-4 py-2 text-xs font-bold text-[#0E1418] hover:opacity-90"
                 >
                   <ClipboardList className="h-3.5 w-3.5" />
                   <span>{confirmingPlan ? "Confirming..." : `Confirm Plan (${checkedSites.size} sites)`}</span>
@@ -1101,17 +1107,17 @@ export const StateWorkspace: React.FC = () => {
               </div>
 
               {/* District Selection Strip */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 max-h-48 overflow-y-auto pr-1">
+              <div className="border border-ash rounded overflow-hidden bg-ash/60 max-h-48 overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-px">
                 {planBundle.options.ranked_districts.map((d) => {
                   const isFocused = focusedDistrict === d.district_name;
                   return (
                     <div
                       key={d.city_id}
                       onClick={() => setFocusedDistrict(isFocused ? null : d.district_name)}
-                      className={`flex items-center justify-between rounded-xl border p-2.5 text-xs cursor-pointer transition-all ${
+                      className={`flex items-center justify-between px-3 py-2.5 text-xs cursor-pointer transition-colors ${
                         isFocused
-                          ? "bg-teal-500/15 border-[#2DD4BF]"
-                          : "bg-[#0E1217] border-white/10 hover:border-white/25"
+                          ? "bg-tint-gold border-l-[3px] border-l-champagne"
+                          : "bg-graphite hover:bg-charcoal"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -1125,16 +1131,16 @@ export const StateWorkspace: React.FC = () => {
                             else next.delete(d.district_name);
                             setCheckedDists(next);
                           }}
-                          className="accent-[#2DD4BF] shrink-0"
+                          className="accent-champagne shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="font-semibold text-[#E6EDF3] truncate">{d.district_name}</div>
-                          <div className="text-[10.5px] text-[#8B98A5] tabular-nums">
+                          <div className="font-semibold text-ivory truncate">{d.district_name}</div>
+                          <div className="text-[10.5px] text-stone tabular-nums">
                             {d.open_sites} recommended · +{fmtEnergy(d.added_kwh_day)}
                           </div>
                         </div>
                       </div>
-                      <span className="font-bold text-[#2DD4BF] tabular-nums shrink-0 ml-2">
+                      <span className="font-bold text-gold-text tabular-nums shrink-0 ml-2">
                         {fmtCrore(d.spend_inr_cr)}
                       </span>
                     </div>
@@ -1158,20 +1164,20 @@ export const StateWorkspace: React.FC = () => {
 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-1.5">
+                    <div className="inline-flex items-stretch rounded bg-graphite border border-ash divide-x divide-ash overflow-hidden">
                       <button
                         type="button"
                         onClick={() => setFocusedDistrict(null)}
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium border ${
+                        className={`px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                           !focusedDistrict
-                            ? "bg-teal-500/20 border-[#2DD4BF] text-[#5EEAD4]"
-                            : "bg-[#0E1217] border-white/15 text-[#B8B1BE] hover:text-white"
+                            ? "bg-tint-gold text-gold-text"
+                            : "text-stone hover:text-ivory hover:bg-charcoal"
                         }`}
                       >
                         All Districts
                       </button>
                       {focusedDistrict && (
-                        <span className="rounded-full bg-white/[0.08] px-2.5 py-1 text-[11px] font-semibold text-[#F5F2EB]">
+                        <span className="bg-tint-gold px-3 py-1.5 text-[11px] font-semibold text-ivory">
                           {focusedDistrict} ({filteredRankedSites.length})
                         </span>
                       )}
@@ -1179,19 +1185,19 @@ export const StateWorkspace: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setOnlyRecommended((v) => !v)}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors ${
+                      className={`rounded px-3 py-1.5 text-[11px] font-semibold border transition-colors ${
                         onlyRecommended
-                          ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-300"
-                          : "bg-[#0E1217] border-white/15 text-[#B8B1BE] hover:text-white"
+                          ? "bg-tint-sage border-sage/60 text-sage"
+                          : "bg-graphite border-ash text-stone hover:text-ivory hover:bg-charcoal"
                       }`}
                     >
                       {onlyRecommended ? "Recommended Only" : "Showing Recommended + Reserve"}
                     </button>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 overflow-hidden max-h-[390px] overflow-y-auto">
+                  <div className="rounded border border-ash bg-graphite overflow-hidden max-h-[390px] overflow-y-auto">
                     <table className="w-full text-left text-xs tabular-nums">
-                      <thead className="bg-[#0E1217] text-[#8B98A5] sticky top-0 z-10">
+                      <thead className="bg-charcoal text-stone sticky top-0 z-10">
                         <tr>
                           <th className="px-2.5 py-2">Fund</th>
                           <th className="px-2.5 py-2">Rank</th>
@@ -1208,10 +1214,10 @@ export const StateWorkspace: React.FC = () => {
                             <tr
                               key={s.site_id}
                               onClick={() => handleSelectSite(s.site_id)}
-                              className={`border-t border-white/5 cursor-pointer transition-colors ${
+                              className={`border-t border-ash/60 cursor-pointer transition-colors ${
                                 isSel
-                                  ? "bg-teal-500/15"
-                                  : "hover:bg-white/[0.04]"
+                                  ? "bg-tint-gold"
+                                  : "hover:bg-soft-charcoal"
                               }`}
                             >
                               <td className="px-2.5 py-2" onClick={(e) => e.stopPropagation()}>
@@ -1224,25 +1230,25 @@ export const StateWorkspace: React.FC = () => {
                                     else next.delete(s.site_id);
                                     setCheckedSites(next);
                                   }}
-                                  className="accent-[#2DD4BF]"
+                                  className="accent-champagne"
                                 />
                               </td>
-                              <td className="px-2.5 py-2 font-mono text-[#B8B1BE]">#{s.state_priority_rank}</td>
+                              <td className="px-2.5 py-2 font-mono text-stone">#{s.state_priority_rank}</td>
                               <td className="px-2.5 py-2">
-                                <div className="font-medium text-[#F5F2EB] flex items-center gap-1.5">
+                                <div className="font-medium text-ivory flex items-center gap-1.5">
                                   <span
                                     className={`h-2 w-2 rounded-full shrink-0 ${
-                                      s.is_open ? "bg-[#10B981]" : "bg-[#FBBF24]"
+                                      s.is_open ? "bg-sage" : "bg-muted-amber"
                                     }`}
                                   />
                                   <span className="truncate max-w-[240px]">{s.site_name}</span>
                                 </div>
                               </td>
-                              <td className="px-2.5 py-2 text-[#B8B1BE]">{s.district_name}</td>
-                              <td className="px-2.5 py-2 text-[#5EEAD4]">
+                              <td className="px-2.5 py-2 text-stone">{s.district_name}</td>
+                              <td className="px-2.5 py-2 text-sage">
                                 +{Math.round(s.marginal_sigma_kwh)} kWh/d
                               </td>
-                              <td className="px-2.5 py-2 text-right font-semibold">
+                              <td className="px-2.5 py-2 text-right font-semibold text-ivory">
                                 ₹{s.spend_lakh.toFixed(1)} L
                               </td>
                             </tr>
@@ -1261,11 +1267,11 @@ export const StateWorkspace: React.FC = () => {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold flex items-center gap-2">
-                    <Wrench className="h-4 w-4 text-[#2DD4BF]" />
+                  <h2 className="text-base font-bold text-ivory flex items-center gap-2">
+                    <Wrench className="h-4 w-4 text-gold-text" />
                     Step 4 — Site Rollout Execution & Replacement Log
                   </h2>
-                  <p className="text-xs text-[#8B98A5]">
+                  <p className="text-xs text-stone">
                     Click any site to inspect factors or advance milestones; mark infeasible sites “Cannot build” to pin a verified replacement on the zoomed district map.
                   </p>
                 </div>
@@ -1273,7 +1279,7 @@ export const StateWorkspace: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setFocusedDistrict(null)}
-                    className="rounded-full border border-white/15 bg-[#0E1217] px-3 py-1 text-[11px] font-medium text-[#D8D3DE] hover:border-teal-400/40"
+                    className="rounded border border-ash bg-graphite px-3 py-1.5 text-[11px] font-semibold text-ivory hover:bg-charcoal hover:text-gold-text"
                   >
                     Show All Districts
                   </button>
@@ -1293,7 +1299,7 @@ export const StateWorkspace: React.FC = () => {
                   heightClass="h-[520px]"
                 />
 
-                <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                <div className="border border-ash rounded overflow-hidden bg-graphite divide-y divide-ash/70 max-h-[380px] overflow-y-auto">
                   {trackedSites
                     .filter((s) => !focusedDistrict || s.district_name === focusedDistrict)
                     .map((s) => {
@@ -1302,21 +1308,21 @@ export const StateWorkspace: React.FC = () => {
                         <div
                           key={s.site_id}
                           onClick={() => handleSelectSite(s.site_id)}
-                          className={`rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs cursor-pointer transition-colors ${
+                          className={`px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs cursor-pointer transition-colors ${
                             isSel
-                              ? "bg-teal-500/15 border-[#2DD4BF]"
-                              : "bg-[#0E1217] border-white/10 hover:border-white/25"
+                              ? "bg-tint-gold border-l-[3px] border-l-champagne"
+                              : "hover:bg-charcoal/70"
                           }`}
                         >
                           <div>
-                            <div className="font-semibold text-[#F5F2EB] flex items-center gap-2">
+                            <div className="font-semibold text-ivory flex items-center gap-2">
                               <span>{s.site_name}</span>
-                              <span className="text-[10px] font-mono text-[#B8B1BE]">({s.district_name})</span>
+                              <span className="text-[10px] font-mono text-stone">({s.district_name})</span>
                             </div>
-                            <div className="text-[11px] text-[#B8B1BE] tabular-nums mt-0.5">
+                            <div className="text-[11px] text-stone tabular-nums mt-0.5">
                               +{Math.round(s.marginal_kwh)} kWh/d · ₹{(s.cost_inr / 100000).toFixed(1)} L
                               {s.override && (
-                                <span className="ml-2 text-amber-300">
+                                <span className="ml-2 text-muted-amber">
                                   · Replaced ({s.override.reason_category}: Δ{s.override.delta_served_kwh} kWh/d)
                                 </span>
                               )}
@@ -1325,7 +1331,7 @@ export const StateWorkspace: React.FC = () => {
 
                           <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                             {s.status === "Cannot build" ? (
-                              <span className="rounded-lg bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 font-semibold text-amber-300">
+                              <span className="rounded bg-tint-amber border border-muted-amber/50 px-2.5 py-1 font-semibold text-muted-amber">
                                 Replaced (Flagged Central)
                               </span>
                             ) : (
@@ -1336,10 +1342,10 @@ export const StateWorkspace: React.FC = () => {
                                     await uxApi.updateSiteStatus(s.site_id, e.target.value);
                                     await loadWorkspace();
                                   }}
-                                  className="rounded-lg bg-[#151B22] border border-white/15 px-2.5 py-1.5 text-xs text-[#E6EDF3]"
+                                  className="rounded bg-charcoal border border-ash px-2.5 py-1.5 text-xs text-ivory focus:border-champagne focus:outline-none"
                                 >
                                   {SITE_STATUS_LIST.map((st) => (
-                                    <option key={st} value={st}>
+                                    <option key={st} value={st} className="bg-rail text-ivory">
                                       {st}
                                     </option>
                                   ))}
@@ -1347,7 +1353,7 @@ export const StateWorkspace: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => setReplacingSite(s)}
-                                  className="flex items-center gap-1 rounded-lg border border-rose-400/40 bg-rose-500/15 px-2.5 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/25"
+                                  className="flex items-center gap-1 rounded border border-dusty-coral/60 bg-tint-coral px-2.5 py-1.5 text-xs font-semibold text-dusty-coral hover:opacity-90"
                                 >
                                   <MapPin className="h-3.5 w-3.5" />
                                   <span>Cannot build</span>

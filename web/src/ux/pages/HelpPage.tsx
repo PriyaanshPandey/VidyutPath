@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calculator, Database, Globe2, TrendingUp } from "lucide-react";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 const FORMULA_CARDS = [
   {
@@ -37,80 +38,88 @@ const FORMULA_CARDS = [
 
 export const HelpPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#16141A] text-[#F5F2EB] p-6">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="min-h-screen bg-graphite text-ivory p-6">
+      <div className="max-w-4xl mx-auto space-y-5">
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-[#A69FA8] hover:text-[#2DD4BF]"
+            className="inline-flex items-center gap-1.5 text-xs text-stone hover:text-gold-text"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to EV Control Room</span>
           </Link>
-          <span className="text-xs text-[#A69FA8]">National Empirical Planning Platform</span>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-xs text-stone">National Empirical Planning Platform</span>
+            <ThemeToggle />
+          </div>
         </div>
 
-        <div className="ux-panel rounded-2xl p-6 space-y-2">
-          <h1 className="text-xl font-bold text-[#2DD4BF]">
-            Methodology, Metric Formulas & Data Sources
-          </h1>
-          <p className="text-sm text-[#8B98A5]">
-            VidyutPath is a transparent public-infrastructure planning console built on empirical registries, spatial optimization models, and validated time-series adoption forecasts.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <section className="ux-panel rounded-xl p-5 space-y-2.5">
-            <h2 className="text-sm font-bold flex items-center gap-2">
-              <Database className="h-4 w-4 text-[#2DD4BF]" />
-              <span>Empirical Data Sources</span>
-            </h2>
-            <ul className="text-xs text-[#8B98A5] space-y-1.5 list-disc pl-4">
-              <li><strong className="text-[#E6EDF3]">EV Fleet & Registrations:</strong> VAHAN 4 Dashboard & OpenCity city-level RTO registries across 36 States/UTs.</li>
-              <li><strong className="text-[#E6EDF3]">Public Charging Infrastructure:</strong> BEE / Ministry of Power National Registry & OSM Overpass telemetry.</li>
-              <li><strong className="text-[#E6EDF3]">Spatial Demand Covariates:</strong> WorldPop 1 km population raster, NOAA/VIIRS 500m nightlights, IHMCL FASTag highway plazas.</li>
-              <li><strong className="text-[#E6EDF3]">Electricity Network:</strong> India OSM substations/transformers & high-voltage transmission corridors.</li>
-            </ul>
-          </section>
-
-          <section className="ux-panel rounded-xl p-5 space-y-2.5">
-            <h2 className="text-sm font-bold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-sky-300" />
-              <span>Forecasting & Capacity Honesty</span>
-            </h2>
-            <p className="text-xs text-[#8B98A5] leading-relaxed">
-              2027–2035 projections blend SARIMAX, XGBoost, and Ridge ensembles across Low (P10), Base (P50), and High (P90) adoption pathways validated with historical error-margin backtests (weighted Mean Absolute Percentage Error).
+        <div className="bg-rail border border-ash rounded overflow-hidden divide-y divide-ash/70 shadow-xl">
+          <div className="px-6 py-5 space-y-2">
+            <h1 className="text-xl font-bold text-gold-text">
+              Methodology, Metric Formulas & Data Sources
+            </h1>
+            <p className="text-sm text-stone">
+              VidyutPath is a transparent public-infrastructure planning console built on empirical registries, spatial optimization models, and validated time-series adoption forecasts.
             </p>
-            <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2.5">
-              <strong>Capacity note:</strong> Supply figures represent <em>effective charging supply capacity (kWh/day)</em> modeled from rated hardware and uptime norms, rather than metered utility billing sessions.
-            </p>
-          </section>
-        </div>
+          </div>
 
-        <section className="ux-panel rounded-xl p-5 space-y-3">
-          <h2 className="text-sm font-bold flex items-center gap-2">
-            <Calculator className="h-4 w-4 text-[#2DD4BF]" />
-            <span>Metric Formula Reference</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            {FORMULA_CARDS.map((card) => (
-              <div key={card.title} className="rounded-lg bg-[#0E1217] border border-white/10 p-3.5 space-y-2">
-                <div className="font-semibold text-[#E6EDF3]">{card.title}</div>
-                <div className="rounded bg-[#151B22] border border-white/5 px-2.5 py-1.5 text-[11px] font-medium text-[#2DD4BF]">
-                  {card.formula}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ash/70">
+            <section className="px-6 py-5 space-y-2.5">
+              <h2 className="text-sm font-bold flex items-center gap-2 text-ivory">
+                <Database className="h-4 w-4 text-gold-text" />
+                <span>Empirical Data Sources</span>
+              </h2>
+              <ul className="text-xs text-stone space-y-1.5 list-disc pl-4">
+                <li><strong className="text-ivory">EV Fleet & Registrations:</strong> VAHAN 4 Dashboard & OpenCity city-level RTO registries across 36 States/UTs.</li>
+                <li><strong className="text-ivory">Public Charging Infrastructure:</strong> BEE / Ministry of Power National Registry & OSM Overpass telemetry.</li>
+                <li><strong className="text-ivory">Spatial Demand Covariates:</strong> WorldPop 1 km population raster, NOAA/VIIRS 500m nightlights, IHMCL FASTag highway plazas.</li>
+                <li><strong className="text-ivory">Electricity Network:</strong> India OSM substations/transformers & high-voltage transmission corridors.</li>
+              </ul>
+            </section>
+
+            <section className="px-6 py-5 space-y-3">
+              <h2 className="text-sm font-bold flex items-center gap-2 text-ivory">
+                <TrendingUp className="h-4 w-4 text-sage" />
+                <span>Forecasting & Capacity Honesty</span>
+              </h2>
+              <p className="text-xs text-stone leading-relaxed">
+                2027–2035 projections blend SARIMAX, XGBoost, and Ridge ensembles across Low (P10), Base (P50), and High (P90) adoption pathways validated with historical error-margin backtests (weighted Mean Absolute Percentage Error).
+              </p>
+              <p className="text-xs text-muted-amber bg-tint-amber border-l-[3px] border-l-muted-amber px-3 py-2">
+                <strong>Capacity note:</strong> Supply figures represent <em>effective charging supply capacity (kWh/day)</em> modeled from rated hardware and uptime norms, rather than metered utility billing sessions.
+              </p>
+            </section>
+          </div>
+
+          <section className="divide-y divide-ash/70">
+            <div className="px-6 py-4 flex items-center gap-2">
+              <Calculator className="h-4 w-4 text-gold-text" />
+              <h2 className="text-sm font-bold text-ivory">Metric Formula Reference</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-ash/70 text-xs">
+              {FORMULA_CARDS.map((card) => (
+                <div
+                  key={card.title}
+                  className="bg-subpanel px-6 py-4 space-y-2"
+                >
+                  <div className="font-semibold text-ivory">{card.title}</div>
+                  <div className="bg-graphite border-l-[3px] border-l-champagne px-3 py-1.5 text-[11px] font-medium text-gold-text">
+                    {card.formula}
+                  </div>
+                  <p className="text-stone leading-snug">{card.desc}</p>
                 </div>
-                <p className="text-[#8B98A5] leading-snug">{card.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
 
-        <section className="ux-panel rounded-xl p-5 flex items-start gap-3 text-xs text-[#8B98A5]">
-          <Globe2 className="h-5 w-5 text-[#2DD4BF] shrink-0 mt-0.5" />
-          <div>
-            <strong className="text-[#E6EDF3]">Official India Territorial Boundaries:</strong> All choropleth and district drill-down layers render directly from Survey of India / official 36-State & UT boundary polygons over a neutral dark graticule without external third-party boundary tiles.
-          </div>
-        </section>
+          <section className="px-6 py-4 flex items-start gap-3 text-xs text-stone bg-charcoal/50">
+            <Globe2 className="h-5 w-5 text-gold-text shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-ivory">Official India Territorial Boundaries:</strong> All choropleth and district drill-down layers render directly from Survey of India / official 36-State & UT boundary polygons over a neutral dark graticule without external third-party boundary tiles.
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );

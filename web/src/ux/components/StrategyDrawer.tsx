@@ -68,16 +68,16 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
       : "";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/55 backdrop-blur-sm">
-      <div className="ux-slide-right h-full w-full max-w-2xl bg-[#151B22] border-l border-white/10 p-6 overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+    <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm">
+      <div className="ux-slide-right h-full w-full max-w-2xl bg-rail border-l border-ash flex flex-col divide-y divide-ash/70 overflow-y-auto shadow-2xl">
+        <div className="sticky top-0 z-10 bg-rail/98 backdrop-blur-md flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <BookOpen className="h-5 w-5 text-[#2DD4BF]" />
+            <BookOpen className="h-5 w-5 text-gold-text" />
             <div>
-              <h2 className="text-base font-bold text-[#E6EDF3]">
+              <h2 className="text-base font-bold text-ivory">
                 How We Know — {data?.entity_name ?? "Methodology & Formulas"}
               </h2>
-              <p className="text-xs text-[#8B98A5]">
+              <p className="text-xs text-stone">
                 Model pipeline, P10–P90 forecast spread, backtest accuracy & composite disparity breakdown
               </p>
             </div>
@@ -86,23 +86,23 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close methodology drawer"
-            className="rounded-lg p-2 text-[#8B98A5] hover:text-[#E6EDF3] hover:bg-white/10"
+            className="rounded p-2 text-stone hover:text-ivory hover:bg-soft-charcoal"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {loading && !data ? (
-          <div className="mt-6 space-y-4 animate-pulse">
-            <div className="h-28 rounded-xl bg-white/5" />
-            <div className="h-44 rounded-xl bg-white/5" />
+          <div className="p-6 space-y-4 animate-pulse">
+            <div className="h-28 bg-charcoal/60" />
+            <div className="h-44 bg-charcoal/60" />
           </div>
         ) : data ? (
-          <div className="mt-5 grid grid-cols-1 gap-4">
-            {/* Chart 1: Fleet -> Energy -> Capacity -> Gap Pipeline */}
-            <section className="rounded-xl bg-[#0E1217] border border-white/10 p-4">
+          <div className="divide-y divide-ash/70">
+            {/* Section 1: Fleet -> Energy -> Capacity -> Gap Pipeline */}
+            <section className="px-6 py-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-text">
                   1. Fleet to Disparity Pipeline
                 </h3>
                 <MetricInfoButton
@@ -115,15 +115,15 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                   }}
                 />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-ash/70 border border-ash rounded overflow-hidden bg-graphite">
                 {data.pipeline.map((st, idx) => (
                   <div
                     key={st.stage}
-                    className="rounded-lg bg-[#151B22] border border-white/5 p-2.5 flex flex-col justify-between"
+                    className="p-3 flex flex-col justify-between"
                   >
-                    <span className="text-[10px] text-[#8B98A5] mb-1">Step {idx + 1}</span>
-                    <div className="text-xs font-medium text-[#E6EDF3]">{st.stage}</div>
-                    <div className="mt-1 text-sm font-bold text-[#2DD4BF] tabular-nums">
+                    <span className="text-[10px] text-stone mb-1">Step {idx + 1}</span>
+                    <div className="text-xs font-medium text-ivory">{st.stage}</div>
+                    <div className="mt-1.5 text-sm font-bold text-gold-text tabular-nums">
                       {st.value.toLocaleString("en-IN", { maximumFractionDigits: 1 })} {st.unit}
                     </div>
                   </div>
@@ -131,10 +131,10 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
               </div>
             </section>
 
-            {/* Chart 2: Forecast Fan Chart (P10-P50-P90) */}
-            <section className="rounded-xl bg-[#0E1217] border border-white/10 p-4">
+            {/* Section 2: Forecast Fan Chart (P10-P50-P90) */}
+            <section className="px-6 py-5">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-ivory">
                   2. EV Stock Forecast Fan Chart (P10 – P50 – P90)
                 </h3>
                 <MetricInfoButton
@@ -149,12 +149,12 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
               </div>
               {fan.length > 1 ? (
                 <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 overflow-visible">
-                  <path d={areaPath} fill="rgba(56, 189, 248, 0.16)" stroke="none" />
-                  <path d={p50Path} fill="none" stroke="#2DD4BF" strokeWidth="2.2" />
+                  <path d={areaPath} fill="rgba(163, 201, 165, 0.20)" stroke="none" />
+                  <path d={p50Path} fill="none" stroke="rgb(var(--ux-accent-text-rgb))" strokeWidth="2.2" />
                   {fan.map((d, i) => (
                     <g key={d.year}>
                       {i % 3 === 0 || i === fan.length - 1 ? (
-                        <text x={xFor(i)} y={h - 2} textAnchor="middle" fontSize="9" fill="#8B98A5">
+                        <text x={xFor(i)} y={h - 2} textAnchor="middle" fontSize="9" fill="rgb(var(--ux-muted-rgb))">
                           {d.year}
                         </text>
                       ) : null}
@@ -165,7 +165,7 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                     y={yFor(fan[fan.length - 1].p90_stock) - 4}
                     textAnchor="end"
                     fontSize="9"
-                    fill="#38BDF8"
+                    fill="rgb(var(--ux-muted-rgb))"
                   >
                     P90: {fmtCompact(fan[fan.length - 1].p90_stock)}
                   </text>
@@ -174,22 +174,22 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                     y={yFor(fan[fan.length - 1].p50_stock) + 12}
                     textAnchor="end"
                     fontSize="9"
-                    fill="#2DD4BF"
+                    fill="rgb(var(--ux-accent-text-rgb))"
                   >
                     P50: {fmtCompact(fan[fan.length - 1].p50_stock)}
                   </text>
                 </svg>
               ) : (
-                <p className="text-xs text-[#8B98A5]">
+                <p className="text-xs text-stone">
                   Forecast fan chart is available at state and national levels.
                 </p>
               )}
             </section>
 
-            {/* Chart 3: Backtest Error by Top States */}
-            <section className="rounded-xl bg-[#0E1217] border border-white/10 p-4">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+            {/* Section 3: Backtest Error by Top States */}
+            <section className="px-6 py-5">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-amber">
                   3. Historical Forecast Error Margin by State
                 </h3>
                 <MetricInfoButton
@@ -204,26 +204,26 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
               <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                 {data.backtest_accuracy.map((row) => (
                   <div key={row.state} className="flex items-center gap-2 text-xs tabular-nums">
-                    <span className="w-32 truncate text-[#E6EDF3]">{row.state}</span>
-                    <div className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+                    <span className="w-32 truncate text-ivory">{row.state}</span>
+                    <div className="flex-1 h-2 rounded-full bg-charcoal overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-emerald-400"
+                        className="h-full rounded-full bg-sage"
                         style={{ width: `${Math.min(100, row["backtest_wMAPE_%"] * 4)}%` }}
                       />
                     </div>
-                    <span className="w-16 text-right text-[#8B98A5]">
+                    <span className="w-16 text-right text-stone">
                       {Number(row["backtest_wMAPE_%"]).toFixed(1)}%
                     </span>
-                    <span className="w-24 truncate text-[10px] text-sky-300 text-right">{row.model}</span>
+                    <span className="w-24 truncate text-[10px] text-gold-text text-right">{row.model}</span>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Chart 4: Worked Disparity Example */}
-            <section className="rounded-xl bg-[#0E1217] border border-teal-400/25 p-4 space-y-3">
+            {/* Section 4: Worked Disparity Example */}
+            <section className="px-6 py-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-text">
                   4. Composite Disparity Index — Worked Calculation
                 </h3>
                 <MetricInfoButton
@@ -237,28 +237,28 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs tabular-nums">
-                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
-                  <div className="text-[10px] text-[#8B98A5]">55% × Capacity Deficit</div>
-                  <div className="mt-1 font-semibold text-rose-300">
+              <div className="grid grid-cols-1 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-ash/70 border border-ash rounded overflow-hidden bg-graphite text-xs tabular-nums">
+                <div className="p-3">
+                  <div className="text-[10px] text-stone">55% × Capacity Deficit</div>
+                  <div className="mt-1 font-semibold text-dusty-coral">
                     {data.disparity_worked_example.g_cap_pct.toFixed(1)}%
                   </div>
                 </div>
-                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
-                  <div className="text-[10px] text-[#8B98A5]">25% × Coverage Gap</div>
-                  <div className="mt-1 font-semibold text-amber-300">
+                <div className="p-3">
+                  <div className="text-[10px] text-stone">25% × Coverage Gap</div>
+                  <div className="mt-1 font-semibold text-muted-amber">
                     {data.disparity_worked_example.g_cov_pct.toFixed(1)}%
                   </div>
                 </div>
-                <div className="rounded-lg bg-[#151B22] border border-white/5 p-2.5">
-                  <div className="text-[10px] text-[#8B98A5]">20% × Accessibility</div>
-                  <div className="mt-1 font-semibold text-sky-300">
+                <div className="p-3">
+                  <div className="text-[10px] text-stone">20% × Accessibility</div>
+                  <div className="mt-1 font-semibold text-sage">
                     {data.disparity_worked_example.g_acc_pct.toFixed(1)}%
                   </div>
                 </div>
-                <div className="rounded-lg bg-teal-500/15 border border-teal-400/35 p-2.5">
-                  <div className="text-[10px] text-teal-200">Result ({data.entity_name})</div>
-                  <div className="mt-1 text-base font-bold text-[#2DD4BF]">
+                <div className="p-3 bg-tint-gold">
+                  <div className="text-[10px] text-ivory-soft">Result ({data.entity_name})</div>
+                  <div className="mt-1 text-base font-bold text-gold-text">
                     {data.disparity_worked_example.g_eff_pct.toFixed(1)}%
                   </div>
                 </div>
