@@ -1252,6 +1252,7 @@ class UXAnalyticsAdapter:
         scenario: str = "base",
         proposal_asks_cr: dict[str, float] | None = None,
         state_overrides_cr: dict[str, float] | None = None,
+        eligible_state_codes: set[str] | None = None,
     ) -> dict[str, Any]:
         """Run existing national allocator read-only, with optional custom state share overrides."""
         pathway = SCENARIO_TO_PATHWAY.get(scenario.lower(), "base")
@@ -1279,6 +1280,9 @@ class UXAnalyticsAdapter:
         base_weights: dict[str, float] = {}
         for r in st_df.itertuples(index=False):
             sc = str(r.state_code)
+            if eligible_state_codes is not None and sc not in eligible_state_codes and sc not in overrides:
+                base_weights[sc] = 0.0
+                continue
             raw_cr = (float(r.actual_spend_inr) / CRORE_TO_INR) * scale_up
             if raw_cr <= 0.0 and float(r.demand_kwh_day) > 0.0:
                 raw_cr = 0.25
@@ -1291,11 +1295,15 @@ class UXAnalyticsAdapter:
                 val = overrides[sc]
                 raw_allocs[sc] = val
                 locked_sum += val
+            else:
+                raw_allocs[sc] = 0.0
 
         remaining_budget = max(0.0, target_budget - locked_sum)
-        unlocked_codes = [sc for sc in base_weights if sc not in overrides]
-        for sc in unlocked_codes:
-            raw_allocs[sc] = 0.0
+        unlocked_codes = [
+            sc
+            for sc in base_weights
+            if sc not in overrides and (eligible_state_codes is None or sc in eligible_state_codes)
+        ]
 
         # Water-filling redistribution so proposal caps on some states pass unused headroom to others
         active_codes = list(unlocked_codes)

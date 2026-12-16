@@ -594,7 +594,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "line-color": [
             "case",
             ["==", ["get", "is_focused"], 1],
-            "#A3C9A5",
+            "#8CE07A",
             ["boolean", ["feature-state", "hover"], false],
             "#EEF2F6",
             "rgba(238, 242, 246, 0.38)",
@@ -1022,7 +1022,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     map.setPaintProperty("ws-districts-line", "line-color", [
       "case",
       ["==", ["get", "is_focused"], 1],
-      isLight ? "#2F6B3E" : "#A3C9A5",
+      isLight ? "#2D8020" : "#8CE07A",
       ["boolean", ["feature-state", "hover"], false],
       isLight ? "#151B20" : "#EEF2F6",
       isLight ? "rgba(21, 27, 32, 0.36)" : "rgba(238, 242, 246, 0.38)",
@@ -1129,7 +1129,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     if (!customMarkerRef.current) {
       const el = document.createElement("div");
       el.className = "flex flex-col items-center cursor-grab active:cursor-grabbing";
-      el.innerHTML = `<span style="background:#A3C9A5;color:#0E1418;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.5)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#A3C9A5;border:2.5px solid #EEF2F6"></span>`;
+      el.innerHTML = `<span style="background:#8CE07A;color:#0E1418;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.5)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#8CE07A;border:2.5px solid #EEF2F6"></span>`;
       const m = new maplibregl.Marker({ element: el, anchor: "bottom", draggable: true })
         .setLngLat([replaceMode.customLon, replaceMode.customLat])
         .addTo(map);
@@ -1261,7 +1261,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
             className="h-2 w-10 rounded-full"
             style={{
               background:
-                "linear-gradient(90deg, #3A7A63 0%, #78B99A 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
+                "linear-gradient(90deg, #3A7A63 0%, #6ED484 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
             }}
           />
           <span className="text-dusty-coral font-medium">Deficit</span>

@@ -695,13 +695,14 @@ def create_ux_app(
     ) -> dict[str, Any]:
         require_central_officer(request, cfg_ux)
         asks: dict[str, float] = {}
-        if payload.respect_proposal_caps:
-            with Session(engine) as session:
-                props = session.exec(
-                    select(Proposal).where(
-                        col(Proposal.status).in_(["SUBMITTED", "ALLOCATED", "PLAN_CONFIRMED"])
-                    )
-                ).all()
+        with Session(engine) as session:
+            props = session.exec(
+                select(Proposal).where(
+                    col(Proposal.status).in_(["SUBMITTED", "ALLOCATED", "PLAN_CONFIRMED"])
+                )
+            ).all()
+            eligible_states = {p.state_code for p in props}
+            if payload.respect_proposal_caps:
                 for p in props:
                     asks[p.state_code] = max(asks.get(p.state_code, 0.0), float(p.ask_inr_cr))
         return adapter.preview_central_allocation(
@@ -711,6 +712,7 @@ def create_ux_app(
             scenario=payload.scenario,
             proposal_asks_cr=asks if asks else None,
             state_overrides_cr=payload.state_overrides_cr,
+            eligible_state_codes=eligible_states,
         )
 
     @router.post("/allocations")
@@ -726,6 +728,7 @@ def create_ux_app(
                     col(Proposal.status).in_(["SUBMITTED", "ALLOCATED", "PLAN_CONFIRMED"])
                 )
             ).all()
+            eligible_states = {p.state_code for p in props}
             if payload.respect_proposal_caps:
                 for p in props:
                     asks[p.state_code] = max(asks.get(p.state_code, 0.0), float(p.ask_inr_cr))
@@ -737,6 +740,7 @@ def create_ux_app(
                 scenario=payload.scenario,
                 proposal_asks_cr=asks if asks else None,
                 state_overrides_cr=payload.state_overrides_cr,
+                eligible_state_codes=eligible_states,
             )
             batch = AllocationBatch(
                 name=payload.name,

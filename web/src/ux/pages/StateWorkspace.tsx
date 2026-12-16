@@ -1417,9 +1417,9 @@ export const StateWorkspace: React.FC = () => {
                                   isSel
                                     ? "h-2.5 w-2.5 rounded-full bg-[#E5AD55] border border-graphite ring-1 ring-[#E5AD55]"
                                     : isReloc
-                                      ? "h-2.5 w-2.5 rounded-full bg-[#A3C9A5] border border-ivory"
+                                      ? "h-2.5 w-2.5 rounded-full bg-[#8CE07A] border border-ivory"
                                       : isIncluded
-                                        ? "h-2.5 w-2.5 rounded-full bg-[#78B99A] border border-ivory"
+                                        ? "h-2.5 w-2.5 rounded-full bg-[#6ED484] border border-ivory"
                                         : "h-2 w-2 rotate-45 bg-[#E5AD55] border border-graphite"
                                 }`}
                               />

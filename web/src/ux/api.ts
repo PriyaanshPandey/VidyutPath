@@ -294,46 +294,4 @@ export const uxApi = {
     const qs = entity ? `?entity=${encodeURIComponent(entity)}` : "";
     return apiFetch(`/ux/audit${qs}`);
   },
-
-  // RecSys v2 Map Layers, Compliance & Recommendation Engine
-  getStateGaps(
-    stateKey: string,
-    horizon = 2030,
-    limit = 1200,
-  ): Promise<{
-    state_id: string;
-    state: string;
-    horizon_year: number;
-    counts: { demand_hexes: number; gap_hexes: number; policy_gaps: number };
-    demand_hexes: GeoJSON.FeatureCollection;
-    gap_hexes: GeoJSON.FeatureCollection;
-    policy_gaps: GeoJSON.FeatureCollection;
-  }> {
-    return apiFetch(
-      `/gaps/${encodeURIComponent(stateKey)}?horizon=${horizon}&limit=${limit}`,
-    );
-  },
-
-  getStateCompliance(stateKey: string): Promise<{
-    state_id: string;
-    state: string;
-    urban_grid_pct_covered: number;
-    highway_km_non_compliant: number;
-    latest_recommendation_run?: { run_id: string } | null;
-  }> {
-    return apiFetch(`/compliance/${encodeURIComponent(stateKey)}`);
-  },
-
-  runRecommendV2(payload: {
-    state: string;
-    budget: number;
-    horizon?: number;
-    scenario?: "low" | "conservative" | "base" | "high" | "optimistic";
-  }): Promise<{ run_id: string; total_sites: number; total_spend_inr: number }> {
-    return apiFetch("/recommend/run", { method: "POST", body: JSON.stringify(payload) });
-  },
-
-  getRecommendGeoJson(runId: string): Promise<GeoJSON.FeatureCollection> {
-    return apiFetch(`/recommend/${encodeURIComponent(runId)}/export?fmt=geojson`);
-  },
 };
