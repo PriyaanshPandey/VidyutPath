@@ -149,7 +149,7 @@ export const StrategyDrawer: React.FC<StrategyDrawerProps> = ({
               </div>
               {fan.length > 1 ? (
                 <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 overflow-visible">
-                  <path d={areaPath} fill="rgba(163, 201, 165, 0.20)" stroke="none" />
+                  <path d={areaPath} fill="rgba(140, 224, 122, 0.22)" stroke="none" />
                   <path d={p50Path} fill="none" stroke="rgb(var(--ux-accent-text-rgb))" strokeWidth="2.2" />
                   {fan.map((d, i) => (
                     <g key={d.year}>

@@ -13,8 +13,14 @@ import structlog
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from api.planner_engine import recompute_state_benefit_curve, run_state_placement
+from api.planner_engine import (
+    recompute_state_benefit_curve,
+    run_state_placement,
+    run_state_placement_v2,
+)
 from db.connection import get_engine
+from evplan.config.loader import load_config
+from evplan.recsys.service_helpers import invalidate_supply_cache
 from pipeline.dpr import generate_dprs_for_allocation
 
 log = structlog.get_logger(__name__)
@@ -47,18 +53,101 @@ def _handle_shortlist_sites(payload: dict[str, Any], *, engine: Engine) -> dict[
 
     state_id = str(alloc["state_id"])
     approved_amount = float(alloc["approved_amount"])
-    res = run_state_placement(state_id, approved_amount, engine=engine)
+    v2_res = run_state_placement_v2(
+        state_id, approved_amount, horizon_year=2030, scenario="base", persist=True, engine=engine
+    )
+
+    site_rows_to_insert: list[dict[str, Any]] = []
+    if v2_res.sites:
+        cfg = load_config()
+        with engine.connect() as conn:
+            dmap_rows = conn.execute(
+                text(
+                    "SELECT candidate_id, district_id FROM core.candidate_sites_v2 WHERE state_id = :sid;"
+                ),
+                {"sid": state_id},
+            ).fetchall()
+        cand_dist_lookup = {str(r[0]): (str(r[1]) if r[1] else None) for r in dmap_rows}
+
+        for s in v2_res.sites:
+            units_list = []
+            for cname, cnt in s.charger_mix.items():
+                spec = cfg.charger_types.charger_types.get(cname)
+                units_list.append(
+                    {
+                        "charger_type": cname,
+                        "connector_type": spec.connector if spec else "CCS2",
+                        "power_kw": float(spec.power_kw) if spec else 30.0,
+                        "count": int(cnt),
+                    }
+                )
+            site_rows_to_insert.append(
+                {
+                    "candidate_id": None,
+                    "v2_candidate_id": s.site_id,
+                    "district_id": cand_dist_lookup.get(s.site_id),
+                    "site_name": s.poi_name,
+                    "lon": float(s.lon),
+                    "lat": float(s.lat),
+                    "cost_inr": float(s.total_cost_inr),
+                    "planned_cfg": {
+                        "v2_candidate_id": s.site_id,
+                        "charger_mix": s.charger_mix,
+                        "units": units_list,
+                        "total_units": sum(int(cnt) for cnt in s.charger_mix.values()),
+                        "total_power_kw": float(s.kw_total),
+                        "grid_tier": s.grid_tier,
+                        "recommendation_run_id": v2_res.run_id,
+                        "expected_demand_served_kwh_day": float(s.demand_served),
+                    },
+                    "scores": {
+                        "score": float(s.score),
+                        "factor_scores": s.score_components,
+                        "recommendation_reasons": s.reason_codes,
+                        "policy_gap_closed": float(s.policy_gap_closed),
+                        "confidence": s.confidence,
+                        "needs_manual_check": bool(s.needs_manual_check),
+                    },
+                }
+            )
+    else:
+        res_v1 = run_state_placement(state_id, approved_amount, engine=engine)
+        for s1 in res_v1.sites:
+            site_rows_to_insert.append(
+                {
+                    "candidate_id": s1.candidate_id,
+                    "v2_candidate_id": None,
+                    "district_id": s1.district_id,
+                    "site_name": s1.site_name,
+                    "lon": float(s1.longitude),
+                    "lat": float(s1.latitude),
+                    "cost_inr": float(s1.estimated_cost_inr),
+                    "planned_cfg": s1.planned_config,
+                    "scores": s1.reasoning_scores,
+                }
+            )
 
     inserted_site_ids: list[str] = []
     with engine.begin() as conn:
-        for s in res.sites:
-            existing_sid = conn.execute(
-                text(
-                    "SELECT site_id FROM app.sites "
-                    "WHERE allocation_id = CAST(:aid AS uuid) AND candidate_id = :cid;"
-                ),
-                {"aid": alloc_id, "cid": s.candidate_id},
-            ).scalar_one_or_none()
+        for item in site_rows_to_insert:
+            v2_cid = item.get("v2_candidate_id")
+            if v2_cid:
+                existing_sid = conn.execute(
+                    text(
+                        "SELECT site_id FROM app.sites "
+                        "WHERE allocation_id = CAST(:aid AS uuid) "
+                        "AND planned_config->>'v2_candidate_id' = :vcid;"
+                    ),
+                    {"aid": alloc_id, "vcid": str(v2_cid)},
+                ).scalar_one_or_none()
+            else:
+                existing_sid = conn.execute(
+                    text(
+                        "SELECT site_id FROM app.sites "
+                        "WHERE allocation_id = CAST(:aid AS uuid) AND candidate_id = :cid;"
+                    ),
+                    {"aid": alloc_id, "cid": item["candidate_id"]},
+                ).scalar_one_or_none()
             if existing_sid is not None:
                 inserted_site_ids.append(str(existing_sid))
                 continue
@@ -82,14 +171,14 @@ def _handle_shortlist_sites(payload: dict[str, Any], *, engine: Engine) -> dict[
                     "site_id": site_id,
                     "aid": alloc_id,
                     "sid": state_id,
-                    "cid": s.candidate_id,
-                    "did": s.district_id,
-                    "sname": s.site_name,
-                    "lon": s.longitude,
-                    "lat": s.latitude,
-                    "cost_inr": s.estimated_cost_inr,
-                    "planned_cfg": json.dumps(s.planned_config),
-                    "scores": json.dumps(s.reasoning_scores),
+                    "cid": item["candidate_id"],
+                    "did": item["district_id"],
+                    "sname": item["site_name"],
+                    "lon": item["lon"],
+                    "lat": item["lat"],
+                    "cost_inr": item["cost_inr"],
+                    "planned_cfg": json.dumps(item["planned_cfg"]),
+                    "scores": json.dumps(item["scores"]),
                 },
             )
             inserted_site_ids.append(site_id)
@@ -113,6 +202,7 @@ def _handle_shortlist_sites(payload: dict[str, Any], *, engine: Engine) -> dict[
     return {
         "allocation_id": alloc_id,
         "state_id": state_id,
+        "recommendation_run_id": v2_res.run_id if v2_res.sites else None,
         "sites_shortlisted": len(inserted_site_ids),
         "dpr_job_id": dpr_job_id,
     }
@@ -126,6 +216,7 @@ def _handle_generate_dpr(payload: dict[str, Any], *, engine: Engine) -> dict[str
 
 def _handle_recompute_state(payload: dict[str, Any], *, engine: Engine) -> dict[str, Any]:
     state_id = str(payload["state_id"])
+    invalidate_supply_cache(state_id)
     return recompute_state_benefit_curve(state_id, engine=engine)
 
 

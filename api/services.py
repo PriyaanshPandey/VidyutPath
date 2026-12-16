@@ -20,7 +20,7 @@ from api.auth import (
     verify_password,
 )
 from api.db import rls_transaction, write_audit_log
-from api.planner_engine import build_proposal_payload
+from api.planner_engine import build_proposal_payload, run_state_placement_v2
 from api.schemas import (
     AllocationCreateRequest,
     AllocationOut,
@@ -29,6 +29,7 @@ from api.schemas import (
     ChargerUnitOut,
     CreateUserRequest,
     DataQualityResponse,
+    DprSiteExportOut,
     EVCategoryTotal,
     EVDistrictSummaryRow,
     EVSummaryResponse,
@@ -38,6 +39,8 @@ from api.schemas import (
     ProposalGenerateRequest,
     ProposalOut,
     ProposalUpdateRequest,
+    RecommendRunRequest,
+    RecommendRunResponse,
     SiteCreateRequest,
     SiteOut,
     SiteStatusUpdateRequest,
@@ -1775,7 +1778,114 @@ def update_site_status(
     out = _row_to_site(row)
     if cur.get("dpr_path") and out.dpr_path is None:
         out = out.model_copy(update={"dpr_path": str(cur["dpr_path"])})
+    if req.status == "completed":
+        from evplan.recsys.service_helpers import invalidate_supply_cache
+
+        invalidate_supply_cache(str(cur["state_id"]))
     return out
+
+
+def trigger_recommendation_run(
+    req: RecommendRunRequest, *, engine: Engine | None = None
+) -> RecommendRunResponse:
+    """Execute v2 compliance-first + efficiency optimizer for a state and persist results."""
+    try:
+        res = run_state_placement_v2(
+            req.state,
+            req.budget,
+            horizon_year=req.horizon,
+            scenario=req.scenario,
+            seed=req.seed,
+            persist=req.persist,
+            engine=engine,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return RecommendRunResponse(
+        run_id=res.run_id,
+        state_id=res.state_id,
+        state=res.state_name,
+        horizon_year=res.horizon_year,
+        scenario=res.scenario,
+        budget_inr=res.budget_inr,
+        total_spend_inr=res.total_spend_inr,
+        stage_a_sites=res.stage_a_sites,
+        stage_b_sites=res.stage_b_sites,
+        total_sites=len(res.sites),
+        uncovered_urban_gaps=res.uncovered_urban_gaps,
+        uncovered_highway_km=res.uncovered_highway_km,
+        uncovered_hdv_km=res.uncovered_hdv_km,
+        pilot_milp_gap=res.pilot_milp_gap.__dict__ if res.pilot_milp_gap else None,
+        runtime_seconds=res.runtime_seconds,
+    )
+
+
+def list_recommendation_sites(
+    run_id: str, *, engine: Engine | None = None
+) -> list[Any]:
+    """Fetch ordered `RecommendedSite` list for `run_id`."""
+    from evplan.recsys.service_helpers import get_recommendation_run_sites
+
+    try:
+        _, sites = get_recommendation_run_sites(run_id, engine=engine)
+    except KeyError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return sites
+
+
+def export_recommendation_run(
+    run_id: str, fmt: str, *, engine: Engine | None = None
+) -> tuple[str | dict[str, Any] | list[DprSiteExportOut], str]:
+    """Export `run_id` recommendations + offline DPR specs as CSV, GeoJSON, or DPR JSON."""
+    from evplan.recsys.service_helpers import (
+        build_dpr_export_rows,
+        dpr_rows_to_csv,
+        dpr_rows_to_geojson,
+        get_recommendation_run_sites,
+    )
+
+    eng = engine or get_engine()
+    try:
+        run_meta, sites = get_recommendation_run_sites(run_id, engine=eng)
+    except KeyError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+    dpr_rows = build_dpr_export_rows(run_meta, sites, engine=eng)
+    if fmt == "csv":
+        return dpr_rows_to_csv(dpr_rows), "text/csv"
+    if fmt == "geojson":
+        return dpr_rows_to_geojson(dpr_rows, sites), "application/geo+json"
+    return [DprSiteExportOut.model_validate(r) for r in dpr_rows], "application/json"
+
+
+def get_state_gaps_service(
+    state_key: str,
+    *,
+    horizon_year: int = 2030,
+    limit: int = 1200,
+    engine: Engine | None = None,
+) -> dict[str, Any]:
+    """Return demand_hexes, gap_hexes, and policy_gaps GeoJSON FeatureCollections for a state."""
+    from evplan.recsys.service_helpers import get_state_gaps_layers
+
+    try:
+        return get_state_gaps_layers(
+            state_key, horizon_year=horizon_year, limit=limit, engine=engine
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+def get_state_compliance_service(
+    state_key: str, *, engine: Engine | None = None
+) -> dict[str, Any]:
+    """Return state compliance scorecard + latest recommendation summary."""
+    from evplan.recsys.service_helpers import get_state_compliance_report
+
+    try:
+        return get_state_compliance_report(state_key, engine=engine)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 
 
 def get_data_quality_summary(*, engine: Engine | None = None) -> DataQualityResponse:

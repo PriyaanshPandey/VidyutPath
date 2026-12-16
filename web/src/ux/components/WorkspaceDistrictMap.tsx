@@ -134,12 +134,12 @@ const PIN_CANDIDATE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="22" he
 </svg>`;
 
 const PIN_RECOMMENDED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="34" viewBox="0 0 28 34">
-  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#78B99A" stroke="#151B20" stroke-width="2.0"/>
+  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#6ED484" stroke="#151B20" stroke-width="2.0"/>
   <path d="M15.2 7.5L10.3 14.6H13.9L12.7 20.5L17.7 13.4H14.1L15.2 7.5Z" fill="#151B20"/>
 </svg>`;
 
 const PIN_RELOCATED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="34" viewBox="0 0 28 34">
-  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#A3C9A5" stroke="#151B20" stroke-width="2.2"/>
+  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#8CE07A" stroke="#151B20" stroke-width="2.2"/>
   <circle cx="14" cy="13.5" r="4.2" fill="#151B20"/>
 </svg>`;
 
@@ -488,7 +488,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "line-color": [
             "case",
             ["==", ["get", "is_focused"], 1],
-            "#A3C9A5",
+            "#8CE07A",
             ["boolean", ["feature-state", "hover"], false],
             "#EEF2F6",
             "rgba(238, 242, 246, 0.38)",
@@ -559,7 +559,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           "circle-radius": replaceMode
             ? ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 3.0, 13, 4.2]
             : ["interpolate", ["linear"], ["zoom"], 5, 1.35, 10, 2.25, 13, 3.35],
-          "circle-color": "#A3C9A5",
+          "circle-color": "#8CE07A",
           "circle-opacity": replaceMode ? 0.14 : 0.11,
         },
       });
@@ -588,7 +588,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "line",
         source: "ws-replace-line",
         paint: {
-          "line-color": "#A3C9A5",
+          "line-color": "#8CE07A",
           "line-width": 2.2,
           "line-dasharray": [2.5, 2.5],
           "line-opacity": 0.95,
@@ -854,7 +854,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     map.setPaintProperty("ws-districts-line", "line-color", [
       "case",
       ["==", ["get", "is_focused"], 1],
-      isLight ? "#2F6B3E" : "#A3C9A5",
+      isLight ? "#2D8020" : "#8CE07A",
       ["boolean", ["feature-state", "hover"], false],
       isLight ? "#151B20" : "#EEF2F6",
       isLight ? "rgba(21, 27, 32, 0.36)" : "rgba(238, 242, 246, 0.38)",
@@ -864,7 +864,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       map.setPaintProperty("ws-district-labels-layer", "text-halo-color", isLight && !isStreet ? "#FFFFFF" : "#151B20");
     }
     map.setPaintProperty("ws-highways-line", "line-color", isLight ? "#A36A14" : "#E5AD55");
-    map.setPaintProperty("ws-chargers-glow", "circle-color", isLight ? "#2F6B3E" : "#A3C9A5");
+    map.setPaintProperty("ws-chargers-glow", "circle-color", isLight ? "#2D8020" : "#8CE07A");
     map.setPaintProperty("ws-chargers-dots", "circle-color", isLight ? "#2B3640" : "#EEF2F6");
     map.setPaintProperty("ws-chargers-dots", "circle-stroke-color", isLight ? "#FFFFFF" : "#151B20");
   }, [isLight, basemap, isReplacing, focusedNorm, mapReady]);
@@ -945,7 +945,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     if (!customMarkerRef.current) {
       const el = document.createElement("div");
       el.className = "flex flex-col items-center cursor-grab active:cursor-grabbing";
-      el.innerHTML = `<span style="background:#A3C9A5;color:#0E1418;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.5)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#A3C9A5;border:2.5px solid #EEF2F6"></span>`;
+      el.innerHTML = `<span style="background:#8CE07A;color:#0E1418;font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px;margin-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,0.5)">NEW PIN (DRAG)</span><span style="width:16px;height:16px;border-radius:99px;background:#8CE07A;border:2.5px solid #EEF2F6"></span>`;
       const m = new maplibregl.Marker({ element: el, anchor: "bottom", draggable: true })
         .setLngLat([replaceMode.customLon, replaceMode.customLat])
         .addTo(map);
@@ -1077,7 +1077,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
             className="h-2 w-12 rounded-full"
             style={{
               background:
-                "linear-gradient(90deg, #3A7A63 0%, #78B99A 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
+                "linear-gradient(90deg, #3A7A63 0%, #6ED484 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
             }}
           />
           <span className="text-dusty-coral font-medium">Deficit</span>
@@ -1085,11 +1085,11 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         {showSites && (
           <div className="flex items-center gap-3 px-3 py-1.5">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#78B99A] border border-ivory inline-block" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#6ED484] border border-ivory inline-block" />
               <span>Funded Site</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#A3C9A5] border border-ivory inline-block" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#8CE07A] border border-ivory inline-block" />
               <span>Relocated</span>
             </span>
             <span className="flex items-center gap-1.5">

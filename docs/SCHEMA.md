@@ -126,3 +126,22 @@ erDiagram
 ### Performance Indexes & Map Simplification (`0014_phase9_performance_indexes`)
 - Added `geom_map geometry(Geometry, 4326)` pre-simplified columns on `core.states` (`ST_SimplifyPreserveTopology(geom, 0.005)`) and `core.districts` (`ST_SimplifyPreserveTopology(geom, 0.003)`) plus GIST indexes (`ix_core_states_geom_map_gist`, `ix_core_districts_geom_map_gist`) so map GeoJSON queries run in `< 5 ms`.
 - Added GIST functional index `ix_core_stations_geom_geometry` (`(geom::geometry)`), composite `(status, state_id, station_id)` btree index on `core.stations`, expression indexes on `lower(name)` / `lower(code)` / `lower(state_name)` / `lower(district_name)`, `(plaza_id, data_scope, month DESC)` btree on `core.toll_traffic_monthly`, and partial indexes on `raw.ihmcl_traffic` (`plaza_name_source`, `plaza_name_report` where `data_scope = 'FULL_TRAFFIC'`) for fast LATERAL lookups.
+
+### Candidate Universe v2 (`0015_core_candidate_sites_v2`)
+- `core.candidate_sites_v2`: Deduplicated (`<= 75 m` union-find preserving highest-priority `poi_type`), corridor-tagged (`corridor_ref`, `road_side`, `chainage_km`), PostGIS KNN & GeoTIFF-enriched (`grid_dist_m`, `spare_kw`, `nearest_toll_km`, `traffic_proxy`, `pop_density`, `nightlights`, `road_class`, `dist_to_road_m`, `dist_to_existing_station_m`), hard-filter-flagged (`is_in_india`, `is_near_road`, `is_not_duplicate_of_station`, `grid_reachable`, `land_type_ok`) nationwide candidate universe (`245,051` rows across `36` states and `735` districts; GIST + btree indexes; `core.candidate_sites` preserved unchanged).
+
+### Demand Surface (`0016_core_demand_surface`)
+- `core.demand_hex`: Dasymetric H3 res-8 urban demand cells (`541,788` rows across `2026`, `2027`, `2030`; `180,596` unique hexes, GIST + btree indexes) conserving exact mapped VAHAN district EV totals (`2W`, `3W`, `4W`, `BUS`/`OTHER` -> `ev_demand_bus_truck`) with `demand_kwh_day` and `conservative`/`optimistic` bounds (`uncertainty_low`, `uncertainty_high`).
+- `core.demand_corridor_seg`: `5 km` binned highway corridor demand segments (`252,678` rows across `6,023` corridors × `3` horizon years, GIST `LineString(4326)` + btree indexes) with IDW-interpolated `FULL_TRAFFIC` toll PCU, state EV traffic share, `ev_trips`, `kwh_day`, and scenario uncertainty bounds.
+
+### Supply, E2SFCA Accessibility & Policy Compliance (`0017_core_supply_compliance`)
+- `core.gap_hex`: E2SFCA accessibility (`urban_2w_3w` `3 km`, `urban_4w` `5 km`, `highway` `25 km` catchments with `1.3` road circuity factor), weighted combined `accessibility`, monotonic `gap_score`, and `rank_in_district` across `541,788` rows (`2026`, `2027`, `2030`, GIST + lookup/rank indexes).
+- `core.policy_gaps`: Uncovered `urban_grid` (`3 km × 3 km` cells = `15,950`), `highway_spacing` (`> 25 km` side gaps = `4,287`), and `hdv_spacing` (`> 100 km` side gaps = `770`) geometries (`GIST`) and severity scores (`21,007` total rows).
+- `core.policy_compliance_scorecard`: 36-state compliance summary tracking urban grid % covered, 2-side highway km, and non-compliant highway/HDV km.
+
+### Site Scoring v2 (`0018_core_site_scores`)
+- `core.site_scores`: Regional `[p2, p98]` percentile-scaled site scores across `7` deterministic components + optional spatial-block CV LightGBM `operator_prior` (`<= 0.10` weight, revealed preference only), weighted via AHP + Shannon entropy (`metro`, `urban`, `rural`, `highway`), retaining all `490,102` rows (`2027` & `2030`) with top-3 plain-English `reason_codes`, `grid_tier`, `grid_upgrade_cost_inr`, `score_rank_in_state`, and Phase 1 `exclusion_reason` flags.
+
+### Recommendations v2 (`0019_core_recommendations`)
+- `core.recommendation_runs`: Execution metadata per v2 optimization run (`run_id`, `state_id`, `horizon_year`, `scenario`, `budget_inr`, `seed`, `total_spend_inr`, `stage_a_sites`, `stage_b_sites`, uncovered urban/highway/HDV gap remainders, pilot HiGHS MILP `greedy_o1`/`milp_o1`/`optimality_gap_pct`, `runtime_seconds`, `summary` JSONB).
+- `core.recommendations`: Recommended sites persisted idempotently by `(run_id, site_id)` with `stage` (`compliance`/`efficiency`), `geom geometry(Point,4326)` (`GIST`), ranked `score`, `score_components`, `reason_codes`, `charger_mix` (`AC_7_4`/`DC_30`/`DC_60`/`HD_DC_240`), `kw_total`, `grid_tier`, `grid_upgrade_cost_inr`, `total_cost_inr`, `demand_served`, `policy_gap_closed`, `nearest_existing_m`, `confidence` (`A`/`B`/`C`), and `needs_manual_check`.

@@ -1,0 +1,601 @@
+state,draw,top20_retention_pct
+Maharashtra,1,95.0
+Maharashtra,2,95.0
+Maharashtra,3,90.0
+Maharashtra,4,95.0
+Maharashtra,5,100.0
+Maharashtra,6,90.0
+Maharashtra,7,95.0
+Maharashtra,8,95.0
+Maharashtra,9,95.0
+Maharashtra,10,90.0
+Maharashtra,11,95.0
+Maharashtra,12,95.0
+Maharashtra,13,90.0
+Maharashtra,14,90.0
+Maharashtra,15,95.0
+Maharashtra,16,95.0
+Maharashtra,17,95.0
+Maharashtra,18,95.0
+Maharashtra,19,95.0
+Maharashtra,20,95.0
+Maharashtra,21,85.0
+Maharashtra,22,85.0
+Maharashtra,23,95.0
+Maharashtra,24,90.0
+Maharashtra,25,85.0
+Maharashtra,26,95.0
+Maharashtra,27,95.0
+Maharashtra,28,95.0
+Maharashtra,29,90.0
+Maharashtra,30,90.0
+Maharashtra,31,95.0
+Maharashtra,32,95.0
+Maharashtra,33,90.0
+Maharashtra,34,90.0
+Maharashtra,35,95.0
+Maharashtra,36,100.0
+Maharashtra,37,95.0
+Maharashtra,38,95.0
+Maharashtra,39,90.0
+Maharashtra,40,100.0
+Maharashtra,41,90.0
+Maharashtra,42,95.0
+Maharashtra,43,95.0
+Maharashtra,44,90.0
+Maharashtra,45,95.0
+Maharashtra,46,90.0
+Maharashtra,47,90.0
+Maharashtra,48,90.0
+Maharashtra,49,95.0
+Maharashtra,50,95.0
+Maharashtra,51,90.0
+Maharashtra,52,95.0
+Maharashtra,53,95.0
+Maharashtra,54,95.0
+Maharashtra,55,90.0
+Maharashtra,56,95.0
+Maharashtra,57,95.0
+Maharashtra,58,95.0
+Maharashtra,59,100.0
+Maharashtra,60,95.0
+Maharashtra,61,95.0
+Maharashtra,62,95.0
+Maharashtra,63,95.0
+Maharashtra,64,95.0
+Maharashtra,65,95.0
+Maharashtra,66,90.0
+Maharashtra,67,90.0
+Maharashtra,68,90.0
+Maharashtra,69,95.0
+Maharashtra,70,85.0
+Maharashtra,71,95.0
+Maharashtra,72,95.0
+Maharashtra,73,95.0
+Maharashtra,74,90.0
+Maharashtra,75,90.0
+Maharashtra,76,95.0
+Maharashtra,77,95.0
+Maharashtra,78,95.0
+Maharashtra,79,95.0
+Maharashtra,80,95.0
+Maharashtra,81,90.0
+Maharashtra,82,90.0
+Maharashtra,83,90.0
+Maharashtra,84,100.0
+Maharashtra,85,95.0
+Maharashtra,86,95.0
+Maharashtra,87,90.0
+Maharashtra,88,95.0
+Maharashtra,89,95.0
+Maharashtra,90,95.0
+Maharashtra,91,90.0
+Maharashtra,92,100.0
+Maharashtra,93,95.0
+Maharashtra,94,95.0
+Maharashtra,95,95.0
+Maharashtra,96,90.0
+Maharashtra,97,95.0
+Maharashtra,98,90.0
+Maharashtra,99,90.0
+Maharashtra,100,90.0
+Maharashtra,101,95.0
+Maharashtra,102,85.0
+Maharashtra,103,95.0
+Maharashtra,104,95.0
+Maharashtra,105,95.0
+Maharashtra,106,95.0
+Maharashtra,107,85.0
+Maharashtra,108,95.0
+Maharashtra,109,95.0
+Maharashtra,110,90.0
+Maharashtra,111,95.0
+Maharashtra,112,95.0
+Maharashtra,113,95.0
+Maharashtra,114,95.0
+Maharashtra,115,95.0
+Maharashtra,116,95.0
+Maharashtra,117,95.0
+Maharashtra,118,95.0
+Maharashtra,119,90.0
+Maharashtra,120,90.0
+Maharashtra,121,95.0
+Maharashtra,122,95.0
+Maharashtra,123,95.0
+Maharashtra,124,85.0
+Maharashtra,125,95.0
+Maharashtra,126,90.0
+Maharashtra,127,90.0
+Maharashtra,128,85.0
+Maharashtra,129,95.0
+Maharashtra,130,100.0
+Maharashtra,131,100.0
+Maharashtra,132,95.0
+Maharashtra,133,90.0
+Maharashtra,134,95.0
+Maharashtra,135,90.0
+Maharashtra,136,100.0
+Maharashtra,137,95.0
+Maharashtra,138,90.0
+Maharashtra,139,95.0
+Maharashtra,140,90.0
+Maharashtra,141,95.0
+Maharashtra,142,95.0
+Maharashtra,143,90.0
+Maharashtra,144,100.0
+Maharashtra,145,95.0
+Maharashtra,146,90.0
+Maharashtra,147,90.0
+Maharashtra,148,95.0
+Maharashtra,149,95.0
+Maharashtra,150,90.0
+Maharashtra,151,95.0
+Maharashtra,152,95.0
+Maharashtra,153,90.0
+Maharashtra,154,95.0
+Maharashtra,155,90.0
+Maharashtra,156,95.0
+Maharashtra,157,90.0
+Maharashtra,158,95.0
+Maharashtra,159,90.0
+Maharashtra,160,95.0
+Maharashtra,161,95.0
+Maharashtra,162,100.0
+Maharashtra,163,95.0
+Maharashtra,164,100.0
+Maharashtra,165,90.0
+Maharashtra,166,95.0
+Maharashtra,167,95.0
+Maharashtra,168,90.0
+Maharashtra,169,95.0
+Maharashtra,170,90.0
+Maharashtra,171,95.0
+Maharashtra,172,90.0
+Maharashtra,173,95.0
+Maharashtra,174,95.0
+Maharashtra,175,90.0
+Maharashtra,176,95.0
+Maharashtra,177,95.0
+Maharashtra,178,95.0
+Maharashtra,179,95.0
+Maharashtra,180,90.0
+Maharashtra,181,95.0
+Maharashtra,182,90.0
+Maharashtra,183,95.0
+Maharashtra,184,90.0
+Maharashtra,185,95.0
+Maharashtra,186,95.0
+Maharashtra,187,90.0
+Maharashtra,188,95.0
+Maharashtra,189,90.0
+Maharashtra,190,90.0
+Maharashtra,191,95.0
+Maharashtra,192,95.0
+Maharashtra,193,90.0
+Maharashtra,194,95.0
+Maharashtra,195,95.0
+Maharashtra,196,90.0
+Maharashtra,197,95.0
+Maharashtra,198,90.0
+Maharashtra,199,95.0
+Maharashtra,200,90.0
+Karnataka,1,95.0
+Karnataka,2,100.0
+Karnataka,3,90.0
+Karnataka,4,90.0
+Karnataka,5,100.0
+Karnataka,6,100.0
+Karnataka,7,85.0
+Karnataka,8,80.0
+Karnataka,9,100.0
+Karnataka,10,80.0
+Karnataka,11,90.0
+Karnataka,12,95.0
+Karnataka,13,90.0
+Karnataka,14,95.0
+Karnataka,15,90.0
+Karnataka,16,85.0
+Karnataka,17,95.0
+Karnataka,18,100.0
+Karnataka,19,95.0
+Karnataka,20,80.0
+Karnataka,21,85.0
+Karnataka,22,95.0
+Karnataka,23,100.0
+Karnataka,24,90.0
+Karnataka,25,80.0
+Karnataka,26,95.0
+Karnataka,27,100.0
+Karnataka,28,90.0
+Karnataka,29,85.0
+Karnataka,30,85.0
+Karnataka,31,80.0
+Karnataka,32,90.0
+Karnataka,33,90.0
+Karnataka,34,100.0
+Karnataka,35,100.0
+Karnataka,36,100.0
+Karnataka,37,90.0
+Karnataka,38,100.0
+Karnataka,39,100.0
+Karnataka,40,95.0
+Karnataka,41,90.0
+Karnataka,42,95.0
+Karnataka,43,80.0
+Karnataka,44,90.0
+Karnataka,45,95.0
+Karnataka,46,80.0
+Karnataka,47,100.0
+Karnataka,48,90.0
+Karnataka,49,100.0
+Karnataka,50,80.0
+Karnataka,51,95.0
+Karnataka,52,100.0
+Karnataka,53,95.0
+Karnataka,54,80.0
+Karnataka,55,80.0
+Karnataka,56,95.0
+Karnataka,57,95.0
+Karnataka,58,90.0
+Karnataka,59,95.0
+Karnataka,60,95.0
+Karnataka,61,90.0
+Karnataka,62,95.0
+Karnataka,63,85.0
+Karnataka,64,100.0
+Karnataka,65,100.0
+Karnataka,66,80.0
+Karnataka,67,90.0
+Karnataka,68,90.0
+Karnataka,69,100.0
+Karnataka,70,80.0
+Karnataka,71,90.0
+Karnataka,72,95.0
+Karnataka,73,90.0
+Karnataka,74,80.0
+Karnataka,75,80.0
+Karnataka,76,95.0
+Karnataka,77,100.0
+Karnataka,78,80.0
+Karnataka,79,100.0
+Karnataka,80,80.0
+Karnataka,81,80.0
+Karnataka,82,90.0
+Karnataka,83,95.0
+Karnataka,84,90.0
+Karnataka,85,100.0
+Karnataka,86,90.0
+Karnataka,87,90.0
+Karnataka,88,100.0
+Karnataka,89,95.0
+Karnataka,90,100.0
+Karnataka,91,95.0
+Karnataka,92,100.0
+Karnataka,93,100.0
+Karnataka,94,95.0
+Karnataka,95,100.0
+Karnataka,96,90.0
+Karnataka,97,95.0
+Karnataka,98,90.0
+Karnataka,99,90.0
+Karnataka,100,90.0
+Karnataka,101,90.0
+Karnataka,102,80.0
+Karnataka,103,100.0
+Karnataka,104,95.0
+Karnataka,105,100.0
+Karnataka,106,100.0
+Karnataka,107,80.0
+Karnataka,108,85.0
+Karnataka,109,90.0
+Karnataka,110,90.0
+Karnataka,111,85.0
+Karnataka,112,95.0
+Karnataka,113,100.0
+Karnataka,114,95.0
+Karnataka,115,85.0
+Karnataka,116,100.0
+Karnataka,117,85.0
+Karnataka,118,90.0
+Karnataka,119,90.0
+Karnataka,120,90.0
+Karnataka,121,80.0
+Karnataka,122,90.0
+Karnataka,123,95.0
+Karnataka,124,85.0
+Karnataka,125,90.0
+Karnataka,126,80.0
+Karnataka,127,100.0
+Karnataka,128,80.0
+Karnataka,129,90.0
+Karnataka,130,100.0
+Karnataka,131,95.0
+Karnataka,132,95.0
+Karnataka,133,95.0
+Karnataka,134,95.0
+Karnataka,135,100.0
+Karnataka,136,100.0
+Karnataka,137,95.0
+Karnataka,138,100.0
+Karnataka,139,90.0
+Karnataka,140,95.0
+Karnataka,141,90.0
+Karnataka,142,100.0
+Karnataka,143,80.0
+Karnataka,144,90.0
+Karnataka,145,95.0
+Karnataka,146,100.0
+Karnataka,147,90.0
+Karnataka,148,100.0
+Karnataka,149,100.0
+Karnataka,150,95.0
+Karnataka,151,90.0
+Karnataka,152,90.0
+Karnataka,153,100.0
+Karnataka,154,100.0
+Karnataka,155,95.0
+Karnataka,156,100.0
+Karnataka,157,80.0
+Karnataka,158,100.0
+Karnataka,159,80.0
+Karnataka,160,80.0
+Karnataka,161,100.0
+Karnataka,162,100.0
+Karnataka,163,90.0
+Karnataka,164,100.0
+Karnataka,165,90.0
+Karnataka,166,85.0
+Karnataka,167,95.0
+Karnataka,168,95.0
+Karnataka,169,95.0
+Karnataka,170,90.0
+Karnataka,171,100.0
+Karnataka,172,90.0
+Karnataka,173,100.0
+Karnataka,174,95.0
+Karnataka,175,90.0
+Karnataka,176,90.0
+Karnataka,177,95.0
+Karnataka,178,90.0
+Karnataka,179,80.0
+Karnataka,180,95.0
+Karnataka,181,90.0
+Karnataka,182,90.0
+Karnataka,183,90.0
+Karnataka,184,95.0
+Karnataka,185,100.0
+Karnataka,186,95.0
+Karnataka,187,85.0
+Karnataka,188,90.0
+Karnataka,189,95.0
+Karnataka,190,95.0
+Karnataka,191,90.0
+Karnataka,192,100.0
+Karnataka,193,90.0
+Karnataka,194,100.0
+Karnataka,195,95.0
+Karnataka,196,80.0
+Karnataka,197,100.0
+Karnataka,198,90.0
+Karnataka,199,100.0
+Karnataka,200,90.0
+Uttar Pradesh,1,100.0
+Uttar Pradesh,2,95.0
+Uttar Pradesh,3,95.0
+Uttar Pradesh,4,90.0
+Uttar Pradesh,5,90.0
+Uttar Pradesh,6,95.0
+Uttar Pradesh,7,90.0
+Uttar Pradesh,8,85.0
+Uttar Pradesh,9,95.0
+Uttar Pradesh,10,90.0
+Uttar Pradesh,11,85.0
+Uttar Pradesh,12,90.0
+Uttar Pradesh,13,90.0
+Uttar Pradesh,14,95.0
+Uttar Pradesh,15,90.0
+Uttar Pradesh,16,90.0
+Uttar Pradesh,17,100.0
+Uttar Pradesh,18,90.0
+Uttar Pradesh,19,80.0
+Uttar Pradesh,20,95.0
+Uttar Pradesh,21,90.0
+Uttar Pradesh,22,95.0
+Uttar Pradesh,23,100.0
+Uttar Pradesh,24,90.0
+Uttar Pradesh,25,90.0
+Uttar Pradesh,26,90.0
+Uttar Pradesh,27,90.0
+Uttar Pradesh,28,85.0
+Uttar Pradesh,29,90.0
+Uttar Pradesh,30,95.0
+Uttar Pradesh,31,95.0
+Uttar Pradesh,32,95.0
+Uttar Pradesh,33,95.0
+Uttar Pradesh,34,85.0
+Uttar Pradesh,35,85.0
+Uttar Pradesh,36,90.0
+Uttar Pradesh,37,80.0
+Uttar Pradesh,38,80.0
+Uttar Pradesh,39,85.0
+Uttar Pradesh,40,90.0
+Uttar Pradesh,41,90.0
+Uttar Pradesh,42,95.0
+Uttar Pradesh,43,90.0
+Uttar Pradesh,44,85.0
+Uttar Pradesh,45,95.0
+Uttar Pradesh,46,90.0
+Uttar Pradesh,47,100.0
+Uttar Pradesh,48,95.0
+Uttar Pradesh,49,100.0
+Uttar Pradesh,50,90.0
+Uttar Pradesh,51,90.0
+Uttar Pradesh,52,90.0
+Uttar Pradesh,53,100.0
+Uttar Pradesh,54,95.0
+Uttar Pradesh,55,90.0
+Uttar Pradesh,56,95.0
+Uttar Pradesh,57,100.0
+Uttar Pradesh,58,85.0
+Uttar Pradesh,59,100.0
+Uttar Pradesh,60,95.0
+Uttar Pradesh,61,100.0
+Uttar Pradesh,62,95.0
+Uttar Pradesh,63,95.0
+Uttar Pradesh,64,85.0
+Uttar Pradesh,65,90.0
+Uttar Pradesh,66,80.0
+Uttar Pradesh,67,100.0
+Uttar Pradesh,68,90.0
+Uttar Pradesh,69,95.0
+Uttar Pradesh,70,95.0
+Uttar Pradesh,71,90.0
+Uttar Pradesh,72,95.0
+Uttar Pradesh,73,90.0
+Uttar Pradesh,74,80.0
+Uttar Pradesh,75,95.0
+Uttar Pradesh,76,100.0
+Uttar Pradesh,77,95.0
+Uttar Pradesh,78,90.0
+Uttar Pradesh,79,90.0
+Uttar Pradesh,80,90.0
+Uttar Pradesh,81,90.0
+Uttar Pradesh,82,95.0
+Uttar Pradesh,83,100.0
+Uttar Pradesh,84,95.0
+Uttar Pradesh,85,90.0
+Uttar Pradesh,86,90.0
+Uttar Pradesh,87,90.0
+Uttar Pradesh,88,90.0
+Uttar Pradesh,89,95.0
+Uttar Pradesh,90,75.0
+Uttar Pradesh,91,95.0
+Uttar Pradesh,92,90.0
+Uttar Pradesh,93,100.0
+Uttar Pradesh,94,95.0
+Uttar Pradesh,95,90.0
+Uttar Pradesh,96,90.0
+Uttar Pradesh,97,90.0
+Uttar Pradesh,98,100.0
+Uttar Pradesh,99,90.0
+Uttar Pradesh,100,90.0
+Uttar Pradesh,101,95.0
+Uttar Pradesh,102,90.0
+Uttar Pradesh,103,90.0
+Uttar Pradesh,104,90.0
+Uttar Pradesh,105,100.0
+Uttar Pradesh,106,85.0
+Uttar Pradesh,107,90.0
+Uttar Pradesh,108,95.0
+Uttar Pradesh,109,100.0
+Uttar Pradesh,110,95.0
+Uttar Pradesh,111,100.0
+Uttar Pradesh,112,85.0
+Uttar Pradesh,113,95.0
+Uttar Pradesh,114,80.0
+Uttar Pradesh,115,90.0
+Uttar Pradesh,116,90.0
+Uttar Pradesh,117,95.0
+Uttar Pradesh,118,95.0
+Uttar Pradesh,119,100.0
+Uttar Pradesh,120,90.0
+Uttar Pradesh,121,90.0
+Uttar Pradesh,122,90.0
+Uttar Pradesh,123,95.0
+Uttar Pradesh,124,90.0
+Uttar Pradesh,125,85.0
+Uttar Pradesh,126,95.0
+Uttar Pradesh,127,100.0
+Uttar Pradesh,128,90.0
+Uttar Pradesh,129,95.0
+Uttar Pradesh,130,100.0
+Uttar Pradesh,131,85.0
+Uttar Pradesh,132,80.0
+Uttar Pradesh,133,95.0
+Uttar Pradesh,134,95.0
+Uttar Pradesh,135,100.0
+Uttar Pradesh,136,90.0
+Uttar Pradesh,137,95.0
+Uttar Pradesh,138,95.0
+Uttar Pradesh,139,95.0
+Uttar Pradesh,140,95.0
+Uttar Pradesh,141,100.0
+Uttar Pradesh,142,100.0
+Uttar Pradesh,143,90.0
+Uttar Pradesh,144,90.0
+Uttar Pradesh,145,85.0
+Uttar Pradesh,146,90.0
+Uttar Pradesh,147,95.0
+Uttar Pradesh,148,90.0
+Uttar Pradesh,149,95.0
+Uttar Pradesh,150,90.0
+Uttar Pradesh,151,85.0
+Uttar Pradesh,152,95.0
+Uttar Pradesh,153,95.0
+Uttar Pradesh,154,90.0
+Uttar Pradesh,155,95.0
+Uttar Pradesh,156,90.0
+Uttar Pradesh,157,90.0
+Uttar Pradesh,158,90.0
+Uttar Pradesh,159,95.0
+Uttar Pradesh,160,85.0
+Uttar Pradesh,161,95.0
+Uttar Pradesh,162,100.0
+Uttar Pradesh,163,95.0
+Uttar Pradesh,164,95.0
+Uttar Pradesh,165,80.0
+Uttar Pradesh,166,95.0
+Uttar Pradesh,167,90.0
+Uttar Pradesh,168,95.0
+Uttar Pradesh,169,80.0
+Uttar Pradesh,170,100.0
+Uttar Pradesh,171,95.0
+Uttar Pradesh,172,100.0
+Uttar Pradesh,173,75.0
+Uttar Pradesh,174,80.0
+Uttar Pradesh,175,90.0
+Uttar Pradesh,176,100.0
+Uttar Pradesh,177,95.0
+Uttar Pradesh,178,100.0
+Uttar Pradesh,179,90.0
+Uttar Pradesh,180,80.0
+Uttar Pradesh,181,95.0
+Uttar Pradesh,182,95.0
+Uttar Pradesh,183,100.0
+Uttar Pradesh,184,90.0
+Uttar Pradesh,185,90.0
+Uttar Pradesh,186,85.0
+Uttar Pradesh,187,90.0
+Uttar Pradesh,188,95.0
+Uttar Pradesh,189,100.0
+Uttar Pradesh,190,95.0
+Uttar Pradesh,191,95.0
+Uttar Pradesh,192,90.0
+Uttar Pradesh,193,95.0
+Uttar Pradesh,194,95.0
+Uttar Pradesh,195,90.0
+Uttar Pradesh,196,100.0
+Uttar Pradesh,197,95.0
+Uttar Pradesh,198,95.0
+Uttar Pradesh,199,90.0
+Uttar Pradesh,200,85.0

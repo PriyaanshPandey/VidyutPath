@@ -1,71 +1,83 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
+import evBootBg from "../../assets/ev-boot-bg.png";
+
+export interface EvBootMilestones {
+  stateData: boolean;
+  proposals: boolean;
+  mapAnalysis: boolean;
+  finalized: boolean;
+}
 
 interface EvBootLoaderProps {
   ready: boolean;
+  milestones?: EvBootMilestones;
   onComplete: () => void;
 }
 
-const CYCLE_MS = 3300;
-const TOTAL_SEGMENTS = 8;
-
-function clamp01(v: number): number {
-  return Math.max(0, Math.min(1, v));
+interface StepDef {
+  id: keyof EvBootMilestones;
+  label: string;
+  targetPct: number;
 }
 
-function easeOutCubic(x: number): number {
-  const t = clamp01(x);
-  return 1 - Math.pow(1 - t, 3);
+const STEPS: StepDef[] = [
+  { id: "stateData", label: "Loading state data", targetPct: 26 },
+  { id: "proposals", label: "Processing proposals", targetPct: 54 },
+  { id: "mapAnalysis", label: "Preparing map & analysis", targetPct: 82 },
+  { id: "finalized", label: "Finalizing workspace", targetPct: 100 },
+];
+
+const SHOWCASE_MS = 2700;
+const FALLBACK_READY_MS = 6500;
+const HOLD_COMPLETE_MS = 280;
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
 }
 
-function easeInCubic(x: number): number {
-  const t = clamp01(x);
-  return t * t * t;
+function easeInOutCubic(x: number): number {
+  const t = clamp(x, 0, 1);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-/** Return bar accent color based on active charge ratio [0..1] */
-function chargeColor(soc: number): { fill: string; glow: string } {
-  if (soc < 0.3) {
-    return {
-      fill: "#E47768",
-      glow: "rgba(228, 119, 104, 0.25)",
-    };
-  }
-  if (soc < 0.62) {
-    return {
-      fill: "#E5AD55",
-      glow: "rgba(229, 173, 85, 0.25)",
-    };
-  }
-  return {
-    fill: "#78B99A",
-    glow: "rgba(120, 185, 154, 0.25)",
-  };
-}
+/** 8-dot rotating circular indicator matching the VidyutPath loading screen style. */
+const DottedSpinner: React.FC = () => (
+  <svg
+    viewBox="0 0 20 20"
+    className="h-4 w-4 shrink-0 animate-spin"
+    style={{ animationDuration: "1.15s" }}
+    aria-hidden="true"
+  >
+    {Array.from({ length: 8 }).map((_, i) => {
+      const angle = (i * Math.PI) / 4;
+      const cx = 10 + Math.cos(angle) * 6.8;
+      const cy = 10 + Math.sin(angle) * 6.8;
+      const opacity = 0.25 + (i / 7) * 0.75;
+      return <circle key={i} cx={cx} cy={cy} r={1.35} fill="#16A34A" opacity={opacity} />;
+    })}
+  </svg>
+);
 
-/** Sample cubic Bezier point for energy pulse orbs traveling along charging cable */
-function cubicBezierPoint(
-  t: number,
-  p0: [number, number],
-  p1: [number, number],
-  p2: [number, number],
-  p3: [number, number],
-): [number, number] {
-  const u = 1 - t;
-  const tt = t * t;
-  const uu = u * u;
-  const uuu = uu * u;
-  const ttt = tt * t;
-  return [
-    uuu * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + ttt * p3[0],
-    uuu * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + ttt * p3[1],
-  ];
-}
-
-export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete }) => {
-  const [phaseProgress, setPhaseProgress] = useState<number>(0);
+export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, milestones, onComplete }) => {
+  const [progress, setProgress] = useState<number>(4);
   const [exiting, setExiting] = useState<boolean>(false);
+
   const readyRef = useRef(ready);
   readyRef.current = ready;
+
+  const milestonesRef = useRef<EvBootMilestones>({
+    stateData: milestones?.stateData ?? ready,
+    proposals: milestones?.proposals ?? ready,
+    mapAnalysis: milestones?.mapAnalysis ?? ready,
+    finalized: milestones?.finalized ?? ready,
+  });
+  milestonesRef.current = {
+    stateData: milestones?.stateData ?? ready,
+    proposals: milestones?.proposals ?? ready,
+    mapAnalysis: milestones?.mapAnalysis ?? ready,
+    finalized: milestones?.finalized ?? ready,
+  };
 
   const doneRef = useRef(false);
   const startTimeRef = useRef<number | null>(null);
@@ -76,7 +88,7 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
     setExiting(true);
     window.setTimeout(() => {
       onComplete();
-    }, 420);
+    }, 450);
   };
 
   useEffect(() => {
@@ -85,12 +97,14 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
-      setPhaseProgress(0.85);
-      const t = window.setTimeout(() => triggerExit(), ready ? 450 : 1200);
+      setProgress(100);
+      const t = window.setTimeout(() => triggerExit(), readyRef.current ? 450 : 1200);
       return () => window.clearTimeout(t);
     }
 
     let rafId = 0;
+    let completeTimer: number | null = null;
+    let currentPct = 4;
 
     const tick = (now: number) => {
       if (doneRef.current) return;
@@ -98,413 +112,142 @@ export const EvBootLoader: React.FC<EvBootLoaderProps> = ({ ready, onComplete })
         startTimeRef.current = now;
       }
       const elapsed = now - startTimeRef.current;
+      const timedFraction = easeInOutCubic(elapsed / SHOWCASE_MS);
+      const ms = milestonesRef.current;
+      const timedFallback = elapsed >= FALLBACK_READY_MS;
 
-      // Once at least one full story cycle completes AND data is ready (or >6.5s fallback), fade out smoothly.
-      if (elapsed >= CYCLE_MS && (readyRef.current || elapsed >= 6500)) {
-        setPhaseProgress(1);
-        triggerExit();
+      // Determine smooth upper bound allowed by real loading milestones
+      let allowedCap = 100;
+      if (!readyRef.current && !timedFallback) {
+        if (!ms.stateData && elapsed > 450) {
+          allowedCap = 22;
+        } else if (!ms.proposals && elapsed > 1100) {
+          allowedCap = 49;
+        } else if (!ms.mapAnalysis) {
+          allowedCap = 76;
+        } else {
+          allowedCap = 91;
+        }
+      }
+
+      const desiredPct = Math.min(allowedCap, Math.max(4, timedFraction * 100));
+      // Smooth exponential damping so bar and percentage glide continuously
+      currentPct += (desiredPct - currentPct) * 0.16;
+      if (allowedCap === 100 && timedFraction >= 0.995 && currentPct > 98.8) {
+        currentPct = 100;
+      }
+
+      const rounded = Math.round(currentPct);
+      setProgress(rounded);
+
+      if (currentPct >= 100 && (readyRef.current || timedFallback)) {
+        if (completeTimer === null) {
+          completeTimer = window.setTimeout(() => triggerExit(), HOLD_COMPLETE_MS);
+        }
         return;
       }
 
-      const loopP = (elapsed % CYCLE_MS) / CYCLE_MS;
-      setPhaseProgress(loopP);
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (completeTimer !== null) window.clearTimeout(completeTimer);
+    };
   }, []);
 
-  // 0.00 - 0.26: EV cruises in from left on low charge and brakes to stop beside charger pylon
-  // 0.26 - 0.72: Plug connects; cable pulses energy; segmented battery charges bottom-to-top
-  // 0.72 - 1.00: Cable detaches; EV headlights flare; car rockets away to the right
-  const p = phaseProgress;
-  const isDrivingIn = p < 0.26;
-  const isCharging = p >= 0.26 && p < 0.72;
-  const isLaunching = p >= 0.72;
+  // Determine status ('done' | 'active' | 'pending') for each of the 4 steps
+  const stepStatuses: Array<"done" | "active" | "pending"> = (() => {
+    let foundActive = false;
+    return STEPS.map((step, idx) => {
+      const prevDone = idx === 0 ? true : progress >= STEPS[idx - 1].targetPct;
+      const milestoneOk = milestones ? milestones[step.id] : ready;
+      const isStepDone =
+        progress >= 100 ||
+        (progress >= step.targetPct && (idx < 2 || milestoneOk || ready));
 
-  let carX = 228;
-  let carSpeed = 0;
-  if (isDrivingIn) {
-    const u = easeOutCubic(p / 0.26);
-    carX = 26 + (228 - 26) * u;
-    carSpeed = (1 - u) * 1.15;
-  } else if (isLaunching) {
-    const u = easeInCubic((p - 0.72) / 0.28);
-    carX = 228 + (660 - 228) * u;
-    carSpeed = 0.4 + u * 2.6;
-  }
-
-  let soc = 0.14;
-  if (isDrivingIn) {
-    soc = 0.18 - 0.04 * (p / 0.26);
-  } else if (isCharging) {
-    const chargeU = clamp01((p - 0.26) / (0.72 - 0.26));
-    soc = 0.14 + 0.86 * chargeU;
-  } else {
-    soc = 1.0;
-  }
-
-  const litSegments = Math.max(1, Math.min(TOTAL_SEGMENTS, Math.round(soc * TOTAL_SEGMENTS)));
-  const palette = chargeColor(soc);
-  const bounceY = carSpeed > 0.05 ? Math.sin(p * Math.PI * 26) * 1.1 : 0;
-
-  const wheelSpinDeg = isDrivingIn
-    ? easeOutCubic(p / 0.26) * 520
-    : isLaunching
-      ? 520 + easeInCubic((p - 0.72) / 0.28) * 1080
-      : 520;
-
-  const roadOffset = isDrivingIn
-    ? -(easeOutCubic(p / 0.26) * 160)
-    : isLaunching
-      ? -160 - easeInCubic((p - 0.72) / 0.28) * 320
-      : -160;
-
-  let cableExtend = 0;
-  if (isCharging) {
-    const cu = (p - 0.26) / (0.72 - 0.26);
-    if (cu < 0.14) cableExtend = easeOutCubic(cu / 0.14);
-    else if (cu > 0.9) cableExtend = 1 - easeInCubic((cu - 0.9) / 0.1);
-    else cableExtend = 1;
-  }
-
-  const cableStart: [number, number] = [402, 108];
-  const cableC1: [number, number] = [386, 154];
-  const cableC2: [number, number] = [355, 152];
-  const cableEnd: [number, number] = [
-    402 + (332 - 402) * cableExtend,
-    108 + (127 - 108) * cableExtend,
-  ];
-  const cablePath = `M ${cableStart[0]} ${cableStart[1]} C ${cableC1[0]} ${cableC1[1]}, ${cableC2[0]} ${cableC2[1]}, ${cableEnd[0]} ${cableEnd[1]}`;
-
-  const brakeGlowOpacity = isDrivingIn && p > 0.14 ? 0.95 : isCharging ? 0.45 : 0;
-  const headlightBoost = isLaunching ? 1 : isDrivingIn ? 0.55 : 0.25;
+      if (isStepDone) return "done";
+      if (!foundActive && prevDone) {
+        foundActive = true;
+        return "active";
+      }
+      return "pending";
+    });
+  })();
 
   return (
     <div
       role="status"
       aria-label="Loading EV Infrastructure Control Room"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-graphite px-4 transition-opacity duration-500 ${
+      aria-live="polite"
+      className={`fixed inset-0 z-50 overflow-hidden bg-[#F3F8F7] transition-opacity duration-500 ${
         exiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      {/* Pure Visual Stage: Zero text, zero buttons, full focus on Charger + EV animation */}
-      <div className="relative z-10 w-full max-w-3xl flex flex-col items-center gap-7">
-        {/* Centered Segmented Battery Charger */}
-        <svg
-          width="90"
-          height="146"
-          viewBox="0 0 76 124"
-          className="relative"
-          aria-hidden="true"
-        >
-          {/* Terminal cap */}
-          <rect
-            x="26"
-            y="4"
-            width="24"
-            height="9"
-            rx="3.5"
-            fill="#2B3640"
-            stroke="#3D4C59"
-            strokeWidth="1.5"
-          />
-          {/* Outer battery shell */}
-          <rect
-            x="8"
-            y="13"
-            width="60"
-            height="104"
-            rx="13"
-            fill="#1B2228"
-            stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
-            strokeWidth="2.2"
-          />
-          {/* Inner recessed bay */}
-          <rect x="14" y="19" width="48" height="92" rx="8" fill="#151B20" />
+      {/* Full-bleed VidyutPath EV Planning Portal loading artwork background */}
+      <img
+        src={evBootBg}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
+      />
 
-          {/* 8 Segmented Energy Bars (bottom to top) */}
-          {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => {
-            const isLit = i < litSegments;
-            const y = 100 - i * 10.6;
-            const isTopActiveBar = isLit && i === litSegments - 1 && isCharging;
-            return (
-              <rect
-                key={i}
-                x="18"
-                y={y}
-                width="40"
-                height="7.6"
-                rx="2.6"
-                fill={isLit ? palette.fill : "#1B2228"}
-                opacity={isTopActiveBar ? 0.85 + Math.sin(p * 70) * 0.15 : isLit ? 0.95 : 0.65}
+      {/* Live animated progress bar & step verification docked cleanly in the lower mist band */}
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-4 pb-8 sm:pb-12 md:pb-[7.5vh]">
+        <div className="w-full max-w-3xl rounded-2xl bg-[#F4F9F7]/75 px-4 py-3 backdrop-blur-[2px]">
+          {/* Progress Bar + Live Numeric Percentage */}
+          <div className="flex items-center gap-4">
+            <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-[#DCE4E2] shadow-inner">
+              <div
+                className="h-full rounded-full transition-[width] duration-150 ease-out"
+                style={{
+                  width: `${progress}%`,
+                  background: "linear-gradient(90deg, #167936 0%, #24B44B 58%, #47D16C 100%)",
+                  boxShadow: "0 0 10px rgba(36, 180, 75, 0.35)",
+                }}
               />
-            );
-          })}
+            </div>
+            <span className="w-11 text-right text-sm font-bold text-[#167936] tabular-nums">
+              {progress}%
+            </span>
+          </div>
 
-          {/* Crisp lightning core during active charge */}
-          {isCharging && (
-            <path
-              d="M42 42 L29 63 H38 L34 81 L48 58 H39 Z"
-              fill="#EEF2F6"
-              stroke="#151B20"
-              strokeWidth="1.4"
-              opacity="0.94"
-            />
-          )}
-        </svg>
-
-        {/* Centered EV Driving -> Stopping -> Charging -> Launching Diorama */}
-        <div className="w-full rounded-md border border-ash bg-charcoal p-4 shadow-xl">
-          <svg viewBox="0 0 640 176" className="w-full h-auto overflow-hidden" aria-hidden="true">
-            <defs>
-              <linearGradient id="headlightCone" x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop
-                  offset="0%"
-                  stopColor={isLaunching ? "#EEF2F6" : "#A3C9A5"}
-                  stopOpacity="0.35"
-                />
-                <stop
-                  offset="100%"
-                  stopColor={isLaunching ? "#EEF2F6" : "#A3C9A5"}
-                  stopOpacity="0"
-                />
-              </linearGradient>
-            </defs>
-
-            {/* Distant skyline */}
-            <g opacity="0.22" fill="#2B3640">
-              <rect x="40" y="72" width="22" height="72" rx="2" />
-              <rect x="68" y="88" width="18" height="56" rx="2" />
-              <rect x="130" y="64" width="26" height="80" rx="2" />
-              <rect x="164" y="92" width="20" height="52" rx="2" />
-              <rect x="485" y="76" width="24" height="68" rx="2" />
-              <rect x="515" y="58" width="30" height="86" rx="2" />
-              <rect x="554" y="86" width="22" height="58" rx="2" />
-            </g>
-
-            {/* Charging pad */}
-            <ellipse
-              cx="318"
-              cy="148"
-              rx="105"
-              ry="9"
-              fill={isCharging ? "rgba(163, 201, 165, 0.22)" : "rgba(61, 76, 89, 0.14)"}
-            />
-
-            {/* Highway */}
-            <rect x="0" y="144" width="640" height="32" fill="#151B20" />
-            <line
-              x1="0"
-              y1="144"
-              x2="640"
-              y2="144"
-              stroke="#3D4C59"
-              strokeWidth="1.5"
-            />
-
-            {/* Scrolling dashed lane markers */}
-            <g transform={`translate(${((roadOffset % 64) + 64) % 64 - 64}, 0)`}>
-              {Array.from({ length: 12 }).map((_, i) => (
-                <rect
-                  key={i}
-                  x={i * 64}
-                  y="158"
-                  width={isLaunching ? 42 : 30}
-                  height="3.5"
-                  rx="1.75"
-                  fill={isLaunching ? "#A3C9A5" : "#3D4C59"}
-                />
-              ))}
-            </g>
-
-            {/* DC Fast Charging Station Pylon */}
-            <g transform="translate(396, 48)">
-              <rect x="4" y="90" width="44" height="6" rx="2" fill="#2B3640" />
-              <rect
-                x="9"
-                y="12"
-                width="34"
-                height="80"
-                rx="7"
-                fill="#232C34"
-                stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
-                strokeWidth="1.6"
-              />
-              <path d="M 3 14 L 49 14 L 45 5 L 7 5 Z" fill="#2B3640" />
-              <rect
-                x="15"
-                y="21"
-                width="22"
-                height="24"
-                rx="4"
-                fill="#151B20"
-                stroke="#3D4C59"
-              />
-              <rect
-                x="18"
-                y={24 + 18 * (1 - soc)}
-                width="16"
-                height={Math.max(2, 18 * soc)}
-                rx="2"
-                fill={palette.fill}
-              />
-              <rect
-                x="38"
-                y="18"
-                width="2.5"
-                height="66"
-                rx="1.2"
-                fill={isCharging || isLaunching ? "#78B99A" : "#E5AD55"}
-                opacity={isCharging ? 0.9 : 0.55}
-              />
-              <circle cx="6" cy="60" r="4" fill="#151B20" stroke="#A3C9A5" strokeWidth="1.5" />
-            </g>
-
-            {/* Articulated Charging Cable + Flowing Energy Pulses */}
-            {cableExtend > 0.05 && (
-              <g>
-                <path
-                  d={cablePath}
-                  fill="none"
-                  stroke="#151B20"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d={cablePath}
-                  fill="none"
-                  stroke="#A3C9A5"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                {cableExtend > 0.85 &&
-                  [0, 0.33, 0.66].map((offset) => {
-                    const orbT = (((p - 0.26) * 5.2 + offset) % 1 + 1) % 1;
-                    const [ox, oy] = cubicBezierPoint(
-                      orbT,
-                      cableStart,
-                      cableC1,
-                      cableC2,
-                      cableEnd,
-                    );
-                    return (
-                      <circle
-                        key={offset}
-                        cx={ox}
-                        cy={oy}
-                        r="3.8"
-                        fill="#EEF2F6"
-                      />
-                    );
-                  })}
-              </g>
-            )}
-
-            {/* Aerodynamic EV Car */}
-            <g transform={`translate(${carX}, ${92 + bounceY})`}>
-              {/* Headlight beam cone */}
-              <polygon
-                points={`126,28 ${126 + (isLaunching ? 145 : 85)},14 ${126 + (isLaunching ? 145 : 85)},44 126,34`}
-                fill="url(#headlightCone)"
-                opacity={headlightBoost}
-              />
-
-              {/* Speed wind lines trailing rear */}
-              {carSpeed > 0.25 && (
-                <g
-                  opacity={Math.min(0.75, carSpeed * 0.45)}
-                  stroke={isLaunching ? "#A3C9A5" : "#9AA9B8"}
-                  strokeLinecap="round"
-                >
-                  <line x1="-18" y1="18" x2="-52" y2="18" strokeWidth="2.2" />
-                  <line x1="-8" y1="29" x2="-66" y2="29" strokeWidth="1.8" />
-                  <line x1="-16" y1="39" x2="-44" y2="39" strokeWidth="1.5" />
-                </g>
-              )}
-
-              {/* EV body */}
-              <path
-                d="M 8 34 L 12 22 C 18 14, 34 6, 56 6 L 82 6 C 98 6, 112 16, 124 22 L 130 29 C 132 33, 130 41, 124 42 L 12 42 C 6 42, 5 38, 8 34 Z"
-                fill="#2B3640"
-                stroke={isCharging || isLaunching ? "#A3C9A5" : "#3D4C59"}
-                strokeWidth="1.6"
-              />
-
-              {/* Cabin */}
-              <path
-                d="M 33 21 C 40 12, 52 9, 64 9 L 80 9 C 92 9, 102 15, 109 21 Z"
-                fill="#151B20"
-                stroke="#3D4C59"
-                strokeWidth="1"
-              />
-              <line
-                x1="48"
-                y1="11"
-                x2="72"
-                y2="11"
-                stroke="#9AA9B8"
-                strokeOpacity="0.35"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-
-              {/* Integrated door SoC strip */}
-              <rect x="44" y="30" width="44" height="4" rx="2" fill="#151B20" />
-              <rect
-                x="44"
-                y="30"
-                width={Math.max(4, 44 * soc)}
-                height="4"
-                rx="2"
-                fill={palette.fill}
-              />
-
-              {/* Charge port */}
-              <circle
-                cx="106"
-                cy="34"
-                r="3.2"
-                fill={isCharging ? "#A3C9A5" : "#1B2228"}
-                stroke={isCharging ? "#EEF2F6" : "#3D4C59"}
-                strokeWidth="1"
-              />
-
-              {/* Headlight & brake light */}
-              <path
-                d="M 122 25 L 129 28 L 124 31 Z"
-                fill={isLaunching ? "#EEF2F6" : "#A3C9A5"}
-              />
-              <rect
-                x="6"
-                y="26"
-                width="5"
-                height="5"
-                rx="1.5"
-                fill="#E47768"
-                opacity={brakeGlowOpacity > 0.2 ? brakeGlowOpacity : 0.35}
-              />
-
-              {/* Alloy wheels */}
-              {[30, 102].map((wx) => (
-                <g key={wx} transform={`translate(${wx}, 42)`}>
-                  <circle r="11.5" fill="#151B20" stroke="#3D4C59" strokeWidth="2.2" />
-                  <circle
-                    r="6.5"
-                    fill="#1B2228"
-                    stroke={isLaunching ? "#A3C9A5" : "#9AA9B8"}
-                    strokeWidth="1.2"
-                  />
-                  <g transform={`rotate(${wheelSpinDeg})`}>
-                    <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#9AA9B8" strokeWidth="1.3" />
-                    <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#9AA9B8" strokeWidth="1.3" />
-                  </g>
-                  <circle r="2" fill="#EEF2F6" />
-                </g>
-              ))}
-            </g>
-          </svg>
+          {/* 4 Live Stage Checkpoints */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs sm:text-[13px]">
+            {STEPS.map((step, idx) => {
+              const status = stepStatuses[idx];
+              return (
+                <React.Fragment key={step.id}>
+                  <div className="flex items-center gap-2 transition-colors duration-200">
+                    {status === "done" ? (
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1C9842] text-white shadow-sm">
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      </span>
+                    ) : status === "active" ? (
+                      <DottedSpinner />
+                    ) : (
+                      <span className="h-4 w-4 shrink-0 rounded-full border border-[#94A3B8] bg-white/70" />
+                    )}
+                    <span
+                      className={
+                        status === "done"
+                          ? "font-medium text-[#334155]"
+                          : status === "active"
+                            ? "font-bold text-[#0F172A]"
+                            : "font-normal text-[#64748B]"
+                      }
+                    >
+                      {step.label}
+                    </span>
+                  </div>
+                  {idx < STEPS.length - 1 && (
+                    <span className="hidden h-3.5 w-px bg-[#CBD5E1] sm:inline-block" aria-hidden="true" />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

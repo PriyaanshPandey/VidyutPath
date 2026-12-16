@@ -9,6 +9,7 @@ import { ControlRoomMap } from "../components/ControlRoomMap";
 import { EvBootLoader } from "../components/EvBootLoader";
 import { KpiRail } from "../components/KpiRail";
 import { StrategyDrawer } from "../components/StrategyDrawer";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { TopBar } from "../components/TopBar";
 import type {
   AllocationPreview,
@@ -236,6 +237,12 @@ export const ControlRoom: React.FC = () => {
       {showBootSplash && (
         <EvBootLoader
           ready={Boolean(statesGeo && railSummary)}
+          milestones={{
+            stateData: Boolean(meta || railSummary),
+            proposals: Boolean(meta && railSummary),
+            mapAnalysis: Boolean(statesGeo),
+            finalized: Boolean(statesGeo && railSummary),
+          }}
           onComplete={() => {
             bootPlayedThisLoad = true;
             setShowBootSplash(false);
@@ -273,7 +280,7 @@ export const ControlRoom: React.FC = () => {
         {/* Compact Center Command Pill */}
         <div
           className="pointer-events-none absolute top-3 z-30 flex flex-col items-center gap-2 px-3 transition-[left,right] duration-200"
-          style={{ left: `${leftInsetPx}px`, right: `${rightInsetPx}px` }}
+          style={{ left: `${leftInsetPx}px`, right: `${rightInsetPx + 84}px` }}
         >
           <TopBar
             onSync={handleSync}
@@ -302,6 +309,14 @@ export const ControlRoom: React.FC = () => {
               </span>
             </div>
           )}
+        </div>
+
+        {/* Dedicated Top-Right Corner Dark / Light Theme Switcher */}
+        <div
+          className="pointer-events-auto absolute top-3 z-30 transition-[right] duration-200"
+          style={{ right: `${rightInsetPx + 12}px` }}
+        >
+          <ThemeToggle className="h-9 rounded bg-rail/60 backdrop-blur-lg px-3 shadow-2xl" />
         </div>
 
         {/* Flush Left Sidebar (touches top, left & bottom borders) */}

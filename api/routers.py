@@ -6,7 +6,7 @@ import html
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 
 from api import services
 from api.auth import AuthUser
@@ -18,6 +18,7 @@ from api.schemas import (
     BudgetPoolOut,
     CreateUserRequest,
     DataQualityResponse,
+    DprSiteExportOut,
     EVSummaryResponse,
     LoginRequest,
     MHIProposalsResponse,
@@ -25,6 +26,8 @@ from api.schemas import (
     ProposalGenerateRequest,
     ProposalOut,
     ProposalUpdateRequest,
+    RecommendRunRequest,
+    RecommendRunResponse,
     RefreshRequest,
     SiteCreateRequest,
     SiteOut,
@@ -36,6 +39,7 @@ from api.schemas import (
     UpdateUserRequest,
     UserOut,
 )
+from evplan.recsys.schemas import RecommendedSite
 
 router = APIRouter()
 
@@ -274,3 +278,50 @@ def get_data_quality_dashboard_endpoint(
         )
         return HTMLResponse(page)
     return data
+
+
+@router.post("/recommend/run", response_model=RecommendRunResponse, tags=["RecSys v2"])
+def post_recommend_run(req: RecommendRunRequest) -> RecommendRunResponse:
+    """Trigger Compliance-First + Efficiency Optimizer v2 run for a state & budget."""
+    return services.trigger_recommendation_run(req)
+
+
+@router.get("/recommend/{run_id}", response_model=list[RecommendedSite], tags=["RecSys v2"])
+def get_recommend_run(run_id: str) -> list[RecommendedSite]:
+    """Return ordered list of `RecommendedSite` rows for `run_id`."""
+    return services.list_recommendation_sites(run_id)
+
+
+@router.get("/recommend/{run_id}/export", response_model=None, tags=["RecSys v2"])
+def export_recommend_run(
+    run_id: str,
+    fmt: Literal["csv", "geojson", "dpr"] = Query(default="geojson"),
+) -> Response | list[DprSiteExportOut] | dict[str, Any]:
+    """Export DPR-ready site recommendations as CSV, GeoJSON, or DPR JSON."""
+    payload, media = services.export_recommendation_run(run_id, fmt)
+    if fmt == "csv":
+        return Response(
+            content=str(payload),
+            media_type=media,
+            headers={"Content-Disposition": f'attachment; filename="{run_id}_dpr.csv"'},
+        )
+    if fmt == "geojson":
+        return JSONResponse(content=payload, media_type=media)
+    return payload  # type: ignore[return-value]
+
+
+@router.get("/gaps/{state}", tags=["RecSys v2"])
+def get_state_gaps_endpoint(
+    state: str,
+    horizon: int = Query(default=2030, ge=2026, le=2050),
+    limit: int = Query(default=1200, ge=10, le=5000),
+) -> dict[str, Any]:
+    """Return `demand_hexes`, `gap_hexes`, and `policy_gaps` GeoJSON layers for `{state}`."""
+    return services.get_state_gaps_service(state, horizon_year=horizon, limit=limit)
+
+
+@router.get("/compliance/{state}", tags=["RecSys v2"])
+def get_state_compliance_endpoint(state: str) -> dict[str, Any]:
+    """Return MoP / PM E-DRIVE policy compliance scorecard for `{state}`."""
+    return services.get_state_compliance_service(state)
+

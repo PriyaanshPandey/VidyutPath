@@ -16,13 +16,13 @@ html.dark {
   --ux-text-rgb: 238 242 246;       /* #EEF2F6 */
   --ux-text-soft-rgb: 220 228 236;  /* #DCE4EC */
   --ux-muted-rgb: 154 169 184;      /* #9AA9B8 */
-  --ux-accent-rgb: 163 201 165;     /* #A3C9A5 Sage Mint Accent */
-  --ux-accent-text-rgb: 163 201 165;/* #A3C9A5 Sage Mint text on graphite */
-  --ux-success-rgb: 120 185 154;    /* #78B99A Supply */
+  --ux-accent-rgb: 140 224 122;     /* #8CE07A Soft Parrot Green Accent */
+  --ux-accent-text-rgb: 140 224 122;/* #8CE07A Soft Parrot Green text on graphite */
+  --ux-success-rgb: 110 212 132;    /* #6ED484 Supply Green */
   --ux-warning-rgb: 229 173 85;     /* #E5AD55 Warning */
   --ux-error-rgb: 228 119 104;      /* #E47768 Deficit */
-  --ux-tint-gold-rgb: 29 44 32;     /* #1D2C20 subtle sage mint tint */
-  --ux-tint-sage-rgb: 22 38 34;     /* #162622 */
+  --ux-tint-gold-rgb: 26 48 22;     /* #1A3016 subtle parrot green tint */
+  --ux-tint-sage-rgb: 22 42 26;     /* #162A1A */
   --ux-tint-amber-rgb: 41 35 25;    /* #292319 */
   --ux-tint-coral-rgb: 42 27 29;    /* #2A1B1D */
 
@@ -35,9 +35,9 @@ html.dark {
   --ux-border: #3D4C59;
   --ux-text: #EEF2F6;
   --ux-muted: #9AA9B8;
-  --ux-accent: #A3C9A5;
-  --ux-accent-text: #A3C9A5;
-  --ux-success: #78B99A;
+  --ux-accent: #8CE07A;
+  --ux-accent-text: #8CE07A;
+  --ux-success: #6ED484;
   --ux-warning: #E5AD55;
   --ux-error: #E47768;
   --ux-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
@@ -56,13 +56,13 @@ html.light {
   --ux-text-rgb: 21 27 32;          /* #151B20 Graphite ink on white */
   --ux-text-soft-rgb: 38 48 56;     /* #263038 */
   --ux-muted-rgb: 85 99 112;        /* #556370 muted slate text */
-  --ux-accent-rgb: 163 201 165;     /* #A3C9A5 Sage Mint Accent */
-  --ux-accent-text-rgb: 47 107 62;  /* #2F6B3E high-contrast forest mint on white */
-  --ux-success-rgb: 38 110 79;      /* #266E4F accessible Supply green on white */
+  --ux-accent-rgb: 140 224 122;     /* #8CE07A Soft Parrot Green Accent */
+  --ux-accent-text-rgb: 45 128 32;  /* #2D8020 crisp parrot leaf green on white */
+  --ux-success-rgb: 36 138 58;      /* #248A3A accessible Supply green on white */
   --ux-warning-rgb: 163 106 20;     /* #A36A14 accessible Warning amber on white */
   --ux-error-rgb: 184 62 48;        /* #B83E30 accessible Deficit coral on white */
-  --ux-tint-gold-rgb: 238 246 238;  /* #EEF6EE */
-  --ux-tint-sage-rgb: 235 246 241;  /* #EBF6F1 */
+  --ux-tint-gold-rgb: 235 250 230;  /* #EBFAE6 soft parrot tint */
+  --ux-tint-sage-rgb: 236 250 238;  /* #ECFAEE soft fresh mint tint */
   --ux-tint-amber-rgb: 253 244 229; /* #FDF4E5 */
   --ux-tint-coral-rgb: 252 238 234; /* #FCEEEA */
 
@@ -75,9 +75,9 @@ html.light {
   --ux-border: #CBD5DE;
   --ux-text: #151B20;
   --ux-muted: #556370;
-  --ux-accent: #A3C9A5;
-  --ux-accent-text: #2F6B3E;
-  --ux-success: #266E4F;
+  --ux-accent: #8CE07A;
+  --ux-accent-text: #2D8020;
+  --ux-success: #248A3A;
   --ux-warning: #A36A14;
   --ux-error: #B83E30;
   --ux-shadow: 0 12px 32px rgba(21, 27, 32, 0.10);

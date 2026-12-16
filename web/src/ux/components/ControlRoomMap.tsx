@@ -63,16 +63,16 @@ function getControlRoomMapPalette(isLight: boolean) {
     stateDefaultOutline: isLight ? "rgba(21, 27, 32, 0.36)" : "rgba(238, 242, 246, 0.38)",
     distDefaultOutline: isLight ? "rgba(21, 27, 32, 0.34)" : "rgba(238, 242, 246, 0.36)",
     hoverOutline: isLight ? "#151B20" : "#EEF2F6",
-    selectedOutline: isLight ? "#2F6B3E" : "#A3C9A5",
+    selectedOutline: isLight ? "#2D8020" : "#8CE07A",
     highlightOutline: isLight ? "#A36A14" : "#E5AD55",
-    highway: isLight ? "#2F6B3E" : "#A3C9A5",
+    highway: isLight ? "#2D8020" : "#8CE07A",
     strokeContrast: isLight ? "#FFFFFF" : "#101519",
     tollStroke: isLight ? "#FFFFFF" : "#151B20",
     slowCharger: isLight ? "#2B3640" : "#EEF2F6",
-    fastCharger: isLight ? "#266E4F" : "#78B99A",
+    fastCharger: isLight ? "#248A3A" : "#6ED484",
     dcFastCharger: isLight ? "#A36A14" : "#E5AD55",
     dcUltraCharger: isLight ? "#B83E30" : "#E47768",
-    otherCharger: isLight ? "#2F6B3E" : "#A3C9A5",
+    otherCharger: isLight ? "#2D8020" : "#8CE07A",
     inactiveFill: isLight ? "#E4EAEF" : "#232C34",
     nowLine: isLight ? "rgba(21, 27, 32, 0.30)" : "rgba(238, 242, 246, 0.28)",
   };
@@ -246,7 +246,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            "#A3C9A5",
+            "#8CE07A",
             ["==", ["get", "is_highlighted"], 1],
             "#E5AD55",
             ["boolean", ["feature-state", "hover"], false],
@@ -273,7 +273,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         source: "states",
         filter: ["==", ["get", "top_5_changed"], true],
         paint: {
-          "line-color": "#A3C9A5",
+          "line-color": "#8CE07A",
           "line-width": 2.2,
           "line-opacity": 0,
         },
@@ -330,7 +330,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
           "line-color": [
             "case",
             ["==", ["get", "is_selected"], 1],
-            "#A3C9A5",
+            "#8CE07A",
             ["boolean", ["feature-state", "hover"], false],
             "#EEF2F6",
             "rgba(238, 242, 246, 0.36)",
@@ -354,7 +354,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         type: "line",
         source: "highways",
         layout: { visibility: "none" },
-        paint: { "line-color": "#A3C9A5", "line-width": 1.3, "line-opacity": 0.55 },
+        paint: { "line-color": "#8CE07A", "line-width": 1.3, "line-opacity": 0.55 },
       });
 
       // Opt-in FASTag Toll Plazas
@@ -401,12 +401,12 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
             "ac_slow",
             "#EEF2F6",
             "ac_fast",
-            "#78B99A",
+            "#6ED484",
             "dc_fast",
             "#E5AD55",
             "dc_ultra",
             "#E47768",
-            "#A3C9A5",
+            "#8CE07A",
           ],
           "circle-opacity": 0.94,
           "circle-stroke-color": "#141517",
@@ -563,15 +563,15 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         "match",
         ["get", "proposal_status"],
         "SUBMITTED",
-        "#A3C9A5",
+        "#8CE07A",
         "RETURNED",
         "#E47768",
         "ALLOCATED",
-        "#78B99A",
+        "#6ED484",
         "PLAN_CONFIRMED",
         "#5D9E80",
         "IN_EXECUTION",
-        "#A3C9A5",
+        "#8CE07A",
         "COMPLETED",
         "#3A7A63",
         "DRAFT",
@@ -590,9 +590,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         20,
         "#5D9E80",
         50,
-        "#78B99A",
+        "#6ED484",
         120,
-        "#A3C9A5",
+        "#8CE07A",
       ]);
     } else if (lens === "progress") {
       map.setPaintProperty("states-fill", "fill-color", [
@@ -604,9 +604,9 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
         25,
         "#E5AD55",
         60,
-        "#A3C9A5",
+        "#8CE07A",
         100,
-        "#78B99A",
+        "#6ED484",
       ]);
     }
   }, [enrichedStatesGeo, lens, mapReady, isLight]);
@@ -962,7 +962,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
                   className="h-2.5 w-32 rounded-full"
                   style={{
                     background:
-                      "linear-gradient(90deg, #3A7A63 0%, #78B99A 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
+                      "linear-gradient(90deg, #3A7A63 0%, #6ED484 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
                   }}
                 />
                 <span className="text-dusty-coral font-medium">Deficit</span>
@@ -990,7 +990,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-stone">Sanctioned Split (₹ Cr):</span>
                 <span className="text-stone">₹0</span>
-                <div className="h-2.5 w-24 rounded-full bg-gradient-to-r from-[#232C34] via-[#78B99A] to-[#A3C9A5]" />
+                <div className="h-2.5 w-24 rounded-full bg-gradient-to-r from-[#232C34] via-[#6ED484] to-[#8CE07A]" />
                 <span className="text-gold-text">₹500+ Cr</span>
               </div>
             )}
@@ -998,7 +998,7 @@ export const ControlRoomMap: React.FC<ControlRoomMapProps> = ({
               <div className="flex items-center gap-2">
                 <span className="text-stone">Execution Progress:</span>
                 <span className="text-muted-amber">Installing</span>
-                <div className="h-2.5 w-20 rounded-full bg-gradient-to-r from-[#232C34] via-[#E5AD55] to-[#78B99A]" />
+                <div className="h-2.5 w-20 rounded-full bg-gradient-to-r from-[#232C34] via-[#E5AD55] to-[#6ED484]" />
                 <span className="text-sage">100%</span>
               </div>
             )}

@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Document, Image as PdfImage, Page, PDFDownloadLink, StyleSheet, Text, View } from "@react-pdf/renderer";
 import QRCode from "qrcode";
-import { Download, FileText, Upload, X } from "lucide-react";
+import { Download, FileText, RotateCcw, Upload, X } from "lucide-react";
 import { uxApi } from "../api";
 import type { ProposalDocumentPayload } from "../types";
 import { fmtCompact, fmtCrore, fmtEnergy } from "../utils";
+import { buildDefaultMhiLogo, buildDefaultStateLogo, resolveStateIso } from "./proposalLogos";
 
 const pdfStyles = StyleSheet.create({
   page: { padding: 28, fontSize: 9.5, fontFamily: "Helvetica", color: "#111827" },
@@ -18,10 +20,8 @@ const pdfStyles = StyleSheet.create({
     marginBottom: 12,
   },
   logoSlot: {
-    width: 72,
-    height: 36,
-    borderWidth: 1,
-    borderColor: "#CBD5E1",
+    width: 108,
+    height: 38,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -54,11 +54,11 @@ const ProposalA4Document: React.FC<{
   return (
     <Document>
       <Page size="A4" style={pdfStyles.page}>
-        {/* Header with uploadable placeholder logo slots (no restricted national emblem) */}
+        {/* Header with official State Govt and MHI logo seals */}
         <View style={pdfStyles.headerRow}>
           <View style={pdfStyles.logoSlot}>
             {stateLogo ? (
-              <PdfImage src={stateLogo} style={{ maxWidth: 68, maxHeight: 32 }} />
+              <PdfImage src={stateLogo} style={{ maxWidth: 108, maxHeight: 38, objectFit: "contain" }} />
             ) : (
               <Text style={{ fontSize: 7, color: "#64748B" }}>State Govt Logo</Text>
             )}
@@ -74,7 +74,7 @@ const ProposalA4Document: React.FC<{
           </View>
           <View style={pdfStyles.logoSlot}>
             {mhiLogo ? (
-              <PdfImage src={mhiLogo} style={{ maxWidth: 68, maxHeight: 32 }} />
+              <PdfImage src={mhiLogo} style={{ maxWidth: 108, maxHeight: 38, objectFit: "contain" }} />
             ) : (
               <Text style={{ fontSize: 7, color: "#64748B" }}>Agency / MHI Logo</Text>
             )}
@@ -161,6 +161,17 @@ export const ProposalPdfModal: React.FC<{
   const [mhiLogo, setMhiLogo] = useState<string | null>(null);
   const [qrUrl, setQrUrl] = useState<string | null>(null);
 
+  const defaultStateLogo = useMemo(() => {
+    if (!payload) return null;
+    const { state_name, reference_no, state_code } = payload.document.header;
+    return buildDefaultStateLogo(state_name, resolveStateIso(state_name, reference_no, state_code));
+  }, [payload]);
+
+  const defaultMhiLogo = useMemo(() => buildDefaultMhiLogo(), []);
+
+  const effectiveStateLogo = stateLogo ?? defaultStateLogo;
+  const effectiveMhiLogo = mhiLogo ?? defaultMhiLogo;
+
   useEffect(() => {
     uxApi.getProposalDocument(proposalId).then(async (res) => {
       setPayload(res);
@@ -172,6 +183,14 @@ export const ProposalPdfModal: React.FC<{
     });
   }, [proposalId]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   const handleUpload = (setter: (v: string | null) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -180,9 +199,18 @@ export const ProposalPdfModal: React.FC<{
     reader.readAsDataURL(file);
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="ux-fade-up w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-md bg-rail border border-ash p-6 shadow-2xl">
+  const modalContent = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Proposal Document Preview"
+      onClick={onClose}
+      className="pointer-events-auto fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="ux-fade-up w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-md bg-rail border border-ash p-6 shadow-2xl"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ash">
           <div className="flex items-center gap-2.5">
             <FileText className="h-5 w-5 text-gold-text" />
@@ -191,7 +219,7 @@ export const ProposalPdfModal: React.FC<{
                 Proposal Document Preview & Official A4 Export
               </h2>
               <p className="text-xs text-stone">
-                {payload?.document.header.reference_no ?? "Loading..."} · Upload official agency logos optionally before export
+                {payload?.document.header.reference_no ?? "Loading..."} · State Govt & MHI logos included (replace optionally before export)
               </p>
             </div>
           </div>
@@ -201,8 +229,8 @@ export const ProposalPdfModal: React.FC<{
                 document={
                   <ProposalA4Document
                     payload={payload}
-                    stateLogo={stateLogo}
-                    mhiLogo={mhiLogo}
+                    stateLogo={effectiveStateLogo}
+                    mhiLogo={effectiveMhiLogo}
                     qrUrl={qrUrl}
                   />
                 }
@@ -221,48 +249,94 @@ export const ProposalPdfModal: React.FC<{
               type="button"
               onClick={onClose}
               aria-label="Close document preview"
-              className="rounded p-2 text-stone hover:text-ivory hover:bg-soft-charcoal"
+              className="cursor-pointer rounded p-2 text-stone hover:text-ivory hover:bg-soft-charcoal"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Uploadable Agency Logo Slots (Legal compliance: zero restricted emblems embedded) */}
+        {/* Official Agency Logo Slots (pre-populated with State Govt & MHI seals; custom PNG/JPG upload optional) */}
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs cursor-pointer hover:bg-charcoal">
-            <span className="text-stone">State Govt / DISCOM Logo slot</span>
-            <span className="inline-flex items-center gap-1 text-gold-text">
-              <Upload className="h-3.5 w-3.5" />
-              {stateLogo ? "Logo uploaded" : "Upload PNG/JPG"}
-            </span>
-            <input type="file" accept="image/*" onChange={handleUpload(setStateLogo)} className="hidden" />
-          </label>
-          <label className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs cursor-pointer hover:bg-charcoal">
-            <span className="text-stone">MHI / Scheme Agency Logo slot</span>
-            <span className="inline-flex items-center gap-1 text-gold-text">
-              <Upload className="h-3.5 w-3.5" />
-              {mhiLogo ? "Logo uploaded" : "Upload PNG/JPG"}
-            </span>
-            <input type="file" accept="image/*" onChange={handleUpload(setMhiLogo)} className="hidden" />
-          </label>
+          <div className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs">
+            <span className="text-stone">State Govt / DISCOM Logo</span>
+            <div className="flex items-center gap-2">
+              {stateLogo && (
+                <button
+                  type="button"
+                  onClick={() => setStateLogo(null)}
+                  className="inline-flex items-center gap-1 text-stone hover:text-ivory"
+                  title="Restore default State Govt logo"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Reset
+                </button>
+              )}
+              <label className="inline-flex items-center gap-1 text-gold-text cursor-pointer hover:underline">
+                <Upload className="h-3.5 w-3.5" />
+                {stateLogo ? "Custom PNG/JPG" : "Replace PNG/JPG"}
+                <input type="file" accept="image/*" onChange={handleUpload(setStateLogo)} className="hidden" />
+              </label>
+            </div>
+          </div>
+          <div className="flex items-center justify-between rounded bg-graphite border border-ash px-3 py-2 text-xs">
+            <span className="text-stone">MHI / Scheme Agency Logo</span>
+            <div className="flex items-center gap-2">
+              {mhiLogo && (
+                <button
+                  type="button"
+                  onClick={() => setMhiLogo(null)}
+                  className="inline-flex items-center gap-1 text-stone hover:text-ivory"
+                  title="Restore default MHI logo"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Reset
+                </button>
+              )}
+              <label className="inline-flex items-center gap-1 text-gold-text cursor-pointer hover:underline">
+                <Upload className="h-3.5 w-3.5" />
+                {mhiLogo ? "Custom PNG/JPG" : "Replace PNG/JPG"}
+                <input type="file" accept="image/*" onChange={handleUpload(setMhiLogo)} className="hidden" />
+              </label>
+            </div>
+          </div>
         </div>
 
         {payload ? (
           <div className="mt-4 rounded border border-ash bg-white text-slate-900 p-6 space-y-4 shadow-inner">
-            <div className="flex items-center justify-between border-b-2 border-[#292B2D] pb-3">
-              <div className="h-12 w-24 border border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-500">
-                {stateLogo ? <img src={stateLogo} alt="State logo" className="max-h-10" /> : "State Govt Logo"}
+            <div className="flex items-center justify-between gap-3 border-b-2 border-[#292B2D] pb-3">
+              <div className="h-14 w-40 shrink-0 flex items-center justify-center text-[10px] text-slate-500">
+                {effectiveStateLogo ? (
+                  <img
+                    src={effectiveStateLogo}
+                    alt={`${payload.document.header.state_name} Government Logo`}
+                    className="h-14 w-full object-contain"
+                  />
+                ) : (
+                  <div className="h-12 w-32 border border-dashed border-slate-300 flex items-center justify-center">
+                    State Govt Logo
+                  </div>
+                )}
               </div>
-              <div className="text-center px-4">
+              <div className="text-center px-2 flex-1">
                 <div className="text-sm font-bold text-slate-900">{payload.document.header.title}</div>
                 <div className="text-xs text-slate-600 mt-0.5 tabular-nums">
                   Ref: <strong>{payload.document.header.reference_no}</strong> · FY {payload.document.header.financial_year} ·{" "}
                   {payload.document.header.state_name}
                 </div>
               </div>
-              <div className="h-12 w-24 border border-dashed border-slate-300 flex items-center justify-center text-[10px] text-slate-500">
-                {mhiLogo ? <img src={mhiLogo} alt="Agency logo" className="max-h-10" /> : "MHI / Agency Logo"}
+              <div className="h-14 w-40 shrink-0 flex items-center justify-center text-[10px] text-slate-500">
+                {effectiveMhiLogo ? (
+                  <img
+                    src={effectiveMhiLogo}
+                    alt="MHI Ministry of Heavy Industries Logo"
+                    className="h-14 w-full object-contain"
+                  />
+                ) : (
+                  <div className="h-12 w-32 border border-dashed border-slate-300 flex items-center justify-center">
+                    MHI / Agency Logo
+                  </div>
+                )}
               </div>
             </div>
 
@@ -345,4 +419,6 @@ export const ProposalPdfModal: React.FC<{
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalContent, document.body) : modalContent;
 };

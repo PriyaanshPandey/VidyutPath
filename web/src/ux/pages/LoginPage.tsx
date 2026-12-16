@@ -1,314 +1,54 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, KeyRound, Search, ShieldCheck, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Fuel,
+  HelpCircle,
+  KeyRound,
+  Layers,
+  Search,
+  ShieldCheck,
+  User,
+  Zap,
+} from "lucide-react";
 import { useAuth } from "../AuthContext";
+import { useTheme } from "../ThemeContext";
 import { ThemeToggle } from "../components/ThemeToggle";
+import evLoginBgDark from "../../assets/ev-login-bg.png";
+import evLoginBgLight from "../../assets/ev-login-bg-light.png";
 
-const LOOP_MS = 3800;
-const SEGMENTS = 8;
+const FEATURED_STATES_DARK = ["MH", "KA", "TN", "UP", "DL", "GJ", "RJ", "HR", "MP"];
 
-function cubicPoint(
-  t: number,
-  p0: [number, number],
-  p1: [number, number],
-  p2: [number, number],
-  p3: [number, number],
-): [number, number] {
-  const u = 1 - t;
-  const tt = t * t;
-  const uu = u * u;
-  return [
-    uu * u * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + tt * t * p3[0],
-    uu * u * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + tt * t * p3[1],
-  ];
-}
+const TOP5_LIGHT_STATES: Array<{ iso: string; fleet: string }> = [
+  { iso: "UP", fleet: "1.31M" },
+  { iso: "MH", fleet: "0.59M" },
+  { iso: "KA", fleet: "0.52M" },
+  { iso: "BR", fleet: "0.41M" },
+  { iso: "DL", fleet: "0.39M" },
+];
 
-/** Smooth continuous EV charging diorama matching Control Room palette */
-const EvLoginShowcaseVisual: React.FC = () => {
-  const [phase, setPhase] = useState(0);
-  const startRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setPhase(0.75);
-      return;
-    }
-    let raf = 0;
-    const step = (now: number) => {
-      if (startRef.current === null) startRef.current = now;
-      setPhase(((now - startRef.current) % LOOP_MS) / LOOP_MS);
-      raf = window.requestAnimationFrame(step);
-    };
-    raf = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(raf);
-  }, []);
-
-  // 0.00..0.18 arrive & park | 0.18..0.82 rapid charge 14% -> 100% | 0.82..1.00 charged surge & exit
-  const isArriving = phase < 0.18;
-  const isCharging = phase >= 0.18 && phase < 0.82;
-  const isLeaving = phase >= 0.82;
-
-  let carX = 112;
-  if (isArriving) {
-    const u = 1 - Math.pow(1 - phase / 0.18, 3);
-    carX = -95 + (112 + 95) * u;
-  } else if (isLeaving) {
-    const u = Math.pow((phase - 0.82) / 0.18, 3);
-    carX = 112 + 340 * u;
-  }
-
-  let soc = 0.16;
-  if (isCharging) {
-    soc = 0.16 + 0.84 * ((phase - 0.18) / (0.82 - 0.18));
-  } else if (isLeaving) {
-    soc = 1.0;
-  }
-
-  const litBars = Math.max(1, Math.min(SEGMENTS, Math.round(soc * SEGMENTS)));
-  const accent = soc < 0.32 ? "#E47768" : soc < 0.65 ? "#E5AD55" : "#A3C9A5";
-  const glow =
-    soc < 0.32
-      ? "rgba(228,119,104,0.35)"
-      : soc < 0.65
-        ? "rgba(229,173,85,0.35)"
-        : "rgba(163,201,165,0.42)";
-
-  let cableOut = 0;
-  if (isCharging) {
-    const cu = (phase - 0.18) / (0.82 - 0.18);
-    if (cu < 0.1) cableOut = cu / 0.1;
-    else if (cu > 0.92) cableOut = Math.max(0, 1 - (cu - 0.92) / 0.08);
-    else cableOut = 1;
-  }
-
-  const cStart: [number, number] = [292, 118];
-  const c1: [number, number] = [278, 160];
-  const c2: [number, number] = [245, 158];
-  const cEnd: [number, number] = [292 + (218 - 292) * cableOut, 118 + (136 - 118) * cableOut];
-  const cablePath = `M ${cStart[0]} ${cStart[1]} C ${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${cEnd[0]} ${cEnd[1]}`;
-
-  const wheelDeg = isArriving
-    ? (phase / 0.18) * 420
-    : isLeaving
-      ? 420 + ((phase - 0.82) / 0.18) * 860
-      : 420;
-
-  return (
-    <div className="relative rounded-md border border-ash bg-[#151B20] p-4 overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(circle at 65% 42%, ${glow.replace("0.42", "0.14")}, transparent 65%)`,
-        }}
-      />
-
-      <svg viewBox="0 0 380 198" className="relative w-full h-auto" aria-hidden="true">
-        <defs>
-          <filter id="loginGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="2.4" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <linearGradient id="loginBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor={isLeaving ? "#EEF2F6" : "#A3C9A5"} stopOpacity="0.4" />
-            <stop offset="100%" stopColor={isLeaving ? "#EEF2F6" : "#A3C9A5"} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* Subtle city silhouette */}
-        <g opacity="0.2" fill="#2B3640">
-          <rect x="20" y="96" width="18" height="62" rx="2" />
-          <rect x="44" y="82" width="22" height="76" rx="2" />
-          <rect x="74" y="104" width="16" height="54" rx="2" />
-          <rect x="334" y="88" width="20" height="70" rx="2" />
-        </g>
-
-        {/* Elevated Segmented Battery Tower (top left of scene) */}
-        <g transform="translate(26, 18)" style={{ filter: `drop-shadow(0 0 8px ${glow})` }}>
-          <rect x="14" y="0" width="16" height="6" rx="2" fill="#2B3640" stroke="#3D4C59" />
-          <rect
-            x="2"
-            y="6"
-            width="40"
-            height="68"
-            rx="8"
-            fill="#1B2228"
-            stroke={isCharging || isLeaving ? accent : "#3D4C59"}
-            strokeWidth="2"
-          />
-          <rect x="6" y="10" width="32" height="60" rx="5" fill="#101519" />
-          {Array.from({ length: SEGMENTS }).map((_, i) => {
-            const lit = i < litBars;
-            const by = 62 - i * 6.9;
-            return (
-              <rect
-                key={i}
-                x="9"
-                y={by}
-                width="26"
-                height="4.8"
-                rx="1.6"
-                fill={lit ? accent : "#1B2228"}
-              />
-            );
-          })}
-          {isCharging && (
-            <path
-              d="M25 25 L16 40 H22 L19 52 L29 36 H23 Z"
-              fill="#EEF2F6"
-              stroke="#101519"
-              strokeWidth="1.2"
-            />
-          )}
-        </g>
-
-        {/* Highway asphalt */}
-        <rect x="0" y="158" width="380" height="40" fill="#101519" />
-        <line x1="0" y1="158" x2="380" y2="158" stroke="#3D4C59" strokeWidth="1.2" />
-        {[24, 88, 152, 216, 280, 344].map((rx) => (
-          <rect
-            key={rx}
-            x={rx}
-            y="174"
-            width="28"
-            height="3"
-            rx="1.5"
-            fill={isLeaving ? "#A3C9A5" : "#3D4C59"}
-          />
-        ))}
-
-        {/* Charging pad glow */}
-        <ellipse
-          cx="188"
-          cy="161"
-          rx="74"
-          ry="7"
-          fill={isCharging ? "rgba(163,201,165,0.2)" : "rgba(61,76,89,0.14)"}
-        />
-
-        {/* DC Fast Charger Pylon */}
-        <g transform="translate(288, 60)">
-          <rect x="3" y="92" width="40" height="6" rx="2" fill="#2B3640" />
-          <rect
-            x="8"
-            y="10"
-            width="30"
-            height="82"
-            rx="6"
-            fill="#232C34"
-            stroke={isCharging || isLeaving ? "#A3C9A5" : "#3D4C59"}
-            strokeWidth="1.5"
-          />
-          <path d="M2 12 L44 12 L40 4 L6 4 Z" fill="#2B3640" />
-          <rect x="13" y="20" width="20" height="22" rx="3" fill="#151B20" />
-          <rect
-            x="16"
-            y={23 + 16 * (1 - soc)}
-            width="14"
-            height={Math.max(2, 16 * soc)}
-            rx="1.5"
-            fill={accent}
-            filter="url(#loginGlow)"
-          />
-          <circle cx="4" cy="58" r="3.5" fill="#151B20" stroke="#A3C9A5" strokeWidth="1.4" />
-        </g>
-
-        {/* Charging Cable + Energy Orbs */}
-        {cableOut > 0.05 && (
-          <g>
-            <path d={cablePath} fill="none" stroke="#101519" strokeWidth="5.2" strokeLinecap="round" />
-            <path
-              d={cablePath}
-              fill="none"
-              stroke="#A3C9A5"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              filter="url(#loginGlow)"
-            />
-            {cableOut > 0.85 &&
-              [0, 0.33, 0.66].map((off) => {
-                const ot = (((phase - 0.18) * 5.8 + off) % 1 + 1) % 1;
-                const [ox, oy] = cubicPoint(ot, cStart, c1, c2, cEnd);
-                return <circle key={off} cx={ox} cy={oy} r="3.6" fill="#EEF2F6" filter="url(#loginGlow)" />;
-              })}
-          </g>
-        )}
-
-        {/* Parked/Animated EV */}
-        <g transform={`translate(${carX}, 105)`}>
-          {(isCharging || isLeaving) && (
-            <ellipse
-              cx="62"
-              cy="50"
-              rx={isLeaving ? 62 : 48}
-              ry="5"
-              fill={isCharging ? "rgba(163,201,165,0.28)" : "rgba(120,185,154,0.34)"}
-              filter="url(#loginGlow)"
-            />
-          )}
-          <polygon
-            points={`118,26 ${118 + (isLeaving ? 110 : 65)},14 ${118 + (isLeaving ? 110 : 65)},42 118,32`}
-            fill="url(#loginBeam)"
-            opacity={isLeaving ? 0.95 : isArriving ? 0.55 : 0.28}
-          />
-          <path
-            d="M 8 33 L 12 21 C 18 13, 32 6, 52 6 L 76 6 C 92 6, 106 15, 116 21 L 122 28 C 124 32, 122 40, 116 41 L 12 41 C 6 41, 5 37, 8 33 Z"
-            fill="#2B3640"
-            stroke={isCharging || isLeaving ? "#A3C9A5" : "#3D4C59"}
-            strokeWidth="1.5"
-          />
-          <path
-            d="M 31 20 C 37 12, 48 9, 60 9 L 74 9 C 86 9, 95 14, 102 20 Z"
-            fill="#151B20"
-            stroke="#3D4C59"
-            strokeWidth="1"
-          />
-          <rect x="42" y="29" width="40" height="3.5" rx="1.75" fill="#151B20" />
-          <rect
-            x="42"
-            y="29"
-            width={Math.max(4, 40 * soc)}
-            height="3.5"
-            rx="1.75"
-            fill={accent}
-            filter="url(#loginGlow)"
-          />
-          <circle
-            cx="104"
-            cy="32"
-            r="3"
-            fill={isCharging ? "#A3C9A5" : "#1B2228"}
-            stroke="#EEF2F6"
-            strokeWidth="0.9"
-          />
-          {[28, 96].map((wx) => (
-            <g key={wx} transform={`translate(${wx}, 41)`}>
-              <circle r="10.5" fill="#151B20" stroke="#3D4C59" strokeWidth="2" />
-              <circle r="6" fill="#1B2228" stroke={isLeaving ? "#A3C9A5" : "#9AA9B8"} strokeWidth="1.1" />
-              <g transform={`rotate(${wheelDeg})`}>
-                <line x1="-4.8" y1="0" x2="4.8" y2="0" stroke="#9AA9B8" strokeWidth="1.2" />
-                <line x1="0" y1="-4.8" x2="0" y2="4.8" stroke="#9AA9B8" strokeWidth="1.2" />
-              </g>
-            </g>
-          ))}
-        </g>
-      </svg>
-    </div>
-  );
-};
+const AshokaEmblem: React.FC<{ isLight: boolean }> = ({ isLight }) => (
+  <svg
+    viewBox="0 0 36 44"
+    className={`h-8 w-7 shrink-0 ${isLight ? "text-[#0F172A]/90" : "text-[#EEF2F6]/90"}`}
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M18 3c-2.2 0-4 1.7-4 3.8 0 1 .4 1.9 1.1 2.6-.9.7-1.6 1.8-1.6 3.1v4.2h9v-4.2c0-1.3-.7-2.4-1.6-3.1.7-.7 1.1-1.6 1.1-2.6C22 4.7 20.2 3 18 3zm-6.5 15.5c-1.4 0-2.5 1.1-2.5 2.5v5.5h3.5v-5.5c0-.6.4-1 1-1h9c.6 0 1 .4 1 1v5.5H27V21c0-1.4-1.1-2.5-2.5-2.5h-13zm-2 9.5h17v2.2h-17V28zm2.2 3.5h12.6l-1.3 4.5H13l-1.3-4.5zm1.8 6h9v1.8h-9v-1.8z" />
+    <circle cx="18" cy="23.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.1" />
+  </svg>
+);
 
 export const LoginPage: React.FC = () => {
   const { login, demoMode, demoAccounts } = useAuth();
+  const { isLight } = useTheme();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const nextPath = searchParams.get("next");
 
   const [tab, setTab] = useState<"portal" | "credentials">(demoMode ? "portal" : "credentials");
+  const [showAllStates, setShowAllStates] = useState(false);
   const [stateFilter, setStateFilter] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -326,17 +66,47 @@ export const LoginPage: React.FC = () => {
     [demoAccounts],
   );
 
-  const stateAccounts = useMemo(() => {
-    const list = demoAccounts.filter((a) => a.role === "STATE_OFFICER");
+  const allStateAccounts = useMemo(
+    () => demoAccounts.filter((a) => a.role === "STATE_OFFICER"),
+    [demoAccounts],
+  );
+
+  const stateByIso = useMemo(
+    () =>
+      new Map(
+        allStateAccounts.map((a) => [(a.iso_code || a.state_code || "").toUpperCase(), a]),
+      ),
+    [allStateAccounts],
+  );
+
+  const displayedStates = useMemo(() => {
     const q = stateFilter.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter(
-      (a) =>
-        a.label.toLowerCase().includes(q) ||
-        (a.iso_code ?? a.state_code ?? "").toLowerCase().includes(q) ||
-        a.username.toLowerCase().includes(q),
+    if (q) {
+      return allStateAccounts.filter(
+        (a) =>
+          a.label.toLowerCase().includes(q) ||
+          (a.iso_code ?? a.state_code ?? "").toLowerCase().includes(q) ||
+          a.username.toLowerCase().includes(q),
+      );
+    }
+    if (showAllStates) return allStateAccounts;
+
+    const picked = FEATURED_STATES_DARK.map((code) => stateByIso.get(code)).filter(
+      (a): a is (typeof allStateAccounts)[number] => Boolean(a),
     );
-  }, [demoAccounts, stateFilter]);
+    return picked.length >= 6 ? picked : allStateAccounts.slice(0, 9);
+  }, [allStateAccounts, showAllStates, stateByIso, stateFilter]);
+
+  const top5LightItems = useMemo(
+    () =>
+      TOP5_LIGHT_STATES.map((item, idx) => {
+        const acc = stateByIso.get(item.iso);
+        return acc ? { ...item, rank: idx + 1, acc } : null;
+      }).filter((x): x is { iso: string; fleet: string; rank: number; acc: (typeof allStateAccounts)[number] } =>
+        Boolean(x),
+      ),
+    [stateByIso],
+  );
 
   const routeAfterLogin = (role: string, isoCode?: string | null, rawCode?: string | null) => {
     if (role === "CENTRAL_OFFICER") {
@@ -375,221 +145,552 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-graphite text-ivory flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="w-full max-w-6xl space-y-5">
-        <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 rounded border border-ash bg-rail px-3.5 py-1.5 text-xs font-medium text-ivory hover:text-gold-text hover:bg-charcoal transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Control Room</span>
-          </Link>
-          <ThemeToggle />
-        </div>
+  const showTop5RankedLight = isLight && !showAllStates && !stateFilter.trim();
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Panel: Animated EV Fast-Charging Station Showcase */}
-          <section className="lg:col-span-5 bg-rail border border-ash rounded-md p-6 flex flex-col justify-between gap-6 shadow-2xl">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded bg-tint-gold border border-champagne/50 text-gold-text shrink-0">
-                  <Zap className="h-5 w-5" />
+  return (
+    <div
+      className={`relative min-h-screen overflow-hidden flex flex-col transition-colors ${
+        isLight ? "bg-[#F4FAF6] text-[#0F172A]" : "bg-[#101519] text-[#EEF2F6]"
+      }`}
+    >
+      {/* Full-bleed EV background (Dark: Teal Glow Sunset | Light: Minimal Mint Landscape) */}
+      <img
+        src={isLight ? evLoginBgLight : evLoginBgDark}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left-bottom"
+        aria-hidden="true"
+      />
+      {/* Scrim tuned per theme so bottom-left EV landscape & right India/solar artwork stay vivid */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: isLight
+            ? "radial-gradient(ellipse 46% 42% at 24% 36%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.12) 60%, rgba(255,255,255,0) 100%)"
+            : "linear-gradient(110deg, rgba(16,21,25,0.68) 0%, rgba(21,27,32,0.22) 44%, rgba(16,21,25,0.58) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Top Navigation Bar */}
+      <header
+        className={`relative z-10 border-b backdrop-blur-md ${
+          isLight
+            ? "border-[#DCE8E0] bg-white/85"
+            : "border-[#3D4C59]/60 bg-[#101519]/75"
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <AshokaEmblem isLight={isLight} />
+              <div className="leading-tight">
+                <div className={`text-[11px] font-semibold ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                  भारत सरकार
+                </div>
+                <div className={`text-[10px] ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                  Government of India
+                </div>
+              </div>
+            </div>
+
+            <span className={`h-6 w-px hidden sm:block ${isLight ? "bg-[#CBD5DE]" : "bg-[#3D4C59]"}`} />
+
+            <div className="flex items-center gap-3 min-w-0">
+              <span
+                className={`text-lg font-extrabold tracking-tight shrink-0 ${
+                  isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"
+                }`}
+              >
+                Vidyut<span className={isLight ? "text-[#138644]" : "text-[#8CE07A]"}>Path</span>
+              </span>
+              <span className={`h-5 w-px hidden md:block ${isLight ? "bg-[#CBD5DE]" : "bg-[#3D4C59]"}`} />
+              <span
+                className={`hidden md:inline text-xs font-medium truncate ${
+                  isLight ? "text-[#334155]" : "text-[#DCE4EC]/80"
+                }`}
+              >
+                National EV Charging Infrastructure Planning Portal
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                isLight
+                  ? "border-[#CBD5DE] bg-white text-[#0F172A] hover:border-[#138644] hover:text-[#138644]"
+                  : "border-[#3D4C59] bg-[#1B2228]/80 text-[#EEF2F6] hover:border-[#8CE07A]/70 hover:text-[#8CE07A]"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>Public Control Room</span>
+            </Link>
+            <Link
+              to="/help"
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                isLight ? "text-[#475569] hover:text-[#0F172A]" : "text-[#9AA9B8] hover:text-[#EEF2F6]"
+              }`}
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span>Help</span>
+            </Link>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      {/* Main Hero + Glassmorphic Sign-In Layout */}
+      <main className="relative z-10 flex-1 flex items-center">
+        <div className="mx-auto w-full max-w-[1380px] px-5 py-8 sm:px-8 lg:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Hero Copy + National KPIs (lifted cleanly into upper-left sky above EV canopy) */}
+            <section className={`lg:col-span-5 space-y-5 ${isLight ? "pb-16 lg:pb-40" : "pb-10 lg:pb-28"}`}>
+              {isLight ? (
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#BBE5C8] bg-white/85 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#15803D] shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+                  <span>MHI · ICAT National EV Infrastructure Console</span>
+                </div>
+              ) : (
+                <div className="h-1 w-9 rounded-full bg-[#8CE07A]" />
+              )}
+
+              <div className="space-y-3">
+                <h1
+                  className={`text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] ${
+                    isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"
+                  }`}
+                >
+                  Planning India’s
+                  <br />
+                  <span className={isLight ? "text-[#15803D]" : ""}>Electric Future</span>
+                </h1>
+                <p
+                  className={`max-w-md text-sm sm:text-[15px] leading-relaxed ${
+                    isLight ? "text-[#334155] font-medium" : "text-[#DCE4EC]/85"
+                  }`}
+                >
+                  A national platform to review proposals, allocate resources and plan a reliable,
+                  accessible and balanced EV charging network across India.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div
+                  className={`flex items-center gap-2.5 ${
+                    isLight
+                      ? "rounded-xl border border-[#CBE4D4] bg-white/82 backdrop-blur-md px-3.5 py-2 shadow-sm"
+                      : "pr-3"
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-lg border ${
+                      isLight
+                        ? "border-[#BBE5C8] bg-[#ECFDF3] text-[#15803D]"
+                        : "border-[#8CE07A]/40 bg-[#1D2C20]/80 text-[#8CE07A]"
+                    }`}
+                  >
+                    <Zap className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className={`text-base font-extrabold leading-tight ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                      6.40M
+                    </div>
+                    <div className={`text-[11px] ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                      Active EV Fleet
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`flex items-center gap-2.5 ${
+                    isLight
+                      ? "rounded-xl border border-[#CBE4D4] bg-white/82 backdrop-blur-md px-3.5 py-2 shadow-sm"
+                      : "pr-3"
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-lg border ${
+                      isLight
+                        ? "border-[#BBE5C8] bg-[#ECFDF3] text-[#15803D]"
+                        : "border-[#8CE07A]/40 bg-[#1D2C20]/80 text-[#8CE07A]"
+                    }`}
+                  >
+                    <Fuel className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className={`text-base font-extrabold leading-tight ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                      26,703
+                    </div>
+                    <div className={`text-[11px] ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                      Existing Chargers
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`flex items-center gap-2.5 ${
+                    isLight
+                      ? "rounded-xl border border-[#CBE4D4] bg-white/82 backdrop-blur-md px-3.5 py-2 shadow-sm"
+                      : ""
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-lg border ${
+                      isLight
+                        ? "border-[#BBE5C8] bg-[#ECFDF3] text-[#15803D]"
+                        : "border-[#8CE07A]/40 bg-[#1D2C20]/80 text-[#8CE07A]"
+                    }`}
+                  >
+                    <Layers className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className={`text-base font-extrabold leading-tight ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                      36
+                    </div>
+                    <div className={`text-[11px] ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                      States &amp; UTs
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Right Glassmorphic Officer Sign In Card */}
+            <section
+              className={`lg:col-span-7 rounded-2xl border backdrop-blur-xl p-6 sm:p-7 flex flex-col gap-5 ${
+                isLight
+                  ? "border-white/90 ring-1 ring-[#16A34A]/15 bg-white/82 shadow-[0_20px_54px_rgba(16,68,38,0.10)]"
+                  : "border-[#3D4C59]/80 bg-[#1B2228]/78 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+              }`}
+            >
+              {/* Card Header */}
+              <div className="flex items-center gap-3.5">
+                <span
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                    isLight
+                      ? "border-[#BCE3C8] bg-[#ECFDF3] text-[#138644]"
+                      : "border-[#8CE07A]/40 bg-[#1D2C20]/80 text-[#8CE07A]"
+                  }`}
+                >
+                  <User className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-text">
-                    VidyutPath Planning Portal
-                  </div>
-                  <h1 className="text-xl font-extrabold tracking-tight text-ivory">
-                    Officer Access Gateway
-                  </h1>
+                  <h2 className={`text-xl font-bold tracking-tight ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                    Officer Sign In
+                  </h2>
+                  <p className={`text-xs mt-0.5 ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                    Access the planning portal as a Central or State / UT nodal officer.
+                  </p>
                 </div>
               </div>
 
-              <p className="text-xs text-stone leading-relaxed">
-                Sign in as the Central Ministry officer to review proposals and release national funds,
-                or enter any State / UT workspace to build district-level EV charging plans.
-              </p>
-
-              <EvLoginShowcaseVisual />
-            </div>
-
-            <div className="grid grid-cols-2 divide-x divide-ash border border-ash rounded bg-graphite text-xs overflow-hidden">
-              <div className="p-3">
-                <div className="text-[10px] uppercase tracking-wider text-stone">Central Portal</div>
-                <div className="font-bold text-gold-text mt-0.5">MHI / ICAT</div>
-                <div className="text-[11px] text-stone mt-0.5">Review · Allocate · Monitor</div>
-              </div>
-              <div className="p-3">
-                <div className="text-[10px] uppercase tracking-wider text-stone">State Coverage</div>
-                <div className="font-bold text-ivory mt-0.5">36 States & UTs</div>
-                <div className="text-[11px] text-stone mt-0.5">Assess · Propose · Rollout</div>
-              </div>
-            </div>
-          </section>
-
-          {/* Right Panel: Direct Central + All 36 States Login Grid OR Manual Credentials */}
-          <section className="lg:col-span-7 bg-rail border border-ash rounded-md p-6 flex flex-col gap-5 shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ash/70 pb-3.5">
-              <div className="inline-flex rounded bg-graphite p-1 border border-ash">
+              {/* Pill Tab Switcher */}
+              <div
+                className={`inline-flex w-full sm:w-auto self-start rounded-full border p-1 ${
+                  isLight ? "border-[#D8E5DD] bg-[#F4FAF6]" : "border-[#3D4C59] bg-[#151B20]/85"
+                }`}
+              >
                 {demoMode && demoAccounts.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setTab("portal")}
-                    className={`rounded px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    className={`rounded-full px-5 py-1.5 text-xs font-semibold transition-all ${
                       tab === "portal"
-                        ? "bg-champagne text-[#0E1418]"
-                        : "text-stone hover:text-ivory"
+                        ? isLight
+                          ? "bg-[#138644] text-white shadow-sm"
+                          : "bg-[#8CE07A] text-[#101519] shadow-sm"
+                        : isLight
+                          ? "text-[#475569] hover:text-[#0F172A]"
+                          : "text-[#9AA9B8] hover:text-[#EEF2F6]"
                     }`}
                   >
-                    Officer Quick Sign-In
+                    Quick Access
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => setTab("credentials")}
-                  className={`rounded px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded-full px-5 py-1.5 text-xs font-semibold transition-all ${
                     tab === "credentials"
-                      ? "bg-champagne text-[#0E1418]"
-                      : "text-stone hover:text-ivory"
+                      ? isLight
+                        ? "bg-[#138644] text-white shadow-sm"
+                        : "bg-[#8CE07A] text-[#101519] shadow-sm"
+                      : isLight
+                        ? "text-[#475569] hover:text-[#0F172A]"
+                        : "text-[#9AA9B8] hover:text-[#EEF2F6]"
                   }`}
                 >
-                  Username & Password
+                  Username &amp; Password
                 </button>
               </div>
-              <span className="text-[11px] text-stone">Seeded Officer Roles</span>
-            </div>
 
-            {error && (
-              <div className="border-l-[3px] border-l-dusty-coral bg-tint-coral px-3.5 py-2.5 text-xs text-dusty-coral">
-                {error}
-              </div>
-            )}
+              {error && (
+                <div
+                  className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+                    isLight
+                      ? "bg-rose-50 border-rose-200 text-rose-800"
+                      : "bg-[#E47768]/15 border-[#E47768]/45 text-[#EEF2F6]"
+                  }`}
+                >
+                  {error}
+                </div>
+              )}
 
-            {tab === "portal" && demoMode && demoAccounts.length > 0 ? (
-              <div className="space-y-5 flex-1 flex flex-col">
-                {/* Central Officer Hero Login Button */}
-                {centralAccount && (
-                  <button
-                    type="button"
-                    disabled={submitting !== null}
-                    onClick={() => void handleQuickSignIn(centralAccount.username, centralAccount.role)}
-                    className="group w-full rounded bg-graphite border border-champagne/50 p-4 flex items-center justify-between gap-3 text-left hover:border-champagne hover:bg-tint-gold transition-all disabled:opacity-50"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-champagne text-[#0E1418]">
-                        <ShieldCheck className="h-5 w-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-extrabold text-ivory">
-                            Central Officer Login (MHI / ICAT)
-                          </span>
-                          <span className="rounded bg-tint-gold border border-champagne/40 px-2 py-0.5 text-[10px] font-bold text-gold-text">
-                            ALL INDIA
-                          </span>
-                        </div>
-                        <div className="text-xs text-stone truncate mt-0.5">
-                          {centralAccount.hint}
+              {tab === "portal" && demoMode && demoAccounts.length > 0 ? (
+                <div className="space-y-4 flex-1 flex flex-col">
+                  {/* Central Officer Hero Card */}
+                  {centralAccount && (
+                    <button
+                      type="button"
+                      disabled={submitting !== null}
+                      onClick={() => void handleQuickSignIn(centralAccount.username, centralAccount.role)}
+                      className={`group w-full rounded-xl border p-4 flex items-center justify-between gap-3 text-left transition-all disabled:opacity-50 ${
+                        isLight
+                          ? "border-[#BCE3C8] bg-[#F4FBF6] hover:border-[#138644] hover:bg-[#EAF7EE]"
+                          : "border-[#8CE07A]/45 bg-[#151B20]/80 hover:border-[#8CE07A] hover:bg-[#1D2C20]/65"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                            isLight
+                              ? "bg-[#DCF4E4] text-[#138644]"
+                              : "bg-[#8CE07A] text-[#101519]"
+                          }`}
+                        >
+                          <ShieldCheck className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className={`text-sm font-bold ${isLight ? "text-[#0F172A]" : "text-[#EEF2F6]"}`}>
+                              Central Officer Login (MHI / ICAT)
+                            </span>
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-wide ${
+                                isLight
+                                  ? "border-[#BCE3C8] bg-[#E3F5E9] text-[#138644]"
+                                  : "border-[#8CE07A]/35 bg-[#1D2C20] text-[#8CE07A]"
+                              }`}
+                            >
+                              ALL INDIA
+                            </span>
+                          </div>
+                          <div className={`text-xs truncate mt-0.5 ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                            All-India Console: Review Proposals, Allocate Funds &amp; Monitor Rollout
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded bg-champagne px-3.5 py-1.5 text-xs font-bold text-[#0E1418] shrink-0 group-hover:opacity-90">
-                      <span>{submitting === centralAccount.username ? "Entering..." : "Enter"}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
-                )}
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-bold shrink-0 transition-colors ${
+                          isLight
+                            ? "bg-[#138644] text-white group-hover:bg-[#0F6E37]"
+                            : "bg-[#8CE07A] text-[#101519] group-hover:bg-[#6ED484]"
+                        }`}
+                      >
+                        <span>{submitting === centralAccount.username ? "Entering..." : "Enter"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  )}
 
-                {/* All 36 States & Union Territories Login Grid */}
-                <div className="space-y-3 flex-1 flex flex-col min-h-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-stone">
-                        State & UT Nodal Officer Logins ({stateAccounts.length})
-                      </h2>
+                  {/* State & UT Nodal Officer Logins */}
+                  <div className="space-y-3 flex-1 flex flex-col min-h-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className={`text-xs font-bold tracking-wide ${isLight ? "text-[#0F172A]" : "text-[#DCE4EC]"}`}>
+                        {showTop5RankedLight
+                          ? `Top 5 States (by EV Fleet) · Logins (${allStateAccounts.length})`
+                          : `State & UT Nodal Officer Logins (${allStateAccounts.length})`}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAllStates((prev) => !prev);
+                          if (showAllStates) setStateFilter("");
+                        }}
+                        className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors ${
+                          isLight
+                            ? "text-[#138644] hover:text-[#0F6E37]"
+                            : "text-[#8CE07A] hover:text-[#EEF2F6]"
+                        }`}
+                      >
+                        <span>
+                          {showAllStates
+                            ? isLight
+                              ? "Show Top 5"
+                              : "Show Top 9"
+                            : "View All"}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-                    <div className="relative w-full sm:w-64">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone" />
-                      <input
-                        type="text"
-                        value={stateFilter}
-                        onChange={(e) => setStateFilter(e.target.value)}
-                        placeholder="Search any State or UT..."
-                        className="w-full rounded bg-graphite border border-ash pl-8 pr-3 py-1.5 text-xs text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
-                      />
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto pr-1">
-                    {stateAccounts.map((acc) => {
-                      const iso = acc.iso_code || acc.state_code || "";
-                      const isBusy = submitting === acc.username;
-                      return (
-                        <button
-                          key={acc.username}
-                          type="button"
-                          disabled={submitting !== null}
-                          onClick={() => void handleQuickSignIn(acc.username, acc.role)}
-                          className="group flex items-center gap-2 rounded border border-ash bg-graphite px-2.5 py-2 text-left hover:border-champagne/60 hover:bg-tint-gold transition-all disabled:opacity-50"
-                        >
-                          <span className="shrink-0 flex h-7 w-8 items-center justify-center rounded-sm bg-charcoal text-[10.5px] font-extrabold text-gold-text group-hover:bg-champagne group-hover:text-[#0E1418] transition-colors">
-                            {iso}
-                          </span>
-                          <span className="min-w-0 flex-1 text-xs font-semibold text-ivory truncate">
-                            {isBusy ? "Signing in..." : acc.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                    {stateAccounts.length === 0 && (
-                      <div className="col-span-full py-6 text-center text-xs text-stone">
-                        No state matches "{stateFilter}".
+                    {(isLight || showAllStates) && (
+                      <div className="relative">
+                        <Search
+                          className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 ${
+                            isLight ? "text-[#64748B]" : "text-[#9AA9B8]"
+                          }`}
+                        />
+                        <input
+                          type="text"
+                          value={stateFilter}
+                          onChange={(e) => setStateFilter(e.target.value)}
+                          placeholder="Search any State or UT..."
+                          className={`w-full rounded-full border pl-8 pr-3 py-1.5 text-xs focus:outline-none ${
+                            isLight
+                              ? "bg-white border-[#CBD5DE] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#138644]"
+                              : "bg-[#151B20]/90 border-[#3D4C59] text-[#EEF2F6] placeholder:text-[#9AA9B8] focus:border-[#8CE07A]"
+                          }`}
+                        />
+                      </div>
+                    )}
+
+                    {showTop5RankedLight && top5LightItems.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        {top5LightItems.map(({ iso, fleet, rank, acc }) => {
+                          const isBusy = submitting === acc.username;
+                          return (
+                            <button
+                              key={acc.username}
+                              type="button"
+                              disabled={submitting !== null}
+                              onClick={() => void handleQuickSignIn(acc.username, acc.role)}
+                              className="group rounded-xl border border-[#DCE8E0] bg-white px-3 py-3 text-center hover:border-[#138644] hover:bg-[#F4FBF6] transition-all disabled:opacity-50 flex flex-col items-center gap-1.5"
+                            >
+                              <div className="flex items-center gap-1.5">
+                                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#138644] text-[10px] font-bold text-white">
+                                  {rank}
+                                </span>
+                                <span className="rounded-md bg-[#E3F5E9] px-1.5 py-0.5 text-[10px] font-bold text-[#138644]">
+                                  {iso}
+                                </span>
+                              </div>
+                              <div className="text-xs font-medium text-[#334155] group-hover:text-[#0F172A] truncate max-w-full">
+                                {isBusy ? "Signing in..." : acc.label}
+                              </div>
+                              <div className="text-sm font-extrabold text-[#0F172A] underline decoration-[#138644]/70 underline-offset-4">
+                                {fleet}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div
+                        className={`grid grid-cols-2 sm:grid-cols-3 gap-2.5 ${
+                          showAllStates ? "max-h-[260px] overflow-y-auto pr-1" : ""
+                        }`}
+                      >
+                        {displayedStates.map((acc) => {
+                          const iso = acc.iso_code || acc.state_code || "";
+                          const isBusy = submitting === acc.username;
+                          return (
+                            <button
+                              key={acc.username}
+                              type="button"
+                              disabled={submitting !== null}
+                              onClick={() => void handleQuickSignIn(acc.username, acc.role)}
+                              className={`group flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-all disabled:opacity-50 ${
+                                isLight
+                                  ? "border-[#DCE8E0] bg-white hover:border-[#138644] hover:bg-[#F4FBF6]"
+                                  : "border-[#3D4C59]/80 bg-[#151B20]/75 hover:border-[#8CE07A]/70 hover:bg-[#1D2C20]/60"
+                              }`}
+                            >
+                              <span
+                                className={`shrink-0 flex h-7 w-8 items-center justify-center rounded-lg text-[10.5px] font-extrabold transition-colors ${
+                                  isLight
+                                    ? "bg-[#E3F5E9] text-[#138644] group-hover:bg-[#138644] group-hover:text-white"
+                                    : "bg-[#1D2C20] text-[#8CE07A] group-hover:bg-[#8CE07A] group-hover:text-[#101519]"
+                                }`}
+                              >
+                                {iso}
+                              </span>
+                              <span
+                                className={`min-w-0 flex-1 text-xs font-medium truncate ${
+                                  isLight
+                                    ? "text-[#334155] group-hover:text-[#0F172A]"
+                                    : "text-[#DCE4EC] group-hover:text-[#EEF2F6]"
+                                }`}
+                              >
+                                {isBusy ? "Signing in..." : acc.label}
+                              </span>
+                            </button>
+                          );
+                        })}
+                        {displayedStates.length === 0 && (
+                          <div className={`col-span-full py-6 text-center text-xs ${isLight ? "text-[#475569]" : "text-[#9AA9B8]"}`}>
+                            No state matches "{stateFilter}".
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
                 </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 max-w-md my-auto">
-                <div>
-                  <label className="block text-xs font-semibold text-stone mb-1.5">Username</label>
-                  <input
-                    type="text"
-                    required
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="e.g. state_mh, state_up, or central_mhi"
-                    className="w-full rounded bg-graphite border border-ash px-3.5 py-2.5 text-sm text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
-                  />
-                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4 max-w-md py-2">
+                  <div>
+                    <label
+                      className={`block text-xs font-semibold mb-1.5 ${
+                        isLight ? "text-[#334155]" : "text-[#DCE4EC]"
+                      }`}
+                    >
+                      Username
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="e.g. state_mh, state_up, or central_mhi"
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+                        isLight
+                          ? "bg-white border-[#CBD5DE] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#138644]"
+                          : "bg-[#151B20]/90 border-[#3D4C59] text-[#EEF2F6] placeholder:text-[#9AA9B8]/60 focus:border-[#8CE07A]"
+                      }`}
+                    />
+                  </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-stone mb-1.5">Password</label>
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter officer password"
-                    className="w-full rounded bg-graphite border border-ash px-3.5 py-2.5 text-sm text-ivory placeholder:text-stone/60 focus:border-champagne focus:outline-none"
-                  />
-                </div>
+                  <div>
+                    <label
+                      className={`block text-xs font-semibold mb-1.5 ${
+                        isLight ? "text-[#334155]" : "text-[#DCE4EC]"
+                      }`}
+                    >
+                      Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter officer password"
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+                        isLight
+                          ? "bg-white border-[#CBD5DE] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#138644]"
+                          : "bg-[#151B20]/90 border-[#3D4C59] text-[#EEF2F6] placeholder:text-[#9AA9B8]/60 focus:border-[#8CE07A]"
+                      }`}
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting !== null}
-                  className="w-full flex items-center justify-center gap-2 rounded bg-champagne py-2.5 text-sm font-bold text-[#0E1418] hover:bg-ivory hover:text-graphite transition-colors disabled:opacity-50"
-                >
-                  <KeyRound className="h-4 w-4" />
-                  <span>{submitting === "credentials" ? "Verifying session..." : "Sign In"}</span>
-                </button>
-              </form>
-            )}
-          </section>
+                  <button
+                    type="submit"
+                    disabled={submitting !== null}
+                    className={`w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition-colors disabled:opacity-50 ${
+                      isLight
+                        ? "bg-[#138644] text-white hover:bg-[#0F6E37]"
+                        : "bg-[#8CE07A] text-[#101519] hover:bg-[#6ED484]"
+                    }`}
+                  >
+                    <KeyRound className="h-4 w-4" />
+                    <span>{submitting === "credentials" ? "Verifying session..." : "Sign In"}</span>
+                  </button>
+                </form>
+              )}
+            </section>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

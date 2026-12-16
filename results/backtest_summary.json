@@ -1,0 +1,398 @@
+{
+  "command": "python -m evplan.recsys.backtest --states MH,KA,UP",
+  "states": [
+    "Maharashtra",
+    "Karnataka",
+    "Uttar Pradesh"
+  ],
+  "horizon_year": 2030,
+  "runtime_seconds": 292.49,
+  "backtest_metrics": [
+    {
+      "state": "Maharashtra",
+      "code": "MH",
+      "heldout_stations": 475,
+      "method": "v2",
+      "n_recommended": 475.0,
+      "hit_rate_500m_pct": 2.947,
+      "hit_rate_1km_pct": 5.474,
+      "mean_nearest_heldout_m": 23490.9,
+      "heldout_recall_1km_pct": 8.421
+    },
+    {
+      "state": "Maharashtra",
+      "code": "MH",
+      "heldout_stations": 475,
+      "method": "ux_service",
+      "n_recommended": 475.0,
+      "hit_rate_500m_pct": 1.053,
+      "hit_rate_1km_pct": 1.053,
+      "mean_nearest_heldout_m": 19810.02,
+      "heldout_recall_1km_pct": 2.316
+    },
+    {
+      "state": "Maharashtra",
+      "code": "MH",
+      "heldout_stations": 475,
+      "method": "population_only",
+      "n_recommended": 475.0,
+      "hit_rate_500m_pct": 0.0,
+      "hit_rate_1km_pct": 0.0,
+      "mean_nearest_heldout_m": 15215.65,
+      "heldout_recall_1km_pct": 0.0
+    },
+    {
+      "state": "Maharashtra",
+      "code": "MH",
+      "heldout_stations": 475,
+      "method": "random",
+      "n_recommended": 475.0,
+      "hit_rate_500m_pct": 6.61,
+      "hit_rate_1km_pct": 8.737,
+      "mean_nearest_heldout_m": 20345.367,
+      "heldout_recall_1km_pct": 14.474
+    },
+    {
+      "state": "Karnataka",
+      "code": "KA",
+      "heldout_stations": 3089,
+      "method": "v2",
+      "n_recommended": 994.0,
+      "hit_rate_500m_pct": 60.765,
+      "hit_rate_1km_pct": 72.636,
+      "mean_nearest_heldout_m": 5585.24,
+      "heldout_recall_1km_pct": 74.522
+    },
+    {
+      "state": "Karnataka",
+      "code": "KA",
+      "heldout_stations": 3089,
+      "method": "ux_service",
+      "n_recommended": 3089.0,
+      "hit_rate_500m_pct": 78.31,
+      "hit_rate_1km_pct": 87.31,
+      "mean_nearest_heldout_m": 2879.77,
+      "heldout_recall_1km_pct": 74.458
+    },
+    {
+      "state": "Karnataka",
+      "code": "KA",
+      "heldout_stations": 3089,
+      "method": "population_only",
+      "n_recommended": 3089.0,
+      "hit_rate_500m_pct": 77.145,
+      "hit_rate_1km_pct": 85.724,
+      "mean_nearest_heldout_m": 3206.58,
+      "heldout_recall_1km_pct": 74.296
+    },
+    {
+      "state": "Karnataka",
+      "code": "KA",
+      "heldout_stations": 3089,
+      "method": "random",
+      "n_recommended": 3089.0,
+      "hit_rate_500m_pct": 75.902,
+      "hit_rate_1km_pct": 85.083,
+      "mean_nearest_heldout_m": 3286.701,
+      "heldout_recall_1km_pct": 75.207
+    },
+    {
+      "state": "Uttar Pradesh",
+      "code": "UP",
+      "heldout_stations": 541,
+      "method": "v2",
+      "n_recommended": 541.0,
+      "hit_rate_500m_pct": 4.067,
+      "hit_rate_1km_pct": 6.839,
+      "mean_nearest_heldout_m": 33135.95,
+      "heldout_recall_1km_pct": 6.285
+    },
+    {
+      "state": "Uttar Pradesh",
+      "code": "UP",
+      "heldout_stations": 541,
+      "method": "ux_service",
+      "n_recommended": 541.0,
+      "hit_rate_500m_pct": 5.176,
+      "hit_rate_1km_pct": 11.091,
+      "mean_nearest_heldout_m": 25936.05,
+      "heldout_recall_1km_pct": 1.479
+    },
+    {
+      "state": "Uttar Pradesh",
+      "code": "UP",
+      "heldout_stations": 541,
+      "method": "population_only",
+      "n_recommended": 541.0,
+      "hit_rate_500m_pct": 4.806,
+      "hit_rate_1km_pct": 9.982,
+      "mean_nearest_heldout_m": 29899.89,
+      "heldout_recall_1km_pct": 2.218
+    },
+    {
+      "state": "Uttar Pradesh",
+      "code": "UP",
+      "heldout_stations": 541,
+      "method": "random",
+      "n_recommended": 541.0,
+      "hit_rate_500m_pct": 2.837,
+      "hit_rate_1km_pct": 5.721,
+      "mean_nearest_heldout_m": 31835.891,
+      "heldout_recall_1km_pct": 3.327
+    }
+  ],
+  "policy_compliance_v2_vs_v1": [
+    {
+      "state_id": "93758946B23411113809708",
+      "state": "Maharashtra",
+      "urban_gaps_total": 1248,
+      "highway_non_compliant_km_total": 28872.6,
+      "v2_sites": 115,
+      "v1_sites": 118,
+      "v2_spend_cr": 24.556,
+      "v2_urban_closed": 56.0,
+      "v2_urban_pct": 4.487,
+      "v2_urban_pct_per_cr": 0.1827,
+      "v2_corridor_km_closed": 2019.7,
+      "v2_corridor_pct": 6.995,
+      "v2_corridor_pct_per_cr": 0.2849,
+      "v1_spend_cr": 24.547,
+      "v1_urban_closed": 4.0,
+      "v1_urban_pct": 0.321,
+      "v1_urban_pct_per_cr": 0.0131,
+      "v1_corridor_km_closed": 1325.66,
+      "v1_corridor_pct": 4.591,
+      "v1_corridor_pct_per_cr": 0.187
+    },
+    {
+      "state_id": "93758946B52547011069700",
+      "state": "Karnataka",
+      "urban_gaps_total": 722,
+      "highway_non_compliant_km_total": 11843.04,
+      "v2_sites": 98,
+      "v1_sites": 118,
+      "v2_spend_cr": 24.714,
+      "v2_urban_closed": 29.0,
+      "v2_urban_pct": 4.017,
+      "v2_urban_pct_per_cr": 0.1625,
+      "v2_corridor_km_closed": 2121.41,
+      "v2_corridor_pct": 17.913,
+      "v2_corridor_pct_per_cr": 0.7248,
+      "v1_spend_cr": 24.925,
+      "v1_urban_closed": 13.0,
+      "v1_urban_pct": 1.801,
+      "v1_urban_pct_per_cr": 0.0722,
+      "v1_corridor_km_closed": 1693.53,
+      "v1_corridor_pct": 14.3,
+      "v1_corridor_pct_per_cr": 0.5737
+    },
+    {
+      "state_id": "93758946B83217388995449",
+      "state": "Uttar Pradesh",
+      "urban_gaps_total": 2659,
+      "highway_non_compliant_km_total": 27429.97,
+      "v2_sites": 156,
+      "v1_sites": 130,
+      "v2_spend_cr": 24.125,
+      "v2_urban_closed": 89.0,
+      "v2_urban_pct": 3.347,
+      "v2_urban_pct_per_cr": 0.1387,
+      "v2_corridor_km_closed": 5282.65,
+      "v2_corridor_pct": 19.259,
+      "v2_corridor_pct_per_cr": 0.7983,
+      "v1_spend_cr": 24.955,
+      "v1_urban_closed": 23.0,
+      "v1_urban_pct": 0.865,
+      "v1_urban_pct_per_cr": 0.0347,
+      "v1_corridor_km_closed": 2210.62,
+      "v1_corridor_pct": 8.059,
+      "v1_corridor_pct_per_cr": 0.323
+    }
+  ],
+  "milp_pilot_gaps": [
+    {
+      "state": "Maharashtra",
+      "district_id": "76128533B67326016655833",
+      "district_name": "Mumbai Suburban",
+      "candidate_count": 14,
+      "cell_count": 30,
+      "budget_inr": 33966000.0,
+      "greedy_o1_sigma": 3742.6225,
+      "milp_o1_sigma": 3865.4139,
+      "milp_status": "OPTIMAL",
+      "optimality_gap_pct": 3.1767,
+      "greedy_spend_inr": 33940574.0,
+      "milp_spend_inr": 33945555.0
+    },
+    {
+      "state": "Karnataka",
+      "district_id": "76128533B48075109668277",
+      "district_name": "Bangalore Rural",
+      "candidate_count": 14,
+      "cell_count": 30,
+      "budget_inr": 39642000.0,
+      "greedy_o1_sigma": 3419.4213,
+      "milp_o1_sigma": 3652.8403,
+      "milp_status": "OPTIMAL",
+      "optimality_gap_pct": 6.3901,
+      "greedy_spend_inr": 39134246.0,
+      "milp_spend_inr": 39036565.0
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district_id": "76128533B60862799554879",
+      "district_name": "Aligarh",
+      "candidate_count": 14,
+      "cell_count": 30,
+      "budget_inr": 16968000.0,
+      "greedy_o1_sigma": 376.2001,
+      "milp_o1_sigma": 415.9728,
+      "milp_status": "OPTIMAL",
+      "optimality_gap_pct": 9.5614,
+      "greedy_spend_inr": 5453922.0,
+      "milp_spend_inr": 16447212.0
+    }
+  ],
+  "weight_sensitivity": [
+    {
+      "state": "Maharashtra",
+      "n_eligible": 1738,
+      "n_draws": 200,
+      "mean_stability_pct": 93.3,
+      "min_stability_pct": 85.0,
+      "p10_stability_pct": 90.0,
+      "p50_stability_pct": 95.0,
+      "p90_stability_pct": 95.0
+    },
+    {
+      "state": "Karnataka",
+      "n_eligible": 1294,
+      "n_draws": 200,
+      "mean_stability_pct": 92.17,
+      "min_stability_pct": 80.0,
+      "p10_stability_pct": 80.0,
+      "p50_stability_pct": 95.0,
+      "p90_stability_pct": 100.0
+    },
+    {
+      "state": "Uttar Pradesh",
+      "n_eligible": 1707,
+      "n_draws": 200,
+      "mean_stability_pct": 92.05,
+      "min_stability_pct": 75.0,
+      "p10_stability_pct": 85.0,
+      "p50_stability_pct": 90.0,
+      "p90_stability_pct": 100.0
+    }
+  ],
+  "ablations": [
+    {
+      "state": "Maharashtra",
+      "variant": "full_v2",
+      "hit_rate_500m_pct": 2.947,
+      "hit_rate_1km_pct": 5.474,
+      "mean_nearest_heldout_m": 23490.9,
+      "urban_gaps_closed": 126,
+      "true_spend_cr": 84.15
+    },
+    {
+      "state": "Maharashtra",
+      "variant": "no_ml_prior",
+      "hit_rate_500m_pct": 2.947,
+      "hit_rate_1km_pct": 5.474,
+      "mean_nearest_heldout_m": 23490.9,
+      "urban_gaps_closed": 126,
+      "true_spend_cr": 84.15
+    },
+    {
+      "state": "Maharashtra",
+      "variant": "no_compliance_stage",
+      "hit_rate_500m_pct": 2.947,
+      "hit_rate_1km_pct": 5.474,
+      "mean_nearest_heldout_m": 23115.72,
+      "urban_gaps_closed": 121,
+      "true_spend_cr": 84.26
+    },
+    {
+      "state": "Maharashtra",
+      "variant": "no_grid_cost",
+      "hit_rate_500m_pct": 2.737,
+      "hit_rate_1km_pct": 5.474,
+      "mean_nearest_heldout_m": 23120.44,
+      "urban_gaps_closed": 126,
+      "true_spend_cr": 83.81
+    },
+    {
+      "state": "Karnataka",
+      "variant": "full_v2",
+      "hit_rate_500m_pct": 60.765,
+      "hit_rate_1km_pct": 72.636,
+      "mean_nearest_heldout_m": 5585.24,
+      "urban_gaps_closed": 186,
+      "true_spend_cr": 173.91
+    },
+    {
+      "state": "Karnataka",
+      "variant": "no_ml_prior",
+      "hit_rate_500m_pct": 60.765,
+      "hit_rate_1km_pct": 72.636,
+      "mean_nearest_heldout_m": 5585.24,
+      "urban_gaps_closed": 186,
+      "true_spend_cr": 173.91
+    },
+    {
+      "state": "Karnataka",
+      "variant": "no_compliance_stage",
+      "hit_rate_500m_pct": 61.235,
+      "hit_rate_1km_pct": 72.773,
+      "mean_nearest_heldout_m": 5573.98,
+      "urban_gaps_closed": 183,
+      "true_spend_cr": 173.06
+    },
+    {
+      "state": "Karnataka",
+      "variant": "no_grid_cost",
+      "hit_rate_500m_pct": 61.196,
+      "hit_rate_1km_pct": 71.935,
+      "mean_nearest_heldout_m": 5651.05,
+      "urban_gaps_closed": 186,
+      "true_spend_cr": 172.93
+    },
+    {
+      "state": "Uttar Pradesh",
+      "variant": "full_v2",
+      "hit_rate_500m_pct": 4.067,
+      "hit_rate_1km_pct": 6.839,
+      "mean_nearest_heldout_m": 33135.95,
+      "urban_gaps_closed": 276,
+      "true_spend_cr": 93.66
+    },
+    {
+      "state": "Uttar Pradesh",
+      "variant": "no_ml_prior",
+      "hit_rate_500m_pct": 4.067,
+      "hit_rate_1km_pct": 6.839,
+      "mean_nearest_heldout_m": 33135.95,
+      "urban_gaps_closed": 276,
+      "true_spend_cr": 93.66
+    },
+    {
+      "state": "Uttar Pradesh",
+      "variant": "no_compliance_stage",
+      "hit_rate_500m_pct": 4.806,
+      "hit_rate_1km_pct": 8.133,
+      "mean_nearest_heldout_m": 31960.01,
+      "urban_gaps_closed": 234,
+      "true_spend_cr": 95.56
+    },
+    {
+      "state": "Uttar Pradesh",
+      "variant": "no_grid_cost",
+      "hit_rate_500m_pct": 4.621,
+      "hit_rate_1km_pct": 7.763,
+      "mean_nearest_heldout_m": 32904.38,
+      "urban_gaps_closed": 277,
+      "true_spend_cr": 93.49
+    }
+  ]
+}

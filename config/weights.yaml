@@ -46,3 +46,110 @@ acceptance_thresholds:
   b3_max_pp_shift: 5.0 # EXPERIMENTS §8 B3
   b4_site_retention_min: 0.85 # EXPERIMENTS §8 B4
   scrambled_max_min_ratio: 2.0 # EXPERIMENTS §4
+
+# --- v2 Charger Site Recommendation Engine Component Weights (all UNVERIFIED placeholders, sum = 1.0) ---
+recsys_component_weights:
+  demand_gap: 0.30 # UNVERIFIED: district/hex unmet EV energy demand
+  policy_spacing_gap: 0.25 # UNVERIFIED: MoP 1x1 km / 3x3 km urban & 20/25 km highway / 100 km HD deficit
+  traffic_corridor: 0.15 # UNVERIFIED: IHMCL FASTag PCU & highway proximity
+  grid_readiness: 0.15 # UNVERIFIED: substation/transformer proximity & feeder headroom
+  population_nightlights: 0.10 # UNVERIFIED: WorldPop 1 km + VIIRS 500 m economic activity
+  poi_suitability: 0.05 # UNVERIFIED: fuel pump / parking / mall / parcel land readiness
+
+# --- Phase 2 Dasymetric H3 Res-8 Demand Disaggregation Weights (UNVERIFIED, sum = 1.0) ---
+demand_disaggregation_weights:
+  pop_density: 0.40 # UNVERIFIED (a: WorldPop 1 km population density normalised [0,1] per district)
+  nightlights: 0.25 # UNVERIFIED (b: VIIRS 500 m nighttime radiance normalised [0,1] per district)
+  road_length_density: 0.20 # UNVERIFIED (c: OSM driving road length per hex normalised [0,1] per district)
+  commercial_poi_density: 0.15 # UNVERIFIED (d: fuel/mall/parking/transit/POI count per hex normalised [0,1] per district)
+
+# --- Phase 4 Regional Scoring: AHP Pairwise Matrices & Entropy Blend (all UNVERIFIED) ---
+scoring_criteria_v2:
+  - demand_served_potential
+  - gap_relief
+  - policy_gap_closed
+  - traffic_exposure
+  - dwell_suitability
+  - grid_readiness
+  - site_accessibility
+
+scoring_blend:
+  ahp_weight_share: 0.60 # UNVERIFIED: 60% AHP expert structure + 40% data-driven Shannon entropy
+  entropy_weight_share: 0.40 # UNVERIFIED
+  operator_prior_weight: 0.10 # UNVERIFIED: capped <= 0.10-0.15; revealed operator preference only
+  ahp_max_consistency_ratio: 0.10 # Standard Saaty CR <= 0.10 check
+
+# Saaty 1..9 pairwise importance matrices over scoring_criteria_v2 (diagonal=1; a_ji = 1/a_ij)
+ahp_pairwise_matrices:
+  metro:
+    - [1.0,   1.0,   2.0,   4.0,   2.0,   2.0,   3.0]
+    - [1.0,   1.0,   2.0,   4.0,   2.0,   2.0,   3.0]
+    - [0.5,   0.5,   1.0,   3.0,   1.0,   1.0,   2.0]
+    - [0.25,  0.25,  0.3333, 1.0,  0.5,   0.5,   0.5]
+    - [0.5,   0.5,   1.0,   2.0,   1.0,   1.0,   2.0]
+    - [0.5,   0.5,   1.0,   2.0,   1.0,   1.0,   2.0]
+    - [0.3333, 0.3333, 0.5, 2.0,   0.5,   0.5,   1.0]
+  urban:
+    - [1.0,   1.0,   1.0,   3.0,   2.0,   2.0,   3.0]
+    - [1.0,   1.0,   1.0,   3.0,   2.0,   2.0,   3.0]
+    - [1.0,   1.0,   1.0,   3.0,   2.0,   2.0,   3.0]
+    - [0.3333, 0.3333, 0.3333, 1.0, 0.5,  0.5,   1.0]
+    - [0.5,   0.5,   0.5,   2.0,   1.0,   1.0,   2.0]
+    - [0.5,   0.5,   0.5,   2.0,   1.0,   1.0,   2.0]
+    - [0.3333, 0.3333, 0.3333, 1.0, 0.5,  0.5,   1.0]
+  rural:
+    - [1.0,   1.0,   0.5,   3.0,   2.0,   0.5,   1.0]
+    - [1.0,   1.0,   0.5,   3.0,   2.0,   0.5,   1.0]
+    - [2.0,   2.0,   1.0,   5.0,   3.0,   1.0,   2.0]
+    - [0.3333, 0.3333, 0.2, 1.0,   0.5,   0.2,   0.3333]
+    - [0.5,   0.5,   0.3333, 2.0,  1.0,   0.3333, 0.5]
+    - [2.0,   2.0,   1.0,   5.0,   3.0,   1.0,   2.0]
+    - [1.0,   1.0,   0.5,   3.0,   2.0,   0.5,   1.0]
+  highway:
+    - [1.0,   1.0,   0.5,   0.5,   1.0,   2.0,   1.0]
+    - [1.0,   1.0,   0.5,   0.5,   1.0,   2.0,   1.0]
+    - [2.0,   2.0,   1.0,   1.0,   2.0,   3.0,   2.0]
+    - [2.0,   2.0,   1.0,   1.0,   2.0,   3.0,   2.0]
+    - [1.0,   1.0,   0.5,   0.5,   1.0,   2.0,   1.0]
+    - [0.5,   0.5,   0.3333, 0.3333, 0.5, 1.0,   0.5]
+    - [1.0,   1.0,   0.5,   0.5,   1.0,   2.0,   1.0]
+
+# Computed AHP + Entropy blended weights per region type (updated deterministically; sum = 1.0, UNVERIFIED)
+
+region_scoring_weights:
+  metro:
+    demand_served_potential: 0.2055 # UNVERIFIED (AHP+Entropy computed)
+    gap_relief: 0.1596 # UNVERIFIED (AHP+Entropy computed)
+    policy_gap_closed: 0.2292 # UNVERIFIED (AHP+Entropy computed)
+    traffic_exposure: 0.0518 # UNVERIFIED (AHP+Entropy computed)
+    dwell_suitability: 0.0692 # UNVERIFIED (AHP+Entropy computed)
+    grid_readiness: 0.1249 # UNVERIFIED (AHP+Entropy computed)
+    site_accessibility: 0.0598 # UNVERIFIED (AHP+Entropy computed)
+    operator_prior: 0.1000 # UNVERIFIED (AHP+Entropy computed)
+  urban:
+    demand_served_potential: 0.2262 # UNVERIFIED (AHP+Entropy computed)
+    gap_relief: 0.1533 # UNVERIFIED (AHP+Entropy computed)
+    policy_gap_closed: 0.1896 # UNVERIFIED (AHP+Entropy computed)
+    traffic_exposure: 0.0693 # UNVERIFIED (AHP+Entropy computed)
+    dwell_suitability: 0.0637 # UNVERIFIED (AHP+Entropy computed)
+    grid_readiness: 0.1430 # UNVERIFIED (AHP+Entropy computed)
+    site_accessibility: 0.0549 # UNVERIFIED (AHP+Entropy computed)
+    operator_prior: 0.1000 # UNVERIFIED (AHP+Entropy computed)
+  rural:
+    demand_served_potential: 0.1653 # UNVERIFIED (AHP+Entropy computed)
+    gap_relief: 0.1002 # UNVERIFIED (AHP+Entropy computed)
+    policy_gap_closed: 0.2906 # UNVERIFIED (AHP+Entropy computed)
+    traffic_exposure: 0.0533 # UNVERIFIED (AHP+Entropy computed)
+    dwell_suitability: 0.0403 # UNVERIFIED (AHP+Entropy computed)
+    grid_readiness: 0.1640 # UNVERIFIED (AHP+Entropy computed)
+    site_accessibility: 0.0863 # UNVERIFIED (AHP+Entropy computed)
+    operator_prior: 0.1000 # UNVERIFIED (AHP+Entropy computed)
+  highway:
+    demand_served_potential: 0.1649 # UNVERIFIED (AHP+Entropy computed)
+    gap_relief: 0.1138 # UNVERIFIED (AHP+Entropy computed)
+    policy_gap_closed: 0.1982 # UNVERIFIED (AHP+Entropy computed)
+    traffic_exposure: 0.1798 # UNVERIFIED (AHP+Entropy computed)
+    dwell_suitability: 0.0737 # UNVERIFIED (AHP+Entropy computed)
+    grid_readiness: 0.0920 # UNVERIFIED (AHP+Entropy computed)
+    site_accessibility: 0.0776 # UNVERIFIED (AHP+Entropy computed)
+    operator_prior: 0.1000 # UNVERIFIED (AHP+Entropy computed)

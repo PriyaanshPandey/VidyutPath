@@ -647,3 +647,35 @@ def recompute_state_benefit_curve(
         "existing_supply_kwh_day": res.gap_analysis["existing_supply_kwh_day"],
         "curve_points_count": len(res.curve_points),
     }
+
+
+def run_state_placement_v2(
+    state_id: str,
+    budget_inr: float,
+    *,
+    horizon_year: int = 2030,
+    scenario: str = "base",
+    seed: int = 42,
+    run_id: str | None = None,
+    persist: bool = True,
+    engine: Engine | None = None,
+) -> Any:
+    """Run v2 Compliance-First + Efficiency site recommendation optimizer (`evplan.recsys.optimizer_v2`).
+
+    Keeps v1 `run_state_placement` callable unchanged while exposing `RecommendedSite` output,
+    policy compliance closing (urban grid set cover + highway/HDV DP), E2SFCA efficiency
+    placement, pilot MILP optimality gap validation, and persistence to `core.recommendations`.
+    """
+    from evplan.recsys.optimizer_v2 import run_state_placement_v2 as _run_v2
+
+    return _run_v2(
+        state_id,
+        budget_inr,
+        horizon_year=horizon_year,
+        scenario=scenario,
+        seed=seed,
+        run_id=run_id,
+        persist=persist,
+        engine=engine,
+    )
+

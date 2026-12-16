@@ -504,8 +504,15 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
           );
           const overBudget = overrideSum > budgetCr + 0.05;
           const presetBudgets = [500, 1000, 2000, 3500];
+          const submittedStateCodes = new Set(
+            proposals
+              .filter((p) => ["SUBMITTED", "ALLOCATED", "PLAN_CONFIRMED"].includes(p.status))
+              .map((p) => p.state_code),
+          );
           const displayRows = (preview?.state_allocations ?? []).filter(
-            (s) => editingCustom || s.allocated_inr_cr > 0 || customOverrides[s.state_code] != null,
+            (s) =>
+              submittedStateCodes.has(s.state_code) &&
+              (editingCustom || s.allocated_inr_cr > 0 || customOverrides[s.state_code] != null || s.ask_inr_cr != null),
           );
 
           return (
@@ -710,9 +717,17 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                     </div>
                   </div>
 
-                  {/* State Allocation Bars (with optional per-state custom share lock) */}
+                  {/* State Allocation Bars (ONLY Inbox-submitted states, with optional custom share lock) */}
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-stone">
+                    Inbox-Submitted States ({displayRows.length})
+                  </div>
                   <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
-                    {displayRows.map((row) => {
+                    {displayRows.length === 0 ? (
+                      <div className="rounded border border-ash bg-graphite px-3 py-4 text-center text-xs text-stone">
+                        No states have submitted funding requests in the Inbox yet.
+                      </div>
+                    ) : (
+                      displayRows.map((row) => {
                       const isLocked = customOverrides[row.state_code] != null || Boolean(row.is_custom);
                       const totalAlloc = Math.max(1, preview.allocated_total_inr_cr || 1);
                       const pct = row.share_pct ?? (row.allocated_inr_cr / totalAlloc) * 100;
@@ -810,7 +825,7 @@ export const CentralConsoleDrawer: React.FC<CentralConsoleDrawerProps> = ({
                           </div>
                         </div>
                       );
-                    })}
+                    }))}
                   </div>
 
                   <button
