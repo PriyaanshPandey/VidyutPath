@@ -252,6 +252,12 @@ def create_ux_app(
     ) -> dict[str, Any]:
         return adapter.get_chargers_geojson(state_code=state_code, limit=limit)
 
+    @router.get("/layers/policy-gaps")
+    def ux_policy_gaps(
+        state_code: str = Query(...),
+    ) -> dict[str, Any]:
+        return adapter.get_policy_gaps_geojson(state_code=state_code)
+
     @router.get("/strategy-metrics")
     def ux_strategy_metrics(
         level: Literal["national", "state", "district"] = "national",
@@ -1158,6 +1164,7 @@ def create_ux_app(
                         lat=float(track.lat),
                         lon=float(track.lon),
                     )
+                    adapter.invalidate_v2_caches(track.state_code)
                 except Exception:
                     pass
             return {"ok": True, "status": track.status}

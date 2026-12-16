@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import math
+import os
 import re
 import threading
 from datetime import UTC, datetime
@@ -64,10 +66,31 @@ class UXAnalyticsAdapter:
         self._district_metrics_cache: dict[tuple[str, int, str], pd.DataFrame] = {}
         self._state_geo_cache: dict[tuple[int, str], dict[str, Any]] = {}
         self._chargers_geojson_cache: dict[str, dict[str, Any]] = {}
+        self._v2_proposal_cache: dict[tuple[str, int, str], Any] = {}
+        self._v2_opt_cache: dict[tuple[str, float, int, str], Any] = {}
+        self._policy_gaps_geo_cache: dict[str, dict[str, Any]] = {}
         self._alias_to_canonical: dict[str, str] = {}
         self._canonical_to_iso: dict[str, str] = {}
         self._last_sync_iso = datetime.now(UTC).replace(microsecond=0).isoformat()
         self._data_as_of = "2026-03-31"
+
+    def invalidate_v2_caches(self, state_code: str | None = None) -> None:
+        """Clear cached RecSys v2 proposal/optimization results after live station completion."""
+        with self._lock:
+            if state_code is None:
+                self._v2_proposal_cache.clear()
+                self._v2_opt_cache.clear()
+                self._chargers_geojson_cache.clear()
+                self._policy_gaps_geo_cache.clear()
+            else:
+                sc = self.canonical_state_code(state_code)
+                for k in [k for k in self._v2_proposal_cache if k[0] == sc]:
+                    self._v2_proposal_cache.pop(k, None)
+                for k in [k for k in self._v2_opt_cache if k[0] == sc]:
+                    self._v2_opt_cache.pop(k, None)
+                for k in [k for k in self._chargers_geojson_cache if k.startswith(sc.upper())]:
+                    self._chargers_geojson_cache.pop(k, None)
+                self._policy_gaps_geo_cache.pop(sc, None)
 
     def _ensure_state_aliases(self) -> None:
         if self._alias_to_canonical:
@@ -932,38 +955,169 @@ class UXAnalyticsAdapter:
             if cache_key in self._chargers_geojson_cache:
                 return self._chargers_geojson_cache[cache_key]
 
-        df = self._get_classified_stations()
-        if sc_canon:
-            df = df[df["state_code"].astype(str) == sc_canon]
-        if len(df) > limit:
-            df = df.head(limit)
-
         feats: list[dict[str, Any]] = []
-        for r in df.itertuples(index=False):
-            lat = float(r.lat)
-            lon = float(r.lon)
-            if not (6.5 <= lat <= 37.5 and 68.0 <= lon <= 97.5):
-                continue
-            feats.append(
-                {
-                    "type": "Feature",
-                    "geometry": {
-                        "type": "Point",
-                        "coordinates": [round(lon, 4), round(lat, 4)],
-                    },
-                    "properties": {
-                        "c": str(getattr(r, "charger_category", "other")),
-                        "n": str(getattr(r, "station_name", "Charging Station")),
-                        "o": str(getattr(r, "operator", "Public CPO")),
-                        "k": int(getattr(r, "total_connectors", 1) or 1),
-                        "p": round(float(getattr(r, "effective_supply_kwh_day", 0.0) or 0.0), 1),
-                    },
-                }
-            )
+        # Prefer live PostgreSQL core.stations with accurate district names when DATABASE_URL is available
+        if sc_canon and os.getenv("DATABASE_URL"):
+            try:
+                from sqlalchemy import text
+                from db.connection import get_engine
+
+                eng = get_engine()
+                with eng.connect() as conn:
+                    rows = conn.execute(
+                        text(
+                            """
+                            SELECT s.station_id,
+                                   COALESCE(s.name, 'Charging Station') AS station_name,
+                                   COALESCE(o.name_canonical, 'Public CPO') AS operator,
+                                   COALESCE(d.name, '') AS district_name,
+                                   ST_Y(s.geom::geometry) AS lat,
+                                   ST_X(s.geom::geometry) AS lon,
+                                   COALESCE(SUM(COALESCE(u.connector_count, 1)), 1)::int AS total_connectors,
+                                   COALESCE(MAX(COALESCE(u.connector_rating_kw, u.charger_rating_kw, 0.0)), 0.0) AS max_kw,
+                                   STRING_AGG(DISTINCT COALESCE(u.connector_type, ''), ', ') AS ctype
+                            FROM core.stations s
+                            LEFT JOIN core.operators o ON o.operator_id = s.operator_id
+                            LEFT JOIN core.districts d ON d.district_id = s.district_id
+                            LEFT JOIN core.charger_units u ON u.station_id = s.station_id
+                            WHERE s.state_id = :sid
+                              AND s.status IN ('active', 'completed_new')
+                              AND s.geom IS NOT NULL
+                            GROUP BY s.station_id, s.name, o.name_canonical, d.name, s.geom
+                            ORDER BY s.station_id
+                            LIMIT :lim;
+                            """
+                        ),
+                        {"sid": sc_canon, "lim": int(limit)},
+                    ).mappings().fetchall()
+                if rows:
+                    for r in rows:
+                        lat = float(r["lat"])
+                        lon = float(r["lon"])
+                        if not (6.5 <= lat <= 37.5 and 68.0 <= lon <= 97.5):
+                            continue
+                        mkw = float(r["max_kw"] or 0.0)
+                        cat = _classify_charger_type(str(r["ctype"] or ""), mkw)
+                        eff_p = max(18.0, mkw * float(r["total_connectors"] or 1) * 5.0) if mkw > 0 else 28.0
+                        feats.append(
+                            {
+                                "type": "Feature",
+                                "geometry": {
+                                    "type": "Point",
+                                    "coordinates": [round(lon, 5), round(lat, 5)],
+                                },
+                                "properties": {
+                                    "id": str(r["station_id"]),
+                                    "c": cat,
+                                    "n": str(r["station_name"]),
+                                    "o": str(r["operator"]),
+                                    "d": str(r["district_name"] or ""),
+                                    "k": int(r["total_connectors"] or 1),
+                                    "kw": round(mkw, 1),
+                                    "p": round(eff_p, 1),
+                                },
+                            }
+                        )
+            except Exception:
+                feats = []
+
+        if not feats:
+            df = self._get_classified_stations()
+            if sc_canon:
+                df = df[df["state_code"].astype(str) == sc_canon]
+            if len(df) > limit:
+                df = df.head(limit)
+
+            for r in df.itertuples(index=False):
+                lat = float(r.lat)
+                lon = float(r.lon)
+                if not (6.5 <= lat <= 37.5 and 68.0 <= lon <= 97.5):
+                    continue
+                feats.append(
+                    {
+                        "type": "Feature",
+                        "geometry": {
+                            "type": "Point",
+                            "coordinates": [round(lon, 4), round(lat, 4)],
+                        },
+                        "properties": {
+                            "c": str(getattr(r, "charger_category", "other")),
+                            "n": str(getattr(r, "station_name", "Charging Station")),
+                            "o": str(getattr(r, "operator", "Public CPO")),
+                            "d": str(getattr(r, "district_raw", "") or ""),
+                            "k": int(getattr(r, "total_connectors", 1) or 1),
+                            "p": round(float(getattr(r, "effective_supply_kwh_day", 0.0) or 0.0), 1),
+                        },
+                    }
+                )
 
         out = {"type": "FeatureCollection", "features": feats}
         with self._lock:
             self._chargers_geojson_cache[cache_key] = out
+        return out
+
+    def get_policy_gaps_geojson(self, *, state_code: str) -> dict[str, Any]:
+        """GeoJSON FeatureCollection of `core.policy_gaps` (`urban_grid`, `highway_spacing`, `hdv_spacing`)."""
+        sc_canon = self.canonical_state_code(state_code)
+        with self._lock:
+            if sc_canon in self._policy_gaps_geo_cache:
+                return self._policy_gaps_geo_cache[sc_canon]
+
+        feats: list[dict[str, Any]] = []
+        if os.getenv("DATABASE_URL"):
+            try:
+                from sqlalchemy import text
+                from db.connection import get_engine
+
+                eng = get_engine()
+                with eng.connect() as conn:
+                    rows = conn.execute(
+                        text(
+                            """
+                            SELECT p.gap_id, p.type, p.corridor_ref, p.road_side,
+                                   p.length_or_area, p.severity,
+                                   COALESCE(d.name, '') AS district_name,
+                                   ST_AsGeoJSON(p.geom)::jsonb AS geojson
+                            FROM core.policy_gaps p
+                            LEFT JOIN LATERAL (
+                                SELECT name FROM core.districts d2
+                                WHERE d2.state_id = p.state_id
+                                  AND ST_Intersects(d2.geom, ST_PointOnSurface(p.geom))
+                                LIMIT 1
+                            ) d ON TRUE
+                            WHERE p.state_id = :sid
+                            ORDER BY p.severity DESC, p.gap_id
+                            LIMIT 1500;
+                            """
+                        ),
+                        {"sid": sc_canon},
+                    ).mappings().fetchall()
+                for r in rows:
+                    gj = r["geojson"]
+                    if isinstance(gj, str):
+                        gj = json.loads(gj)
+                    if not gj:
+                        continue
+                    feats.append(
+                        {
+                            "type": "Feature",
+                            "geometry": gj,
+                            "properties": {
+                                "gap_id": str(r["gap_id"]),
+                                "gap_type": str(r["type"]),
+                                "corridor_ref": str(r["corridor_ref"] or ""),
+                                "district_name": str(r["district_name"] or ""),
+                                "length_or_area": round(float(r["length_or_area"] or 0.0), 2),
+                                "severity": round(float(r["severity"] or 0.0), 3),
+                            },
+                        }
+                    )
+            except Exception:
+                feats = []
+
+        out = {"type": "FeatureCollection", "features": feats}
+        with self._lock:
+            self._policy_gaps_geo_cache[sc_canon] = out
         return out
 
     def get_strategy_metrics(
@@ -1244,6 +1398,282 @@ class UXAnalyticsAdapter:
                 )
             return self._candidates_df
 
+    def _state_ranked_plan_options_v2(
+        self,
+        *,
+        sc: str,
+        d_df: pd.DataFrame,
+        allocated_inr_cr: float,
+        yr: int,
+        scenario: str,
+    ) -> dict[str, Any] | None:
+        """Build `state_ranked_plan_options` directly from RecSys v2 DB tables + optimizer_v2."""
+        if not os.getenv("DATABASE_URL"):
+            return None
+        try:
+            from evplan.config.loader import load_config
+            from evplan.recsys.optimizer_v2 import estimate_station_financials, run_state_placement_v2
+            from evplan.recsys.proposal_v2 import build_zero_disparity_proposal
+            from evplan.recsys.schemas import load_recsys_policy
+        except Exception:
+            return None
+
+        has_alloc = float(allocated_inr_cr) > 0.01
+        query_yr = 2030 if int(yr) >= 2030 else 2027
+        scen_str = str(scenario or "base").lower()
+
+        prop_key = (sc, query_yr, scen_str)
+        with self._lock:
+            prop_res = self._v2_proposal_cache.get(prop_key)
+        if prop_res is None:
+            try:
+                prop_res = build_zero_disparity_proposal(
+                    sc, horizon_year=query_yr, scenario=scen_str
+                )
+            except Exception:
+                return None
+            if not prop_res.proposed_sites and not prop_res.candidate_pool:
+                return None
+            with self._lock:
+                self._v2_proposal_cache[prop_key] = prop_res
+
+        opt_res = None
+        if has_alloc:
+            budget_key = (sc, round(float(allocated_inr_cr), 2), query_yr, scen_str)
+            with self._lock:
+                opt_res = self._v2_opt_cache.get(budget_key)
+            if opt_res is None:
+                try:
+                    opt_res = run_state_placement_v2(
+                        sc,
+                        float(allocated_inr_cr) * CRORE_TO_INR,
+                        horizon_year=query_yr,
+                        scenario=scen_str,
+                        persist=True,
+                    )
+                except Exception:
+                    return None
+                with self._lock:
+                    self._v2_opt_cache[budget_key] = opt_res
+
+        code_by_dist = {
+            _norm_key(r["district_name"]): str(r["district_code"])
+            for r in d_df.to_dict(orient="records")
+        }
+        ex_by_dist = {
+            _norm_key(r["district_name"]): int(r.get("existing_chargers", 0))
+            for r in d_df.to_dict(orient="records")
+        }
+
+        cfg = load_config()
+        policy = load_recsys_policy()
+        all_sites: list[dict[str, Any]] = []
+        used_site_ids: set[str] = set()
+
+        def _site_dict_from_rec(
+            s: Any,
+            *,
+            is_open: bool,
+            site_role: str,
+            stage_label: str,
+        ) -> dict[str, Any]:
+            dnk = _norm_key(s.district)
+            dcode = code_by_dist.get(dnk, f"{sc}::{s.district}")
+            spend_inr = float(s.total_cost_inr)
+            spend_lakh = round(spend_inr / 100000.0, 2)
+            dem_served = round(float(s.demand_served), 1)
+            eff = round(dem_served / max(0.1, spend_lakh), 2)
+            gt_num = 1 if "SPARE_KW" in str(s.grid_tier).upper() else 0
+            tot_u = sum(int(v) for v in s.charger_mix.values())
+            return {
+                "site_idx": len(all_sites),
+                "site_id": str(s.site_id),
+                "site_name": str(s.poi_name),
+                "city_id": dcode,
+                "district_name": str(s.district),
+                "state_code": sc,
+                "is_open": bool(is_open),
+                "is_needed_for_full_gap": bool(is_open or site_role == "proposed"),
+                "site_role": site_role,
+                "recommendation_stage": stage_label,
+                "lat": float(s.lat),
+                "lon": float(s.lon),
+                "parcel_type": str(s.poi_type),
+                "grid_tier": gt_num,
+                "grid_tier_label": str(s.grid_tier),
+                "grid_dist_m": round(float(s.grid_upgrade_cost_inr) / 500.0, 1) if gt_num == 0 else 250.0,
+                "spare_kw": 90.0 if gt_num == 1 else 25.0,
+                "pop_density_km2": round(float(s.score_components.get("population_nightlights", 0.5)) * 4500.0, 1),
+                "ntl_radiance": round(float(s.score_components.get("population_nightlights", 0.3)) * 22.0, 2),
+                "nearest_toll_daily_pcu": round(float(s.score_components.get("traffic_corridor", 0.2)) * 8500.0, 1),
+                "charger_mix": dict(s.charger_mix),
+                "total_units": int(tot_u),
+                "kw_total": float(s.kw_total),
+                "spend_inr": round(spend_inr, 2),
+                "spend_lakh": spend_lakh,
+                "marginal_sigma_kwh": dem_served,
+                "efficiency_kwh_per_lakh": eff,
+                "score": float(s.score),
+                "confidence": str(s.confidence),
+                "needs_manual_check": bool(s.needs_manual_check),
+                "policy_gap_closed": float(s.policy_gap_closed),
+                "nearest_existing_m": round(float(s.nearest_existing_m), 1),
+                "reason_codes": list(s.reason_codes),
+                "priority_rank": int(s.rank),
+                "state_priority_rank": int(s.rank),
+            }
+
+        if has_alloc and opt_res is not None:
+            for s in opt_res.sites:
+                used_site_ids.add(str(s.site_id))
+                stage_lbl = (
+                    "compliance"
+                    if any("Closes" in rc for rc in (s.reason_codes or []))
+                    else "efficiency"
+                )
+                all_sites.append(
+                    _site_dict_from_rec(
+                        s,
+                        is_open=True,
+                        site_role="recommended",
+                        stage_label=stage_lbl,
+                    )
+                )
+        else:
+            for s in prop_res.proposed_sites:
+                used_site_ids.add(str(s.site_id))
+                all_sites.append(
+                    _site_dict_from_rec(
+                        s,
+                        is_open=False,
+                        site_role="proposed",
+                        stage_label="proposal",
+                    )
+                )
+
+        # Append spatially thinned, H3-diverse eligible candidates (non-overlapping)
+        reserve_mix = dict(policy.optimizer_v2.urban_compliance_mix)
+        for rec in prop_res.candidate_pool:
+            cid = str(rec["candidate_id"])
+            if cid in used_site_ids:
+                continue
+            used_site_ids.add(cid)
+            dname = str(rec.get("district") or "Unknown")
+            dcode = code_by_dist.get(_norm_key(dname), str(rec.get("district_id") or f"{sc}::{dname}"))
+            reg_t = str(rec.get("region_type") or "urban")
+            kw_t, g_tier, _, tot_c = estimate_station_financials(
+                poi_type=str(rec["poi_type"]),
+                region_type=reg_t,
+                grid_dist_m=float(rec.get("grid_dist_m") or 2500.0),
+                spare_kw=float(rec.get("spare_kw") or 0.0),
+                region_multiplier=float(rec.get("region_multiplier") or 1.0),
+                charger_mix=reserve_mix,
+                cfg=cfg,
+                policy=policy,
+            )
+            spend_lakh = round(tot_c / 100000.0, 2)
+            kwh_est = round(
+                kw_t
+                * float(policy.supply_conventions.kwh_per_kw_day_factor)
+                * float(policy.supply_conventions.station_uptime_default)
+                * 0.55,
+                1,
+            )
+            raw_rc = rec.get("reason_codes") or []
+            if isinstance(raw_rc, str):
+                raw_rc = json.loads(raw_rc)
+            all_sites.append(
+                {
+                    "site_idx": len(all_sites),
+                    "site_id": cid,
+                    "site_name": str(rec.get("poi_name") or rec["poi_type"]),
+                    "city_id": dcode,
+                    "district_name": dname,
+                    "state_code": sc,
+                    "is_open": False,
+                    "is_needed_for_full_gap": False,
+                    "site_role": "candidate",
+                    "recommendation_stage": "candidate",
+                    "lat": float(rec["lat"]),
+                    "lon": float(rec["lon"]),
+                    "parcel_type": str(rec["poi_type"]),
+                    "grid_tier": 1 if "SPARE_KW" in str(g_tier) else 0,
+                    "grid_tier_label": str(g_tier),
+                    "grid_dist_m": round(float(rec.get("grid_dist_m") or 2500.0), 1),
+                    "spare_kw": round(float(rec.get("spare_kw") or 0.0), 1),
+                    "pop_density_km2": round(float(rec.get("pop_density") or 0.0), 1),
+                    "ntl_radiance": round(float(rec.get("nightlights") or 0.0), 2),
+                    "nearest_toll_daily_pcu": round(float(rec.get("traffic_proxy") or 0.0), 1),
+                    "charger_mix": dict(reserve_mix),
+                    "total_units": sum(int(v) for v in reserve_mix.values()),
+                    "kw_total": kw_t,
+                    "spend_inr": round(tot_c, 2),
+                    "spend_lakh": spend_lakh,
+                    "marginal_sigma_kwh": kwh_est,
+                    "efficiency_kwh_per_lakh": round(kwh_est / max(0.1, spend_lakh), 2),
+                    "score": round(float(rec.get("score") or 0.5), 4),
+                    "confidence": "A" if float(rec.get("score") or 0.0) >= 0.65 else "B",
+                    "needs_manual_check": bool(rec.get("needs_manual_check", False)),
+                    "policy_gap_closed": 0.0,
+                    "nearest_existing_m": round(float(rec.get("dist_to_existing_station_m") or 0.0), 1),
+                    "reason_codes": [str(x) for x in raw_rc][:3],
+                    "priority_rank": 0,
+                    "state_priority_rank": 0,
+                }
+            )
+
+        for idx, s in enumerate(all_sites, start=1):
+            s["state_priority_rank"] = idx
+            s["priority_rank"] = idx
+
+        # Per-district summary combining 100%-disparity proposal need + funded v2 selection
+        by_dist_sites: dict[str, list[dict[str, Any]]] = {}
+        for s in all_sites:
+            by_dist_sites.setdefault(_norm_key(s["district_name"]), []).append(s)
+
+        ranked_districts: list[dict[str, Any]] = []
+        for dm in prop_res.districts:
+            dnk = _norm_key(dm.district_name)
+            dcode = code_by_dist.get(dnk, dm.district_id)
+            open_list = [s for s in by_dist_sites.get(dnk, []) if s["is_open"]]
+            ranked_districts.append(
+                {
+                    "city_id": dcode,
+                    "district_name": dm.district_name,
+                    "spend_inr_cr": round(sum(float(s["spend_inr"]) for s in open_list) / CRORE_TO_INR, 2),
+                    "open_sites": len(open_list),
+                    "proposed_sites": dm.proposed_sites,
+                    "new_units": sum(int(s["total_units"]) for s in open_list),
+                    "added_kwh_day": round(sum(float(s["marginal_sigma_kwh"]) for s in open_list), 1),
+                    "existing_stations": ex_by_dist.get(dnk, dm.existing_stations),
+                    "needed_ac_units": dm.needed_ac_units,
+                    "needed_dc_units": dm.needed_dc_units,
+                    "full_need_cr": dm.full_need_inr_cr,
+                }
+            )
+        ranked_districts.sort(key=lambda x: (-float(x["spend_inr_cr"]), -float(x["full_need_cr"])))
+
+        open_all = [s for s in all_sites if s["is_open"]]
+        return {
+            "plan_id": opt_res.run_id if opt_res else f"ux_prop_v2_{sc}_{query_yr}",
+            "engine_version": "recsys_v2",
+            "state_code": sc,
+            "allocated_inr_cr": round(float(allocated_inr_cr), 2),
+            "has_allocation": has_alloc,
+            "full_need_ac_units": prop_res.total_ac_units,
+            "full_need_dc_units": prop_res.total_dc_units,
+            "full_need_inr_cr": prop_res.total_need_inr_cr,
+            "proposed_sites_count": len(prop_res.proposed_sites),
+            "policy_gaps_total": prop_res.policy_gaps_total,
+            "policy_gaps_closed": sum(1 for s in open_all if float(s.get("policy_gap_closed", 0.0)) >= 0.5)
+            if has_alloc
+            else prop_res.policy_gaps_closed,
+            "funded_sites_count": len(open_all),
+            "funded_spend_inr_cr": round(sum(float(s["spend_inr"]) for s in open_all) / CRORE_TO_INR, 2),
+            "ranked_districts": ranked_districts,
+            "ranked_sites": all_sites,
+        }
+
     def state_ranked_plan_options(
         self,
         *,
@@ -1256,6 +1686,16 @@ class UXAnalyticsAdapter:
         sc = self.canonical_state_code(state_code)
         yr = max(2026, int(target_year))
         d_df = self._compute_district_metrics_df(sc, yr, scenario)
+        v2_res = self._state_ranked_plan_options_v2(
+            sc=sc,
+            d_df=d_df,
+            allocated_inr_cr=allocated_inr_cr,
+            yr=yr,
+            scenario=scenario,
+        )
+        if v2_res is not None:
+            return v2_res
+
         cands_all = self._get_real_candidates_df()
         cands_st = (
             cands_all[cands_all["state_code"].astype(str) == sc].copy()

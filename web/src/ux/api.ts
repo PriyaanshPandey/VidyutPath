@@ -93,6 +93,10 @@ export const uxApi = {
     return apiFetch(`/ux/layers/chargers${qs}`);
   },
 
+  getPolicyGapsGeo(stateCode: string): Promise<GeoJSON.FeatureCollection> {
+    return apiFetch(`/ux/layers/policy-gaps?state_code=${encodeURIComponent(stateCode)}`);
+  },
+
   getHighwaysGeo(): Promise<GeoJSON.FeatureCollection> {
     return apiFetch("/v1/map/highways");
   },

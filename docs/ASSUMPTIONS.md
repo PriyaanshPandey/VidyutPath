@@ -127,4 +127,16 @@ Status: `PLACEHOLDER` (unsourced; replace), `SOURCED` (cite), `TESTED` (sensitiv
 | **B-03** | Benchmark state budget for v1 vs v2 compliance comparison | `₹25 Crore` (`250,000,000 INR`) per state | **UNVERIFIED** | Standard fixed funding envelope used to normalize `% policy grids closed per ₹ Cr` and `% corridor km closed per ₹ Cr`. |
 | **B-04** | Weight sensitivity draws (`monte_carlo_draws`, `weight_perturbation_frac`) | `200` uniform multiplicative draws of `±20%` (`[0.80, 1.20]`) re-normalized per region | **UNVERIFIED** | Quantifies Top-20 recommendation rank stability against AHP/Entropy weight uncertainty. |
 
+## Optimizer v2 Anti-Clustering & Zero-Disparity Proposal Assumptions (Added 2026-12-16)
+
+| ID | Parameter / Rule | Assumed Value | Verification Status | Source / Sensitivity Note |
+|---|---|---|---|---|
+| **OPT-01** | `min_district_separation_m` | `1,200 m` (urban/district minimum separation between any two newly recommended stations) | **UNVERIFIED** | Aligns with 1 km × 1 km MoP 2030 urban grid rule so new installations do not stack inside the same neighborhood cell (`1 site per H3 res-8 hex`). |
+| **OPT-02** | `min_corridor_separation_m` | `10,000 m` (minimum distance between corridor sites placed along highway gaps) | **UNVERIFIED** | Prevents consecutive highway corridor stations from bunching at adjacent exits within a 20 km compliance span. |
+| **OPT-03** | `stage_a_budget_share_cap` | `0.60` (`60%` max compliance share per district budget; balanced with Stage B efficiency) | **UNVERIFIED** | Prevents Stage A compliance-only placements from starving Stage B E2SFCA fast-charging demand hubs in metros. |
+| **OPT-04** | District equity bounds (`district_min_budget_share`, `district_max_budget_share`) | `2.5%` floor / `22%` ceiling per active-deficit district (when ≥5 districts have unmet gap) | **UNVERIFIED** | Guarantees statewide spatial fairness instead of collapsing budget into 3–5 highest-ratio districts. |
+| **OPT-05** | `proposal_v2.residual_disparity_target` | `2%` residual unmet share for 100%-disparity State Proposal sizing | **UNVERIFIED** | Computes real site-backed zero-disparity proposal builds (`policy gaps + capacity deficit`) before MHI budget constraint is applied. |
+| **OPT-06** | `feeder_tap_cap_km` & soft `grid_reachable` | `3.0 km` max billed 11 kV tap-off; `not grid_reachable` sets `needs_manual_check=true` (Tier B/C) rather than excluding rural/eastern sites | **UNVERIFIED** | `india_electricity_final.csv` omits local DISCOM 11 kV village feeders; hard-excluding `>5 km` from OSM HV substations previously wiped out `97,055` valid road-adjacent rural/eastern sites nationwide. |
+
+
 

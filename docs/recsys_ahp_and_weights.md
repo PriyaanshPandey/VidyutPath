@@ -1,8 +1,8 @@
 # Phase 4 Site Scoring v2: AHP Pairwise Matrices, Entropy Weights & Prior Calibration
 
-- **Runtime:** `116.60 s`
+- **Runtime:** `121.39 s`
 - **Scored rows (`core.site_scores`):** `490,102` across horizons `[2027, 2030]` (`245,051` candidates/horizon)
-- **Eligible vs Excluded (latest horizon):** `26,005` eligible | `219,046` excluded (`{'GRID_UNREACHABLE': 196956, 'LAND_TYPE_RESTRICTED': 56488, 'TOO_FAR_FROM_ROAD': 39901, 'NEAR_EXISTING_STATION': 29878}`)
+- **Eligible vs Excluded (latest horizon):** `123,060` eligible | `121,991` excluded (`{'LAND_TYPE_RESTRICTED': 56488, 'TOO_FAR_FROM_ROAD': 39901, 'NEAR_EXISTING_STATION': 29878}`)
 - **Optional `operator_prior` (LightGBM, H3 res-4 Spatial Block 5-Fold CV):** Out-of-fold ROC-AUC = `0.8075`, Brier score = `0.1611` *(reveals historical operator siting preference only — explicitly NOT commercial profitability or success; weight capped at `0.10`)*.
 
 ## 1. Regional Weight Breakdown (60% AHP + 40% Entropy + 0.10 Operator Prior)

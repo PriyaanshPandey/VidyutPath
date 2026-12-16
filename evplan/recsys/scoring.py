@@ -204,8 +204,8 @@ def build_exclusion_reason(df: pd.DataFrame) -> list[str | None]:
             parts.append("TOO_FAR_FROM_ROAD")
         if not bool(r.is_not_duplicate_of_station):
             parts.append("NEAR_EXISTING_STATION")
-        if not bool(r.grid_reachable):
-            parts.append("GRID_UNREACHABLE")
+        # Note: sparse OSM HV substation distance (`not grid_reachable`) penalizes `grid_readiness`
+        # and marks `needs_manual_check=true`, without disqualifying road-adjacent rural/eastern sites.
         if not bool(r.land_type_ok):
             parts.append("LAND_TYPE_RESTRICTED")
         reasons.append("; ".join(parts) if parts else None)

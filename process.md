@@ -1,5 +1,15 @@
 # `process.md` — Phase Execution Log
 
+## RecSys v2 Spatial Dispersion & Map Visibility Fix (All 36 States)
+**Status:** Complete & Verified (`2026-12-16`)
+
+### What Was Done
+- Diagnosed and eliminated nationwide rural/interior candidate starvation in `evplan/recsys/scoring.py` (eligible candidates expanded `4.7×` from `26,005` to `123,060` across `490,102` `core.site_scores` rows; `!grid_reachable` sites now remain eligible with bounded `feeder_tap_cap_km: 3.0` (`OPT-06`) and `needs_manual_check=True`).
+- Extended cross-district budget equity (`_rebalance_district_budgets`) to `<5`-district states (such as Goa), introduced `H3` resolution-7 macro-zone round-robin sampling (`optimizer_v2.py` & `proposal_v2.py`), and added adaptive intra-district minimum separation (`_compute_district_target_sep_m` scaling up to `6000.0 m`).
+- Fixed `ws-chargers` visibility in `web/src/ux/components/WorkspaceDistrictMap.tsx` (unclustered sky-cyan dots, `focusedBbox` clipping when a district is selected, eager `style.load` initialization) and verified `npm run build` (`vite build` exit 0), 21/21 RecSys v2 + UX pytest checks (including Kerala, Goa, and Maharashtra invariants), and Playwright screenshots (`Goa`, `North Goa`, `Kerala`).
+
+---
+
 ## Phase 9 — Hardening, Data Quality Dashboard, Performance & Demo Prep
 **Status:** Complete & Verified
 

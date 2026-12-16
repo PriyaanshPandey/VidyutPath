@@ -225,14 +225,32 @@ class OptimizerConfidenceConfig(BaseModel):
     tier_b_min_score: float = Field(ge=0.0, le=1.0)
 
 
+class ProposalV2Config(BaseModel):
+    unconstrained_budget_inr: float = Field(gt=0.0)
+    residual_disparity_target: float = Field(default=0.02, ge=0.0, le=0.25)
+    max_sites_per_district: int = Field(default=50, ge=5, le=200)
+    ac_share_of_deficit: float = Field(default=0.42, gt=0.0, lt=1.0)
+    dc_share_of_deficit: float = Field(default=0.58, gt=0.0, lt=1.0)
+    grid_dist_fallback_m: float = Field(default=5000.0, gt=0.0)
+
+
 class OptimizerV2Config(BaseModel):
     stage_a_budget_share_cap: float = Field(gt=0.0, le=1.0)
     corridor_candidate_match_radius_m: float = Field(gt=0.0)
     min_district_separation_m: float = Field(ge=0.0)
+    max_adaptive_separation_m: float = Field(default=6000.0, ge=0.0)
+    adaptive_separation_fill_ratio: float = Field(default=0.55, gt=0.0, le=2.0)
+    min_corridor_separation_m: float = Field(default=8000.0, ge=0.0)
+    max_sites_per_h3_r8: int = Field(default=1, ge=1, le=5)
+    max_sites_per_h3_r7: int = Field(default=1, ge=1, le=10)
+    district_max_budget_share: float = Field(default=0.22, gt=0.05, le=1.0)
+    district_min_budget_share: float = Field(default=0.025, ge=0.0, le=0.25)
+    feeder_tap_cap_km: float = Field(default=3.0, gt=0.0, le=50.0)
     urban_compliance_mix: dict[str, int]
     highway_compliance_mix: dict[str, int]
     hdv_compliance_mix: dict[str, int]
     stage_b: OptimizerStageBConfig
+    proposal_v2: ProposalV2Config
     milp_pilot: OptimizerMilpPilotConfig
     confidence: OptimizerConfidenceConfig
 

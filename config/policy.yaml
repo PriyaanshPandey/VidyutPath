@@ -198,9 +198,17 @@ scoring_v2:
 
 optimizer_v2:
   # Phase 5 Compliance-First + Efficiency Optimizer settings (all unverified priors in ASSUMPTIONS.md)
-  stage_a_budget_share_cap: 1.0 # Compliance-first: allocate up to 100% of district budget before Stage B efficiency
+  stage_a_budget_share_cap: 0.60 # UNVERIFIED: cap Stage A compliance at 60% per district so Stage B metro/urban E2SFCA stations get funded
   corridor_candidate_match_radius_m: 1500.0 # UNVERIFIED distance from corridor gap geometry to candidate site
-  min_district_separation_m: 500.0 # UNVERIFIED diversity spacing between any two selected sites in same district
+  min_district_separation_m: 1200.0 # UNVERIFIED floor spatial anti-clustering: >=1.2 km separation between selected urban stations
+  max_adaptive_separation_m: 6000.0 # UNVERIFIED adaptive ceiling separation for large/dispersed districts based on area & site count
+  adaptive_separation_fill_ratio: 0.55 # UNVERIFIED geometric spacing multiplier 0.55 * sqrt(district_area / est_sites)
+  min_corridor_separation_m: 10000.0 # UNVERIFIED spatial anti-clustering: >=10 km separation on same corridor gap
+  max_sites_per_h3_r8: 1 # UNVERIFIED: never place >1 new recommended site inside the same H3 res-8 cell (~0.74 km^2)
+  max_sites_per_h3_r7: 1 # UNVERIFIED macro-zone dispersion: prefer <=1 site per H3 res-7 neighborhood (~5.16 km^2) before pass-2 fill
+  district_max_budget_share: 0.22 # UNVERIFIED equity guard: no single district takes >22% of state grant when >=5 districts have need
+  district_min_budget_share: 0.025 # UNVERIFIED equity floor: each high-deficit district gets >=2.5% floor when >=5 districts compete
+  feeder_tap_cap_km: 3.0 # UNVERIFIED: cap billed 11 kV feeder tap-off at 3 km outside sparse OSM HV substations (flags needs_manual_check=true)
   urban_compliance_mix:
     AC_7_4: 2
     DC_30: 1 # 44.8 kW <= 50 kW BEE Tier (covers 2W/3W + 4W in urban 3x3 km grid) — UNVERIFIED
@@ -210,10 +218,17 @@ optimizer_v2:
     HD_DC_240: 2 # 480 kW >= 2x240 kW PM E-DRIVE M1 heavy-duty e-bus/e-truck station spec
   stage_b:
     charger_mix_types: ["AC_7_4", "DC_30", "DC_60", "HD_DC_240"] # Segment-aligned hardware options
-    max_candidates_per_district: 40 # UNVERIFIED top-N eligible candidates evaluated per district in LazyGreedyPlacer
-    max_cells_per_district: 120 # UNVERIFIED demand hexes aggregated/sampled per district while conserving total kWh/day
+    max_candidates_per_district: 60 # UNVERIFIED top-N spatially stratified candidates evaluated per district in LazyGreedyPlacer
+    max_cells_per_district: 120 # UNVERIFIED spatially stratified demand hexes sampled across all district zones while conserving kWh/day
     high_kw_threshold_hdv: 200.0 # UNVERIFIED threshold above which bus/truck share shifts mix toward DC_120/HD_DC_240
     bus_share_hdv_trigger: 0.18 # UNVERIFIED HD demand share threshold for adding HD_DC_240 at urban/transit sites
+  proposal_v2:
+    unconstrained_budget_inr: 1000000000000.0 # UNVERIFIED 1 Lakh Cr ceiling used for 100%-disparity pre-sanction state proposal solve
+    residual_disparity_target: 0.02 # UNVERIFIED 2% residual disparity tolerance for zero-disparity proposal termination
+    max_sites_per_district: 50 # UNVERIFIED per-district cap for readable zero-disparity proposal map pinouts
+    ac_share_of_deficit: 0.42 # UNVERIFIED AC demand split for capacity-gap station sizing
+    dc_share_of_deficit: 0.58 # UNVERIFIED DC demand split for capacity-gap station sizing
+    grid_dist_fallback_m: 5000.0 # UNVERIFIED conservative grid line fallback when nearest substation unknown
   milp_pilot:
     max_candidates: 14 # UNVERIFIED pilot district subset cap for tractable exact HiGHS MILP optimality check
     max_cells: 30 # UNVERIFIED demand cells in pilot district MILP validation check

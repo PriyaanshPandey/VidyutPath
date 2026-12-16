@@ -67,6 +67,7 @@ export const StateWorkspace: React.FC = () => {
   const [districtsGeo, setDistrictsGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [chargersGeo, setChargersGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [highwaysGeo, setHighwaysGeo] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [policyGapsGeo, setPolicyGapsGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [planBundle, setPlanBundle] = useState<StatePlanBundle | null>(null);
   const [trackedSites, setTrackedSites] = useState<TrackedSite[]>([]);
   const [proposals, setProposals] = useState<Proposal[]>([]);
@@ -125,13 +126,14 @@ export const StateWorkspace: React.FC = () => {
     if (!code) return;
     setError(null);
     try {
-      const [sRes, gjRes, spRes, sitesRes, chRes, hwRes, propRes] = await Promise.all([
+      const [sRes, gjRes, spRes, sitesRes, chRes, hwRes, pgRes, propRes] = await Promise.all([
         uxApi.getSummary("state", code, 2026, "base"),
         uxApi.getDistrictsGeo(code, 2026, "base"),
         uxApi.getStatePlan(code, 2026, "base"),
         uxApi.listStateSites(code),
         uxApi.getChargersGeo(code).catch(() => null),
         uxApi.getHighwaysGeo().catch(() => null),
+        uxApi.getPolicyGapsGeo(code).catch(() => null),
         uxApi.listProposals().catch(() => ({ proposals: [] as Proposal[] })),
       ]);
       setSummary(sRes);
@@ -141,6 +143,7 @@ export const StateWorkspace: React.FC = () => {
       setProposals(propRes.proposals ?? []);
       if (chRes) setChargersGeo(chRes);
       if (hwRes) setHighwaysGeo(hwRes);
+      if (pgRes) setPolicyGapsGeo(pgRes);
 
       if (spRes.proposal) {
         const p = spRes.proposal;
@@ -150,9 +153,9 @@ export const StateWorkspace: React.FC = () => {
         setNarrative(p.narrative_summary);
         setAssumptions(p.narrative_assumptions);
       } else {
-        setAskCr(sRes.cost_to_close.total_inr_cr);
+        setAskCr(spRes.options.full_need_inr_cr ?? sRes.cost_to_close.total_inr_cr);
         setNarrative(
-          `Statewide EV charging rollout for ${sRes.name} covering all district deficits to reach zero charging disparity.`,
+          `Statewide EV charging rollout for ${sRes.name} covering all district deficits & MoP grid/highway spacing to reach zero disparity.`,
         );
       }
 
@@ -192,19 +195,29 @@ export const StateWorkspace: React.FC = () => {
 
   const distList = useMemo(() => {
     const feats = districtsGeo?.features ?? [];
+    const rdByName = new Map(
+      (planBundle?.options.ranked_districts ?? []).map((rd) => [
+        rd.district_name.trim().toLowerCase(),
+        rd,
+      ]),
+    );
     return feats
-      .map((f) => ({
-        code: String(f.properties?.district_code ?? ""),
-        name: String(f.properties?.district_name ?? ""),
-        evs: Number(f.properties?.evs ?? 0),
-        chargers: Number(f.properties?.existing_chargers ?? 0),
-        gap_pct: Number(f.properties?.gap_pct ?? 0),
-        needed_ac: Number(f.properties?.needed_ac_units ?? 0),
-        needed_dc: Number(f.properties?.needed_dc_units ?? 0),
-        cost_cr: Number(f.properties?.cost_to_close_inr_cr ?? 0),
-      }))
-      .sort((a, b) => b.gap_pct - a.gap_pct);
-  }, [districtsGeo]);
+      .map((f) => {
+        const name = String(f.properties?.district_name ?? "");
+        const rd = rdByName.get(name.trim().toLowerCase());
+        return {
+          code: String(f.properties?.district_code ?? ""),
+          name,
+          evs: Number(f.properties?.evs ?? 0),
+          chargers: Number(f.properties?.existing_chargers ?? 0),
+          gap_pct: Number(f.properties?.gap_pct ?? 0),
+          needed_ac: rd?.needed_ac_units ?? Number(f.properties?.needed_ac_units ?? 0),
+          needed_dc: rd?.needed_dc_units ?? Number(f.properties?.needed_dc_units ?? 0),
+          cost_cr: rd?.full_need_cr ?? Number(f.properties?.cost_to_close_inr_cr ?? 0),
+        };
+      })
+      .sort((a, b) => b.cost_cr - a.cost_cr || b.gap_pct - a.gap_pct);
+  }, [districtsGeo, planBundle]);
 
   const focusedDistrictRow = useMemo(() => {
     if (!focusedDistrict) return null;
@@ -795,15 +808,22 @@ export const StateWorkspace: React.FC = () => {
                   districtsGeo={districtsGeo}
                   chargersGeo={chargersGeo}
                   highwaysGeo={highwaysGeo}
+                  policyGapsGeo={policyGapsGeo}
                   focusedDistrict={focusedDistrict}
-                  sites={[]}
-                  selectedSiteId={null}
-                  showSites={false}
+                  sites={workspaceSites}
+                  selectedSiteId={selectedSiteId}
+                  showSites={true}
+                  proposalView={!hasAllocation}
+                  onSelectSite={(sid) => setSelectedSiteId(sid)}
                   onSelectDistrict={(dName) => setFocusedDistrict(dName)}
-                  heightClass="h-[460px]"
+                  heightClass="h-[480px]"
                 />
                 <p className="text-[11px] text-stone px-1">
-                  Click any district on the map or table below to inspect its exact charger gap &amp; cost.
+                  Showing{" "}
+                  <strong className="text-ivory">
+                    {(planBundle?.options.proposed_sites_count ?? workspaceSites.filter((s) => s.site_role === "proposed").length).toLocaleString("en-IN")}
+                  </strong>{" "}
+                  site-backed 0%-disparity proposal pins + eligible candidates across all districts. Click a district to isolate &amp; inspect its stations cleanly.
                 </p>
               </div>
 
@@ -1255,10 +1275,12 @@ export const StateWorkspace: React.FC = () => {
                 districtsGeo={districtsGeo}
                 chargersGeo={chargersGeo}
                 highwaysGeo={highwaysGeo}
+                policyGapsGeo={policyGapsGeo}
                 focusedDistrict={focusedDistrict}
                 sites={workspaceSites}
                 selectedSiteId={selectedSiteId}
                 showSites
+                proposalView={false}
                 onSelectSite={handleSelectSite}
                 onSelectDistrict={(dName) => setFocusedDistrict(dName)}
                 replaceMode={
@@ -1303,7 +1325,7 @@ export const StateWorkspace: React.FC = () => {
                   >
                     All Districts ({rankedSites.length})
                   </button>
-                  {fundedDistrictChips.slice(0, 8).map((dc) => {
+                  {fundedDistrictChips.slice(0, 20).map((dc) => {
                     const active = focusedDistrict === dc.name;
                     return (
                       <button

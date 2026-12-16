@@ -243,6 +243,15 @@ export interface RankedSiteOption {
   district_name: string;
   state_code: string;
   is_open: boolean;
+  site_role?: "recommended" | "proposed" | "candidate";
+  recommendation_stage?: string;
+  score?: number;
+  confidence?: string;
+  needs_manual_check?: boolean;
+  policy_gap_closed?: number;
+  nearest_existing_m?: number;
+  reason_codes?: string[];
+  kw_total?: number;
   lat: number;
   lon: number;
   parcel_type: string;
@@ -278,12 +287,16 @@ export interface StatePlanBundle {
   selected_site_ids: string[];
   options: {
     plan_id: string;
+    engine_version?: string;
     state_code: string;
     allocated_inr_cr: number;
     has_allocation?: boolean;
     full_need_ac_units?: number;
     full_need_dc_units?: number;
     full_need_inr_cr?: number;
+    proposed_sites_count?: number;
+    policy_gaps_total?: number;
+    policy_gaps_closed?: number;
     funded_sites_count?: number;
     funded_spend_inr_cr?: number;
     ranked_districts: RankedDistrictOption[];

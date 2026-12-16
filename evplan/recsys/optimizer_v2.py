@@ -25,6 +25,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 import geopandas as gpd
+import h3
 import numpy as np
 import pandas as pd
 from pyproj import Transformer
@@ -191,7 +192,11 @@ def estimate_station_financials(
             if region_type in {"metro", "urban"}
             else float(le.default_overhead_inr_per_km)
         )
-        line_ext_inr = (max(0.0, float(grid_dist_m or 0.0)) / 1000.0) * per_km
+        line_ext_km = min(
+            float(policy.optimizer_v2.feeder_tap_cap_km),
+            max(0.0, float(grid_dist_m or 0.0)) / 1000.0,
+        )
+        line_ext_inr = line_ext_km * per_km
         grid_tier = tier_label
         grid_upgrade_inr = upstream_inr + line_ext_inr
 
@@ -541,6 +546,244 @@ def _assign_segment_aligned_mix(
     return mix, kw_tot, g_tier, g_upg, tot_c
 
 
+def _h3_macro_zone(h3_val: Any, lat: float, lon: float) -> str:
+    """Return H3 res-7 (~5.16 km^2) macro-zone ID or rounded spatial grid key."""
+    s = str(h3_val or "").strip()
+    if s:
+        try:
+            return str(h3.cell_to_parent(s, 7))
+        except Exception:
+            pass
+    return f"G_{round(float(lat), 2)}_{round(float(lon), 2)}"
+
+
+def _compute_district_target_sep_m(
+    cells_df: pd.DataFrame | None,
+    cands_df: pd.DataFrame | None,
+    d_budget_inr: float,
+    avg_site_cost_inr: float,
+    *,
+    base_min_sep_m: float,
+    max_adaptive_sep_m: float,
+    fill_ratio: float,
+) -> float:
+    """Scale intra-district separation geometrically so sites cover the whole district polygon."""
+    pts_df = cands_df if (cands_df is not None and not cands_df.empty and "x_m" in cands_df.columns) else None
+    if pts_df is None or len(pts_df) < 3:
+        return float(base_min_sep_m)
+    xs = pts_df["x_m"].to_numpy(dtype=float)
+    ys = pts_df["y_m"].to_numpy(dtype=float)
+    w_m = max(1000.0, float(np.percentile(xs, 98) - np.percentile(xs, 2)))
+    h_m = max(1000.0, float(np.percentile(ys, 98) - np.percentile(ys, 2)))
+    eff_area_m2 = max(1.0, w_m * h_m * 0.72)
+    est_sites = max(2.0, float(d_budget_inr) / max(1.0, float(avg_site_cost_inr)))
+    geom_sep = float(fill_ratio) * math.sqrt(eff_area_m2 / est_sites)
+    return float(min(float(max_adaptive_sep_m), max(float(base_min_sep_m), geom_sep)))
+
+
+def _select_spatially_stratified_cells(
+    cells_df: pd.DataFrame,
+    *,
+    max_cells: int,
+) -> pd.DataFrame:
+    """Sample demand hexes evenly across all `h3_r7` macro-zones while conserving total kWh/day."""
+    c_work = cells_df.copy().reset_index(drop=True)
+    if len(c_work) <= max_cells or c_work.empty:
+        return c_work
+
+    tot_lev = float(c_work["d_LEV"].sum())
+    tot_lmv = float(c_work["d_LMV"].sum())
+    tot_hd = float(c_work["d_HD"].sum())
+    tot_pop = float(c_work["pop"].sum())
+    c_work["tot_d"] = c_work["d_LEV"] + c_work["d_LMV"] + c_work["d_HD"]
+
+    if "h3_r7" not in c_work.columns:
+        c_work["h3_r7"] = [
+            _h3_macro_zone(r.cell_id, float(r.lat), float(r.lon))
+            for r in c_work.itertuples(index=False)
+        ]
+
+    # Sort each macro-zone internally by demand DESC, then round-robin pick across all zones
+    zone_queues: list[list[int]] = []
+    zone_totals = c_work.groupby("h3_r7", sort=False)["tot_d"].sum().sort_values(ascending=False)
+    grouped = c_work.sort_values(["tot_d", "cell_id"], ascending=[False, True]).groupby("h3_r7", sort=False)
+    for zkey in zone_totals.index.tolist():
+        zone_queues.append(grouped.groups[zkey].tolist())
+
+    picked: list[int] = []
+    depth = 0
+    while len(picked) < max_cells:
+        added_round = False
+        for q in zone_queues:
+            if depth < len(q):
+                picked.append(int(q[depth]))
+                added_round = True
+                if len(picked) >= max_cells:
+                    break
+        if not added_round:
+            break
+        depth += 1
+
+    sampled = c_work.iloc[picked].reset_index(drop=True)
+    for col, tgt in (("d_LEV", tot_lev), ("d_LMV", tot_lmv), ("d_HD", tot_hd), ("pop", tot_pop)):
+        cur = float(sampled[col].sum())
+        if cur > 1e-9:
+            sampled[col] = sampled[col] * (tgt / cur)
+    return sampled
+
+
+def _select_spatially_diverse_candidates(
+    cands_df: pd.DataFrame,
+    *,
+    max_cands: int,
+    min_sep_m: float,
+    max_per_h3: int,
+) -> pd.DataFrame:
+    """Select top-scored candidates evenly across ALL `h3_r7` macro-zones before clustering."""
+    if len(cands_df) <= max_cands:
+        return cands_df.reset_index(drop=True)
+    ordered = cands_df.sort_values(["score", "site_id"], ascending=[False, True]).reset_index(drop=True)
+    picked_idx: list[int] = []
+    picked_set: set[int] = set()
+    picked_xy: list[tuple[float, float]] = []
+    h3_counts: dict[str, int] = {}
+
+    has_xy = "x_m" in ordered.columns and "y_m" in ordered.columns
+    has_h3 = "h3_r8" in ordered.columns
+    if "h3_r7" not in ordered.columns:
+        ordered["h3_r7"] = [
+            _h3_macro_zone(getattr(r, "h3_r8", ""), float(r.lat), float(r.lon))
+            for r in ordered.itertuples(index=False)
+        ]
+
+    # Compute macro-zone queues sorted by best score per zone
+    zone_order = ordered.groupby("h3_r7", sort=False)["score"].max().sort_values(ascending=False).index.tolist()
+    zone_groups = ordered.groupby("h3_r7", sort=False).groups
+
+    # Pass 1: Round-robin across ALL macro-zones so interior/eastern towns always appear in candidate pool
+    depth = 0
+    cand_sep = max(min_sep_m * 0.65, 600.0)
+    while len(picked_idx) < max_cands:
+        added_round = False
+        for zkey in zone_order:
+            q = zone_groups[zkey]
+            if depth >= len(q):
+                continue
+            idx = int(q[depth])
+            added_round = True
+            if idx in picked_set:
+                continue
+            row = ordered.iloc[idx]
+            h3_val = str(row["h3_r8"] or "") if has_h3 else ""
+            if h3_val and h3_counts.get(h3_val, 0) >= max_per_h3:
+                continue
+            if has_xy:
+                xm, ym = float(row["x_m"]), float(row["y_m"])
+                if not _passes_min_sep(xm, ym, picked_xy, cand_sep):
+                    continue
+                picked_xy.append((xm, ym))
+            if h3_val:
+                h3_counts[h3_val] = h3_counts.get(h3_val, 0) + 1
+            picked_idx.append(idx)
+            picked_set.add(idx)
+            if len(picked_idx) >= max_cands:
+                break
+        if not added_round:
+            break
+        depth += 1
+
+    # Pass 2: Fill any remaining slots with relaxed spacing
+    if len(picked_idx) < max_cands:
+        half_sep = min_sep_m * 0.35
+        for idx, row in ordered.iterrows():
+            ii = int(idx)
+            if ii in picked_set:
+                continue
+            if has_xy:
+                xm, ym = float(row["x_m"]), float(row["y_m"])
+                if not _passes_min_sep(xm, ym, picked_xy, half_sep):
+                    continue
+                picked_xy.append((xm, ym))
+            picked_idx.append(ii)
+            picked_set.add(ii)
+            if len(picked_idx) >= max_cands:
+                break
+
+    return ordered.iloc[picked_idx].reset_index(drop=True)
+
+
+def _rebalance_district_budgets(
+    raw_allocs: dict[str, float],
+    total_budget: float,
+    deficit_weights: dict[str, float],
+    *,
+    min_share: float,
+    max_share: float,
+) -> dict[str, float]:
+    """Clamp over-concentrated districts and ensure every active-deficit district receives a fair share (for ALL states)."""
+    if total_budget <= 0.0 or not deficit_weights:
+        return dict(raw_allocs)
+    active = [d for d, w in deficit_weights.items() if w > 0.0]
+    if not active:
+        return dict(raw_allocs)
+    if len(active) == 1:
+        return {active[0]: float(total_budget)}
+
+    n_act = len(active)
+    if n_act < 5:
+        cap_per = min(0.62, max(float(max_share), 1.25 / n_act)) * total_budget
+        floor_per = min(0.45 / n_act, float(min_share) * (12.0 / n_act)) * total_budget
+    else:
+        cap_per = max(total_budget / n_act, float(max_share) * total_budget)
+        floor_per = min((total_budget / n_act) * 0.65, float(min_share) * total_budget)
+    w_sum = max(1e-9, sum(deficit_weights[d] for d in active))
+
+    # Blend split_state curve allocations with unmet-demand/gap share so neither metros nor small districts starve
+    cur_tot = max(1e-9, sum(float(raw_allocs.get(d, 0.0)) for d in active))
+    curve_w = 0.45 if n_act < 5 else 0.60
+    alloc = {}
+    for d in active:
+        v_curve = float(raw_allocs.get(d, 0.0)) * (total_budget / cur_tot) if cur_tot > 1.0 else (total_budget * deficit_weights[d] / w_sum)
+        v_gap = total_budget * (deficit_weights[d] / w_sum)
+        alloc[d] = curve_w * v_curve + (1.0 - curve_w) * v_gap
+
+    # Iterative water-filling projection onto [floor_per, cap_per] with exact sum == total_budget
+    for _ in range(12):
+        fixed: dict[str, float] = {}
+        free: list[str] = []
+        rem = total_budget
+        for d in active:
+            if alloc[d] >= cap_per - 1e-6:
+                fixed[d] = cap_per
+                rem -= cap_per
+            elif alloc[d] <= floor_per + 1e-6:
+                fixed[d] = floor_per
+                rem -= floor_per
+            else:
+                free.append(d)
+        if not free:
+            break
+        free_w = max(1e-9, sum(alloc[d] for d in free))
+        scale = max(0.0, rem) / free_w
+        changed = False
+        for d in active:
+            if d in fixed:
+                alloc[d] = fixed[d]
+            else:
+                nv = alloc[d] * scale
+                if nv > cap_per or nv < floor_per:
+                    changed = True
+                alloc[d] = nv
+        if not changed:
+            break
+
+    s_tot = sum(alloc.values())
+    if s_tot > 0.0:
+        corr = total_budget / s_tot
+        alloc = {d: v * corr for d, v in alloc.items()}
+    return alloc
+
+
 def _build_district_placement_instance(
     *,
     district_id: str,
@@ -558,29 +801,15 @@ def _build_district_placement_instance(
     max_cells = int(policy.optimizer_v2.stage_b.max_cells_per_district)
     max_cands = int(policy.optimizer_v2.stage_b.max_candidates_per_district)
 
-    # Aggregate cells if district exceeds `max_cells` while strictly conserving total kWh/day per group
-    c_work = cells_df.copy().reset_index(drop=True)
-    if len(c_work) > max_cells and not c_work.empty:
-        tot_lev = float(c_work["d_LEV"].sum())
-        tot_lmv = float(c_work["d_LMV"].sum())
-        tot_hd = float(c_work["d_HD"].sum())
-        tot_pop = float(c_work["pop"].sum())
-        c_work["tot_d"] = c_work["d_LEV"] + c_work["d_LMV"] + c_work["d_HD"]
-        c_work = c_work.sort_values(["tot_d", "cell_id"], ascending=[False, True]).head(max_cells).reset_index(drop=True)
-        for col, tgt in (("d_LEV", tot_lev), ("d_LMV", tot_lmv), ("d_HD", tot_hd), ("pop", tot_pop)):
-            cur = float(c_work[col].sum())
-            if cur > 1e-9:
-                c_work[col] = c_work[col] * (tgt / cur)
+    # Sample demand hexes spatially across all macro-zones while strictly conserving total kWh/day per group
+    c_work = _select_spatially_stratified_cells(cells_df, max_cells=max_cells)
 
-    cand_work = cands_df.copy()
-    if len(cand_work) > max_cands:
-        cand_work = (
-            cand_work.sort_values(["score", "site_id"], ascending=[False, True])
-            .head(max_cands)
-            .reset_index(drop=True)
-        )
-    else:
-        cand_work = cand_work.reset_index(drop=True)
+    cand_work = _select_spatially_diverse_candidates(
+        cands_df,
+        max_cands=max_cands,
+        min_sep_m=float(policy.optimizer_v2.min_district_separation_m),
+        max_per_h3=int(policy.optimizer_v2.max_sites_per_h3_r8),
+    )
 
     tau_band = "urban" if region_type_mode in {"metro", "urban"} else "rural"
     tau0 = float(cfg.params.spatial.decay_thresholds[tau_band].tau0_min)
@@ -812,7 +1041,9 @@ def _load_state_inputs(
             text(
                 """
                 SELECT c.candidate_id, c.lat, c.lon, c.poi_type, c.poi_name,
-                       c.state_id, c.state, c.district_id, c.district, c.h3_r8,
+                       c.state_id, c.state, c.district_id,
+                       COALESCE(d.name, c.district) AS district,
+                       c.h3_r8,
                        c.corridor_ref, c.road_side, c.chainage_km,
                        COALESCE(c.grid_dist_m, 5000.0) AS grid_dist_m,
                        COALESCE(c.spare_kw, 0.0) AS spare_kw,
@@ -826,6 +1057,7 @@ def _load_state_inputs(
                        ss.region_type, ss.score, ss.components, ss.reason_codes,
                        ss.grid_tier, ss.grid_upgrade_cost_inr
                 FROM core.candidate_sites_v2 c
+                JOIN core.districts d ON d.district_id = c.district_id AND d.state_id = :sid
                 JOIN core.site_scores ss ON ss.candidate_id = c.candidate_id
                 WHERE c.state_id = :sid
                   AND ss.horizon_year = :yr
@@ -1075,6 +1307,10 @@ def run_state_placement_v2(
     cand_df["region_multiplier"] = np.where(
         cand_df["region_type"].isin(["metro", "urban"]), 1.05, 0.95
     )
+    cand_df["h3_r7"] = [
+        _h3_macro_zone(r.h3_r8, float(r.lat), float(r.lon))
+        for r in cand_df.itertuples(index=False)
+    ]
 
     # Pre-normalize demand_hex into LEV / LMV / HD kWh/day
     if not hex_df.empty:
@@ -1093,6 +1329,10 @@ def run_state_placement_v2(
         hex_df["d_HD"] = sel_k * ((dh * 8.0) / w_tot)
         hex_df["pop"] = np.maximum(100.0, (d2 + d3 + d4 + dh) * 5.0)
         hex_df["cell_id"] = hex_df["h3_r8"].astype(str)
+        hex_df["h3_r7"] = [
+            _h3_macro_zone(r.h3_r8, float(r.lat), float(r.lon))
+            for r in hex_df.itertuples(index=False)
+        ]
         hex_df["region_group"] = "urban"
 
     # Price baseline compliance configurations for all eligible candidates once (fast dict lookup)
@@ -1162,11 +1402,7 @@ def run_state_placement_v2(
         else:
             city_hex_shares[did] = (0.5, 0.4, 0.1)
 
-    allocs_by_city = split_state(safe_budget, city_curves) if city_curves else {}
-
-    # Also compute unallocated fallback share if split_state leaves districts with policy gaps uncovered
-    for did in ordered_dids:
-        allocs_by_city.setdefault(did, 0.0)
+    allocs_raw = split_state(safe_budget, city_curves) if city_curves else {}
 
     # --- Spatial mapping of policy_gaps -> candidates via STRtree (milliseconds, zero SQL spatial scan) ---
     cand_pts_lcc = [Point(float(x), float(y)) for x, y in zip(cx, cy, strict=True)]
@@ -1284,6 +1520,37 @@ def run_state_placement_v2(
     hw_gap_items = _collect_corridor_gap_items(hw_gaps_df, "highway_spacing")
     hdv_gap_items = _collect_corridor_gap_items(hdv_gaps_df, "hdv_spacing")
 
+    hw_by_dist: dict[str, list[dict[str, Any]]] = {}
+    uncovered_hw_km = 0.0
+    uncovered_hdv_km = 0.0
+    for item in hw_gap_items + hdv_gap_items:
+        if item["district_id"]:
+            hw_by_dist.setdefault(str(item["district_id"]), []).append(item)
+        else:
+            if item["gap_type"] == "highway_spacing":
+                uncovered_hw_km += float(item["length_km"])
+            else:
+                uncovered_hdv_km += float(item["length_km"])
+
+    # Compute per-district deficit + policy gap weight for statewide fairness & anti-clustering
+    deficit_weights: dict[str, float] = {}
+    for did in ordered_dids:
+        d_cells = hex_by_dist.get(did)
+        dem_sum = float(d_cells["selected_kwh_day"].sum()) if d_cells is not None and not d_cells.empty else 0.0
+        n_ug = len(urban_gaps_by_dist.get(did, set()))
+        n_hw = sum(1 for x in hw_by_dist.get(did, []))
+        deficit_weights[did] = max(0.0, dem_sum + (n_ug * 120.0) + (n_hw * 450.0))
+
+    allocs_by_city = _rebalance_district_budgets(
+        allocs_raw,
+        safe_budget,
+        deficit_weights,
+        min_share=float(opt_cfg.district_min_budget_share),
+        max_share=float(opt_cfg.district_max_budget_share),
+    )
+    for did in ordered_dids:
+        allocs_by_city.setdefault(did, 0.0)
+
     # Ensure each candidate has urban compliance cost ready
     urb_mix = dict(opt_cfg.urban_compliance_mix)
     for rec in cand_records:
@@ -1306,24 +1573,41 @@ def run_state_placement_v2(
     # --- Execute Stage A (Compliance) + Stage B (Efficiency) strictly within district & state budgets ---
     selected_sites_raw: list[dict[str, Any]] = []
     selected_cids_global: set[str] = set()
-    selected_xy_by_dist: dict[str, list[tuple[float, float]]] = {}
+    selected_xy_global: list[tuple[float, float]] = []
+    used_h3_counts: dict[str, int] = {}
+    used_h3_r7_counts: dict[str, int] = {}
+    max_per_h3 = int(opt_cfg.max_sites_per_h3_r8)
+    max_per_h3_r7 = int(opt_cfg.max_sites_per_h3_r7)
+    max_adaptive_sep_m = float(opt_cfg.max_adaptive_separation_m)
+    fill_ratio = float(opt_cfg.adaptive_separation_fill_ratio)
+    median_comp_cost = float(pd.Series([r["compliance_cost_inr"] for r in cand_records]).median()) if cand_records else 1500.0
+    min_corr_sep_m = max(min_sep_m, float(opt_cfg.min_corridor_separation_m))
+    kwh_cap_factor = float(policy.supply_conventions.kwh_per_kw_day_factor) * float(
+        policy.supply_conventions.station_uptime_default
+    )
     covered_urban_gaps_global: set[str] = set()
-    uncovered_hw_km = 0.0
-    uncovered_hdv_km = 0.0
     total_spend = 0.0
     stage_a_count = 0
     stage_b_count = 0
     rec_districts: list[dict[str, Any]] = []
 
-    hw_by_dist: dict[str, list[dict[str, Any]]] = {}
-    for item in hw_gap_items + hdv_gap_items:
-        if item["district_id"]:
-            hw_by_dist.setdefault(str(item["district_id"]), []).append(item)
-        else:
-            if item["gap_type"] == "highway_spacing":
-                uncovered_hw_km += float(item["length_km"])
-            else:
-                uncovered_hdv_km += float(item["length_km"])
+    def _can_place_h3(rec_row: dict[str, Any], enforce_r7: bool = True) -> bool:
+        h3_val = str(rec_row.get("h3_r8") or "")
+        if h3_val and used_h3_counts.get(h3_val, 0) >= max_per_h3:
+            return False
+        if enforce_r7:
+            z7 = str(rec_row.get("h3_r7") or "")
+            if z7 and used_h3_r7_counts.get(z7, 0) >= max_per_h3_r7:
+                return False
+        return True
+
+    def _mark_h3(rec_row: dict[str, Any]) -> None:
+        h3_val = str(rec_row.get("h3_r8") or "")
+        if h3_val:
+            used_h3_counts[h3_val] = used_h3_counts.get(h3_val, 0) + 1
+        z7 = str(rec_row.get("h3_r7") or "")
+        if z7:
+            used_h3_r7_counts[z7] = used_h3_r7_counts.get(z7, 0) + 1
 
     active_dids = sorted(set(ordered_dids) | set(allocs_by_city.keys()), key=lambda d: -float(allocs_by_city.get(d, 0.0)))
     for did in active_dids:
@@ -1343,31 +1627,48 @@ def run_state_placement_v2(
 
         dist_spend = 0.0
         stage_a_cap = d_budget * float(opt_cfg.stage_a_budget_share_cap)
-        sel_xy = selected_xy_by_dist.setdefault(did, [])
+        dist_target_sep_m = _compute_district_target_sep_m(
+            hex_by_dist.get(did),
+            cand_by_dist.get(did),
+            d_budget,
+            median_comp_cost,
+            base_min_sep_m=min_sep_m,
+            max_adaptive_sep_m=max_adaptive_sep_m,
+            fill_ratio=fill_ratio,
+        )
 
-        # Stage A1: Urban grid set cover
+        # Stage A1: Urban grid set cover with district-wide geometric spacing & macro-zone cap
         d_urban_gaps = urban_gaps_by_dist.get(did, set()) - covered_urban_gaps_global
         if d_urban_gaps:
             d_cand_list = [
                 cand_records[cand_idx_by_id[str(cid)]]
                 for cid in cand_by_dist.get(did, pd.DataFrame()).get("candidate_id", [])
                 if str(cid) not in selected_cids_global
+                and _can_place_h3(cand_records[cand_idx_by_id[str(cid)]], enforce_r7=True)
             ]
             u_sel, u_spend, u_cov, _ = solve_urban_grid_set_cover(
                 uncovered_gap_ids=d_urban_gaps,
                 candidates=d_cand_list,
                 cand_to_gaps=cand_to_urban_gaps,
                 budget_inr=stage_a_cap,
-                min_sep_m=min_sep_m,
-                already_selected_xy=sel_xy,
+                min_sep_m=dist_target_sep_m,
+                already_selected_xy=selected_xy_global,
             )
             covered_urban_gaps_global |= u_cov
             for rec in u_sel:
                 cid = str(rec["candidate_id"])
-                if cid in selected_cids_global:
+                if cid in selected_cids_global or not _can_place_h3(rec, enforce_r7=True):
+                    continue
+                if not _passes_min_sep(float(rec["x_m"]), float(rec["y_m"]), selected_xy_global, dist_target_sep_m):
                     continue
                 selected_cids_global.add(cid)
-                sel_xy.append((float(rec["x_m"]), float(rec["y_m"])))
+                selected_xy_global.append((float(rec["x_m"]), float(rec["y_m"])))
+                _mark_h3(rec)
+                gap_dem = sum(
+                    urban_gap_demand.get(gid, 0.0) for gid in cand_to_urban_gaps.get(cid, set())
+                )
+                cap_bound = float(rec["compliance_kw_total"]) * kwh_cap_factor
+                est_dem = min(cap_bound, max(gap_dem, cap_bound * 0.45)) if gap_dem > 0.0 else cap_bound * 0.45
                 selected_sites_raw.append(
                     {
                         "rec": rec,
@@ -1377,21 +1678,15 @@ def run_state_placement_v2(
                         "grid_tier": str(rec["compliance_grid_tier"]),
                         "grid_upgrade_cost_inr": float(rec["compliance_grid_upgrade_inr"]),
                         "total_cost_inr": float(rec["compliance_cost_inr"]),
-                        "demand_served": round(
-                            sum(
-                                urban_gap_demand.get(gid, 0.0)
-                                for gid in cand_to_urban_gaps.get(cid, set())
-                            ),
-                            2,
-                        ),
+                        "demand_served": round(est_dem, 2),
                         "policy_gap_closed": 1.0,
-                        "extra_reason": "Closes uncovered 3x3 km urban policy grid cell",
+                        "extra_reason": "Closes uncovered urban policy grid cell",
                     }
                 )
                 stage_a_count += 1
-            dist_spend += u_spend
+                dist_spend += float(rec["compliance_cost_inr"])
 
-        # Stage A2: Corridor chainage DP (highway 25 km, then HDV 100 km)
+        # Stage A2: Corridor chainage DP (highway, then HDV) with corridor anti-clustering spacing
         rem_stage_a = max(0.0, stage_a_cap - dist_spend)
         d_corr_gaps = sorted(
             hw_by_dist.get(did, []),
@@ -1404,7 +1699,10 @@ def run_state_placement_v2(
                 else float(policy.spacing_rules.heavy_duty_spacing_km)
             )
             elig_corr_cands = [
-                c for c in item["candidates"] if c.candidate_id not in selected_cids_global
+                c
+                for c in item["candidates"]
+                if c.candidate_id not in selected_cids_global
+                and _can_place_h3(cand_records[cand_idx_by_id[c.candidate_id]], enforce_r7=True)
             ]
             dp_res = solve_corridor_chainage_dp(
                 start_km=0.0,
@@ -1412,8 +1710,8 @@ def run_state_placement_v2(
                 max_spacing_km=max_sp,
                 candidates=elig_corr_cands,
                 budget_inr=rem_stage_a,
-                min_sep_m=min_sep_m,
-                already_selected_xy=sel_xy,
+                min_sep_m=min_corr_sep_m,
+                already_selected_xy=selected_xy_global,
             )
             if item["gap_type"] == "highway_spacing":
                 uncovered_hw_km += dp_res.uncovered_km
@@ -1431,8 +1729,13 @@ def run_state_placement_v2(
                     continue
                 cc = cand_lookup[scid]
                 rec = cand_records[cand_idx_by_id[scid]]
+                if not _can_place_h3(rec, enforce_r7=True) or not _passes_min_sep(cc.x_m, cc.y_m, selected_xy_global, min_corr_sep_m):
+                    continue
                 selected_cids_global.add(scid)
-                sel_xy.append((cc.x_m, cc.y_m))
+                selected_xy_global.append((cc.x_m, cc.y_m))
+                _mark_h3(rec)
+                cap_bound = float(cc.meta["kw_total"]) * kwh_cap_factor
+                traf_est = float(rec.get("traffic_proxy", 0.0)) * 0.12 + 80.0
                 selected_sites_raw.append(
                     {
                         "rec": rec,
@@ -1442,7 +1745,7 @@ def run_state_placement_v2(
                         "grid_tier": str(cc.meta["grid_tier"]),
                         "grid_upgrade_cost_inr": float(cc.meta["grid_upgrade_cost_inr"]),
                         "total_cost_inr": float(cc.meta["total_cost_inr"]),
-                        "demand_served": round(float(rec.get("traffic_proxy", 0.0)) * 0.25 + 120.0, 2),
+                        "demand_served": round(min(cap_bound, traf_est), 2),
                         "policy_gap_closed": round(min(1.0, cov_frac), 4),
                         "extra_reason": (
                             f"Closes {int(max_sp)} km {'HDV fast' if item['gap_type']=='hdv_spacing' else 'highway'} corridor gap via DP"
@@ -1450,10 +1753,10 @@ def run_state_placement_v2(
                     }
                 )
                 stage_a_count += 1
-            dist_spend += dp_res.total_cost_inr
+                dist_spend += float(cc.meta["total_cost_inr"])
             rem_stage_a = max(0.0, stage_a_cap - dist_spend)
 
-        # Stage B: Efficiency via LazyGreedyPlacer on remaining budget
+        # Stage B: Efficiency via LazyGreedyPlacer on remaining budget (Pass 1 wide dispersion -> Pass 2 base fill)
         rem_b_budget = min(max(0.0, d_budget - dist_spend), max(0.0, safe_budget - total_spend - dist_spend))
         d_cells = hex_by_dist.get(did)
         d_cands = cand_by_dist.get(did)
@@ -1461,16 +1764,15 @@ def run_state_placement_v2(
         dist_b_sites = 0
 
         if rem_b_budget > 0.0 and d_cells is not None and not d_cells.empty and d_cands is not None and not d_cands.empty:
-            # Exclude already-selected Stage A candidates + candidates violating min_sep_m from Stage A
             b_cand_rows = [
                 rec
                 for rec in cand_by_dist[did].to_dict(orient="records")
                 if str(rec["candidate_id"]) not in selected_cids_global
-                and _passes_min_sep(float(rec["x_m"]), float(rec["y_m"]), sel_xy, min_sep_m)
+                and _can_place_h3(rec, enforce_r7=False)
+                and _passes_min_sep(float(rec["x_m"]), float(rec["y_m"]), selected_xy_global, min_sep_m)
             ]
             if b_cand_rows:
                 b_cands_df = pd.DataFrame(b_cand_rows)
-                # Include Stage A selected sites inside district existing supply so decay respects them
                 base_ex = ex_by_dist.get(
                     did, pd.DataFrame(columns=["station_id", "lat", "lon", "S_LEV", "S_LMV", "S_HD"])
                 ).copy()
@@ -1506,7 +1808,6 @@ def run_state_placement_v2(
                 )
                 b_res = LazyGreedyPlacer().solve(b_inst, time_limit_s=2.0, seed=seed)
 
-                # Extract open sites ordered by marginal sigma contribution, enforce diversity + exact cost
                 gain_by_idx: dict[int, float] = {}
                 for inc in b_res.trace:
                     gain_by_idx[inc.site_idx] = gain_by_idx.get(inc.site_idx, 0.0) + float(inc.delta_sigma)
@@ -1518,57 +1819,65 @@ def run_state_placement_v2(
                 t_names = b_inst.types["charger_type"].tolist()
                 w_23, w_4, w_hd = city_hex_shares.get(did, (0.5, 0.4, 0.1))
 
-                for i_idx in open_idxs:
-                    if rem_b_budget <= 1000.0:
-                        break
-                    cand_row = b_inst.candidates.iloc[i_idx].to_dict()
-                    cid = str(cand_row["candidate_id"])
-                    if cid in selected_cids_global:
-                        continue
-                    if not _passes_min_sep(float(cand_row["x_m"]), float(cand_row["y_m"]), sel_xy, min_sep_m):
-                        continue
-                    raw_mix = {
-                        t_names[k]: int(cnt)
-                        for (ci, k), cnt in b_res.n.items()
-                        if ci == i_idx and int(cnt) > 0
-                    }
-                    mix, kw_t, gt, g_up, tot_c = _assign_segment_aligned_mix(
-                        base_mix=raw_mix,
-                        region_type=str(cand_row["region_type"]),
-                        poi_type=str(cand_row["poi_type"]),
-                        w_2w3w=w_23,
-                        w_4w=w_4,
-                        w_hd=w_hd,
-                        cand_row=cand_row,
-                        remaining_budget_for_site=rem_b_budget,
-                        cfg=cfg,
-                        policy=policy,
-                    )
-                    if tot_c > rem_b_budget + 1e-6:
-                        continue
-
-                    selected_cids_global.add(cid)
-                    sel_xy.append((float(cand_row["x_m"]), float(cand_row["y_m"])))
-                    dsigma = float(gain_by_idx.get(i_idx, 0.0))
-                    selected_sites_raw.append(
-                        {
-                            "rec": cand_records[cand_idx_by_id[cid]],
-                            "stage": "efficiency",
-                            "charger_mix": mix,
-                            "kw_total": kw_t,
-                            "grid_tier": gt,
-                            "grid_upgrade_cost_inr": g_up,
-                            "total_cost_inr": tot_c,
-                            "demand_served": round(max(0.0, dsigma), 2),
-                            "policy_gap_closed": 1.0 if cand_to_urban_gaps.get(cid) else 0.0,
-                            "extra_reason": "High unmet E2SFCA demand served per rupee",
+                # Pass 1: wide district spacing + H3 res-7 macro-zone cap; Pass 2: base spacing if budget remains
+                for sep_threshold, use_r7_cap in ((dist_target_sep_m, True), (min_sep_m, False)):
+                    for i_idx in open_idxs:
+                        if rem_b_budget <= 1000.0:
+                            break
+                        cand_row = b_inst.candidates.iloc[i_idx].to_dict()
+                        cid = str(cand_row["candidate_id"])
+                        if cid in selected_cids_global or not _can_place_h3(cand_row, enforce_r7=use_r7_cap):
+                            continue
+                        if not _passes_min_sep(float(cand_row["x_m"]), float(cand_row["y_m"]), selected_xy_global, sep_threshold):
+                            continue
+                        raw_mix = {
+                            t_names[k]: int(cnt)
+                            for (ci, k), cnt in b_res.n.items()
+                            if ci == i_idx and int(cnt) > 0
                         }
-                    )
-                    dist_spend += tot_c
-                    rem_b_budget = max(0.0, rem_b_budget - tot_c)
-                    dist_b_added_sigma += dsigma
-                    dist_b_sites += 1
-                    stage_b_count += 1
+                        mix, kw_t, gt, g_up, tot_c = _assign_segment_aligned_mix(
+                            base_mix=raw_mix,
+                            region_type=str(cand_row["region_type"]),
+                            poi_type=str(cand_row["poi_type"]),
+                            w_2w3w=w_23,
+                            w_4w=w_4,
+                            w_hd=w_hd,
+                            cand_row=cand_row,
+                            remaining_budget_for_site=rem_b_budget,
+                            cfg=cfg,
+                            policy=policy,
+                        )
+                        if tot_c > rem_b_budget + 1e-6:
+                            continue
+
+                        selected_cids_global.add(cid)
+                        selected_xy_global.append((float(cand_row["x_m"]), float(cand_row["y_m"])))
+                        _mark_h3(cand_row)
+                        dsigma = float(gain_by_idx.get(i_idx, 0.0))
+                        base_kw = max(
+                            1.0,
+                            sum(float(cfg.charger_types.charger_types[k].power_kw) * int(cnt) for k, cnt in raw_mix.items()),
+                        )
+                        served_b = max(dsigma, min(kw_t * kwh_cap_factor * 0.70, dsigma * (kw_t / base_kw)))
+                        selected_sites_raw.append(
+                            {
+                                "rec": cand_records[cand_idx_by_id[cid]],
+                                "stage": "efficiency",
+                                "charger_mix": mix,
+                                "kw_total": kw_t,
+                                "grid_tier": gt,
+                                "grid_upgrade_cost_inr": g_up,
+                                "total_cost_inr": tot_c,
+                                "demand_served": round(max(0.0, served_b), 2),
+                                "policy_gap_closed": 1.0 if cand_to_urban_gaps.get(cid) else 0.0,
+                                "extra_reason": "High unmet E2SFCA demand served per rupee",
+                            }
+                        )
+                        dist_spend += tot_c
+                        rem_b_budget = max(0.0, rem_b_budget - tot_c)
+                        dist_b_added_sigma += served_b
+                        dist_b_sites += 1
+                        stage_b_count += 1
 
         total_spend += dist_spend
         rec_districts.append(
@@ -1657,7 +1966,7 @@ def run_state_placement_v2(
             policy_gap_closed=float(item["policy_gap_closed"]),
             nearest_existing_m=float(rec.get("dist_to_existing_station_m", 0.0)),
             confidence=conf,
-            needs_manual_check=bool(rec.get("needs_manual_check", False)),
+            needs_manual_check=bool(rec.get("needs_manual_check", False)) or (not bool(rec.get("grid_reachable", True))),
             state=state_name,
             district=str(rec.get("district") or district_names.get(str(rec.get("district_id")), "Unknown")),
             horizon_year=int(horizon_year),

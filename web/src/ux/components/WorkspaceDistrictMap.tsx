@@ -16,6 +16,10 @@ export interface WorkspaceSitePoint {
   is_open: boolean;
   is_checked?: boolean;
   is_relocated?: boolean;
+  site_role?: "recommended" | "proposed" | "candidate";
+  recommendation_stage?: string;
+  confidence?: string;
+  reason_codes?: string[];
   priority_rank: number;
   spend_lakh: number;
   marginal_kwh: number;
@@ -26,10 +30,12 @@ interface WorkspaceDistrictMapProps {
   districtsGeo: GeoJSON.FeatureCollection | null;
   chargersGeo: GeoJSON.FeatureCollection | null;
   highwaysGeo: GeoJSON.FeatureCollection | null;
+  policyGapsGeo?: GeoJSON.FeatureCollection | null;
   focusedDistrict: string | null;
   sites: WorkspaceSitePoint[];
   selectedSiteId: string | null;
   showSites?: boolean;
+  proposalView?: boolean;
   onSelectSite?: (siteId: string) => void;
   onSelectDistrict?: (districtName: string | null) => void;
   // Interactive inline pin-relocation mode right on the main state map
@@ -128,25 +134,33 @@ function addSvgSprite(
   });
 }
 
-const PIN_CANDIDATE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
-  <polygon points="11,2 20,11 11,20 2,11" fill="#E5AD55" stroke="#151B20" stroke-width="2.0" />
-  <circle cx="11" cy="11" r="2.2" fill="#151B20" />
+const PIN_CANDIDATE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16">
+  <polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="#151B20" fill-opacity="0.78" stroke="#F59E0B" stroke-width="2.1" />
+  <circle cx="8" cy="8" r="1.8" fill="#F59E0B" />
 </svg>`;
 
-const PIN_RECOMMENDED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="34" viewBox="0 0 28 34">
-  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#78B99A" stroke="#151B20" stroke-width="2.0"/>
-  <path d="M15.2 7.5L10.3 14.6H13.9L12.7 20.5L17.7 13.4H14.1L15.2 7.5Z" fill="#151B20"/>
+const PIN_PROPOSED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="30" viewBox="0 0 26 32">
+  <path d="M13 1.8C6.9 1.8 2 6.6 2 12.6C2 20 10.6 28 12.4 29.6C12.8 29.9 13.2 29.9 13.6 29.6C15.4 28 24 20 24 12.6C24 6.6 19.1 1.8 13 1.8Z" fill="#6366F1" stroke="#F8FAFC" stroke-width="1.8"/>
+  <circle cx="13" cy="12.4" r="4.2" fill="#0F172A"/>
+  <circle cx="13" cy="12.4" r="2.0" fill="#C7D2FE"/>
 </svg>`;
 
-const PIN_RELOCATED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="34" viewBox="0 0 28 34">
-  <path d="M14 2C7.4 2 2 7.3 2 13.8C2 21.8 11.4 30.2 13.4 31.9C13.8 32.2 14.2 32.2 14.6 31.9C16.6 30.2 26 21.8 26 13.8C26 7.3 20.6 2 14 2Z" fill="#A3C9A5" stroke="#151B20" stroke-width="2.2"/>
-  <circle cx="14" cy="13.5" r="4.2" fill="#151B20"/>
+const PIN_RECOMMENDED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="31" viewBox="0 0 30 38">
+  <path d="M15 2C7.8 2 2 7.7 2 14.8C2 23.8 12.2 33.4 14.3 35.2C14.7 35.6 15.3 35.6 15.7 35.2C17.8 33.4 28 23.8 28 14.8C28 7.7 22.2 2 15 2Z" fill="#10B981" stroke="#F8FAFC" stroke-width="2.2"/>
+  <circle cx="15" cy="14.5" r="7.2" fill="#064E3B"/>
+  <path d="M16.1 8.8L11.6 15.2H14.8L13.7 20.6L18.4 14.2H15.2L16.1 8.8Z" fill="#ECFDF5"/>
 </svg>`;
 
-const PIN_SELECTED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="42" viewBox="0 0 34 42">
-  <path d="M17 2C8.7 2 2 8.7 2 17C2 27 13.8 37.3 16.3 39.4C16.7 39.8 17.3 39.8 17.7 39.4C20.2 37.3 32 27 32 17C32 8.7 25.3 2 17 2Z" fill="#E5AD55" stroke="#151B20" stroke-width="2.6"/>
-  <circle cx="17" cy="16.5" r="7.2" fill="#151B20" stroke="#EEF2F6" stroke-width="1.6"/>
-  <path d="M18 11.8L14.2 17H16.8L16 21.2L19.8 16H17.2L18 11.8Z" fill="#E5AD55"/>
+const PIN_RELOCATED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="38" viewBox="0 0 30 38">
+  <path d="M15 2C7.8 2 2 7.7 2 14.8C2 23.8 12.2 33.4 14.3 35.2C14.7 35.6 15.3 35.6 15.7 35.2C17.8 33.4 28 23.8 28 14.8C28 7.7 22.2 2 15 2Z" fill="#14B8A6" stroke="#F8FAFC" stroke-width="2.2"/>
+  <circle cx="15" cy="14.5" r="5.0" fill="#0F172A"/>
+  <circle cx="15" cy="14.5" r="2.2" fill="#CCFBF1"/>
+</svg>`;
+
+const PIN_SELECTED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="0 0 36 44">
+  <path d="M18 2C9.2 2 2 9.1 2 18C2 28.6 14.7 39.4 17.3 41.6C17.7 42 18.3 42 18.7 41.6C21.3 39.4 34 28.6 34 18C34 9.1 26.8 2 18 2Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.6"/>
+  <circle cx="18" cy="17.5" r="7.5" fill="#151B20" stroke="#FEF3C7" stroke-width="1.6"/>
+  <path d="M19 12.2L14.8 17.8H17.6L16.7 22.4L21.1 16.8H18.3L19 12.2Z" fill="#F59E0B"/>
 </svg>`;
 
 export const toWorkspacePoints = (
@@ -159,6 +173,8 @@ export const toWorkspacePoints = (
   return ranked.map((s) => {
     const tr = trackedById.get(s.site_id);
     const isChecked = checkedSiteIds ? checkedSiteIds.has(s.site_id) : s.is_open;
+    const role: "recommended" | "proposed" | "candidate" =
+      s.site_role ?? (isChecked || s.is_open ? "recommended" : "candidate");
     return {
       site_id: s.site_id,
       site_name: s.site_name,
@@ -169,6 +185,10 @@ export const toWorkspacePoints = (
       is_open: isChecked,
       is_checked: isChecked,
       is_relocated: Boolean(s.is_relocated || tr?.override),
+      site_role: role,
+      recommendation_stage: s.recommendation_stage,
+      confidence: s.confidence,
+      reason_codes: s.reason_codes,
       priority_rank: s.state_priority_rank,
       spend_lakh: s.spend_lakh,
       marginal_kwh: s.marginal_sigma_kwh,
@@ -181,10 +201,12 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   districtsGeo,
   chargersGeo,
   highwaysGeo,
+  policyGapsGeo,
   focusedDistrict,
   sites,
   selectedSiteId,
   showSites = true,
+  proposalView = false,
   onSelectSite,
   onSelectDistrict,
   replaceMode,
@@ -205,6 +227,8 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   const [showChargers, setShowChargers] = useState(true);
   const [showHighways, setShowHighways] = useState(true);
   const [showReserveCandidates, setShowReserveCandidates] = useState(true);
+  const [showRecommendedSites, setShowRecommendedSites] = useState(true);
+  const [showPolicyGaps, setShowPolicyGaps] = useState(false);
   const [hoveredDistrict, setHoveredDistrict] = useState<{
     name: string;
     gapPct: number;
@@ -221,7 +245,7 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
   const isReplacing = Boolean(replaceMode);
   const focusedNorm = normDistrict(focusedDistrict);
 
-  // Automatically switch to Street Map + Highways when entering Relocate Mode so roads & parcels are clear
+  // Automatically enable Street basemap in Relocate mode
   const prevReplacingRef = useRef(false);
   useEffect(() => {
     if (isReplacing && !prevReplacingRef.current) {
@@ -233,18 +257,21 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     prevReplacingRef.current = isReplacing;
   }, [isReplacing]);
 
-  // Enrich district polygons with is_focused flag + generate label centroids
-  const { enrichedDistricts, districtLabels } = useMemo(() => {
+  // Enrich district polygons with is_focused flag + focused bbox for clean station isolation
+  const { enrichedDistricts, districtLabels, focusedBbox } = useMemo(() => {
     if (!districtsGeo) {
       return {
         enrichedDistricts: { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection,
         districtLabels: { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection,
+        focusedBbox: null as [[number, number], [number, number]] | null,
       };
     }
     const labelFeats: GeoJSON.Feature[] = [];
+    const focusedFeats: GeoJSON.Feature[] = [];
     const feats = districtsGeo.features.map((f) => {
       const dn = String(f.properties?.district_name ?? "");
       const isFocused = focusedNorm ? normDistrict(dn) === focusedNorm : false;
+      if (isFocused) focusedFeats.push(f);
       const c = centroidOfFeature(f);
       if (c && dn) {
         labelFeats.push({
@@ -264,18 +291,76 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     return {
       enrichedDistricts: { type: "FeatureCollection", features: feats } as GeoJSON.FeatureCollection,
       districtLabels: { type: "FeatureCollection", features: labelFeats } as GeoJSON.FeatureCollection,
+      focusedBbox: focusedFeats.length > 0 ? bboxFromFeatures(focusedFeats) : null,
     };
   }, [districtsGeo, focusedNorm]);
 
-  // Build sites GeoJSON
-  const sitesGeo = useMemo<GeoJSON.FeatureCollection>(() => {
-    if (!showSites) return { type: "FeatureCollection", features: [] };
-    const visibleSites = sites.filter(
-      (s) => showReserveCandidates || s.is_open || s.site_id === selectedSiteId,
-    );
-    return {
-      type: "FeatureCollection",
-      features: visibleSites.map((s) => ({
+  // Filter existing chargers strictly to focused district when isolated
+  const scopedChargersGeo = useMemo<GeoJSON.FeatureCollection>(() => {
+    if (!chargersGeo) return { type: "FeatureCollection", features: [] };
+    if (!focusedNorm) return chargersGeo;
+    const feats = chargersGeo.features.filter((f) => {
+      if (focusedBbox && f.geometry.type === "Point") {
+        const [lon, lat] = f.geometry.coordinates;
+        if (
+          lon < focusedBbox[0][0] ||
+          lon > focusedBbox[1][0] ||
+          lat < focusedBbox[0][1] ||
+          lat > focusedBbox[1][1]
+        ) {
+          return false;
+        }
+      }
+      const p = f.properties ?? {};
+      const dStr = normDistrict(String(p.d ?? p.district ?? p.district_name ?? ""));
+      if (dStr) return dStr === focusedNorm;
+      return true;
+    });
+    return { type: "FeatureCollection", features: feats };
+  }, [chargersGeo, focusedNorm, focusedBbox]);
+
+  // Filter policy gaps strictly to focused district when isolated
+  const scopedPolicyGapsGeo = useMemo<GeoJSON.FeatureCollection>(() => {
+    if (!policyGapsGeo) return { type: "FeatureCollection", features: [] };
+    if (!focusedNorm) return policyGapsGeo;
+    const feats = policyGapsGeo.features.filter((f) => {
+      const dn = normDistrict(String(f.properties?.district_name ?? ""));
+      if (dn) return dn === focusedNorm;
+      if (focusedBbox) {
+        const pts: [number, number][] = [];
+        collectCoords(f.geometry, pts);
+        return pts.some(
+          ([lon, lat]) =>
+            lon >= focusedBbox[0][0] &&
+            lon <= focusedBbox[1][0] &&
+            lat >= focusedBbox[0][1] &&
+            lat <= focusedBbox[1][1],
+        );
+      }
+      return true;
+    });
+    return { type: "FeatureCollection", features: feats };
+  }, [policyGapsGeo, focusedNorm, focusedBbox]);
+
+  // Segregate Candidate diamonds vs Hero Recommended/Proposed pins with clean district isolation
+  const { candidatesGeo, recommendedGeo, counts } = useMemo(() => {
+    if (!showSites) {
+      return {
+        candidatesGeo: { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection,
+        recommendedGeo: { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection,
+        counts: { recommended: 0, candidates: 0 },
+      };
+    }
+    const candFeats: GeoJSON.Feature[] = [];
+    const recFeats: GeoJSON.Feature[] = [];
+    for (const s of sites) {
+      if (focusedNorm && normDistrict(s.district_name) !== focusedNorm && s.site_id !== selectedSiteId) {
+        continue;
+      }
+      const isSelected = s.site_id === selectedSiteId;
+      const isProposed = !s.is_open && s.site_role === "proposed";
+      const isHero = Boolean(s.is_open || isSelected || s.is_relocated || (proposalView && isProposed));
+      const feat: GeoJSON.Feature = {
         type: "Feature",
         geometry: { type: "Point", coordinates: [s.lon, s.lat] },
         properties: {
@@ -283,17 +368,30 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           site_name: s.site_name,
           district_name: s.district_name,
           is_open: s.is_open ? 1 : 0,
+          is_proposed: isProposed ? 1 : 0,
           is_relocated: s.is_relocated ? 1 : 0,
-          is_selected: s.site_id === selectedSiteId ? 1 : 0,
-          is_focused_dist: !focusedNorm || normDistrict(s.district_name) === focusedNorm ? 1 : 0,
+          is_selected: isSelected ? 1 : 0,
+          stage_label: s.recommendation_stage ?? (isProposed ? "proposal" : s.is_open ? "recommended" : "candidate"),
+          confidence: s.confidence ?? "A",
+          reason_text: (s.reason_codes ?? [])[0] ?? "",
           priority_rank: s.priority_rank,
           spend_lakh: s.spend_lakh,
           marginal_kwh: Math.round(s.marginal_kwh),
-          status: s.status ?? (s.is_open ? "Planned" : "Reserve"),
+          status: s.status ?? (s.is_open ? "Planned" : isProposed ? "Proposed (0% Gap)" : "Candidate"),
         },
-      })),
+      };
+      if (isHero) {
+        if (showRecommendedSites || isSelected) recFeats.push(feat);
+      } else if (showReserveCandidates) {
+        candFeats.push(feat);
+      }
+    }
+    return {
+      candidatesGeo: { type: "FeatureCollection", features: candFeats } as GeoJSON.FeatureCollection,
+      recommendedGeo: { type: "FeatureCollection", features: recFeats } as GeoJSON.FeatureCollection,
+      counts: { recommended: recFeats.length, candidates: candFeats.length },
     };
-  }, [showSites, sites, showReserveCandidates, selectedSiteId, focusedNorm]);
+  }, [showSites, sites, focusedNorm, selectedSiteId, proposalView, showRecommendedSites, showReserveCandidates]);
 
   // Fit bounds onto focused district or full state
   const fitFocusBounds = () => {
@@ -431,7 +529,15 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     });
     popupRef.current = popup;
 
-    map.on("load", () => {
+    map.on("error", (ev) => {
+      const msg = ev?.error?.message ?? String(ev?.error ?? "");
+      if (msg) console.error("[WorkspaceDistrictMap]", msg);
+    });
+
+    let layersInitialized = false;
+    const initLayers = () => {
+      if (layersInitialized) return;
+      layersInitialized = true;
       map.addSource("ws-districts", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -546,7 +652,38 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         },
       });
 
-      // Existing EV Chargers in state
+      // Policy gaps overlay (uncovered urban 3x3km cells & 25/100km highway gaps)
+      map.addSource("ws-policy-gaps", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+      map.addLayer({
+        id: "ws-policy-gaps-fill",
+        type: "fill",
+        source: "ws-policy-gaps",
+        filter: ["in", ["geometry-type"], ["literal", ["Polygon", "MultiPolygon"]]],
+        layout: { visibility: "none" },
+        paint: {
+          "fill-color": "#EF4444",
+          "fill-opacity": 0.14,
+          "fill-outline-color": "#EF4444",
+        },
+      });
+      map.addLayer({
+        id: "ws-policy-gaps-line",
+        type: "line",
+        source: "ws-policy-gaps",
+        filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]],
+        layout: { "line-join": "round", "line-cap": "round", visibility: "none" },
+        paint: {
+          "line-color": "#EF4444",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 6, 2.2, 10, 3.6],
+          "line-dasharray": [2.2, 1.8],
+          "line-opacity": 0.88,
+        },
+      });
+
+      // Existing EV Chargers in state (unclustered high-contrast cyan target dots for guaranteed visibility at all zooms)
       map.addSource("ws-chargers", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -557,10 +694,10 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-chargers",
         paint: {
           "circle-radius": replaceMode
-            ? ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 3.0, 13, 4.2]
-            : ["interpolate", ["linear"], ["zoom"], 5, 1.35, 10, 2.25, 13, 3.35],
-          "circle-color": "#A3C9A5",
-          "circle-opacity": replaceMode ? 0.14 : 0.11,
+            ? ["interpolate", ["linear"], ["zoom"], 5, 5.2, 9, 7.2, 12, 9.5]
+            : ["interpolate", ["linear"], ["zoom"], 5, 4.5, 9, 6.2, 12, 8.2],
+          "circle-color": "#0EA5E9",
+          "circle-opacity": 0.24,
         },
       });
       map.addLayer({
@@ -569,12 +706,12 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         source: "ws-chargers",
         paint: {
           "circle-radius": replaceMode
-            ? ["interpolate", ["linear"], ["zoom"], 5, 1.3, 10, 2.2, 13, 3.2]
-            : ["interpolate", ["linear"], ["zoom"], 5, 1.0, 10, 1.75, 13, 2.7],
-          "circle-color": isLightRef.current ? "#2B3640" : "#EEF2F6",
-          "circle-stroke-color": isLightRef.current ? "#FFFFFF" : "#151B20",
-          "circle-stroke-width": replaceMode ? 0.6 : 0.45,
-          "circle-opacity": replaceMode ? 0.92 : 0.90,
+            ? ["interpolate", ["linear"], ["zoom"], 5, 3.0, 9, 4.6, 12, 6.0]
+            : ["interpolate", ["linear"], ["zoom"], 5, 2.6, 9, 4.0, 12, 5.4],
+          "circle-color": "#38BDF8",
+          "circle-stroke-color": "#0B1120",
+          "circle-stroke-width": 1.6,
+          "circle-opacity": 0.96,
         },
       });
 
@@ -588,60 +725,88 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         type: "line",
         source: "ws-replace-line",
         paint: {
-          "line-color": "#A3C9A5",
-          "line-width": 2.2,
+          "line-color": "#14B8A6",
+          "line-width": 2.4,
           "line-dasharray": [2.5, 2.5],
           "line-opacity": 0.95,
         },
       });
 
-      // Candidate, Recommended, Relocated & Selected Site pins
-      map.addSource("ws-sites", {
+      // Segregated GeoJSON sources: Candidates (middle non-overlapping diamonds) & Recommended/Proposed (hero top pins)
+      map.addSource("ws-candidates", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
       });
+      map.addSource("ws-recommended", {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+
       map.addLayer({
         id: "ws-sites-rec-halo",
         type: "circle",
-        source: "ws-sites",
-        filter: ["==", ["get", "is_open"], 1],
+        source: "ws-recommended",
+        filter: ["any", ["==", ["get", "is_open"], 1], ["==", ["get", "is_proposed"], 1]],
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 6, 10, 9.5, 13, 13],
-          "circle-color": "rgba(120, 185, 154, 0.22)",
-          "circle-stroke-color": "rgba(120, 185, 154, 0.6)",
-          "circle-stroke-width": 1.1,
-          "circle-opacity": [
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 7, 10, 11, 13, 15],
+          "circle-color": [
             "case",
-            ["==", ["get", "is_focused_dist"], 1],
-            0.85,
-            0.22,
+            ["==", ["get", "is_open"], 1],
+            "rgba(16, 185, 129, 0.20)",
+            "rgba(99, 102, 241, 0.20)",
           ],
+          "circle-stroke-color": [
+            "case",
+            ["==", ["get", "is_open"], 1],
+            "rgba(16, 185, 129, 0.55)",
+            "rgba(99, 102, 241, 0.55)",
+          ],
+          "circle-stroke-width": 1.2,
         },
       });
       map.addLayer({
         id: "ws-sites-ring",
         type: "circle",
-        source: "ws-sites",
+        source: "ws-recommended",
         filter: ["==", ["get", "is_selected"], 1],
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 10, 10, 14, 13, 18],
-          "circle-color": "rgba(229, 173, 85, 0.24)",
-          "circle-stroke-color": "#E5AD55",
-          "circle-stroke-width": 2.2,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 11, 10, 15, 13, 19],
+          "circle-color": "rgba(245, 158, 11, 0.24)",
+          "circle-stroke-color": "#F59E0B",
+          "circle-stroke-width": 2.4,
         },
       });
 
       void Promise.all([
-        addSvgSprite(map, "ws-pin-candidate", PIN_CANDIDATE_SVG, 22, 22),
-        addSvgSprite(map, "ws-pin-recommended", PIN_RECOMMENDED_SVG, 28, 34),
-        addSvgSprite(map, "ws-pin-relocated", PIN_RELOCATED_SVG, 28, 34),
-        addSvgSprite(map, "ws-pin-selected", PIN_SELECTED_SVG, 34, 42),
+        addSvgSprite(map, "ws-pin-candidate", PIN_CANDIDATE_SVG, 15, 15),
+        addSvgSprite(map, "ws-pin-proposed", PIN_PROPOSED_SVG, 24, 30),
+        addSvgSprite(map, "ws-pin-recommended", PIN_RECOMMENDED_SVG, 24, 31),
+        addSvgSprite(map, "ws-pin-relocated", PIN_RELOCATED_SVG, 30, 38),
+        addSvgSprite(map, "ws-pin-selected", PIN_SELECTED_SVG, 36, 44),
       ]).then(() => {
+        if (!map.getLayer("ws-candidates-pins")) {
+          map.addLayer({
+            id: "ws-candidates-pins",
+            type: "symbol",
+            source: "ws-candidates",
+            layout: {
+              "icon-image": "ws-pin-candidate",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.72, 9, 0.92, 12, 1.08],
+              "icon-anchor": "center",
+              "icon-allow-overlap": false,
+              "icon-ignore-placement": false,
+              "icon-padding": 6,
+            },
+            paint: {
+              "icon-opacity": 0.88,
+            },
+          });
+        }
         if (!map.getLayer("ws-sites-pins")) {
           map.addLayer({
             id: "ws-sites-pins",
             type: "symbol",
-            source: "ws-sites",
+            source: "ws-recommended",
             layout: {
               "icon-image": [
                 "case",
@@ -651,20 +816,10 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
                 "ws-pin-relocated",
                 ["==", ["get", "is_open"], 1],
                 "ws-pin-recommended",
-                "ws-pin-candidate",
+                "ws-pin-proposed",
               ],
-              "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.64, 8.5, 0.85, 12, 1.05],
-              "icon-anchor": [
-                "case",
-                [
-                  "any",
-                  ["==", ["get", "is_selected"], 1],
-                  ["==", ["get", "is_open"], 1],
-                  ["==", ["get", "is_relocated"], 1],
-                ],
-                "bottom",
-                "center",
-              ],
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.70, 8.5, 0.88, 12, 1.05],
+              "icon-anchor": "bottom",
               "icon-allow-overlap": true,
               "icon-ignore-placement": true,
               "symbol-sort-key": [
@@ -672,57 +827,61 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
                 ["==", ["get", "is_selected"], 1],
                 100,
                 ["==", ["get", "is_relocated"], 1],
-                75,
+                80,
                 ["==", ["get", "is_open"], 1],
-                50,
-                10,
-              ],
-            },
-            paint: {
-              "icon-opacity": [
-                "case",
-                ["==", ["get", "is_focused_dist"], 1],
-                1,
-                0.38,
+                60,
+                30,
               ],
             },
           });
         }
 
-        map.on("mouseenter", "ws-sites-pins", () => {
-          if (!replaceMoveRef.current) map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", "ws-sites-pins", () => {
-          map.getCanvas().style.cursor = replaceMoveRef.current ? "crosshair" : "";
-          popup.remove();
-        });
-        map.on("mousemove", "ws-sites-pins", (e) => {
-          if (replaceMoveRef.current) return;
-          const feat = e.features?.[0];
-          if (!feat) return;
-          const p = feat.properties ?? {};
-          const coords = (feat.geometry as GeoJSON.Point).coordinates as [number, number];
-          const isRec = Number(p.is_open) === 1;
-          const isSel = Number(p.is_selected) === 1;
-          const isReloc = Number(p.is_relocated) === 1;
-          const statusTxt = isSel
-            ? "Selected"
-            : isReloc
-              ? "Relocated Location"
-              : isRec
-                ? "Included in Plan"
-                : "Reserve Candidate";
-          popup
-            .setLngLat(coords)
-            .setHTML(
-              `<div style="font-size:11.5px;line-height:1.4">
-                <div style="font-weight:700;color:${isSel ? "var(--ux-warning)" : isReloc ? "var(--ux-accent-text)" : isRec ? "var(--ux-success)" : "var(--ux-text)"}">#${p.priority_rank} · ${p.site_name}</div>
-                <div style="color:var(--ux-muted);font-size:10.5px">${p.district_name} · ${statusTxt}</div>
-                <div style="margin-top:3px;color:var(--ux-text);font-weight:600">+${p.marginal_kwh} kWh/d · ₹${Number(p.spend_lakh).toFixed(1)} L</div>
-              </div>`,
-            )
-            .addTo(map);
-        });
+        const attachSiteHover = (layerId: string) => {
+          map.on("mouseenter", layerId, () => {
+            if (!replaceMoveRef.current) map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", layerId, () => {
+            map.getCanvas().style.cursor = replaceMoveRef.current ? "crosshair" : "";
+            popup.remove();
+          });
+          map.on("mousemove", layerId, (e) => {
+            if (replaceMoveRef.current) return;
+            const feat = e.features?.[0];
+            if (!feat) return;
+            const p = feat.properties ?? {};
+            const coords = (feat.geometry as GeoJSON.Point).coordinates as [number, number];
+            const isRec = Number(p.is_open) === 1;
+            const isProp = Number(p.is_proposed) === 1;
+            const isSel = Number(p.is_selected) === 1;
+            const isReloc = Number(p.is_relocated) === 1;
+            const colorHex = isSel
+              ? "#F59E0B"
+              : isReloc
+                ? "#14B8A6"
+                : isRec
+                  ? "#10B981"
+                  : isProp
+                    ? "#818CF8"
+                    : "#FBBF24";
+            const reasonLine = p.reason_text
+              ? `<div style="margin-top:3px;color:var(--ux-muted);font-size:10px">${p.reason_text}</div>`
+              : "";
+            popup
+              .setLngLat(coords)
+              .setHTML(
+                `<div style="font-size:11.5px;line-height:1.4;max-width:250px">
+                  <div style="font-weight:700;color:${colorHex}">${p.priority_rank ? `#${p.priority_rank} · ` : ""}${p.site_name}</div>
+                  <div style="color:var(--ux-muted);font-size:10.5px">${p.district_name} · ${p.status}${p.confidence ? ` · Tier ${p.confidence}` : ""}</div>
+                  <div style="margin-top:3px;color:var(--ux-text);font-weight:600">+${p.marginal_kwh} kWh/d · ₹${Number(p.spend_lakh).toFixed(1)} L</div>
+                  ${reasonLine}
+                </div>`,
+              )
+              .addTo(map);
+          });
+        };
+
+        attachSiteHover("ws-sites-pins");
+        attachSiteHover("ws-candidates-pins");
 
         setMapReady(true);
       });
@@ -785,13 +944,15 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           replaceMoveRef.current(rLat, rLon);
           return;
         }
-        if (map.getLayer("ws-sites-pins")) {
-          const siteHits = map.queryRenderedFeatures(e.point, { layers: ["ws-sites-pins"] });
-          if (siteHits.length > 0) {
-            const sid = String(siteHits[0].properties?.site_id ?? "");
-            if (sid && onSelectSiteRef.current) {
-              onSelectSiteRef.current(sid);
-              return;
+        for (const lyr of ["ws-sites-pins", "ws-candidates-pins"]) {
+          if (map.getLayer(lyr)) {
+            const siteHits = map.queryRenderedFeatures(e.point, { layers: [lyr] });
+            if (siteHits.length > 0) {
+              const sid = String(siteHits[0].properties?.site_id ?? "");
+              if (sid && onSelectSiteRef.current) {
+                onSelectSiteRef.current(sid);
+                return;
+              }
             }
           }
         }
@@ -801,7 +962,14 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           if (dName) onSelectDistrictRef.current(dName);
         }
       });
-    });
+    };
+
+    if (map.isStyleLoaded()) {
+      initLayers();
+    } else {
+      map.once("style.load", initLayers);
+      map.once("load", initLayers);
+    }
 
     mapRef.current = map;
 
@@ -864,9 +1032,13 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
       map.setPaintProperty("ws-district-labels-layer", "text-halo-color", isLight && !isStreet ? "#FFFFFF" : "#151B20");
     }
     map.setPaintProperty("ws-highways-line", "line-color", isLight ? "#A36A14" : "#E5AD55");
-    map.setPaintProperty("ws-chargers-glow", "circle-color", isLight ? "#2F6B3E" : "#A3C9A5");
-    map.setPaintProperty("ws-chargers-dots", "circle-color", isLight ? "#2B3640" : "#EEF2F6");
-    map.setPaintProperty("ws-chargers-dots", "circle-stroke-color", isLight ? "#FFFFFF" : "#151B20");
+    if (map.getLayer("ws-chargers-dots")) {
+      map.setPaintProperty("ws-chargers-dots", "circle-color", isLight ? "#0284C7" : "#38BDF8");
+      map.setPaintProperty("ws-chargers-dots", "circle-stroke-color", isLight ? "#FFFFFF" : "#0B1120");
+    }
+    if (map.getLayer("ws-chargers-glow")) {
+      map.setPaintProperty("ws-chargers-glow", "circle-color", isLight ? "#0284C7" : "#0EA5E9");
+    }
   }, [isLight, basemap, isReplacing, focusedNorm, mapReady]);
 
   // Push district polygons & labels
@@ -893,23 +1065,35 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
     map.setLayoutProperty("ws-highways-line", "visibility", showHighways ? "visible" : "none");
   }, [highwaysGeo, showHighways, mapReady]);
 
-  // Push existing chargers
+  // Push existing chargers (strictly isolated to focusedDistrict when selected)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
     const src = map.getSource("ws-chargers") as maplibregl.GeoJSONSource | undefined;
-    src?.setData(chargersGeo ?? { type: "FeatureCollection", features: [] });
+    src?.setData(scopedChargersGeo);
     const vis = showChargers ? "visible" : "none";
-    map.setLayoutProperty("ws-chargers-glow", "visibility", vis);
-    map.setLayoutProperty("ws-chargers-dots", "visibility", vis);
-  }, [chargersGeo, showChargers, mapReady]);
+    if (map.getLayer("ws-chargers-glow")) map.setLayoutProperty("ws-chargers-glow", "visibility", vis);
+    if (map.getLayer("ws-chargers-dots")) map.setLayoutProperty("ws-chargers-dots", "visibility", vis);
+  }, [scopedChargersGeo, showChargers, mapReady]);
 
-  // Push candidate & recommended sites without fighting fitBounds
+  // Push policy gaps overlay
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    (map.getSource("ws-sites") as maplibregl.GeoJSONSource | undefined)?.setData(sitesGeo);
-  }, [sitesGeo, mapReady]);
+    const src = map.getSource("ws-policy-gaps") as maplibregl.GeoJSONSource | undefined;
+    src?.setData(scopedPolicyGapsGeo);
+    const vis = showPolicyGaps ? "visible" : "none";
+    if (map.getLayer("ws-policy-gaps-fill")) map.setLayoutProperty("ws-policy-gaps-fill", "visibility", vis);
+    if (map.getLayer("ws-policy-gaps-line")) map.setLayoutProperty("ws-policy-gaps-line", "visibility", vis);
+  }, [scopedPolicyGapsGeo, showPolicyGaps, mapReady]);
+
+  // Push separated candidate & recommended/proposed sources
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    (map.getSource("ws-candidates") as maplibregl.GeoJSONSource | undefined)?.setData(candidatesGeo);
+    (map.getSource("ws-recommended") as maplibregl.GeoJSONSource | undefined)?.setData(recommendedGeo);
+  }, [candidatesGeo, recommendedGeo, mapReady]);
 
   // Inline Relocate pins + connector line sync (with clean teardown when exiting replaceMode!)
   useEffect(() => {
@@ -1069,12 +1253,12 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
         </button>
       </div>
 
-      {/* Bottom-Left Compact Legend + Disparity Bar + Layer Toggles */}
-      <div className="absolute bottom-3 left-3 z-10 inline-flex flex-wrap items-center rounded bg-rail/50 border border-ash divide-x divide-ash overflow-hidden text-[11px] text-ivory backdrop-blur-lg shadow-xl">
-        <span className="flex items-center gap-1.5 px-3 py-1.5">
+      {/* Bottom-Left Clean Segregated Legend + Live Count Layer Toggles */}
+      <div className="absolute bottom-3 left-3 z-10 inline-flex flex-wrap items-center rounded bg-rail/70 border border-ash divide-x divide-ash overflow-hidden text-[11px] text-ivory backdrop-blur-lg shadow-xl">
+        <span className="flex items-center gap-1.5 px-2.5 py-1.5">
           <span className="text-sage font-medium">Supplied</span>
           <span
-            className="h-2 w-12 rounded-full"
+            className="h-2 w-10 rounded-full"
             style={{
               background:
                 "linear-gradient(90deg, #3A7A63 0%, #78B99A 25%, #A8BC88 45%, #E5AD55 62%, #E5905E 80%, #E47768 100%)",
@@ -1083,42 +1267,54 @@ export const WorkspaceDistrictMap: React.FC<WorkspaceDistrictMapProps> = ({
           <span className="text-dusty-coral font-medium">Deficit</span>
         </span>
         {showSites && (
-          <div className="flex items-center gap-3 px-3 py-1.5">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#78B99A] border border-ivory inline-block" />
-              <span>Funded Site</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#A3C9A5] border border-ivory inline-block" />
-              <span>Relocated</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#E5AD55] border border-graphite ring-1 ring-[#E5AD55] inline-block" />
-              <span>Selected</span>
-            </span>
+          <div className="flex items-center gap-2.5 px-2.5 py-1.5">
+            <button
+              type="button"
+              onClick={() => setShowRecommendedSites((v) => !v)}
+              className={`flex items-center gap-1.5 transition-opacity ${showRecommendedSites ? "opacity-100" : "opacity-40"}`}
+            >
+              <span
+                className={`h-3 w-3 rounded-full border border-white inline-block ${
+                  proposalView ? "bg-[#6366F1]" : "bg-[#10B981]"
+                }`}
+              />
+              <span>
+                {proposalView ? "0%-Gap Proposal" : "Recommended"} ({counts.recommended})
+              </span>
+            </button>
             <button
               type="button"
               onClick={() => setShowReserveCandidates((v) => !v)}
-              className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-45"}`}
+              className={`flex items-center gap-1.5 transition-opacity ${showReserveCandidates ? "opacity-100" : "opacity-40"}`}
             >
-              <span className="h-2 w-2 rotate-45 bg-[#E5AD55] border border-graphite inline-block" />
-              <span>Reserve</span>
+              <span className="h-2.5 w-2.5 rotate-45 bg-[#151B20] border-[1.8px] border-[#F59E0B] inline-block" />
+              <span>Candidates ({counts.candidates})</span>
             </button>
           </div>
         )}
-        <div className="flex items-center gap-3 px-3 py-1.5">
+        <div className="flex items-center gap-2.5 px-2.5 py-1.5">
           <button
             type="button"
             onClick={() => setShowChargers((v) => !v)}
-            className={`flex items-center gap-1.5 transition-opacity ${showChargers ? "opacity-100" : "opacity-45"}`}
+            className={`flex items-center gap-1.5 transition-opacity ${showChargers ? "opacity-100" : "opacity-40"}`}
           >
-            <span className="h-2 w-2 rounded-full bg-ivory inline-block" />
-            <span>Existing Chargers</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0F172A] border-[2px] border-[#38BDF8] inline-block" />
+            <span>Existing ({scopedChargersGeo.features.length})</span>
           </button>
+          {scopedPolicyGapsGeo.features.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowPolicyGaps((v) => !v)}
+              className={`flex items-center gap-1.5 transition-opacity ${showPolicyGaps ? "opacity-100" : "opacity-40"}`}
+            >
+              <span className="h-0.5 w-3 border-t-2 border-dashed border-[#EF4444] inline-block" />
+              <span>Policy Gaps ({scopedPolicyGapsGeo.features.length})</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setShowHighways((v) => !v)}
-            className={`flex items-center gap-1.5 transition-opacity ${showHighways ? "opacity-100" : "opacity-45"}`}
+            className={`flex items-center gap-1.5 transition-opacity ${showHighways ? "opacity-100" : "opacity-40"}`}
           >
             <Route className="h-3 w-3 text-muted-amber" />
             <span>Highways</span>
